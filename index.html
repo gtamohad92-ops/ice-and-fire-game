@@ -36,6 +36,9 @@
   .msg.err{color:var(--red)}.msg.ok{color:var(--green)}
   .hint{color:var(--muted);font-size:14px;margin-top:6px}
   .hidden{display:none !important}
+  .pw{position:relative} .pw input{padding-left:44px}
+  .pw .eye{position:absolute;left:6px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer;padding:4px 6px;line-height:1}
+  .pw .eye:hover{color:var(--gold2)}
   select{width:100%;padding:10px 12px;background:#0f0e0c;border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:inherit;font-size:17px}
   select:focus{outline:none;border-color:var(--gold)}
   optgroup{color:var(--gold);font-style:normal} option{color:var(--text)}
@@ -130,6 +133,8 @@
   <h2>المايستر الأكبر</h2>
   <div class="sub" id="mSub">أنشئ كلمة مرور حسابك. رمزية دخولك: <span class="code" style="font-size:16px;border:none;padding:0">grand_maester</span></div>
   <div id="mForm">
+    <label>المفتاح السري</label>
+    <input id="mKey" type="password" dir="ltr" autocomplete="off">
     <label>كلمة المرور</label>
     <input id="mPass1" type="password" dir="ltr" autocomplete="new-password" oninput="checkPass('mPass1','mRules')">
     <ul class="rules" id="mRules">
@@ -333,8 +338,10 @@ async function createMaester(){
   if(p1 !== p2){ m.textContent='كلمتا المرور غير متطابقتين'; m.className='msg err'; return; }
   m.textContent='...'; m.className='msg';
   const email = 'grand_maester' + DOMAIN;
-  const { data, error } = await sb.auth.signUp({ email, password: p1 });
-  if(error){ m.textContent = 'تعذر الإنشاء (قد يكون الحساب موجوداً)'; m.className='msg err'; return; }
+  const key = $('mKey').value.trim();
+  if(!key){ m.textContent='أدخل المفتاح السري'; m.className='msg err'; return; }
+  const { data, error } = await sb.auth.signUp({ email, password: p1, options: { data: { setup_key: key } } });
+  if(error){ m.textContent = 'تعذر الإنشاء: المفتاح السري غير صحيح أو الحساب موجود'; m.className='msg err'; return; }
   if(!data.session) await sb.auth.signInWithPassword({ email, password: p1 });
   await refreshMe(); updateNav();
   location.hash = '#admin';
@@ -561,6 +568,15 @@ async function awardBest(id, fromAdmin){
 document.addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
   if((e.ctrlKey || e.metaKey) && ['c','x','p','s','a','u'].includes(k) && !e.target.closest('input,textarea')) e.preventDefault();
+});
+
+// ===== إظهار / إخفاء كلمة المرور =====
+document.querySelectorAll('input[type=password]').forEach(inp => {
+  const wrap = document.createElement('div'); wrap.className = 'pw';
+  inp.parentNode.insertBefore(wrap, inp); wrap.appendChild(inp);
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'eye'; b.title = 'إظهار كلمة المرور'; b.textContent = '👁';
+  b.onclick = () => { const show = inp.type === 'password'; inp.type = show ? 'text' : 'password'; b.textContent = show ? '🙈' : '👁'; b.title = show ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'; };
+  wrap.appendChild(b);
 });
 
 // ===== البداية =====

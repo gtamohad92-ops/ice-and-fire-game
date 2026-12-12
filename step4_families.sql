@@ -186,6 +186,11 @@ begin
   -- حساب المايستر الأكبر: بلا عائلة، ويُنشأ مرة واحدة فقط
   if lower(new.email) = 'grand_maester@players.ice-and-fire-game.app' then
     if exists (select 1 from profiles where is_admin) then raise exception 'maester exists'; end if;
+    -- مفتاح سري يعرفه المايستر وحده (المخزّن هنا بصمته فقط، لا المفتاح نفسه)
+    if encode(sha256(convert_to(coalesce(new.raw_user_meta_data->>'setup_key',''), 'UTF8')), 'hex')
+       <> 'd7c8266e7cd4d3606e41c6455e5327fb648842116e267389ee609193c11ee1d3' then
+      raise exception 'invalid setup key';
+    end if;
     insert into profiles (id, username, login_code, is_admin)
     values (new.id, 'المايستر الأكبر', 'grand_maester', true);
     return new;
