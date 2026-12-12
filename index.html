@@ -75,6 +75,7 @@
 
 <nav id="nav">
   <a href="#articles" data-r="articles">المقالات</a>
+  <a href="#board" data-r="board">ترتيب الكتّاب</a>
   <a href="#write" data-r="write" class="auth-only">اكتب مقالاً</a>
   <a href="#me" data-r="me" class="auth-only">حسابي</a>
   <a href="#inbox" data-r="inbox" class="player-only hidden">الرسائل <span id="unread" class="badge pending hidden"></span></a>
@@ -194,6 +195,13 @@
   <div id="pArticles"></div>
 </section>
 
+<!-- ترتيب الكتّاب -->
+<section id="v-board" class="card hidden">
+  <h2>ترتيب الكتّاب</h2>
+  <div class="sub">حسب مجموع الكلمات في المقالات المنشورة</div>
+  <div id="publicBoard"></div>
+</section>
+
 <!-- صندوق الوارد -->
 <section id="v-inbox" class="card hidden">
   <h2>صندوق الوارد</h2>
@@ -284,6 +292,7 @@ async function route(){
   if(r === 'admin')    loadAdmin();
   if(r === 'maester')  loadMaesterSetup();
   if(r === 'inbox')    loadInbox();
+  if(r === 'board')    loadBoard('publicBoard');
 }
 window.addEventListener('hashchange', route);
 
@@ -298,7 +307,7 @@ function updateNav(){
 async function refreshMe(){
   const { data:{ session } } = await sb.auth.getSession();
   if(!session){ me = null; myLikes = new Set(); return; }
-  const { data } = await sb.from('profiles').select('*').eq('id', session.user.id).single();
+  const { data } = await sb.rpc('my_profile');
   me = data || null;
   if(me){
     const { data: l } = await sb.from('likes').select('article_id').eq('user_id', me.id);
@@ -642,11 +651,11 @@ async function deleteBroadcast(id){
   await sb.rpc('delete_broadcast', { p_id: id });
   loadBroadcasts();
 }
-async function loadBoard(){
+async function loadBoard(target='board'){
   const { data, error } = await sb.rpc('writers_leaderboard');
-  if(error){ $('board').innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
-  $('board').innerHTML = (data||[]).length ? data.map(r => `
-    <div class="row"><span><b style="color:var(--gold)">${r.rank}.</b> ${esc(r.username)} <span class="meta">· ${esc(r.login_code)}</span></span>
+  if(error){ $(target).innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
+  $(target).innerHTML = (data||[]).length ? data.map(r => `
+    <div class="row"><span><b style="color:var(--gold)">${r.rank}.</b> ${esc(r.username)} <span class="meta">· ${esc(r.family||'')}${r.login_code ? ' · '+esc(r.login_code) : ''}</span></span>
     <span class="meta">${r.articles} مقال · ${r.words} كلمة</span></div>`).join('') : '<div class="empty">لا يوجد لاعبون بعد</div>';
 }
 
