@@ -161,7 +161,7 @@ language sql security definer stable set search_path = public as $$
 $$;
 grant execute on function battle_targets() to authenticated;
 
--- مكافأة الدخول اليومي: 10 أيائل يومياً، واليوم السابع 1 قمر، وفوات يوم يعيد العدّ
+-- مكافأة الدخول اليومي: 10 أيائل يومياً، واليوم السابع 2 قمر، وفوات يوم يعيد العدّ
 create or replace function claim_daily() returns json
 language plpgsql security definer set search_path = public as $$
 declare me profiles; streak int; reward bigint;
@@ -176,7 +176,7 @@ begin
   else
     streak := me.login_streak + 1;
   end if;
-  reward := case when streak = 7 then 49 else 70 end;
+  reward := case when streak = 7 then 98 else 70 end;
   update profiles set treasury_stars = treasury_stars + reward, login_streak = streak, last_login_bonus = now() where id = me.id;
   return json_build_object('ok', true, 'reward', reward, 'streak', streak);
 end $$;
