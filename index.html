@@ -80,6 +80,7 @@
   <a href="#me" data-r="me" class="auth-only">حسابي</a>
   <a href="#inbox" data-r="inbox" class="player-only hidden">الرسائل <span id="unread" class="badge pending hidden"></span></a>
   <a href="#admin" data-r="admin" class="admin-only hidden">لوحة المايستر</a>
+  <a href="#alerts" data-r="alerts" class="admin-only hidden">التنبيهات <span id="alertCount" class="badge pending hidden"></span></a>
   <a href="#login" data-r="login" class="guest-only">دخول / تسجيل</a>
   <a href="#" onclick="logout();return false" class="auth-only">خروج</a>
 </nav>
@@ -202,6 +203,13 @@
   <div id="publicBoard"></div>
 </section>
 
+<!-- تنبيهات المايستر -->
+<section id="v-alerts" class="card hidden">
+  <h2>التنبيهات</h2>
+  <div class="sub">اللاعبون المنضمّون إلى الموقع</div>
+  <div id="alertsList"></div>
+</section>
+
 <!-- صندوق الوارد -->
 <section id="v-inbox" class="card hidden">
   <h2>صندوق الوارد</h2>
@@ -277,8 +285,8 @@ async function route(){
   let r = (location.hash || '#articles').slice(1);
   let id = null;
   if(r.startsWith('article/')){ id = r.split('/')[1]; r = 'article'; }
-  if(['write','me','admin','inbox'].includes(r) && !me){ location.hash = '#login'; return; }
-  if(r === 'admin' && !me.is_admin){ location.hash = '#articles'; return; }
+  if(['write','me','admin','inbox','alerts'].includes(r) && !me){ location.hash = '#login'; return; }
+  if((r === 'admin' || r === 'alerts') && !me.is_admin){ location.hash = '#articles'; return; }
   if(r === 'login' && me && $('doneBox').classList.contains('hidden')){ location.hash = '#me'; return; }
 
   document.querySelectorAll('section.card').forEach(s => s.classList.add('hidden'));
@@ -293,6 +301,7 @@ async function route(){
   if(r === 'maester')  loadMaesterSetup();
   if(r === 'inbox')    loadInbox();
   if(r === 'board')    loadBoard('publicBoard');
+  if(r === 'alerts')   loadAlerts();
 }
 window.addEventListener('hashchange', route);
 
@@ -301,7 +310,7 @@ function updateNav(){
   document.querySelectorAll('.guest-only').forEach(e => e.classList.toggle('hidden', !!me));
   document.querySelectorAll('.admin-only').forEach(e => e.classList.toggle('hidden', !(me && me.is_admin)));
   document.querySelectorAll('.player-only').forEach(e => e.classList.toggle('hidden', !(me && !me.is_admin)));
-  updateUnread();
+  updateUnread(); updateAlertCount();
 }
 
 async function refreshMe(){
@@ -599,6 +608,29 @@ async function awardBest(id, fromAdmin){
   $('aMsg').className = 'msg ' + (error ? 'err' : 'ok');
   if(!error) loadArticle(id);
 }
+
+// ===== تنبيهات المايستر =====
+async function updateAlertCount(){
+  const el = $('alertCount');
+  if(!me || !me.is_admin){ el.classList.add('hidden'); return; }
+  const { count } = await sb.from('admin_alerts').select('id', { count:'exact', head:true }).eq('is_read', false);
+  el.textContent = count || 0; el.classList.toggle('hidden', !count);
+}
+async function loadAlerts(){
+  const box = $('alertsList');
+  box.innerHTML = '<div class="empty">...</div>';
+  const { data, error } = await sb.from('admin_alerts').select('*').order('created_at', { ascending:false }).limit(200);
+  if(error){ box.innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
+  if(!data.length){ box.innerHTML = '<div class="empty">لا توجد تنبيهات بعد</div>'; return; }
+  box.innerHTML = data.map(a => `
+    <div class="item">
+      <div><b style="color:var(--gold2)">⚔ انضم لاعب جديد:</b> ${esc(a.player_name)} ${a.is_read ? '' : '<span class="badge pending">جديد</span>'}</div>
+      <div class="meta">${esc(a.family||'')} · ${esc(a.region||'')} · <span dir="ltr">${esc(a.login_code||'')}</span> · ${new Date(a.created_at).toLocaleString('ar')}</div>
+    </div>`).join('');
+  if(data.some(a => !a.is_read)){ await sb.rpc('mark_alerts_read'); updateAlertCount(); }
+}
+// فحص التنبيهات الجديدة كل دقيقة أثناء فتح الموقع
+setInterval(() => { if(me && me.is_admin) updateAlertCount(); }, 60000);
 
 // ===== صندوق الوارد =====
 async function updateUnread(){
