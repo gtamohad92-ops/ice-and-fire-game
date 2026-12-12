@@ -500,7 +500,7 @@ async function loadArticles(){
   const box = $('articlesList');
   box.innerHTML = '<div class="empty">...</div>';
   const { data, error } = await sb.from('articles')
-    .select('id,title,word_count,approved_at,best_award,profiles(username),likes(count)')
+    .select('id,title,word_count,approved_at,best_award,profiles!articles_author_id_fkey(username),likes(count)')
     .eq('status','approved').order('approved_at', { ascending:false }).limit(100);
   if(error) return box.innerHTML = `<div class="empty">تعذر تحميل المقالات: ${esc(error.message)}</div>`;
   if(!data.length) return box.innerHTML = '<div class="empty">لا توجد مقالات منشورة بعد. كن أول من يكتب!</div>';
@@ -514,7 +514,7 @@ async function loadArticles(){
 async function loadArticle(id){
   $('aTitle').textContent = '...'; $('aMeta').textContent = ''; $('aBody').textContent = ''; $('aActions').innerHTML = ''; $('aMsg').textContent = '';
   const { data: a, error } = await sb.from('articles')
-    .select('id,author_id,title,body,word_count,status,created_at,best_award,profiles(username),likes(count)').eq('id', id).maybeSingle();
+    .select('id,author_id,title,body,word_count,status,created_at,best_award,profiles!articles_author_id_fkey(username),likes(count)').eq('id', id).maybeSingle();
   if(error || !a){ $('aTitle').textContent = 'المقال غير موجود'; return; }
   $('aTitle').textContent = a.title;
   $('aMeta').innerHTML = `بقلم ${esc(a.profiles?.username)} · ${a.word_count} كلمة · ${fmtDate(a.created_at)} ` +
@@ -593,7 +593,7 @@ async function loadAdmin(){
   loadRegions(); loadBroadcasts(); loadBoard();
   const box = $('adminList');
   box.innerHTML = '<div class="empty">...</div>';
-  const { data, error } = await sb.from('articles').select('id,title,word_count,created_at,best_award,profiles(username),likes(count)')
+  const { data, error } = await sb.from('articles').select('id,title,word_count,created_at,best_award,profiles!articles_author_id_fkey(username),likes(count)')
     .eq('status','approved').order('created_at', { ascending:false }).limit(200);
   if(error) return box.innerHTML = `<div class="empty">${esc(error.message)}</div>`;
   if(!data.length) return box.innerHTML = '<div class="empty">لا توجد مقالات بعد</div>';
