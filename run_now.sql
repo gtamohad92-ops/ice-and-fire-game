@@ -84,10 +84,8 @@ grant select (id, author_id, title, body, word_count, status, created_at, approv
 update articles set status = 'approved', approved_at = now() where status = 'pending';
 
 -- الخطوة 4: العائلات ورمزيات الدخول
--- تنبيه: هذا الملف يحذف حسابات التجربة الحالية ومقالاتها
 
--- حذف حسابات التجربة
-delete from auth.users;
+-- (حذف حسابات التجربة أُزيل من هذا الملف بعد الإعداد الأول حتى لا تُحذف الحسابات إذا أُعيد تشغيله)
 
 -- جدول العائلات
 create table if not exists families (
