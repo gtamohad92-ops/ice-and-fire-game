@@ -125,11 +125,11 @@ function usernameToId(username){
 let busy = false;
 async function submitAuth(){
   if(busy) return;
-  const username = document.getElementById('username').value.trim();
+  const username = document.getElementById('username').value.trim().replace(/\s+/g,' ');
   const password = document.getElementById('password').value;
 
   if(!USERNAME_RE.test(username))
-    return setMsg('اسم اللاعب من 3 إلى 15 حرفاً: عربي أو إنجليزي أو أرقام أو _ (بدون مسافات)','err');
+    return setMsg('اسم اللاعب من 3 إلى 15 حرفاً: حروف عربية أو إنجليزية أو أرقام','err');
   if(!password) return setMsg('أدخل كلمة المرور','err');
 
   busy = true; setMsg('...');
