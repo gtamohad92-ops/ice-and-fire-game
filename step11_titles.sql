@@ -44,6 +44,6 @@ language sql security definer stable set search_path = public as $$
          case when is_admin() then login_code else null end,
          articles, words,
          case when words > 0 then (select case when ranked.gender = 'f' then t.title_f else t.title_m end from titles t where t.rank = rk) end
-  from ranked order by rk limit 100
+  from ranked order by rk
 $$;
 grant execute on function writers_leaderboard() to anon, authenticated;
