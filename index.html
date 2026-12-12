@@ -77,6 +77,7 @@
   <a href="#articles" data-r="articles">المقالات</a>
   <a href="#write" data-r="write" class="auth-only">اكتب مقالاً</a>
   <a href="#me" data-r="me" class="auth-only">حسابي</a>
+  <a href="#inbox" data-r="inbox" class="player-only hidden">الرسائل <span id="unread" class="badge pending hidden"></span></a>
   <a href="#admin" data-r="admin" class="admin-only hidden">لوحة المايستر</a>
   <a href="#login" data-r="login" class="guest-only">دخول / تسجيل</a>
   <a href="#" onclick="logout();return false" class="auth-only">خروج</a>
@@ -183,18 +184,42 @@
   <h2 id="pName"></h2>
   <div class="sub" id="pFamily"></div>
   <div class="hint" style="margin-top:8px">رمزية الدخول: <span class="code" style="font-size:16px;padding:2px 8px;border:none" id="pCode"></span></div>
-  <h3>الخزينة</h3>
-  <div class="treasury" id="pTreasury"></div>
-  <h3>الجيش</h3>
-  <div id="pArmy"></div>
+  <div id="pPlayerOnly">
+    <h3>الخزينة</h3>
+    <div class="treasury" id="pTreasury"></div>
+    <h3>الجيش</h3>
+    <div id="pArmy"></div>
+  </div>
   <h3>مقالاتي</h3>
   <div id="pArticles"></div>
+</section>
+
+<!-- صندوق الوارد -->
+<section id="v-inbox" class="card hidden">
+  <h2>صندوق الوارد</h2>
+  <div class="sub">رسائل المايستر الأكبر</div>
+  <div id="inboxList"></div>
 </section>
 
 <!-- لوحة المشرف -->
 <section id="v-admin" class="card hidden">
   <h2>لوحة المايستر</h2>
-  <div class="sub">كل المقالات المنشورة · المكافآت تُصرف تلقائياً</div>
+
+  <h3>رسالة جماعية إلى كل اللاعبين</h3>
+  <label>العنوان</label>
+  <input id="bcTitle" maxlength="150">
+  <label>نص الرسالة</label>
+  <textarea id="bcBody" style="min-height:140px"></textarea>
+  <button class="btn full" onclick="sendBroadcast()">إرسال إلى صناديق اللاعبين</button>
+  <div class="msg" id="bcMsg"></div>
+  <div id="bcList"></div>
+
+  <h3>ترتيب الكتّاب</h3>
+  <div class="hint">حسب مجموع الكلمات في المقالات المنشورة</div>
+  <div id="board"></div>
+
+  <h3>المقالات المنشورة</h3>
+  <div class="sub">المكافآت تُصرف تلقائياً</div>
   <div id="adminList"></div>
   <h3>إضافة عائلة جديدة</h3>
   <label>اسم العائلة بالعربي</label>
@@ -244,7 +269,7 @@ async function route(){
   let r = (location.hash || '#articles').slice(1);
   let id = null;
   if(r.startsWith('article/')){ id = r.split('/')[1]; r = 'article'; }
-  if(['write','me','admin'].includes(r) && !me){ location.hash = '#login'; return; }
+  if(['write','me','admin','inbox'].includes(r) && !me){ location.hash = '#login'; return; }
   if(r === 'admin' && !me.is_admin){ location.hash = '#articles'; return; }
   if(r === 'login' && me && $('doneBox').classList.contains('hidden')){ location.hash = '#me'; return; }
 
@@ -258,6 +283,7 @@ async function route(){
   if(r === 'me')       loadMe();
   if(r === 'admin')    loadAdmin();
   if(r === 'maester')  loadMaesterSetup();
+  if(r === 'inbox')    loadInbox();
 }
 window.addEventListener('hashchange', route);
 
@@ -265,6 +291,8 @@ function updateNav(){
   document.querySelectorAll('.auth-only').forEach(e => e.classList.toggle('hidden', !me));
   document.querySelectorAll('.guest-only').forEach(e => e.classList.toggle('hidden', !!me));
   document.querySelectorAll('.admin-only').forEach(e => e.classList.toggle('hidden', !(me && me.is_admin)));
+  document.querySelectorAll('.player-only').forEach(e => e.classList.toggle('hidden', !(me && !me.is_admin)));
+  updateUnread();
 }
 
 async function refreshMe(){
@@ -483,8 +511,9 @@ async function loadMe(){
   if(!me) return;
   $('pName').textContent = me.username;
   const fam = (await sb.from('families').select('name_ar,region').eq('code', me.family_code).maybeSingle()).data;
-  $('pFamily').textContent = me.is_admin && !me.family_code ? 'حارس المعرفة في الممالك السبع' : fam ? fam.name_ar + ' · ' + fam.region : '';
+  $('pFamily').textContent = me.is_admin && !me.family_code ? 'مدير الممالك السبع' : fam ? fam.name_ar + ' · ' + fam.region : '';
   $('pCode').textContent = me.login_code || '';
+  $('pPlayerOnly').classList.toggle('hidden', !!me.is_admin);
   $('pTreasury').textContent = formatCoins(me.treasury_stars);
   const { data: army } = await sb.from('armies').select('*').eq('user_id', me.id);
   $('pArmy').innerHTML = (army||[]).filter(u=>u.quantity>0)
@@ -500,7 +529,7 @@ async function loadMe(){
 
 // ===== لوحة المايستر =====
 async function loadAdmin(){
-  loadRegions();
+  loadRegions(); loadBroadcasts(); loadBoard();
   const box = $('adminList');
   box.innerHTML = '<div class="empty">...</div>';
   const { data, error } = await sb.from('articles').select('id,title,word_count,created_at,best_award,profiles(username),likes(count)')
@@ -560,6 +589,65 @@ async function awardBest(id, fromAdmin){
   $('aMsg').textContent = error ? cleanErr(error) : 'تم منح الجائزة';
   $('aMsg').className = 'msg ' + (error ? 'err' : 'ok');
   if(!error) loadArticle(id);
+}
+
+// ===== صندوق الوارد =====
+async function updateUnread(){
+  const el = $('unread');
+  if(!me || me.is_admin){ el.classList.add('hidden'); return; }
+  const [{ count: total }, { count: read }] = await Promise.all([
+    sb.from('messages').select('id', { count:'exact', head:true }),
+    sb.from('message_reads').select('message_id', { count:'exact', head:true }).eq('user_id', me.id)
+  ]);
+  const n = Math.max(0, (total||0) - (read||0));
+  el.textContent = n; el.classList.toggle('hidden', n === 0);
+}
+async function loadInbox(){
+  const box = $('inboxList');
+  box.innerHTML = '<div class="empty">...</div>';
+  const [{ data: msgs }, { data: reads }] = await Promise.all([
+    sb.from('messages').select('*').order('created_at', { ascending:false }).limit(100),
+    sb.from('message_reads').select('message_id').eq('user_id', me.id)
+  ]);
+  const readSet = new Set((reads||[]).map(r => r.message_id));
+  if(!msgs || !msgs.length){ box.innerHTML = '<div class="empty">لا توجد رسائل</div>'; return; }
+  box.innerHTML = msgs.map(m => `
+    <div class="item">
+      <div class="meta">✉ رسالة من المايستر الأكبر · ${fmtDate(m.created_at)} ${readSet.has(m.id) ? '' : '<span class="badge pending">جديدة</span>'}</div>
+      <div class="title" style="font-family:'Reem Kufi';color:var(--gold2);font-size:20px;margin-top:4px">${esc(m.title)}</div>
+      <div class="body" style="margin-top:8px">${esc(m.body)}</div>
+    </div>`).join('');
+  const unreadIds = msgs.filter(m => !readSet.has(m.id)).map(m => ({ message_id: m.id, user_id: me.id }));
+  if(unreadIds.length){ await sb.from('message_reads').insert(unreadIds); updateUnread(); }
+}
+
+// ===== رسائل وترتيب (المايستر) =====
+async function sendBroadcast(){
+  const m = $('bcMsg');
+  if(!confirm('إرسال هذه الرسالة إلى كل اللاعبين؟')) return;
+  const { error } = await sb.rpc('send_broadcast', { p_title: $('bcTitle').value, p_body: $('bcBody').value });
+  if(error){ m.textContent = cleanErr(error); m.className='msg err'; return; }
+  $('bcTitle').value=''; $('bcBody').value='';
+  m.textContent = 'أُرسلت الرسالة إلى صناديق كل اللاعبين'; m.className='msg ok';
+  loadBroadcasts();
+}
+async function loadBroadcasts(){
+  const { data } = await sb.from('messages').select('*').order('created_at', { ascending:false }).limit(20);
+  $('bcList').innerHTML = (data||[]).length ? '<div class="hint" style="margin-top:12px">الرسائل المرسلة:</div>' + data.map(m => `
+    <div class="row"><span>${esc(m.title)} <span class="meta">· ${fmtDate(m.created_at)}</span></span>
+    <button class="btn small red" onclick="deleteBroadcast(${m.id})">حذف</button></div>`).join('') : '';
+}
+async function deleteBroadcast(id){
+  if(!confirm('حذف هذه الرسالة من صناديق كل اللاعبين؟')) return;
+  await sb.rpc('delete_broadcast', { p_id: id });
+  loadBroadcasts();
+}
+async function loadBoard(){
+  const { data, error } = await sb.rpc('writers_leaderboard');
+  if(error){ $('board').innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
+  $('board').innerHTML = (data||[]).length ? data.map(r => `
+    <div class="row"><span><b style="color:var(--gold)">${r.rank}.</b> ${esc(r.username)} <span class="meta">· ${esc(r.login_code)}</span></span>
+    <span class="meta">${r.articles} مقال · ${r.words} كلمة</span></div>`).join('') : '<div class="empty">لا يوجد لاعبون بعد</div>';
 }
 
 // ===== منع النسخ =====
