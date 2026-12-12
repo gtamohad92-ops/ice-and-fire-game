@@ -112,8 +112,8 @@ function showTab(t){
 }
 function setMsg(t, type){ const m=document.getElementById('msg'); m.textContent=t; m.className='msg '+(type||''); }
 
-// اسم اللاعب: حروف عربية أو إنجليزية أو أرقام أو _ ، من 3 إلى 15 حرفاً
-const USERNAME_RE = /^[ء-يa-zA-Z0-9_]{3,15}$/;
+// اسم اللاعب: حروف عربية أو إنجليزية أو أرقام أو _ مع مسافة واحدة بين الكلمات، من 3 إلى 15 حرفاً
+const USERNAME_RE = /^(?=.{3,15}$)[ء-يa-zA-Z0-9_]+( [ء-يa-zA-Z0-9_]+)*$/;
 
 // تحويل اسم اللاعب إلى معرّف داخلي ثابت (لا يراه اللاعب ولا يُرسل له أي بريد)
 function usernameToId(username){
