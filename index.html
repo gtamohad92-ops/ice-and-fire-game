@@ -122,7 +122,11 @@ async function submitAuth(){
     setMsg('تم التسجيل! تحقق من بريدك لتأكيد الحساب ثم سجّل الدخول','ok');
   } else {
     const { error } = await sb.auth.signInWithPassword({ email, password });
-    if(error) return setMsg('البريد أو كلمة المرور غير صحيحة','err');
+    if(error){
+      if(/not confirmed/i.test(error.message)) return setMsg('الحساب غير مؤكد بعد، افتح رابط التأكيد في بريدك','err');
+      if(/invalid login/i.test(error.message)) return setMsg('البريد أو كلمة المرور غير صحيحة','err');
+      return setMsg('خطأ: '+error.message,'err');
+    }
     loadPlayer();
   }
 }
@@ -130,7 +134,8 @@ async function submitAuth(){
 async function loadPlayer(){
   const { data:{ user } } = await sb.auth.getUser();
   if(!user) return;
-  const { data: p } = await sb.from('profiles').select('*').eq('id', user.id).single();
+  const { data: p, error: pErr } = await sb.from('profiles').select('*').eq('id', user.id).single();
+  if(pErr || !p){ setMsg('تم الدخول لكن لم يُعثر على ملف اللاعب: '+(pErr?pErr.message:''),'err'); return; }
   const { data: army } = await sb.from('armies').select('*').eq('user_id', user.id);
 
   document.getElementById('pName').textContent = p.username;
