@@ -167,6 +167,22 @@
   <div class="msg" id="mMsg"></div>
 </section>
 
+<!-- تغيير كلمة المرور -->
+<section id="v-changepw" class="card narrow hidden">
+  <h2>تغيير كلمة المرور</h2>
+  <div class="sub" id="cpSub">اختر كلمة مرور جديدة خاصة بك</div>
+  <label>كلمة المرور الجديدة</label>
+  <input id="cpPass1" type="password" dir="ltr" autocomplete="new-password" oninput="checkPass('cpPass1','cpRules')">
+  <ul class="rules" id="cpRules">
+    <li data-k="len">8 أحرف أو أكثر</li><li data-k="up">حرف إنجليزي كبير (A-Z)</li>
+    <li data-k="low">حرف إنجليزي صغير (a-z)</li><li data-k="num">رقم (0-9)</li><li data-k="sym">رمز مثل * _ # @ !</li>
+  </ul>
+  <label>تأكيد كلمة المرور</label>
+  <input id="cpPass2" type="password" dir="ltr" autocomplete="new-password">
+  <button class="btn full" onclick="changePassword()">حفظ كلمة المرور</button>
+  <div class="msg" id="cpMsg"></div>
+</section>
+
 <!-- قائمة المقالات -->
 <section id="v-articles" class="card hidden">
   <h2>المقالات</h2>
@@ -208,6 +224,7 @@
     <h3>الجيش</h3>
     <div id="pArmy"></div>
   </div>
+  <div style="margin-top:14px"><a href="#changepw" class="btn small ghost" style="text-decoration:none">تغيير كلمة المرور</a></div>
   <h3>مقالاتي</h3>
   <div id="pArticles"></div>
 </section>
@@ -335,6 +352,10 @@ async function route(){
   if(['admin','alerts','players'].includes(r) && !me.is_admin){ location.hash = '#articles'; return; }
   if(r === 'login' && me && $('doneBox').classList.contains('hidden')){ location.hash = '#me'; return; }
 
+  if(me && me.must_change_password && r !== 'changepw'){ location.hash = '#changepw'; return; }
+  if(r === 'changepw' && !me){ location.hash = '#login'; return; }
+  if(r === 'changepw') $('cpSub').textContent = me.must_change_password
+    ? 'دخلت بكلمة مرور مؤقتة. أنشئ كلمة مرور جديدة خاصة بك لتكمل' : 'اختر كلمة مرور جديدة خاصة بك';
   document.querySelectorAll('section.card').forEach(s => s.classList.add('hidden'));
   const v = $('v-'+r) || $('v-articles');
   v.classList.remove('hidden');
@@ -478,6 +499,20 @@ async function doSignup(){
     }
     setMsg('تعذر التسجيل، حاول مرة أخرى','err');
   } finally { busy = false; }
+}
+
+async function changePassword(){
+  const p1 = $('cpPass1').value, p2 = $('cpPass2').value, m = $('cpMsg');
+  if(!Object.values(passRules(p1)).every(Boolean)){ m.textContent='كلمة المرور لا تحقق كل الشروط'; m.className='msg err'; return; }
+  if(p1 !== p2){ m.textContent='كلمتا المرور غير متطابقتين'; m.className='msg err'; return; }
+  m.textContent='...'; m.className='msg';
+  const { error } = await sb.auth.updateUser({ password: p1 });
+  if(error){ m.textContent = /different|same/i.test(error.message) ? 'اختر كلمة مختلفة عن الحالية' : 'تعذر التغيير: ' + error.message; m.className='msg err'; return; }
+  await sb.rpc('password_changed');
+  $('cpPass1').value=''; $('cpPass2').value='';
+  await refreshMe();
+  m.textContent='تم تغيير كلمة المرور'; m.className='msg ok';
+  setTimeout(() => location.hash = '#me', 1200);
 }
 
 async function doLogin(){
@@ -785,10 +820,18 @@ function renderPlayers(){
     <div class="item" id="pl-${p.id}">
       <div class="row" style="border:none;padding:0">
         <span><b style="color:var(--gold2)">${esc(p.username)}</b> <span class="meta">· ${p.gender==='f'?'أنثى':'ذكر'} · ${esc(p.family||'')} · ${esc(p.region||'')}</span></span>
-        <button class="btn small red" onclick="deletePlayer('${p.id}')">حذف</button>
+        <span class="actions" style="margin:0"><button class="btn small ghost" onclick="resetPassword('${p.id}')">كلمة مرور مؤقتة</button>
+        <button class="btn small red" onclick="deletePlayer('${p.id}')">حذف</button></span>
       </div>
       <div class="meta"><span dir="ltr">${esc(p.login_code||'')}</span> · ${p.articles} مقال · ${p.words} كلمة · الخزينة: ${formatCoins(p.treasury_stars)} · انضم ${fmtDate(p.created_at)}</div>
     </div>`).join('') : '<div class="empty">لا يوجد لاعبون</div>';
+}
+async function resetPassword(id){
+  const p = allPlayers.find(x => x.id === id);
+  if(!confirm('إعطاء «' + p.username + '» كلمة مرور مؤقتة؟ كلمته الحالية ستتوقف عن العمل.')) return;
+  const { data, error } = await sb.rpc('reset_player_password', { p_id: id });
+  if(error){ alert(cleanErr(error)); return; }
+  prompt('أرسل للاعب «' + p.username + '» رمزيته وكلمة المرور المؤقتة. سيُطلب منه تغييرها عند الدخول:', p.login_code + '  /  ' + data);
 }
 async function deletePlayer(id){
   const p = allPlayers.find(x => x.id === id);
