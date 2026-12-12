@@ -125,6 +125,24 @@
   <div class="msg" id="msg"></div>
 </section>
 
+<!-- إنشاء حساب المايستر الأكبر (مرة واحدة فقط) -->
+<section id="v-maester" class="card narrow hidden">
+  <h2>المايستر الأكبر</h2>
+  <div class="sub" id="mSub">أنشئ كلمة مرور حسابك. رمزية دخولك: <span class="code" style="font-size:16px;border:none;padding:0">grand_maester</span></div>
+  <div id="mForm">
+    <label>كلمة المرور</label>
+    <input id="mPass1" type="password" dir="ltr" autocomplete="new-password" oninput="checkPass('mPass1','mRules')">
+    <ul class="rules" id="mRules">
+      <li data-k="len">8 أحرف أو أكثر</li><li data-k="up">حرف إنجليزي كبير (A-Z)</li>
+      <li data-k="low">حرف إنجليزي صغير (a-z)</li><li data-k="num">رقم (0-9)</li><li data-k="sym">رمز مثل * _ # @ !</li>
+    </ul>
+    <label>تأكيد كلمة المرور</label>
+    <input id="mPass2" type="password" dir="ltr" autocomplete="new-password">
+    <button class="btn full" onclick="createMaester()">إنشاء الحساب</button>
+  </div>
+  <div class="msg" id="mMsg"></div>
+</section>
+
 <!-- قائمة المقالات -->
 <section id="v-articles" class="card hidden">
   <h2>المقالات</h2>
@@ -234,6 +252,7 @@ async function route(){
   if(r === 'article')  loadArticle(id);
   if(r === 'me')       loadMe();
   if(r === 'admin')    loadAdmin();
+  if(r === 'maester')  loadMaesterSetup();
 }
 window.addEventListener('hashchange', route);
 
@@ -298,9 +317,27 @@ function previewSignup(){
 function passRules(p){
   return { len: p.length >= 8, up: /[A-Z]/.test(p), low: /[a-z]/.test(p), num: /[0-9]/.test(p), sym: /[^A-Za-z0-9]/.test(p) };
 }
-function checkPass(){
-  const r = passRules($('pass1').value);
-  document.querySelectorAll('#rules li').forEach(li => li.classList.toggle('ok', r[li.dataset.k]));
+function checkPass(inputId='pass1', listId='rules'){
+  const r = passRules($(inputId).value);
+  document.querySelectorAll('#'+listId+' li').forEach(li => li.classList.toggle('ok', r[li.dataset.k]));
+}
+
+async function loadMaesterSetup(){
+  const { data: exists } = await sb.rpc('maester_exists');
+  $('mForm').classList.toggle('hidden', !!exists);
+  if(exists){ $('mSub').textContent = 'حساب المايستر الأكبر موجود. ادخل من صفحة الدخول برمزية grand_maester'; }
+}
+async function createMaester(){
+  const p1 = $('mPass1').value, p2 = $('mPass2').value, m = $('mMsg');
+  if(!Object.values(passRules(p1)).every(Boolean)){ m.textContent='كلمة المرور لا تحقق كل الشروط'; m.className='msg err'; return; }
+  if(p1 !== p2){ m.textContent='كلمتا المرور غير متطابقتين'; m.className='msg err'; return; }
+  m.textContent='...'; m.className='msg';
+  const email = 'grand_maester' + DOMAIN;
+  const { data, error } = await sb.auth.signUp({ email, password: p1 });
+  if(error){ m.textContent = 'تعذر الإنشاء (قد يكون الحساب موجوداً)'; m.className='msg err'; return; }
+  if(!data.session) await sb.auth.signInWithPassword({ email, password: p1 });
+  await refreshMe(); updateNav();
+  location.hash = '#admin';
 }
 
 let busy = false;
@@ -341,7 +378,7 @@ async function doSignup(){
 async function doLogin(){
   if(busy) return;
   const code = $('loginCode').value.trim().toLowerCase(), pass = $('loginPass').value;
-  if(!/^house_[a-z_]+_\d+$/.test(code)) return setMsg('اكتب رمزية الدخول بالشكل: house_stark_1','err');
+  if(code !== 'grand_maester' && !/^house_[a-z_]+_\d+$/.test(code)) return setMsg('اكتب رمزية الدخول بالشكل: house_stark_1','err');
   if(!pass) return setMsg('أدخل كلمة المرور','err');
   busy = true; setMsg('...');
   try{
@@ -439,7 +476,7 @@ async function loadMe(){
   if(!me) return;
   $('pName').textContent = me.username;
   const fam = (await sb.from('families').select('name_ar,region').eq('code', me.family_code).maybeSingle()).data;
-  $('pFamily').textContent = fam ? fam.name_ar + ' · ' + fam.region : '';
+  $('pFamily').textContent = me.is_admin && !me.family_code ? 'حارس المعرفة في الممالك السبع' : fam ? fam.name_ar + ' · ' + fam.region : '';
   $('pCode').textContent = me.login_code || '';
   $('pTreasury').textContent = formatCoins(me.treasury_stars);
   const { data: army } = await sb.from('armies').select('*').eq('user_id', me.id);

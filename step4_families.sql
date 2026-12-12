@@ -1,5 +1,5 @@
 -- الخطوة 4: العائلات ورمزيات الدخول
--- تنبيه: هذا الملف يحذف حسابات التجربة الحالية ومقالاتها، وأول حساب يُسجَّل بعده يصبح المايستر الأكبر
+-- تنبيه: هذا الملف يحذف حسابات التجربة الحالية ومقالاتها
 
 -- حذف حسابات التجربة
 delete from auth.users;
@@ -171,11 +171,26 @@ begin
 end $$;
 grant execute on function check_signup(text, text) to anon, authenticated;
 
+-- هل يوجد مايستر أكبر؟
+create or replace function maester_exists() returns boolean
+language sql security definer stable set search_path = public as $$
+  select exists (select 1 from profiles where is_admin)
+$$;
+grant execute on function maester_exists() to anon, authenticated;
+
 -- إنشاء ملف اللاعب عند التسجيل (يتحقق من كل الشروط مرة أخرى في الخادم)
 create or replace function handle_new_user() returns trigger
 language plpgsql security definer set search_path = public as $$
 declare fn text; fc text; fam families; n int; mx int; uname text;
 begin
+  -- حساب المايستر الأكبر: بلا عائلة، ويُنشأ مرة واحدة فقط
+  if lower(new.email) = 'grand_maester@players.ice-and-fire-game.app' then
+    if exists (select 1 from profiles where is_admin) then raise exception 'maester exists'; end if;
+    insert into profiles (id, username, login_code, is_admin)
+    values (new.id, 'المايستر الأكبر', 'grand_maester', true);
+    return new;
+  end if;
+
   fn := trim(new.raw_user_meta_data->>'first_name');
   fc := new.raw_user_meta_data->>'family_code';
   if fn is null or fn !~ '^[ء-يa-zA-Z]{2,15}$' then raise exception 'invalid first name'; end if;
@@ -188,8 +203,7 @@ begin
   if lower(new.email) <> fc || '_' || (mx + 1) || '@players.ice-and-fire-game.app' then raise exception 'code changed'; end if;
 
   insert into profiles (id, username, first_name, family_code, member_no, login_code, is_admin)
-  values (new.id, uname, fn, fc, mx + 1, fc || '_' || (mx + 1),
-          not exists (select 1 from profiles where is_admin));
+  values (new.id, uname, fn, fc, mx + 1, fc || '_' || (mx + 1), false);
   insert into armies (user_id, unit, quantity) values (new.id, 'peasants', 10);
   return new;
 end $$;
