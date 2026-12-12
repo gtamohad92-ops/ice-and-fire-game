@@ -74,3 +74,9 @@ create policy "like others only" on likes for insert
   with check (user_id = auth.uid()
     and not exists (select 1 from articles a where a.id = article_id and a.author_id = auth.uid()));
 create policy "armies readable" on armies for select using (true);
+
+-- صلاحيات الوصول (أُضيفت بعد الإعداد الأول)
+grant usage on schema public to anon, authenticated;
+grant select on profiles, articles, likes, armies to anon, authenticated;
+grant insert on articles, likes to authenticated;
+grant usage on all sequences in schema public to authenticated;
