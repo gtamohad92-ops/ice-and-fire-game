@@ -7,32 +7,49 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-  :root{--bg:#0e0d0b;--panel:#1a1814;--gold:#c9a24a;--gold2:#e8cf8a;--text:#e9e2d0;--muted:#9a917c;--red:#8b1e1e;--border:#3a3326}
+  :root{--bg:#0e0d0b;--panel:#1a1814;--gold:#c9a24a;--gold2:#e8cf8a;--text:#e9e2d0;--muted:#9a917c;--border:#3a3326;--green:#9fc48a;--red:#e07a6a}
   *{box-sizing:border-box}
   body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#2a2418 0%,var(--bg) 60%);color:var(--text);font-family:'Amiri',serif;font-size:18px;display:flex;flex-direction:column;align-items:center}
-  header{text-align:center;padding:40px 16px 20px}
-  h1{font-family:'Reem Kufi',sans-serif;color:var(--gold);font-size:42px;margin:0;letter-spacing:1px;text-shadow:0 2px 12px rgba(201,162,74,.35)}
+  header{text-align:center;padding:32px 16px 12px}
+  h1{font-family:'Reem Kufi',sans-serif;color:var(--gold);font-size:40px;margin:0;text-shadow:0 2px 12px rgba(201,162,74,.35)}
   .sub{color:var(--muted);margin-top:6px}
-  .card{width:min(440px,92vw);background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:28px;box-shadow:0 10px 40px rgba(0,0,0,.5);position:relative}
+  nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0 22px}
+  nav a{font-family:'Reem Kufi';color:var(--muted);text-decoration:none;padding:7px 14px;border:1px solid transparent;border-radius:4px;font-size:16px}
+  nav a.active,nav a:hover{color:var(--gold2);border-color:var(--border);background:var(--panel)}
+  .card{width:min(760px,94vw);background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:26px;box-shadow:0 10px 40px rgba(0,0,0,.5);position:relative;margin-bottom:28px}
+  .card.narrow{width:min(440px,92vw)}
   .card::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,162,74,.15);border-radius:4px;pointer-events:none}
-  .tabs{display:flex;margin-bottom:20px;border-bottom:1px solid var(--border)}
+  .tabs{display:flex;margin-bottom:18px;border-bottom:1px solid var(--border)}
   .tabs button{flex:1;background:none;border:none;color:var(--muted);font-family:'Reem Kufi';font-size:18px;padding:10px;cursor:pointer;border-bottom:2px solid transparent}
   .tabs button.active{color:var(--gold);border-color:var(--gold)}
   label{display:block;color:var(--muted);margin:12px 0 4px;font-size:16px}
-  input{width:100%;padding:10px 12px;background:#0f0e0c;border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:inherit;font-size:17px}
-  input:focus{outline:none;border-color:var(--gold)}
-  .btn{width:100%;margin-top:20px;padding:12px;background:linear-gradient(#8a6d2c,#5e4a1d);border:1px solid var(--gold);color:var(--gold2);font-family:'Reem Kufi';font-size:19px;border-radius:4px;cursor:pointer}
-  .btn:hover{filter:brightness(1.15)}
-  .btn.ghost{background:none;border-color:var(--border);color:var(--muted);font-size:16px}
-  .msg{margin-top:14px;min-height:22px;text-align:center;font-size:16px}
-  .msg.err{color:#e07a6a}.msg.ok{color:#9fc48a}
-  .hidden{display:none}
+  input,textarea{width:100%;padding:10px 12px;background:#0f0e0c;border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:inherit;font-size:17px}
+  textarea{min-height:320px;line-height:1.9;resize:vertical}
+  input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+  .btn{display:inline-block;padding:11px 20px;background:linear-gradient(#8a6d2c,#5e4a1d);border:1px solid var(--gold);color:var(--gold2);font-family:'Reem Kufi';font-size:17px;border-radius:4px;cursor:pointer}
+  .btn:hover{filter:brightness(1.15)} .btn:disabled{opacity:.5;cursor:default}
+  .btn.full{width:100%;margin-top:18px}
+  .btn.ghost{background:none;border-color:var(--border);color:var(--muted)}
+  .btn.small{padding:6px 12px;font-size:15px}
+  .btn.red{background:none;border-color:#6b2a22;color:var(--red)}
+  .msg{margin-top:12px;min-height:22px;text-align:center;font-size:16px}
+  .msg.err{color:var(--red)}.msg.ok{color:var(--green)}
   .hint{color:var(--muted);font-size:14px;margin-top:6px}
-  h2{font-family:'Reem Kufi';color:var(--gold);margin:0 0 4px;font-size:26px}
-  .section{margin-top:22px}
-  .section h3{font-family:'Reem Kufi';color:var(--gold2);font-size:18px;margin:0 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
-  .row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #2a2620}
+  .hidden{display:none !important}
+  h2{font-family:'Reem Kufi';color:var(--gold);margin:0 0 6px;font-size:26px}
+  h3{font-family:'Reem Kufi';color:var(--gold2);font-size:18px;margin:20px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed #2a2620}
   .treasury{font-size:22px;color:var(--gold2)}
+  .item{padding:14px 0;border-bottom:1px solid #2a2620}
+  .item a.title{font-family:'Reem Kufi';color:var(--gold2);font-size:20px;text-decoration:none}
+  .item a.title:hover{color:var(--gold)}
+  .meta{color:var(--muted);font-size:15px;margin-top:4px}
+  .body{white-space:pre-wrap;line-height:2;margin-top:16px}
+  .badge{font-size:13px;padding:2px 8px;border-radius:10px;border:1px solid var(--border);color:var(--muted)}
+  .badge.pending{color:#d9b45a;border-color:#5e4a1d}.badge.approved{color:var(--green);border-color:#3d5a32}.badge.rejected{color:var(--red);border-color:#6b2a22}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .counter{display:flex;justify-content:space-between;color:var(--muted);font-size:15px;margin-top:6px}
+  .empty{color:var(--muted);text-align:center;padding:24px 0}
 </style>
 </head>
 <body>
@@ -41,14 +58,23 @@
   <div class="sub">اكتب، اجمع الذهب، وابنِ جيشك</div>
 </header>
 
-<!-- التسجيل والدخول -->
-<div class="card" id="authCard">
+<nav id="nav">
+  <a href="#articles" data-r="articles">المقالات</a>
+  <a href="#write" data-r="write" class="auth-only">اكتب مقالاً</a>
+  <a href="#me" data-r="me" class="auth-only">حسابي</a>
+  <a href="#admin" data-r="admin" class="admin-only hidden">لوحة المشرف</a>
+  <a href="#login" data-r="login" class="guest-only">دخول / تسجيل</a>
+  <a href="#" onclick="logout();return false" class="auth-only">خروج</a>
+</nav>
+
+<!-- الدخول والتسجيل -->
+<section id="v-login" class="card narrow hidden">
   <div class="tabs">
     <button id="tabLogin" class="active" onclick="showTab('login')">دخول</button>
     <button id="tabSignup" onclick="showTab('signup')">تسجيل جديد</button>
   </div>
   <label>اسم اللاعب</label>
-  <input id="username" maxlength="15" autocomplete="username" placeholder="مثال: ذئب_الشمال">
+  <input id="username" maxlength="15" autocomplete="username" placeholder="مثال: ذئب الشمال">
   <label>كلمة المرور</label>
   <input id="password" type="password" autocomplete="current-password">
   <div id="confirmBox" class="hidden">
@@ -56,27 +82,62 @@
     <input id="password2" type="password" autocomplete="new-password">
     <div class="hint">8 أحرف على الأقل، وتحتوي على حرف ورقم</div>
   </div>
-  <button class="btn" id="mainBtn" onclick="submitAuth()">دخول</button>
+  <button class="btn full" id="mainBtn" onclick="submitAuth()">دخول</button>
   <div class="msg" id="msg"></div>
-</div>
+</section>
 
-<!-- صفحة اللاعب -->
-<div class="card hidden" id="playerCard">
+<!-- قائمة المقالات -->
+<section id="v-articles" class="card hidden">
+  <h2>المقالات</h2>
+  <div class="sub">ما كتبه اللاعبون عن عالم أغنية الجليد والنار</div>
+  <div id="articlesList"></div>
+</section>
+
+<!-- مقال واحد -->
+<section id="v-article" class="card hidden">
+  <a href="#articles" class="meta" style="text-decoration:none">← رجوع إلى المقالات</a>
+  <h2 id="aTitle" style="margin-top:12px"></h2>
+  <div class="meta" id="aMeta"></div>
+  <div class="body" id="aBody"></div>
+  <div class="actions" id="aActions"></div>
+  <div class="msg" id="aMsg"></div>
+</section>
+
+<!-- كتابة مقال -->
+<section id="v-write" class="card hidden">
+  <h2>اكتب مقالاً</h2>
+  <div class="sub">يُراجع المشرف المقال قبل نشره، وتُصرف المكافأة عند الموافقة</div>
+  <label>العنوان</label>
+  <input id="wTitle" maxlength="120">
+  <label>المقال</label>
+  <textarea id="wBody" oninput="updateCounter()"></textarea>
+  <div class="counter"><span id="wCount">0 كلمة</span><span id="wReward"></span></div>
+  <h3>المكافآت</h3>
+  <div class="hint">200–500 كلمة: 1 قمر · 500–1000: 2 قمر · أكثر من 1000: 3 أقمار · كل إعجاب: 1 أيل (حتى قمر للمقال) · مقالان مكافآن في اليوم</div>
+  <button class="btn full" id="wBtn" onclick="submitArticle()">إرسال للمراجعة</button>
+  <div class="msg" id="wMsg"></div>
+</section>
+
+<!-- حسابي -->
+<section id="v-me" class="card narrow hidden">
   <h2 id="pName"></h2>
   <div class="sub">مرحباً بك في الممالك السبع</div>
-  <div class="section">
-    <h3>الخزينة</h3>
-    <div class="treasury" id="pTreasury"></div>
-  </div>
-  <div class="section">
-    <h3>الجيش</h3>
-    <div id="pArmy"></div>
-  </div>
-  <button class="btn ghost" onclick="logout()">خروج</button>
-</div>
+  <h3>الخزينة</h3>
+  <div class="treasury" id="pTreasury"></div>
+  <h3>الجيش</h3>
+  <div id="pArmy"></div>
+  <h3>مقالاتي</h3>
+  <div id="pArticles"></div>
+</section>
+
+<!-- لوحة المشرف -->
+<section id="v-admin" class="card hidden">
+  <h2>لوحة المشرف</h2>
+  <div class="sub">مقالات بانتظار المراجعة</div>
+  <div id="adminList"></div>
+</section>
 
 <script>
-// ضع بيانات مشروعك من Supabase > Project Settings > API
 const SUPABASE_URL = 'https://tcuapzgefnybljgislrx.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_obdAeTTompNF83DDmX5VfQ_iBitlhA3';
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -86,36 +147,82 @@ const UNIT_NAMES = {
   swordsmen:'المشاة بالسيوف والدروع', crossbowmen:'رماة النشاب', light_cavalry:'الخيالة الخفيفة',
   knights:'الفرسان المدرعون', siege:'آلات الحصار', kingsguard:'حرس الملك', dragon:'التنين'
 };
+const STATUS = { pending:'بانتظار المراجعة', approved:'منشور', rejected:'مرفوض' };
 
-// تحويل النجوم إلى تنانين/أقمار/أيائل/نجوم
+let me = null;       // ملف اللاعب الحالي
+let myLikes = new Set();
+
+// ===== أدوات =====
+const $ = id => document.getElementById(id);
+function esc(t){ return String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function formatCoins(stars){
+  stars = Number(stars)||0;
   const d = Math.floor(stars/1470); stars %= 1470;
   const m = Math.floor(stars/49);   stars %= 49;
   const a = Math.floor(stars/7);    const s = stars % 7;
   const parts = [];
-  if(d) parts.push(d+' تنين ذهبي');
-  if(m) parts.push(m+' قمر');
-  if(a) parts.push(a+' أيل');
-  if(s) parts.push(s+' نجم');
+  if(d) parts.push(d+' تنين ذهبي'); if(m) parts.push(m+' قمر');
+  if(a) parts.push(a+' أيل');       if(s) parts.push(s+' نجم');
   return parts.join(' و ') || '0';
 }
+function countWords(t){ t = t.trim(); return t ? t.split(/\s+/).length : 0; }
+function rewardFor(w){ return w > 1000 ? 147 : w >= 500 ? 98 : w >= 200 ? 49 : 0; }
+function fmtDate(d){ return new Date(d).toLocaleDateString('ar', {year:'numeric', month:'long', day:'numeric'}); }
+function cleanErr(e){ return (e && e.message || '').replace(/^.*?:\s*/, '') || 'حدث خطأ'; }
 
+// ===== التنقل =====
+async function route(){
+  let r = (location.hash || '#articles').slice(1);
+  let id = null;
+  if(r.startsWith('article/')){ id = r.split('/')[1]; r = 'article'; }
+  if(['write','me','admin'].includes(r) && !me){ location.hash = '#login'; return; }
+  if(r === 'admin' && !me.is_admin){ location.hash = '#articles'; return; }
+  if(r === 'login' && me){ location.hash = '#me'; return; }
+
+  document.querySelectorAll('section.card').forEach(s => s.classList.add('hidden'));
+  const v = $('v-'+r) || $('v-articles');
+  v.classList.remove('hidden');
+  document.querySelectorAll('nav a[data-r]').forEach(a => a.classList.toggle('active', a.dataset.r === r));
+
+  if(r === 'articles') loadArticles();
+  if(r === 'article')  loadArticle(id);
+  if(r === 'me')       loadMe();
+  if(r === 'admin')    loadAdmin();
+}
+window.addEventListener('hashchange', route);
+
+function updateNav(){
+  document.querySelectorAll('.auth-only').forEach(e => e.classList.toggle('hidden', !me));
+  document.querySelectorAll('.guest-only').forEach(e => e.classList.toggle('hidden', !!me));
+  document.querySelectorAll('.admin-only').forEach(e => e.classList.toggle('hidden', !(me && me.is_admin)));
+}
+
+async function refreshMe(){
+  const { data:{ session } } = await sb.auth.getSession();
+  if(!session){ me = null; myLikes = new Set(); return; }
+  const { data } = await sb.from('profiles').select('*').eq('id', session.user.id).single();
+  me = data || null;
+  if(me){
+    const { data: l } = await sb.from('likes').select('article_id').eq('user_id', me.id);
+    myLikes = new Set((l||[]).map(x => x.article_id));
+  }
+}
+
+// ===== الدخول والتسجيل =====
 let mode = 'login';
 function showTab(t){
   mode = t;
-  document.getElementById('tabLogin').classList.toggle('active', t==='login');
-  document.getElementById('tabSignup').classList.toggle('active', t==='signup');
-  document.getElementById('confirmBox').classList.toggle('hidden', t==='login');
-  document.getElementById('password').autocomplete = t==='login' ? 'current-password' : 'new-password';
-  document.getElementById('mainBtn').textContent = t==='login' ? 'دخول' : 'تسجيل';
+  $('tabLogin').classList.toggle('active', t==='login');
+  $('tabSignup').classList.toggle('active', t==='signup');
+  $('confirmBox').classList.toggle('hidden', t==='login');
+  $('password').autocomplete = t==='login' ? 'current-password' : 'new-password';
+  $('mainBtn').textContent = t==='login' ? 'دخول' : 'تسجيل';
   setMsg('');
 }
-function setMsg(t, type){ const m=document.getElementById('msg'); m.textContent=t; m.className='msg '+(type||''); }
+function setMsg(t, type){ const m=$('msg'); m.textContent=t; m.className='msg '+(type||''); }
 
 // اسم اللاعب: حروف عربية أو إنجليزية أو أرقام أو _ مع مسافة واحدة بين الكلمات، من 3 إلى 15 حرفاً
 const USERNAME_RE = /^(?=.{3,15}$)[ء-يa-zA-Z0-9_]+( [ء-يa-zA-Z0-9_]+)*$/;
-
-// تحويل اسم اللاعب إلى معرّف داخلي ثابت (لا يراه اللاعب ولا يُرسل له أي بريد)
 function usernameToId(username){
   const bytes = new TextEncoder().encode(username.toLowerCase());
   const hex = Array.from(bytes, b => b.toString(16).padStart(2,'0')).join('');
@@ -125,32 +232,26 @@ function usernameToId(username){
 let busy = false;
 async function submitAuth(){
   if(busy) return;
-  const username = document.getElementById('username').value.trim().replace(/\s+/g,' ');
-  const password = document.getElementById('password').value;
-
-  if(!USERNAME_RE.test(username))
-    return setMsg('اسم اللاعب من 3 إلى 15 حرفاً: حروف عربية أو إنجليزية أو أرقام','err');
+  const username = $('username').value.trim().replace(/\s+/g,' ');
+  const password = $('password').value;
+  if(!USERNAME_RE.test(username)) return setMsg('اسم اللاعب من 3 إلى 15 حرفاً: حروف عربية أو إنجليزية أو أرقام','err');
   if(!password) return setMsg('أدخل كلمة المرور','err');
 
   busy = true; setMsg('...');
   try{
     const email = usernameToId(username);
     if(mode==='signup'){
-      const password2 = document.getElementById('password2').value;
       if(password.length < 8 || !/[0-9]/.test(password) || !/[^0-9]/.test(password))
         return setMsg('كلمة المرور 8 أحرف على الأقل، وتحتوي على حرف ورقم','err');
-      if(password !== password2) return setMsg('كلمتا المرور غير متطابقتين','err');
-
+      if(password !== $('password2').value) return setMsg('كلمتا المرور غير متطابقتين','err');
       const { data: taken } = await sb.from('profiles').select('id').ilike('username', username).maybeSingle();
       if(taken) return setMsg('اسم اللاعب مستخدم، اختر اسماً آخر','err');
-
       const { data, error } = await sb.auth.signUp({ email, password, options:{ data:{ username } } });
       if(error){
         if(/already registered/i.test(error.message)) return setMsg('اسم اللاعب مستخدم، اختر اسماً آخر','err');
         return setMsg('تعذر التسجيل: '+error.message,'err');
       }
       if(!data.session) return setMsg('تم التسجيل، سجّل الدخول الآن','ok');
-      loadPlayer();
     } else {
       const { error } = await sb.auth.signInWithPassword({ email, password });
       if(error){
@@ -158,42 +259,161 @@ async function submitAuth(){
         if(/rate|too many/i.test(error.message)) return setMsg('محاولات كثيرة، انتظر قليلاً ثم حاول','err');
         return setMsg('خطأ: '+error.message,'err');
       }
-      loadPlayer();
     }
+    $('password').value = ''; $('password2').value = ''; setMsg('');
+    await refreshMe(); updateNav();
+    location.hash = '#me';
   } finally { busy = false; }
 }
-
-document.addEventListener('keydown', e => {
-  if(e.key==='Enter' && !document.getElementById('authCard').classList.contains('hidden')) submitAuth();
-});
-
-async function loadPlayer(){
-  const { data:{ user } } = await sb.auth.getUser();
-  if(!user) return;
-  const { data: p, error: pErr } = await sb.from('profiles').select('*').eq('id', user.id).single();
-  if(pErr || !p){ setMsg('تم الدخول لكن لم يُعثر على ملف اللاعب: '+(pErr?pErr.message:''),'err'); return; }
-  const { data: army } = await sb.from('armies').select('*').eq('user_id', user.id);
-
-  document.getElementById('pName').textContent = p.username;
-  document.getElementById('pTreasury').textContent = formatCoins(p.treasury_stars);
-  document.getElementById('pArmy').innerHTML = (army||[]).filter(u=>u.quantity>0)
-    .map(u=>`<div class="row"><span>${UNIT_NAMES[u.unit]}</span><span>${u.quantity}</span></div>`).join('')
-    || '<div class="sub">لا يوجد جيش</div>';
-
-  setMsg('');
-  document.getElementById('password').value='';
-  document.getElementById('password2').value='';
-  document.getElementById('authCard').classList.add('hidden');
-  document.getElementById('playerCard').classList.remove('hidden');
-}
+$('v-login').addEventListener('keydown', e => { if(e.key==='Enter') submitAuth(); });
 
 async function logout(){
   await sb.auth.signOut();
-  document.getElementById('playerCard').classList.add('hidden');
-  document.getElementById('authCard').classList.remove('hidden');
+  me = null; myLikes = new Set(); updateNav();
+  location.hash = '#articles';
 }
 
-loadPlayer();
+// ===== المقالات =====
+async function loadArticles(){
+  const box = $('articlesList');
+  box.innerHTML = '<div class="empty">...</div>';
+  const { data, error } = await sb.from('articles')
+    .select('id,title,word_count,approved_at,best_award,profiles(username),likes(count)')
+    .eq('status','approved').order('approved_at', { ascending:false }).limit(100);
+  if(error) return box.innerHTML = `<div class="empty">تعذر تحميل المقالات: ${esc(error.message)}</div>`;
+  if(!data.length) return box.innerHTML = '<div class="empty">لا توجد مقالات منشورة بعد. كن أول من يكتب!</div>';
+  box.innerHTML = data.map(a => `
+    <div class="item">
+      <a class="title" href="#article/${a.id}">${esc(a.title)}</a> ${a.best_award ? '<span class="badge approved">🏆 أفضل مقال</span>' : ''}
+      <div class="meta">بقلم ${esc(a.profiles?.username)} · ${a.word_count} كلمة · ❤ ${a.likes?.[0]?.count || 0} · ${fmtDate(a.approved_at)}</div>
+    </div>`).join('');
+}
+
+async function loadArticle(id){
+  $('aTitle').textContent = '...'; $('aMeta').textContent = ''; $('aBody').textContent = ''; $('aActions').innerHTML = ''; $('aMsg').textContent = '';
+  const { data: a, error } = await sb.from('articles')
+    .select('*,profiles(username),likes(count)').eq('id', id).maybeSingle();
+  if(error || !a){ $('aTitle').textContent = 'المقال غير موجود'; return; }
+  $('aTitle').textContent = a.title;
+  $('aMeta').innerHTML = `بقلم ${esc(a.profiles?.username)} · ${a.word_count} كلمة · ${fmtDate(a.created_at)} ` +
+    (a.status !== 'approved' ? `<span class="badge ${a.status}">${STATUS[a.status]}</span>` : '');
+  $('aBody').textContent = a.body;
+
+  const likes = a.likes?.[0]?.count || 0;
+  if(a.status === 'approved'){
+    const own = me && me.id === a.author_id;
+    const liked = myLikes.has(a.id);
+    $('aActions').innerHTML = `<button class="btn small ${liked?'':'ghost'}" id="likeBtn" ${(!me||own||liked)?'disabled':''}
+      onclick="likeArticle(${a.id})">❤ ${liked?'أعجبك':'إعجاب'} (${likes})</button>` +
+      (!me ? '<span class="meta">سجّل الدخول لتعجب بالمقال</span>' : own ? '<span class="meta">لا يمكنك الإعجاب بمقالك</span>' : '');
+  }
+}
+
+async function likeArticle(id){
+  $('likeBtn').disabled = true;
+  const { error } = await sb.from('likes').insert({ article_id: id, user_id: me.id });
+  if(error && !/duplicate/i.test(error.message)){ $('aMsg').textContent = 'تعذر الإعجاب'; $('aMsg').className='msg err'; $('likeBtn').disabled=false; return; }
+  myLikes.add(id);
+  loadArticle(id);
+}
+
+// ===== كتابة مقال =====
+function updateCounter(){
+  const w = countWords($('wBody').value);
+  $('wCount').textContent = w + ' كلمة';
+  const r = rewardFor(w);
+  $('wReward').textContent = r ? 'المكافأة المتوقعة: ' + formatCoins(r) : (w ? 'يحتاج 200 كلمة على الأقل للمكافأة' : '');
+}
+
+async function submitArticle(){
+  const title = $('wTitle').value.trim(), body = $('wBody').value.trim();
+  const m = $('wMsg');
+  if(title.length < 3){ m.textContent='اكتب عنواناً (3 أحرف على الأقل)'; m.className='msg err'; return; }
+  if(countWords(body) < 20){ m.textContent='المقال قصير جداً'; m.className='msg err'; return; }
+  $('wBtn').disabled = true; m.textContent='...'; m.className='msg';
+  const { error } = await sb.from('articles').insert({ title, body, author_id: me.id });
+  $('wBtn').disabled = false;
+  if(error){ m.textContent = cleanErr(error); m.className='msg err'; return; }
+  $('wTitle').value=''; $('wBody').value=''; updateCounter();
+  m.textContent='تم الإرسال! سيُنشر المقال بعد موافقة المشرف'; m.className='msg ok';
+}
+
+// ===== حسابي =====
+async function loadMe(){
+  await refreshMe();
+  if(!me) return;
+  $('pName').textContent = me.username;
+  $('pTreasury').textContent = formatCoins(me.treasury_stars);
+  const { data: army } = await sb.from('armies').select('*').eq('user_id', me.id);
+  $('pArmy').innerHTML = (army||[]).filter(u=>u.quantity>0)
+    .map(u=>`<div class="row"><span>${UNIT_NAMES[u.unit]}</span><span>${u.quantity}</span></div>`).join('')
+    || '<div class="empty">لا يوجد جيش</div>';
+  const { data: arts } = await sb.from('articles').select('id,title,status,reward_stars,like_reward_stars,created_at')
+    .eq('author_id', me.id).order('created_at', { ascending:false });
+  $('pArticles').innerHTML = (arts||[]).map(a => `
+    <div class="row"><a class="title" style="color:var(--gold2);text-decoration:none" href="#article/${a.id}">${esc(a.title)}</a>
+    <span><span class="badge ${a.status}">${STATUS[a.status]}</span>
+    ${a.status==='approved' ? ' <span class="meta">+'+formatCoins(a.reward_stars + a.like_reward_stars)+'</span>' : ''}</span></div>`).join('')
+    || '<div class="empty">لم تكتب أي مقال بعد. <a href="#write" style="color:var(--gold)">اكتب الآن</a></div>';
+}
+
+// ===== لوحة المشرف =====
+async function loadAdmin(){
+  const box = $('adminList');
+  box.innerHTML = '<div class="empty">...</div>';
+  const { data, error } = await sb.from('articles').select('*,profiles(username)')
+    .eq('status','pending').order('created_at');
+  if(error) return box.innerHTML = `<div class="empty">${esc(error.message)}</div>`;
+  if(!data.length) return box.innerHTML = '<div class="empty">لا توجد مقالات بانتظار المراجعة</div>';
+  box.innerHTML = data.map(a => `
+    <div class="item" id="adm-${a.id}">
+      <a class="title" href="#article/${a.id}">${esc(a.title)}</a>
+      <div class="meta">بقلم ${esc(a.profiles?.username)} · ${a.word_count} كلمة · المكافأة: ${formatCoins(rewardFor(a.word_count))}</div>
+      <div class="body" style="max-height:160px;overflow:hidden;color:var(--muted)">${esc(a.body.slice(0,600))}${a.body.length>600?'…':''}</div>
+      <div class="actions">
+        <button class="btn small" onclick="approve(${a.id})">موافقة ونشر</button>
+        <button class="btn small red" onclick="reject(${a.id})">رفض</button>
+      </div>
+      <div class="msg" id="admmsg-${a.id}"></div>
+    </div>`).join('') + '<h3>جائزة أفضل مقال في الأسبوع</h3><div class="hint">افتح أي مقال منشور واضغط زر الجائزة فيه</div>';
+}
+async function approve(id){
+  const { data, error } = await sb.rpc('approve_article', { p_id: id });
+  const m = $('admmsg-'+id);
+  if(error){ m.textContent = cleanErr(error); m.className='msg err'; return; }
+  m.textContent = data > 0 ? 'تم النشر وصُرف للكاتب: ' + formatCoins(data) : 'تم النشر (بدون مكافأة: قصير أو تجاوز الحد اليومي)';
+  m.className='msg ok';
+  $('adm-'+id).querySelectorAll('button').forEach(b => b.disabled = true);
+}
+async function reject(id){
+  if(!confirm('رفض هذا المقال؟')) return;
+  const { error } = await sb.rpc('reject_article', { p_id: id });
+  const m = $('admmsg-'+id);
+  if(error){ m.textContent = cleanErr(error); m.className='msg err'; return; }
+  m.textContent = 'تم الرفض'; m.className='msg';
+  $('adm-'+id).querySelectorAll('button').forEach(b => b.disabled = true);
+}
+
+// زر جائزة أفضل مقال يظهر للمشرف داخل صفحة المقال
+const _loadArticle = loadArticle;
+loadArticle = async function(id){
+  await _loadArticle(id);
+  if(!me || !me.is_admin) return;
+  const { data: a } = await sb.from('articles').select('status,best_award').eq('id', id).maybeSingle();
+  if(a && a.status === 'approved' && !a.best_award){
+    $('aActions').insertAdjacentHTML('beforeend', `<button class="btn small" onclick="awardBest(${id})">🏆 منح جائزة أفضل مقال (2 تنين ذهبي)</button>`);
+  }
+};
+async function awardBest(id){
+  if(!confirm('منح جائزة أفضل مقال لهذا المقال؟')) return;
+  const { error } = await sb.rpc('award_best_article', { p_id: id });
+  $('aMsg').textContent = error ? cleanErr(error) : 'تم منح الجائزة';
+  $('aMsg').className = 'msg ' + (error ? 'err' : 'ok');
+  if(!error) loadArticle(id);
+}
+
+// ===== البداية =====
+(async () => { await refreshMe(); updateNav(); route(); })();
 </script>
 </body>
 </html>
