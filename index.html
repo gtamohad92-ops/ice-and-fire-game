@@ -80,6 +80,7 @@
   <a href="#me" data-r="me" class="auth-only">حسابي</a>
   <a href="#inbox" data-r="inbox" class="player-only hidden">الرسائل <span id="unread" class="badge pending hidden"></span></a>
   <a href="#admin" data-r="admin" class="admin-only hidden">لوحة المايستر</a>
+  <a href="#players" data-r="players" class="admin-only hidden">اللاعبون</a>
   <a href="#alerts" data-r="alerts" class="admin-only hidden">التنبيهات <span id="alertCount" class="badge pending hidden"></span></a>
   <a href="#login" data-r="login" class="guest-only">دخول / تسجيل</a>
   <a href="#" onclick="logout();return false" class="auth-only">خروج</a>
@@ -203,6 +204,14 @@
   <div id="publicBoard"></div>
 </section>
 
+<!-- قائمة اللاعبين (المايستر) -->
+<section id="v-players" class="card hidden">
+  <h2>اللاعبون</h2>
+  <div class="sub" id="playersCount"></div>
+  <input id="playerSearch" placeholder="بحث بالاسم أو العائلة أو المنطقة أو الرمزية" oninput="renderPlayers()" style="margin-top:12px">
+  <div id="playersList"></div>
+</section>
+
 <!-- تنبيهات المايستر -->
 <section id="v-alerts" class="card hidden">
   <h2>التنبيهات</h2>
@@ -285,8 +294,8 @@ async function route(){
   let r = (location.hash || '#articles').slice(1);
   let id = null;
   if(r.startsWith('article/')){ id = r.split('/')[1]; r = 'article'; }
-  if(['write','me','admin','inbox','alerts'].includes(r) && !me){ location.hash = '#login'; return; }
-  if((r === 'admin' || r === 'alerts') && !me.is_admin){ location.hash = '#articles'; return; }
+  if(['write','me','admin','inbox','alerts','players'].includes(r) && !me){ location.hash = '#login'; return; }
+  if(['admin','alerts','players'].includes(r) && !me.is_admin){ location.hash = '#articles'; return; }
   if(r === 'login' && me && $('doneBox').classList.contains('hidden')){ location.hash = '#me'; return; }
 
   document.querySelectorAll('section.card').forEach(s => s.classList.add('hidden'));
@@ -302,6 +311,7 @@ async function route(){
   if(r === 'inbox')    loadInbox();
   if(r === 'board')    loadBoard('publicBoard');
   if(r === 'alerts')   loadAlerts();
+  if(r === 'players')  loadPlayers();
 }
 window.addEventListener('hashchange', route);
 
@@ -607,6 +617,37 @@ async function awardBest(id, fromAdmin){
   $('aMsg').textContent = error ? cleanErr(error) : 'تم منح الجائزة';
   $('aMsg').className = 'msg ' + (error ? 'err' : 'ok');
   if(!error) loadArticle(id);
+}
+
+// ===== قائمة اللاعبين =====
+let allPlayers = [];
+async function loadPlayers(){
+  $('playersList').innerHTML = '<div class="empty">...</div>';
+  const { data, error } = await sb.rpc('admin_players');
+  if(error){ $('playersList').innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
+  allPlayers = data || [];
+  renderPlayers();
+}
+function renderPlayers(){
+  const q = $('playerSearch').value.trim().toLowerCase();
+  const list = allPlayers.filter(p => !q || [p.username, p.family, p.region, p.login_code].some(v => (v||'').toLowerCase().includes(q)));
+  $('playersCount').textContent = 'عدد اللاعبين: ' + allPlayers.length + (q ? ' · نتائج البحث: ' + list.length : '');
+  $('playersList').innerHTML = list.length ? list.map(p => `
+    <div class="item" id="pl-${p.id}">
+      <div class="row" style="border:none;padding:0">
+        <span><b style="color:var(--gold2)">${esc(p.username)}</b> <span class="meta">· ${esc(p.family||'')} · ${esc(p.region||'')}</span></span>
+        <button class="btn small red" onclick="deletePlayer('${p.id}')">حذف</button>
+      </div>
+      <div class="meta"><span dir="ltr">${esc(p.login_code||'')}</span> · ${p.articles} مقال · ${p.words} كلمة · الخزينة: ${formatCoins(p.treasury_stars)} · انضم ${fmtDate(p.created_at)}</div>
+    </div>`).join('') : '<div class="empty">لا يوجد لاعبون</div>';
+}
+async function deletePlayer(id){
+  const p = allPlayers.find(x => x.id === id);
+  if(!confirm('حذف اللاعب «' + p.username + '» نهائياً مع مقالاته وجيشه؟ لا يمكن التراجع.')) return;
+  const { error } = await sb.rpc('delete_player', { p_id: id });
+  if(error){ alert(cleanErr(error)); return; }
+  allPlayers = allPlayers.filter(x => x.id !== id);
+  renderPlayers();
 }
 
 // ===== تنبيهات المايستر =====
