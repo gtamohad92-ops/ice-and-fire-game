@@ -62,7 +62,7 @@
   <a href="#articles" data-r="articles">المقالات</a>
   <a href="#write" data-r="write" class="auth-only">اكتب مقالاً</a>
   <a href="#me" data-r="me" class="auth-only">حسابي</a>
-  <a href="#admin" data-r="admin" class="admin-only hidden">لوحة المشرف</a>
+  <a href="#admin" data-r="admin" class="admin-only hidden">لوحة المايستر</a>
   <a href="#login" data-r="login" class="guest-only">دخول / تسجيل</a>
   <a href="#" onclick="logout();return false" class="auth-only">خروج</a>
 </nav>
@@ -106,15 +106,13 @@
 <!-- كتابة مقال -->
 <section id="v-write" class="card hidden">
   <h2>اكتب مقالاً</h2>
-  <div class="sub">يُراجع المشرف المقال قبل نشره، وتُصرف المكافأة عند الموافقة</div>
+  <div class="sub">اكتب عن عالم أغنية الجليد والنار، وكل مقال يقرّبك من جيش أقوى</div>
   <label>العنوان</label>
   <input id="wTitle" maxlength="120">
   <label>المقال</label>
   <textarea id="wBody" oninput="updateCounter()"></textarea>
-  <div class="counter"><span id="wCount">0 كلمة</span><span id="wReward"></span></div>
-  <h3>المكافآت</h3>
-  <div class="hint">200–500 كلمة: 1 قمر · 500–1000: 2 قمر · أكثر من 1000: 3 أقمار · كل إعجاب: 1 أيل (حتى قمر للمقال) · مقالان مكافآن في اليوم</div>
-  <button class="btn full" id="wBtn" onclick="submitArticle()">إرسال للمراجعة</button>
+  <div class="counter"><span id="wCount">0 كلمة</span></div>
+  <button class="btn full" id="wBtn" onclick="submitArticle()">نشر المقال</button>
   <div class="msg" id="wMsg"></div>
 </section>
 
@@ -132,8 +130,8 @@
 
 <!-- لوحة المشرف -->
 <section id="v-admin" class="card hidden">
-  <h2>لوحة المشرف</h2>
-  <div class="sub">مقالات بانتظار المراجعة</div>
+  <h2>لوحة المايستر</h2>
+  <div class="sub">كل المقالات المنشورة · المكافآت تُصرف تلقائياً</div>
   <div id="adminList"></div>
 </section>
 
@@ -166,7 +164,6 @@ function formatCoins(stars){
   return parts.join(' و ') || '0';
 }
 function countWords(t){ t = t.trim(); return t ? t.split(/\s+/).length : 0; }
-function rewardFor(w){ return w > 1000 ? 147 : w >= 500 ? 98 : w >= 200 ? 49 : 0; }
 function fmtDate(d){ return new Date(d).toLocaleDateString('ar', {year:'numeric', month:'long', day:'numeric'}); }
 function cleanErr(e){ return (e && e.message || '').replace(/^.*?:\s*/, '') || 'حدث خطأ'; }
 
@@ -292,7 +289,7 @@ async function loadArticles(){
 async function loadArticle(id){
   $('aTitle').textContent = '...'; $('aMeta').textContent = ''; $('aBody').textContent = ''; $('aActions').innerHTML = ''; $('aMsg').textContent = '';
   const { data: a, error } = await sb.from('articles')
-    .select('*,profiles(username),likes(count)').eq('id', id).maybeSingle();
+    .select('id,author_id,title,body,word_count,status,created_at,best_award,profiles(username),likes(count)').eq('id', id).maybeSingle();
   if(error || !a){ $('aTitle').textContent = 'المقال غير موجود'; return; }
   $('aTitle').textContent = a.title;
   $('aMeta').innerHTML = `بقلم ${esc(a.profiles?.username)} · ${a.word_count} كلمة · ${fmtDate(a.created_at)} ` +
@@ -321,8 +318,6 @@ async function likeArticle(id){
 function updateCounter(){
   const w = countWords($('wBody').value);
   $('wCount').textContent = w + ' كلمة';
-  const r = rewardFor(w);
-  $('wReward').textContent = r ? 'المكافأة المتوقعة: ' + formatCoins(r) : (w ? 'يحتاج 200 كلمة على الأقل للمكافأة' : '');
 }
 
 async function submitArticle(){
@@ -331,11 +326,15 @@ async function submitArticle(){
   if(title.length < 3){ m.textContent='اكتب عنواناً (3 أحرف على الأقل)'; m.className='msg err'; return; }
   if(countWords(body) < 20){ m.textContent='المقال قصير جداً'; m.className='msg err'; return; }
   $('wBtn').disabled = true; m.textContent='...'; m.className='msg';
+  const before = me.treasury_stars;
   const { error } = await sb.from('articles').insert({ title, body, author_id: me.id });
   $('wBtn').disabled = false;
   if(error){ m.textContent = cleanErr(error); m.className='msg err'; return; }
   $('wTitle').value=''; $('wBody').value=''; updateCounter();
-  m.textContent='تم الإرسال! سيُنشر المقال بعد موافقة المشرف'; m.className='msg ok';
+  await refreshMe();
+  const gained = (me?.treasury_stars || 0) - before;
+  m.textContent = 'تم نشر المقال!' + (gained > 0 ? ' أُضيف إلى خزينتك: ' + formatCoins(gained) : '');
+  m.className='msg ok';
 }
 
 // ===== حسابي =====
@@ -348,49 +347,39 @@ async function loadMe(){
   $('pArmy').innerHTML = (army||[]).filter(u=>u.quantity>0)
     .map(u=>`<div class="row"><span>${UNIT_NAMES[u.unit]}</span><span>${u.quantity}</span></div>`).join('')
     || '<div class="empty">لا يوجد جيش</div>';
-  const { data: arts } = await sb.from('articles').select('id,title,status,reward_stars,like_reward_stars,created_at')
-    .eq('author_id', me.id).order('created_at', { ascending:false });
+  const { data: arts } = await sb.from('articles').select('id,title,status,created_at,likes(count)')
+    .eq('author_id', me.id).neq('status','rejected').order('created_at', { ascending:false });
   $('pArticles').innerHTML = (arts||[]).map(a => `
     <div class="row"><a class="title" style="color:var(--gold2);text-decoration:none" href="#article/${a.id}">${esc(a.title)}</a>
-    <span><span class="badge ${a.status}">${STATUS[a.status]}</span>
-    ${a.status==='approved' ? ' <span class="meta">+'+formatCoins(a.reward_stars + a.like_reward_stars)+'</span>' : ''}</span></div>`).join('')
+    <span class="meta">❤ ${a.likes?.[0]?.count || 0} · ${fmtDate(a.created_at)}</span></div>`).join('')
     || '<div class="empty">لم تكتب أي مقال بعد. <a href="#write" style="color:var(--gold)">اكتب الآن</a></div>';
 }
 
-// ===== لوحة المشرف =====
+// ===== لوحة المايستر =====
 async function loadAdmin(){
   const box = $('adminList');
   box.innerHTML = '<div class="empty">...</div>';
-  const { data, error } = await sb.from('articles').select('*,profiles(username)')
-    .eq('status','pending').order('created_at');
+  const { data, error } = await sb.from('articles').select('id,title,word_count,created_at,best_award,profiles(username),likes(count)')
+    .eq('status','approved').order('created_at', { ascending:false }).limit(200);
   if(error) return box.innerHTML = `<div class="empty">${esc(error.message)}</div>`;
-  if(!data.length) return box.innerHTML = '<div class="empty">لا توجد مقالات بانتظار المراجعة</div>';
+  if(!data.length) return box.innerHTML = '<div class="empty">لا توجد مقالات بعد</div>';
   box.innerHTML = data.map(a => `
     <div class="item" id="adm-${a.id}">
-      <a class="title" href="#article/${a.id}">${esc(a.title)}</a>
-      <div class="meta">بقلم ${esc(a.profiles?.username)} · ${a.word_count} كلمة · المكافأة: ${formatCoins(rewardFor(a.word_count))}</div>
-      <div class="body" style="max-height:160px;overflow:hidden;color:var(--muted)">${esc(a.body.slice(0,600))}${a.body.length>600?'…':''}</div>
+      <a class="title" href="#article/${a.id}">${esc(a.title)}</a> ${a.best_award ? '<span class="badge approved">🏆</span>' : ''}
+      <div class="meta">بقلم ${esc(a.profiles?.username)} · ${a.word_count} كلمة · ❤ ${a.likes?.[0]?.count || 0} · ${fmtDate(a.created_at)}</div>
       <div class="actions">
-        <button class="btn small" onclick="approve(${a.id})">موافقة ونشر</button>
-        <button class="btn small red" onclick="reject(${a.id})">رفض</button>
+        ${a.best_award ? '' : `<button class="btn small" onclick="awardBest(${a.id}, true)">🏆 أفضل مقال</button>`}
+        <button class="btn small red" onclick="removeArticle(${a.id})">حذف واسترجاع المكافأة</button>
       </div>
       <div class="msg" id="admmsg-${a.id}"></div>
-    </div>`).join('') + '<h3>جائزة أفضل مقال في الأسبوع</h3><div class="hint">افتح أي مقال منشور واضغط زر الجائزة فيه</div>';
+    </div>`).join('');
 }
-async function approve(id){
-  const { data, error } = await sb.rpc('approve_article', { p_id: id });
+async function removeArticle(id){
+  if(!confirm('حذف هذا المقال واسترجاع كل ما كسبه الكاتب منه؟')) return;
+  const { error } = await sb.rpc('remove_article', { p_id: id });
   const m = $('admmsg-'+id);
   if(error){ m.textContent = cleanErr(error); m.className='msg err'; return; }
-  m.textContent = data > 0 ? 'تم النشر وصُرف للكاتب: ' + formatCoins(data) : 'تم النشر (بدون مكافأة: قصير أو تجاوز الحد اليومي)';
-  m.className='msg ok';
-  $('adm-'+id).querySelectorAll('button').forEach(b => b.disabled = true);
-}
-async function reject(id){
-  if(!confirm('رفض هذا المقال؟')) return;
-  const { error } = await sb.rpc('reject_article', { p_id: id });
-  const m = $('admmsg-'+id);
-  if(error){ m.textContent = cleanErr(error); m.className='msg err'; return; }
-  m.textContent = 'تم الرفض'; m.className='msg';
+  m.textContent = 'تم الحذف واسترجاع المكافأة'; m.className='msg';
   $('adm-'+id).querySelectorAll('button').forEach(b => b.disabled = true);
 }
 
@@ -404,9 +393,14 @@ loadArticle = async function(id){
     $('aActions').insertAdjacentHTML('beforeend', `<button class="btn small" onclick="awardBest(${id})">🏆 منح جائزة أفضل مقال (2 تنين ذهبي)</button>`);
   }
 };
-async function awardBest(id){
+async function awardBest(id, fromAdmin){
   if(!confirm('منح جائزة أفضل مقال لهذا المقال؟')) return;
   const { error } = await sb.rpc('award_best_article', { p_id: id });
+  if(fromAdmin){
+    const m = $('admmsg-'+id); m.textContent = error ? cleanErr(error) : 'تم منح الجائزة'; m.className = 'msg ' + (error ? 'err' : 'ok');
+    if(!error) loadAdmin();
+    return;
+  }
   $('aMsg').textContent = error ? cleanErr(error) : 'تم منح الجائزة';
   $('aMsg').className = 'msg ' + (error ? 'err' : 'ok');
   if(!error) loadArticle(id);
