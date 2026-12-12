@@ -36,6 +36,8 @@
   .msg.err{color:var(--red)}.msg.ok{color:var(--green)}
   .hint{color:var(--muted);font-size:14px;margin-top:6px}
   .hidden{display:none !important}
+  .gender{display:flex;gap:12px} .gender label{flex:1;margin:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border:1px solid var(--border);border-radius:4px;background:#0f0e0c;color:var(--text);cursor:pointer;font-size:17px}
+  .gender label:has(input:checked){border-color:var(--gold);color:var(--gold2)} .gender input{width:auto;accent-color:var(--gold)}
   .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--gold);color:var(--gold2);padding:12px 22px;border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.6);z-index:99;font-size:17px}
   .unit{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid #2a2620}
   .unit .buy{display:flex;gap:6px;align-items:center} .unit .buy input{width:90px;padding:6px 8px;font-size:15px}
@@ -109,6 +111,11 @@
   </div>
 
   <div id="signupBox" class="hidden">
+    <label>الجنس</label>
+    <div class="gender">
+      <label><input type="radio" name="gender" value="m"> ذكر</label>
+      <label><input type="radio" name="gender" value="f"> أنثى</label>
+    </div>
     <label>اسمك الأول (كلمة واحدة)</label>
     <input id="firstName" maxlength="15" placeholder="مثال: محمد" oninput="previewSignup()">
     <label>العائلة</label>
@@ -439,8 +446,11 @@ async function doSignup(){
   if(busy) return;
   const first = $('firstName').value.trim(), fam = $('family').value;
   const p1 = $('pass1').value, p2 = $('pass2').value;
+  if(!document.querySelector('input[name=gender]:checked')) return setMsg('اختر الجنس','err');
   if(!FIRST_RE.test(first)) return setMsg('الاسم الأول كلمة واحدة من 2 إلى 15 حرفاً، بدون أرقام أو رموز','err');
   if(!fam) return setMsg('اختر عائلتك','err');
+  const gender = (document.querySelector('input[name=gender]:checked')||{}).value;
+  if(!gender) return setMsg('اختر الجنس','err');
   if(!Object.values(passRules(p1)).every(Boolean)) return setMsg('كلمة المرور لا تحقق كل الشروط','err');
   if(p1 !== p2) return setMsg('كلمتا المرور غير متطابقتين','err');
 
@@ -450,7 +460,7 @@ async function doSignup(){
       const { data: chk } = await sb.rpc('check_signup', { p_first: first, p_family: fam });
       if(!chk || !chk.ok) return setMsg(chk ? chk.error : 'تعذر التسجيل','err');
       const { data, error } = await sb.auth.signUp({ email: chk.login_code + DOMAIN, password: p1,
-        options: { data: { first_name: first, family_code: fam } } });
+        options: { data: { first_name: first, family_code: fam, gender } } });
       if(!error){
         if(!data.session) await sb.auth.signInWithPassword({ email: chk.login_code + DOMAIN, password: p1 });
         await refreshMe(); updateNav();
@@ -757,7 +767,7 @@ function renderPlayers(){
   $('playersList').innerHTML = list.length ? list.map(p => `
     <div class="item" id="pl-${p.id}">
       <div class="row" style="border:none;padding:0">
-        <span><b style="color:var(--gold2)">${esc(p.username)}</b> <span class="meta">· ${esc(p.family||'')} · ${esc(p.region||'')}</span></span>
+        <span><b style="color:var(--gold2)">${esc(p.username)}</b> <span class="meta">· ${p.gender==='f'?'أنثى':'ذكر'} · ${esc(p.family||'')} · ${esc(p.region||'')}</span></span>
         <button class="btn small red" onclick="deletePlayer('${p.id}')">حذف</button>
       </div>
       <div class="meta"><span dir="ltr">${esc(p.login_code||'')}</span> · ${p.articles} مقال · ${p.words} كلمة · الخزينة: ${formatCoins(p.treasury_stars)} · انضم ${fmtDate(p.created_at)}</div>
