@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عالم الجليد والنار</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root{--bg:#0e0d0b;--panel:#1a1814;--gold:#c9a24a;--gold2:#e8cf8a;--text:#e9e2d0;--muted:#9a917c;--red:#8b1e1e;--border:#3a3326}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#2a2418 0%,var(--bg) 60%);color:var(--text);font-family:'Amiri',serif;font-size:18px;display:flex;flex-direction:column;align-items:center}
+  header{text-align:center;padding:40px 16px 20px}
+  h1{font-family:'Reem Kufi',sans-serif;color:var(--gold);font-size:42px;margin:0;letter-spacing:1px;text-shadow:0 2px 12px rgba(201,162,74,.35)}
+  .sub{color:var(--muted);margin-top:6px}
+  .card{width:min(440px,92vw);background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:28px;box-shadow:0 10px 40px rgba(0,0,0,.5);position:relative}
+  .card::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,162,74,.15);border-radius:4px;pointer-events:none}
+  .tabs{display:flex;margin-bottom:20px;border-bottom:1px solid var(--border)}
+  .tabs button{flex:1;background:none;border:none;color:var(--muted);font-family:'Reem Kufi';font-size:18px;padding:10px;cursor:pointer;border-bottom:2px solid transparent}
+  .tabs button.active{color:var(--gold);border-color:var(--gold)}
+  label{display:block;color:var(--muted);margin:12px 0 4px;font-size:16px}
+  input{width:100%;padding:10px 12px;background:#0f0e0c;border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:inherit;font-size:17px}
+  input:focus{outline:none;border-color:var(--gold)}
+  .btn{width:100%;margin-top:20px;padding:12px;background:linear-gradient(#8a6d2c,#5e4a1d);border:1px solid var(--gold);color:var(--gold2);font-family:'Reem Kufi';font-size:19px;border-radius:4px;cursor:pointer}
+  .btn:hover{filter:brightness(1.15)}
+  .btn.ghost{background:none;border-color:var(--border);color:var(--muted);font-size:16px}
+  .msg{margin-top:14px;min-height:22px;text-align:center;font-size:16px}
+  .msg.err{color:#e07a6a}.msg.ok{color:#9fc48a}
+  .hidden{display:none}
+  h2{font-family:'Reem Kufi';color:var(--gold);margin:0 0 4px;font-size:26px}
+  .section{margin-top:22px}
+  .section h3{font-family:'Reem Kufi';color:var(--gold2);font-size:18px;margin:0 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+  .row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #2a2620}
+  .treasury{font-size:22px;color:var(--gold2)}
+</style>
+</head>
+<body>
+<header>
+  <h1>عالم الجليد والنار</h1>
+  <div class="sub">اكتب، اجمع الذهب، وابنِ جيشك</div>
+</header>
+
+<!-- التسجيل والدخول -->
+<div class="card" id="authCard">
+  <div class="tabs">
+    <button id="tabLogin" class="active" onclick="showTab('login')">دخول</button>
+    <button id="tabSignup" onclick="showTab('signup')">تسجيل جديد</button>
+  </div>
+  <div id="usernameBox" class="hidden">
+    <label>اسم اللاعب</label>
+    <input id="username" maxlength="20" placeholder="مثال: ذئب الشمال">
+  </div>
+  <label>البريد الإلكتروني</label>
+  <input id="email" type="email">
+  <label>كلمة المرور</label>
+  <input id="password" type="password">
+  <button class="btn" id="mainBtn" onclick="submitAuth()">دخول</button>
+  <div class="msg" id="msg"></div>
+</div>
+
+<!-- صفحة اللاعب -->
+<div class="card hidden" id="playerCard">
+  <h2 id="pName"></h2>
+  <div class="sub">مرحباً بك في الممالك السبع</div>
+  <div class="section">
+    <h3>الخزينة</h3>
+    <div class="treasury" id="pTreasury"></div>
+  </div>
+  <div class="section">
+    <h3>الجيش</h3>
+    <div id="pArmy"></div>
+  </div>
+  <button class="btn ghost" onclick="logout()">خروج</button>
+</div>
+
+<script>
+// ضع بيانات مشروعك من Supabase > Project Settings > API
+const SUPABASE_URL = 'ضع_الرابط_هنا';
+const SUPABASE_KEY = 'ضع_المفتاح_anon_هنا';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const UNIT_NAMES = {
+  peasants:'الفلاحون المسلحون', spearmen:'حملة الرماح', archers:'الرماة بالأقواس',
+  swordsmen:'المشاة بالسيوف والدروع', crossbowmen:'رماة النشاب', light_cavalry:'الخيالة الخفيفة',
+  knights:'الفرسان المدرعون', siege:'آلات الحصار', kingsguard:'حرس الملك', dragon:'التنين'
+};
+
+// تحويل النجوم إلى تنانين/أقمار/أيائل/نجوم
+function formatCoins(stars){
+  const d = Math.floor(stars/1470); stars %= 1470;
+  const m = Math.floor(stars/49);   stars %= 49;
+  const a = Math.floor(stars/7);    const s = stars % 7;
+  const parts = [];
+  if(d) parts.push(d+' تنين ذهبي');
+  if(m) parts.push(m+' قمر');
+  if(a) parts.push(a+' أيل');
+  if(s) parts.push(s+' نجم');
+  return parts.join(' و ') || '0';
+}
+
+let mode = 'login';
+function showTab(t){
+  mode = t;
+  document.getElementById('tabLogin').classList.toggle('active', t==='login');
+  document.getElementById('tabSignup').classList.toggle('active', t==='signup');
+  document.getElementById('usernameBox').classList.toggle('hidden', t==='login');
+  document.getElementById('mainBtn').textContent = t==='login' ? 'دخول' : 'تسجيل';
+  setMsg('');
+}
+function setMsg(t, type){ const m=document.getElementById('msg'); m.textContent=t; m.className='msg '+(type||''); }
+
+async function submitAuth(){
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  if(!email || !password) return setMsg('أدخل البريد وكلمة المرور','err');
+
+  if(mode==='signup'){
+    const username = document.getElementById('username').value.trim();
+    if(username.length < 3) return setMsg('اسم اللاعب 3 أحرف على الأقل','err');
+    const { error } = await sb.auth.signUp({ email, password, options:{ data:{ username } } });
+    if(error) return setMsg(error.message,'err');
+    setMsg('تم التسجيل! تحقق من بريدك لتأكيد الحساب ثم سجّل الدخول','ok');
+  } else {
+    const { error } = await sb.auth.signInWithPassword({ email, password });
+    if(error) return setMsg('البريد أو كلمة المرور غير صحيحة','err');
+    loadPlayer();
+  }
+}
+
+async function loadPlayer(){
+  const { data:{ user } } = await sb.auth.getUser();
+  if(!user) return;
+  const { data: p } = await sb.from('profiles').select('*').eq('id', user.id).single();
+  const { data: army } = await sb.from('armies').select('*').eq('user_id', user.id);
+
+  document.getElementById('pName').textContent = p.username;
+  document.getElementById('pTreasury').textContent = formatCoins(p.treasury_stars);
+  document.getElementById('pArmy').innerHTML = (army||[]).filter(u=>u.quantity>0)
+    .map(u=>`<div class="row"><span>${UNIT_NAMES[u.unit]}</span><span>${u.quantity}</span></div>`).join('')
+    || '<div class="sub">لا يوجد جيش</div>';
+
+  document.getElementById('authCard').classList.add('hidden');
+  document.getElementById('playerCard').classList.remove('hidden');
+}
+
+async function logout(){
+  await sb.auth.signOut();
+  document.getElementById('playerCard').classList.add('hidden');
+  document.getElementById('authCard').classList.remove('hidden');
+}
+
+loadPlayer();
+</script>
+</body>
+</html>
