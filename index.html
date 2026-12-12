@@ -36,6 +36,7 @@
   .msg.err{color:var(--red)}.msg.ok{color:var(--green)}
   .hint{color:var(--muted);font-size:14px;margin-top:6px}
   .hidden{display:none !important}
+  .title-badge{color:var(--gold);font-family:'Reem Kufi';font-size:.92em}
   .gender{display:flex;gap:12px} .gender label{flex:1;margin:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border:1px solid var(--border);border-radius:4px;background:#0f0e0c;color:var(--text);cursor:pointer;font-size:17px}
   .gender label:has(input:checked){border-color:var(--gold);color:var(--gold2)} .gender input{width:auto;accent-color:var(--gold)}
   .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--gold);color:var(--gold2);padding:12px 22px;border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.6);z-index:99;font-size:17px}
@@ -236,7 +237,7 @@
 <!-- ترتيب الكتّاب -->
 <section id="v-board" class="card hidden">
   <h2>ترتيب الكتّاب</h2>
-  <div class="sub">حسب مجموع الكلمات في المقالات المنشورة</div>
+  <div class="sub">حسب مجموع الكلمات في المقالات المنشورة · أوائل الكتّاب يحملون ألقاب البلاط الملكي</div>
   <div id="publicBoard"></div>
 </section>
 
@@ -506,28 +507,43 @@ async function logout(){
 }
 
 // ===== المقالات =====
+// ===== الألقاب =====
+let TITLES = null;
+async function loadTitles(force){
+  if(TITLES && !force) return TITLES;
+  const { data } = await sb.rpc('writers_leaderboard');
+  TITLES = Object.fromEntries((data||[]).filter(r => r.title).map(r => [r.id, r.title]));
+  return TITLES;
+}
+function nameWithTitle(id, name){
+  const t = TITLES && TITLES[id];
+  return (t ? `<span class="title-badge">${esc(t)}</span> ` : '') + esc(name);
+}
+
 async function loadArticles(){
+  await loadTitles();
   const box = $('articlesList');
   box.innerHTML = '<div class="empty">...</div>';
   const { data, error } = await sb.from('articles')
-    .select('id,title,word_count,approved_at,best_award,profiles!articles_author_id_fkey(username),likes(count)')
+    .select('id,author_id,title,word_count,approved_at,best_award,profiles!articles_author_id_fkey(username),likes(count)')
     .eq('status','approved').order('approved_at', { ascending:false }).limit(100);
   if(error) return box.innerHTML = `<div class="empty">تعذر تحميل المقالات: ${esc(error.message)}</div>`;
   if(!data.length) return box.innerHTML = '<div class="empty">لا توجد مقالات منشورة بعد. كن أول من يكتب!</div>';
   box.innerHTML = data.map(a => `
     <div class="item">
       <a class="title" href="#article/${a.id}">${esc(a.title)}</a> ${a.best_award ? '<span class="badge approved">🏆 أفضل مقال</span>' : ''}
-      <div class="meta">بقلم ${esc(a.profiles?.username)} · ${a.word_count} كلمة · ❤ ${a.likes?.[0]?.count || 0} · ${fmtDate(a.approved_at)}</div>
+      <div class="meta">بقلم ${nameWithTitle(a.author_id, a.profiles?.username)} · ${a.word_count} كلمة · ❤ ${a.likes?.[0]?.count || 0} · ${fmtDate(a.approved_at)}</div>
     </div>`).join('');
 }
 
 async function loadArticle(id){
+  await loadTitles();
   $('aTitle').textContent = '...'; $('aMeta').textContent = ''; $('aBody').textContent = ''; $('aActions').innerHTML = ''; $('aMsg').textContent = '';
   const { data: a, error } = await sb.from('articles')
     .select('id,author_id,title,body,word_count,status,created_at,best_award,profiles!articles_author_id_fkey(username),likes(count)').eq('id', id).maybeSingle();
   if(error || !a){ $('aTitle').textContent = 'المقال غير موجود'; return; }
   $('aTitle').textContent = a.title;
-  $('aMeta').innerHTML = `بقلم ${esc(a.profiles?.username)} · ${a.word_count} كلمة · ${fmtDate(a.created_at)} ` +
+  $('aMeta').innerHTML = `بقلم ${nameWithTitle(a.author_id, a.profiles?.username)} · ${a.word_count} كلمة · ${fmtDate(a.created_at)} ` +
     (a.status !== 'approved' ? `<span class="badge ${a.status}">${STATUS[a.status]}</span>` : '');
   $('aBody').textContent = a.body;
   const mark = (me ? me.username + ' · ' + me.login_code : 'عالم الجليد والنار') + ' ';
@@ -578,7 +594,8 @@ async function submitArticle(){
 async function loadMe(){
   await refreshMe();
   if(!me) return;
-  $('pName').textContent = me.username;
+  await loadTitles(true);
+  $('pName').innerHTML = nameWithTitle(me.id, me.username);
   const fam = (await sb.from('families').select('name_ar,region').eq('code', me.family_code).maybeSingle()).data;
   $('pFamily').textContent = me.is_admin && !me.family_code ? 'مدير الممالك السبع' : fam ? fam.name_ar + ' · ' + fam.region : '';
   $('pCode').textContent = me.login_code || '';
@@ -860,7 +877,7 @@ async function loadBoard(target='board'){
   const { data, error } = await sb.rpc('writers_leaderboard');
   if(error){ $(target).innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
   $(target).innerHTML = (data||[]).length ? data.map(r => `
-    <div class="row"><span><b style="color:var(--gold)">${r.rank}.</b> ${esc(r.username)} <span class="meta">· ${esc(r.family||'')}${r.login_code ? ' · '+esc(r.login_code) : ''}</span></span>
+    <div class="row"><span><b style="color:var(--gold)">${r.rank}.</b> ${r.title ? `<span class="title-badge">${esc(r.title)}</span> ` : ''}${esc(r.username)} <span class="meta">· ${esc(r.family||'')}${r.login_code ? ' · '+esc(r.login_code) : ''}</span></span>
     <span class="meta">${r.articles} مقال · ${r.words} كلمة</span></div>`).join('') : '<div class="empty">لا يوجد لاعبون بعد</div>';
 }
 
