@@ -294,7 +294,7 @@
 <!-- القلاع -->
 <section id="v-castles" class="card hidden">
   <h2>القلاع</h2>
-  <div class="sub">لكل قلعة حامٍ يدافع عنها، ودخلها اليومي يُقسَّم على أفراد العائلة المسيطرة. العائلة تملك قلعتين كحد أقصى.</div>
+  <div class="sub">لكل قلعة سيد يدافع عنها بجيشه، ودخلها اليومي يُقسَّم على أفراد العائلة المسيطرة. العائلة تملك قلعتين كحد أقصى.</div>
   <div id="castleResult"></div>
   <input id="castleSearch" oninput="renderCastles()" style="margin-top:14px" aria-label="بحث في القلاع">
   <div class="hint" style="margin-top:4px">ابحث باسم القلعة أو العائلة أو المنطقة</div>
@@ -664,6 +664,7 @@ function honorsHtml(id){
   const h = TITLES && TITLES[id]; if(!h) return '';
   return (h.court ? `<span class="title-badge">${esc(h.court)}</span> ` : '')
        + (h.lord ? `<span class="lord-badge">${esc(h.lord)}</span> ` : '')
+       + (h.castle_title ? `<span class="lord-badge">${esc(h.castle_title)}</span> ` : '')
        + (h.protector ? '<span class="prot-badge" title="من العائلة الأقوى في الممالك">حامي الممالك</span> ' : '');
 }
 function nameWithTitle(id, name){ return honorsHtml(id) + esc(name); }
@@ -956,26 +957,26 @@ function renderCastles(){
       const lost = c.owner_family !== undefined && c.owner_name !== c.home_name;
       let btn = '';
       if(me && !me.is_admin){
-        if(c.mine && c.holder_id !== me.id && !iHold) btn = `<button class="btn small ghost" onclick="claimCastle(${c.id})">تولّي الحماية</button>`;
-        else if(c.holder_id === me.id) btn = `<button class="btn small ghost" onclick="releaseCastle()">ترك الحماية</button>`;
+        if(c.mine && c.holder_id !== me.id && !iHold) btn = `<button class="btn small ghost" onclick="claimCastle(${c.id})">تولّي السيادة</button>`;
+        else if(c.holder_id === me.id) btn = `<button class="btn small ghost" onclick="releaseCastle()">التخلي عن السيادة</button>`;
         else if(!c.mine && myCastles < 2 && !iHold) btn = `<button class="btn small" onclick="attackCastle(${c.id})">⚔ هجوم</button>`;
       }
       return `<div class="castle ${c.mine?'mine':''}"><div>
         <b class="cn">${esc(c.name_ar)}</b> <span class="meta">· ${esc(c.owner_name||'')}</span> ${lost ? `<span class="lost">(مقر ${esc(c.home_name)} الأصلي)</span>` : ''}
-        <div class="meta">${c.holder_id ? 'الحامي: ' + nameWithTitle(c.holder_id, c.holder_name) : 'يحرسها حرس ' + esc(c.owner_name||'')} · الدفاع ${Number(c.defense).toLocaleString('ar')}</div>
+        <div class="meta">${c.holder_id ? 'السيد: ' + esc(c.holder_name) : 'بلا سيد، يحرسها حرس ' + esc(c.owner_name||'')} · الدفاع ${Number(c.defense).toLocaleString('ar')}</div>
       </div>${btn}</div>`;
     }).join('');
   }).join('') || '<div class="empty">لا نتائج</div>';
 }
 async function claimCastle(id){
   const c = CASTLES.find(x => x.id === id);
-  if(!confirm('تولّي حماية ' + c.name_ar + '؟ سيدافع جيشك عنها.')) return;
+  if(!confirm('تولّي سيادة ' + c.name_ar + '؟ سيدافع جيشك عنها.')) return;
   const { error } = await sb.rpc('claim_castle', { p_castle: id });
-  $('castleResult').innerHTML = error ? `<div class="result lose">${esc(cleanErr(error))}</div>` : `<div class="result win">أصبحت حامي ${esc(c.name_ar)}</div>`;
+  $('castleResult').innerHTML = error ? `<div class="result lose">${esc(cleanErr(error))}</div>` : `<div class="result win">أصبحت ${me.gender==='f'?'سيدة':'سيد'} ${esc(c.name_ar)}</div>`;
   loadCastles();
 }
 async function releaseCastle(){
-  if(!confirm('ترك حماية القلعة؟ ستعود الحامية للدفاع عنها.')) return;
+  if(!confirm('التخلي عن سيادة القلعة؟ سيعود الحرس للدفاع عنها.')) return;
   await sb.rpc('release_castle'); loadCastles(); if(location.hash === '#me') loadMe();
 }
 async function attackCastle(id){
@@ -987,7 +988,7 @@ async function attackCastle(id){
     <b style="font-size:20px">${data.won ? '🏰 استوليت على ' + esc(data.castle) : '💀 فشل الهجوم على ' + esc(data.castle)}</b><br>
     قوة هجومك ${Number(data.attack).toLocaleString('ar')} مقابل دفاعها ${Number(data.defense).toLocaleString('ar')}<br>
     ${data.loot ? 'الغنيمة: ' + formatCoins(data.loot) + '<br>' : ''}
-    خسائرك: ${lossesText(data.attacker_losses)}${Object.keys(data.defender_losses||{}).length ? '<br>خسائر الحامي: ' + lossesText(data.defender_losses) : ''}</div>`;
+    خسائرك: ${lossesText(data.attacker_losses)}${Object.keys(data.defender_losses||{}).length ? '<br>خسائر سيد القلعة: ' + lossesText(data.defender_losses) : ''}</div>`;
   window.scrollTo(0,0);
   loadCastles();
 }
@@ -995,7 +996,7 @@ async function loadMyCastles(){
   const { data } = await sb.rpc('castles_list');
   const mine = (data||[]).filter(c => c.mine);
   $('pCastles').innerHTML = mine.length ? mine.map(c => `<div class="row"><span>${esc(c.name_ar)} <span class="meta">· ${esc(c.region)}</span></span>
-      <span class="meta">${c.holder_id === me.id ? 'أنت حاميها' : c.holder_id ? 'الحامي: ' + esc(c.holder_name) : 'بلا حامٍ'}</span></div>`).join('')
+      <span class="meta">${c.holder_id === me.id ? (me.gender==='f'?'أنتِ سيدتها':'أنت سيدها') : c.holder_id ? 'السيد: ' + esc(c.holder_name) : 'بلا سيد'}</span></div>`).join('')
       + '<div class="hint">نصيبك من دخل قلاع عائلتك يُصرف يومياً مع مكافأة الدخول</div>'
     : '<div class="empty">عائلتك لا تملك قلاعاً الآن. <a href="#castles" style="color:var(--gold)">تصفّح القلاع</a></div>';
 }
