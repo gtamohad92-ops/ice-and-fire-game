@@ -64,6 +64,13 @@
   .acard a.title:hover{color:var(--gold)}
   .acard .ex{color:var(--muted);font-size:15px;margin:4px 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .acard .by{font-size:14px;color:var(--text)}
+  .famlist{margin-top:10px;max-height:360px;overflow-y:auto;border:1px solid var(--border);border-radius:12px;background:var(--field);padding:4px}
+  .famrow{display:flex;align-items:center;gap:12px;width:100%;padding:9px 12px;border:1px solid transparent;border-radius:10px;background:none;color:var(--text);font-family:var(--fb);font-size:16px;cursor:pointer;text-align:right}
+  .famrow img{width:38px;height:38px;object-fit:contain;flex:none}
+  .famrow b{font-family:var(--fh);font-weight:600}
+  .famrow small{color:var(--muted);font-size:13px;margin-inline-start:auto}
+  .famrow:hover{background:rgba(255,255,255,.04)} .famrow.on{border-color:var(--gold);background:rgba(142,197,232,.12)}
+  .famrow:disabled{opacity:.4;cursor:not-allowed}
   .famgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;max-height:330px;overflow-y:auto;padding:4px;margin-top:8px;border:1px solid var(--border);border-radius:12px;background:var(--field)}
   .famgrid h4{grid-column:1/-1;margin:8px 4px 0;font-family:var(--fh);font-weight:600;font-size:13px;color:var(--gold)}
   .fam{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:1px solid transparent;border-radius:10px;background:none;color:var(--text);font-family:var(--fb);font-size:12px;cursor:pointer;line-height:1.3;text-align:center}
@@ -207,11 +214,10 @@
     </div>
     <label>اسمك الأول (كلمة واحدة)</label>
     <input id="firstName" maxlength="15" autocomplete="given-name" oninput="previewSignup()">
-    <label>العائلة</label>
+    <label>اختر منطقتك ثم عائلتك</label>
     <select id="family" class="hidden" onchange="previewSignup()"><option value="">— اختر عائلتك —</option></select>
-    <input id="famSearch" oninput="renderFamGrid()" aria-label="ابحث عن عائلة" autocomplete="off">
-    <div class="hint">ابحث باسم العائلة أو المنطقة، ثم اختر شعار عائلتك</div>
-    <div class="famgrid" id="famGrid"></div>
+    <select id="regionSel" onchange="renderFamGrid()" aria-label="المنطقة"><option value="">اختر المنطقة</option></select>
+    <div class="famlist hidden" id="famGrid" role="listbox" aria-label="العائلات"></div>
     <div id="preview" class="preview hidden"></div>
     <label>كلمة المرور</label>
     <input id="pass1" type="password" dir="ltr" autocomplete="new-password" oninput="checkPass()">
@@ -581,10 +587,15 @@ function showTab(t){
 }
 function setMsg(t, type){ const m=$('msg'); m.textContent=t; m.className='msg '+(type||''); }
 
+let HOME_CASTLE = {};
 async function loadFamilies(){
-  const { data, error } = await sb.rpc('families_with_counts');
+  const [{ data, error }, { data: cs }] = await Promise.all([sb.rpc('families_with_counts'), sb.from('castles').select('name_ar,home_family')]);
   if(error) return setMsg('تعذر تحميل العائلات','err');
   families = data;
+  HOME_CASTLE = Object.fromEntries((cs||[]).map(c => [c.home_family, c.name_ar]));
+  const rs = $('regionSel'), curR = rs.value;
+  rs.innerHTML = '<option value="">اختر المنطقة</option>' + [...new Set(data.map(f => f.region))].map(r => `<option>${esc(r)}</option>`).join('');
+  rs.value = curR;
   const sel = $('family'), cur = sel.value;
   const regions = [...new Set(data.map(f => f.region))];
   sel.innerHTML = '<option value="">— اختر عائلتك —</option>' + regions.map(r =>
@@ -594,13 +605,16 @@ async function loadFamilies(){
   renderFamGrid();
 }
 function renderFamGrid(){
-  const q = ($('famSearch').value||'').trim(), cur = $('family').value;
-  const list = families.filter(f => !q || f.name_ar.includes(q) || f.region.includes(q));
-  const regions = [...new Set(list.map(f => f.region))];
-  $('famGrid').innerHTML = regions.map(r => `<h4>${esc(r)}</h4>` + list.filter(f => f.region===r).map(f =>
-    `<button type="button" class="fam ${f.code===cur?'on':''}" ${f.members>=30?'disabled title="ممتلئة"':''} onclick="pickFamily('${f.code}')">
-      <img src="sigils/${f.code}.webp" alt="" onerror="this.style.visibility='hidden'">${esc(f.name_ar.replace(/^آل /,''))}${f.members>=30?'<small>ممتلئة</small>':''}</button>`).join('')).join('')
-    || '<div class="hint" style="padding:10px">لا توجد عائلة بهذا الاسم</div>';
+  const r = $('regionSel').value, cur = $('family').value, box = $('famGrid');
+  box.classList.toggle('hidden', !r);
+  if(!r){ box.innerHTML = ''; return; }
+  box.innerHTML = families.filter(f => f.region === r).map(f => {
+    const full = f.members >= 30, castle = HOME_CASTLE[f.code];
+    return `<button type="button" role="option" class="famrow ${f.code===cur?'on':''}" ${full?'disabled':''} onclick="pickFamily('${f.code}')" aria-selected="${f.code===cur}">
+      <img src="sigils/${f.code}.webp" alt="" onerror="this.style.visibility='hidden'">
+      <span><b>${esc(f.name_ar)}</b>${castle ? ' — سادة ' + esc(castle) : ''}</span>
+      ${full ? '<small>ممتلئة</small>' : ''}</button>`;
+  }).join('');
 }
 function pickFamily(code){ $('family').value = code; renderFamGrid(); previewSignup(); }
 
