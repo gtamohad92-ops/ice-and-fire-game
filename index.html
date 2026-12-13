@@ -950,7 +950,7 @@ function renderCastles(){
   const iHold = me && CASTLES.some(c => c.holder_id === me.id);
   const lords = Object.entries(TITLES||{}).filter(([,h]) => h.lord);
   $('castlesList').innerHTML = regions.map(r => {
-    const lordEntry = lords.find(([,h]) => h.lord.endsWith(r));
+    const lordEntry = lords.find(([,h]) => h.lord_region === r);
     return `<div class="region-h"><h3>${esc(r)}</h3>${lordEntry ? `<span class="meta">${esc(lordEntry[1].lord)}</span>` : ''}</div>` +
     list.filter(c => c.region === r).map(c => {
       const lost = c.owner_family !== undefined && c.owner_name !== c.home_name;
