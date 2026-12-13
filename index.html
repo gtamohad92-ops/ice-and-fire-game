@@ -36,6 +36,19 @@
   .msg.err{color:var(--red)}.msg.ok{color:var(--green)}
   .hint{color:var(--muted);font-size:14px;margin-top:6px}
   .hidden{display:none !important}
+  #v-login label,#v-maester label,#v-changepw label{font-family:'Reem Kufi';font-size:15px;color:var(--gold2);margin:18px 0 6px}
+  #v-login input,#v-login select,#v-maester input,#v-changepw input{height:48px;border-radius:6px;background:#121110;border:1px solid #4a4134;font-size:17px;transition:border-color .15s,box-shadow .15s}
+  #v-login input:focus,#v-login select:focus,#v-maester input:focus,#v-changepw input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,74,.18)}
+  #v-login .btn.full{height:50px;border-radius:6px;margin-top:24px}
+  .topic{margin:14px 0 4px;padding:12px 14px;border:1px solid var(--gold);border-radius:6px;background:rgba(201,162,74,.07)}
+  .topic b{color:var(--gold2);font-family:'Reem Kufi'} .topic label{display:flex;gap:8px;align-items:center;margin:8px 0 0;color:var(--text);cursor:pointer}
+  .topic input{width:auto;accent-color:var(--gold)}
+  .tabs2{display:flex;gap:6px;margin:14px 0 6px;flex-wrap:wrap} .tabs2 button{background:none;border:1px solid var(--border);color:var(--muted);font-family:'Reem Kufi';font-size:15px;padding:7px 14px;border-radius:4px;cursor:pointer}
+  .tabs2 button.on{color:var(--gold2);border-color:var(--gold)}
+  .bubble{width:fit-content;max-width:80%;padding:9px 13px;border-radius:10px;margin:6px 0;line-height:1.8;white-space:pre-wrap;word-wrap:break-word}
+  .bubble.me{background:#3a2f1c;margin-inline-start:auto} .bubble.them{background:#24211c}
+  .bubble small{display:block;color:var(--muted);font-size:12px}
+  .thread{max-height:420px;overflow-y:auto;display:flex;flex-direction:column;padding:6px 0}
   .title-badge{color:var(--gold);font-family:'Reem Kufi';font-size:.92em}
   .gender{display:flex;gap:12px} .gender label{flex:1;margin:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border:1px solid var(--border);border-radius:4px;background:#0f0e0c;color:var(--text);cursor:pointer;font-size:17px}
   .gender label:has(input:checked){border-color:var(--gold);color:var(--gold2)} .gender input{width:auto;accent-color:var(--gold)}
@@ -105,7 +118,7 @@
 
   <div id="loginBox">
     <label>رمزية الدخول</label>
-    <input id="loginCode" dir="ltr" autocomplete="username" placeholder="house_stark_1">
+    <input id="loginCode" dir="ltr" autocomplete="username">
     <label>كلمة المرور</label>
     <input id="loginPass" type="password" dir="ltr" autocomplete="current-password">
     <button class="btn full" onclick="doLogin()">دخول</button>
@@ -118,7 +131,7 @@
       <label><input type="radio" name="gender" value="f"> أنثى</label>
     </div>
     <label>اسمك الأول (كلمة واحدة)</label>
-    <input id="firstName" maxlength="15" placeholder="مثال: محمد" oninput="previewSignup()">
+    <input id="firstName" maxlength="15" autocomplete="given-name" oninput="previewSignup()">
     <label>العائلة</label>
     <select id="family" onchange="previewSignup()"><option value="">— اختر عائلتك —</option></select>
     <div id="preview" class="preview hidden"></div>
@@ -187,6 +200,7 @@
 <section id="v-articles" class="card hidden">
   <h2>المقالات</h2>
   <div class="sub">ما كتبه اللاعبون عن عالم أغنية الجليد والنار</div>
+  <div class="topic hidden" id="aTopic"><b>موضوع الأسبوع:</b> <span id="aTopicTitle"></span></div>
   <div id="articlesList"></div>
 </section>
 
@@ -204,6 +218,8 @@
 <section id="v-write" class="card hidden">
   <h2>اكتب مقالاً</h2>
   <div class="sub">اكتب عن عالم أغنية الجليد والنار، وكل مقال يقرّبك من جيش أقوى</div>
+  <div class="topic hidden" id="wTopic"><b>موضوع الأسبوع:</b> <span id="wTopicTitle"></span>
+    <label><input type="checkbox" id="wTopicCheck"> مقالي عن موضوع الأسبوع</label></div>
   <label>العنوان</label>
   <input id="wTitle" maxlength="120">
   <label>المقال</label>
@@ -254,7 +270,7 @@
 <!-- ترتيب الكتّاب -->
 <section id="v-board" class="card hidden">
   <h2>ترتيب الكتّاب</h2>
-  <div class="sub">حسب مجموع الكلمات في المقالات المنشورة · أوائل الكتّاب يحملون ألقاب البلاط الملكي</div>
+  <div class="sub">أوائل الكتّاب يحملون ألقاب البلاط الملكي</div>
   <div id="publicBoard"></div>
 </section>
 
@@ -276,8 +292,34 @@
 <!-- صندوق الوارد -->
 <section id="v-inbox" class="card hidden">
   <h2>صندوق الوارد</h2>
-  <div class="sub">رسائل المايستر الأكبر</div>
-  <div id="inboxList"></div>
+  <div class="tabs2">
+    <button data-t="chats" onclick="inboxTab('chats')">المحادثات <span class="badge pending hidden" id="cUnread"></span></button>
+    <button data-t="requests" onclick="inboxTab('requests')">الطلبات <span class="badge pending hidden" id="rCount"></span></button>
+    <button data-t="maester" onclick="inboxTab('maester')">المايستر الأكبر <span class="badge pending hidden" id="bUnread"></span></button>
+    <button data-t="new" onclick="inboxTab('new')">رسالة جديدة</button>
+  </div>
+  <div id="ibChats"></div>
+  <div id="ibRequests" class="hidden"></div>
+  <div id="inboxList" class="hidden"></div>
+  <div id="ibNew" class="hidden">
+    <label>إلى</label>
+    <input id="toSearch" oninput="searchTo()" autocomplete="off">
+    <div id="toResults"></div>
+    <div id="toChosen" class="hint"></div>
+    <label>الرسالة</label>
+    <textarea id="newBody" style="min-height:120px" maxlength="2000"></textarea>
+    <div class="hint">أول رسالة إلى لاعب تصله كطلب، ولا تُفتح المحادثة إلا إذا قبله</div>
+    <button class="btn full" onclick="sendNew()">إرسال</button>
+    <div class="msg" id="newMsg"></div>
+  </div>
+  <div id="ibThread" class="hidden">
+    <a href="#" onclick="inboxTab('chats');return false" class="meta" style="text-decoration:none">← المحادثات</a>
+    <h3 id="thName"></h3>
+    <div class="thread" id="thMsgs"></div>
+    <textarea id="thBody" style="min-height:80px" maxlength="2000"></textarea>
+    <button class="btn full" onclick="sendReply()">إرسال</button>
+    <div class="msg" id="thMsg"></div>
+  </div>
 </section>
 
 <!-- لوحة المشرف -->
@@ -293,8 +335,15 @@
   <div class="msg" id="bcMsg"></div>
   <div id="bcList"></div>
 
+  <h3>موضوع الأسبوع</h3>
+  <div class="hint" id="curTopic"></div>
+  <label>موضوع جديد (يبدأ الآن ويستمر 7 أيام)</label>
+  <input id="newTopic" maxlength="200">
+  <button class="btn full" onclick="setTopic()">نشر موضوع الأسبوع</button>
+  <div class="msg" id="topicMsg"></div>
+
   <h3>ترتيب الكتّاب</h3>
-  <div class="hint">حسب مجموع الكلمات في المقالات المنشورة</div>
+  <div class="hint">حسب النفوذ (يراه المايستر فقط)</div>
   <div id="board"></div>
 
   <h3>المقالات المنشورة</h3>
@@ -365,6 +414,7 @@ async function route(){
   if(r === 'article')  loadArticle(id);
   if(r === 'me')       loadMe();
   if(r === 'admin')    loadAdmin();
+  if(r === 'write')    loadTopic().then(t => { $('wTopic').classList.toggle('hidden', !t); $('wTopicCheck').checked = false; if(t) $('wTopicTitle').textContent = t.title; });
   if(r === 'maester')  loadMaesterSetup();
   if(r === 'inbox')    loadInbox();
   if(r === 'board')    loadBoard('publicBoard');
@@ -555,19 +605,26 @@ function nameWithTitle(id, name){
   return (t ? `<span class="title-badge">${esc(t)}</span> ` : '') + esc(name);
 }
 
+let TOPIC = null;
+async function loadTopic(){
+  const { data } = await sb.rpc('current_topic');
+  TOPIC = data && data.id ? data : null;
+  return TOPIC;
+}
 async function loadArticles(){
   await loadTitles();
+  loadTopic().then(t => { $('aTopic').classList.toggle('hidden', !t); if(t) $('aTopicTitle').textContent = t.title; });
   const box = $('articlesList');
   box.innerHTML = '<div class="empty">...</div>';
   const { data, error } = await sb.from('articles')
-    .select('id,author_id,title,word_count,approved_at,best_award,profiles!articles_author_id_fkey(username),likes(count)')
+    .select('id,author_id,title,view_count,approved_at,best_award,topic_id,profiles!articles_author_id_fkey(username),likes(count)')
     .eq('status','approved').order('approved_at', { ascending:false }).limit(100);
   if(error) return box.innerHTML = `<div class="empty">تعذر تحميل المقالات: ${esc(error.message)}</div>`;
   if(!data.length) return box.innerHTML = '<div class="empty">لا توجد مقالات منشورة بعد. كن أول من يكتب!</div>';
   box.innerHTML = data.map(a => `
     <div class="item">
-      <a class="title" href="#article/${a.id}">${esc(a.title)}</a> ${a.best_award ? '<span class="badge approved">🏆 أفضل مقال</span>' : ''}
-      <div class="meta">بقلم ${nameWithTitle(a.author_id, a.profiles?.username)} · ${a.word_count} كلمة · ❤ ${a.likes?.[0]?.count || 0} · ${fmtDate(a.approved_at)}</div>
+      <a class="title" href="#article/${a.id}">${esc(a.title)}</a> ${a.topic_id ? '<span class="badge">موضوع الأسبوع</span>' : ''} ${a.best_award ? '<span class="badge approved">🏆 أفضل مقال</span>' : ''}
+      <div class="meta">بقلم ${nameWithTitle(a.author_id, a.profiles?.username)} · ❤ ${a.likes?.[0]?.count || 0} · 👁 ${a.view_count || 0} · ${fmtDate(a.approved_at)}</div>
     </div>`).join('');
 }
 
@@ -575,25 +632,33 @@ async function loadArticle(id){
   await loadTitles();
   $('aTitle').textContent = '...'; $('aMeta').textContent = ''; $('aBody').textContent = ''; $('aActions').innerHTML = ''; $('aMsg').textContent = '';
   const { data: a, error } = await sb.from('articles')
-    .select('id,author_id,title,body,word_count,status,created_at,best_award,profiles!articles_author_id_fkey(username),likes(count)').eq('id', id).maybeSingle();
+    .select('id,author_id,title,body,status,created_at,best_award,view_count,profiles!articles_author_id_fkey(username),likes(count)').eq('id', id).maybeSingle();
   if(error || !a){ $('aTitle').textContent = 'المقال غير موجود'; return; }
   $('aTitle').textContent = a.title;
-  $('aMeta').innerHTML = `بقلم ${nameWithTitle(a.author_id, a.profiles?.username)} · ${a.word_count} كلمة · ${fmtDate(a.created_at)} ` +
+  $('aMeta').innerHTML = `بقلم ${nameWithTitle(a.author_id, a.profiles?.username)} · 👁 ${a.view_count || 0} · ${fmtDate(a.created_at)} ` +
     (a.status !== 'approved' ? `<span class="badge ${a.status}">${STATUS[a.status]}</span>` : '');
   $('aBody').textContent = a.body;
   const mark = (me ? me.username + ' · ' + me.login_code : 'عالم الجليد والنار') + ' ';
   $('aWm').textContent = mark.repeat(Math.ceil(a.body.length / 25) + 20);
 
+  if(me && !me.is_admin && me.id !== a.author_id && a.status === 'approved') trackView(a.id);
   const likes = a.likes?.[0]?.count || 0;
   if(a.status === 'approved'){
     const own = me && me.id === a.author_id;
     const liked = myLikes.has(a.id);
     $('aActions').innerHTML = `<button class="btn small ${liked?'':'ghost'}" id="likeBtn" ${(!me||own||liked)?'disabled':''}
       onclick="likeArticle(${a.id})">❤ ${liked?'أعجبك':'إعجاب'} (${likes})</button>` +
-      (!me ? '<span class="meta">سجّل الدخول لتعجب بالمقال</span>' : own ? '<span class="meta">لا يمكنك الإعجاب بمقالك</span>' : '');
+      (!me ? '<span class="meta">سجّل الدخول لتعجب بالمقال</span>' : own ? '<span class="meta">لا يمكنك الإعجاب بمقالك</span>' : '') +
+      (me && !own && !me.is_admin ? ` <button class="btn small ghost" onclick="messageAuthor('${a.author_id}', this.dataset.n)" data-n="${esc(a.profiles?.username||'')}">مراسلة الكاتب</button>` : '');
   }
 }
 
+let viewTimer = null;
+async function trackView(id){
+  clearTimeout(viewTimer);
+  await sb.rpc('start_view', { p_article: id });
+  viewTimer = setTimeout(() => { if(location.hash === '#article/'+id && !document.hidden) sb.rpc('finish_view', { p_article: id }); }, 31000);
+}
 async function likeArticle(id){
   $('likeBtn').disabled = true;
   const { error } = await sb.from('likes').insert({ article_id: id, user_id: me.id });
@@ -615,7 +680,9 @@ async function submitArticle(){
   if(countWords(body) < 20){ m.textContent='المقال قصير جداً'; m.className='msg err'; return; }
   $('wBtn').disabled = true; m.textContent='...'; m.className='msg';
   const before = me.treasury_stars;
-  const { error } = await sb.from('articles').insert({ title, body, author_id: me.id });
+  const row = { title, body, author_id: me.id };
+  if(TOPIC && $('wTopicCheck').checked) row.topic_id = TOPIC.id;
+  const { error } = await sb.from('articles').insert(row);
   $('wBtn').disabled = false;
   if(error){ m.textContent = cleanErr(error); m.className='msg err'; return; }
   $('wTitle').value=''; $('wBody').value=''; updateCounter();
@@ -652,17 +719,17 @@ async function loadMe(){
 
 // ===== لوحة المايستر =====
 async function loadAdmin(){
-  loadRegions(); loadBroadcasts(); loadBoard();
+  loadRegions(); loadBroadcasts(); loadBoard(); showCurTopic();
   const box = $('adminList');
   box.innerHTML = '<div class="empty">...</div>';
-  const { data, error } = await sb.from('articles').select('id,title,word_count,created_at,best_award,profiles!articles_author_id_fkey(username),likes(count)')
+  const { data, error } = await sb.from('articles').select('id,title,created_at,best_award,profiles!articles_author_id_fkey(username),likes(count)')
     .eq('status','approved').order('created_at', { ascending:false }).limit(200);
   if(error) return box.innerHTML = `<div class="empty">${esc(error.message)}</div>`;
   if(!data.length) return box.innerHTML = '<div class="empty">لا توجد مقالات بعد</div>';
   box.innerHTML = data.map(a => `
     <div class="item" id="adm-${a.id}">
       <a class="title" href="#article/${a.id}">${esc(a.title)}</a> ${a.best_award ? '<span class="badge approved">🏆</span>' : ''}
-      <div class="meta">بقلم ${esc(a.profiles?.username)} · ${a.word_count} كلمة · ❤ ${a.likes?.[0]?.count || 0} · ${fmtDate(a.created_at)}</div>
+      <div class="meta">بقلم ${esc(a.profiles?.username)} · ❤ ${a.likes?.[0]?.count || 0} · ${fmtDate(a.created_at)}</div>
       <div class="actions">
         ${a.best_award ? '' : `<button class="btn small" onclick="awardBest(${a.id}, true)">🏆 أفضل مقال</button>`}
         <button class="btn small red" onclick="removeArticle(${a.id})">حذف واسترجاع المكافأة</button>
@@ -823,7 +890,7 @@ function renderPlayers(){
         <span class="actions" style="margin:0"><button class="btn small ghost" onclick="resetPassword('${p.id}')">كلمة مرور مؤقتة</button>
         <button class="btn small red" onclick="deletePlayer('${p.id}')">حذف</button></span>
       </div>
-      <div class="meta"><span dir="ltr">${esc(p.login_code||'')}</span> · ${p.articles} مقال · ${p.words} كلمة · الخزينة: ${formatCoins(p.treasury_stars)} · انضم ${fmtDate(p.created_at)}</div>
+      <div class="meta"><span dir="ltr">${esc(p.login_code||'')}</span> · ${p.articles} مقال · النفوذ ${Number(p.influence).toLocaleString('ar')} · الخزينة: ${formatCoins(p.treasury_stars)} · انضم ${fmtDate(p.created_at)}</div>
     </div>`).join('') : '<div class="empty">لا يوجد لاعبون</div>';
 }
 async function resetPassword(id){
@@ -869,14 +936,102 @@ setInterval(() => { if(me && me.is_admin) updateAlertCount(); }, 60000);
 async function updateUnread(){
   const el = $('unread');
   if(!me || me.is_admin){ el.classList.add('hidden'); return; }
-  const [{ count: total }, { count: read }] = await Promise.all([
+  const [{ count: total }, { count: read }, { data: threads }, { data: reqs }] = await Promise.all([
     sb.from('messages').select('id', { count:'exact', head:true }),
-    sb.from('message_reads').select('message_id', { count:'exact', head:true }).eq('user_id', me.id)
+    sb.from('message_reads').select('message_id', { count:'exact', head:true }).eq('user_id', me.id),
+    sb.rpc('my_threads'), sb.rpc('my_requests')
   ]);
-  const n = Math.max(0, (total||0) - (read||0));
+  const b = Math.max(0, (total||0) - (read||0));
+  const c = (threads||[]).reduce((n,t) => n + (t.unread||0), 0);
+  const r = (reqs||[]).length;
+  const setB = (id, n) => { const e = $(id); e.textContent = n; e.classList.toggle('hidden', !n); };
+  setB('bUnread', b); setB('cUnread', c); setB('rCount', r);
+  const n = b + c + r;
   el.textContent = n; el.classList.toggle('hidden', n === 0);
 }
-async function loadInbox(){
+let inboxCurrent = 'chats', threadWith = null, newTo = null;
+function inboxTab(t){
+  inboxCurrent = t;
+  document.querySelectorAll('.tabs2 button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  $('ibChats').classList.toggle('hidden', t !== 'chats');
+  $('ibRequests').classList.toggle('hidden', t !== 'requests');
+  $('inboxList').classList.toggle('hidden', t !== 'maester');
+  $('ibNew').classList.toggle('hidden', t !== 'new');
+  $('ibThread').classList.toggle('hidden', t !== 'thread');
+  if(t === 'chats') loadChats();
+  if(t === 'requests') loadRequests();
+  if(t === 'maester') loadBroadcastInbox();
+  if(t === 'new'){ $('newMsg').textContent=''; }
+}
+async function loadChats(){
+  const { data } = await sb.rpc('my_threads');
+  $('ibChats').innerHTML = (data||[]).length ? data.map(t => `
+    <div class="row" style="cursor:pointer" onclick="openThread('${t.other_id}')">
+      <span><b style="color:var(--gold2)">${esc(t.other_name)}</b> ${t.unread ? `<span class="badge pending">${t.unread}</span>` : ''}
+      <div class="meta">${esc((t.last_body||'').slice(0,70))}</div></span>
+      <span class="meta">${t.last_at ? fmtDate(t.last_at) : ''}</span></div>`).join('')
+    : '<div class="empty">لا توجد محادثات بعد. ابدأ من «رسالة جديدة»</div>';
+  updateUnread();
+}
+async function loadRequests(){
+  const { data } = await sb.rpc('my_requests');
+  $('ibRequests').innerHTML = (data||[]).length ? data.map(r => `
+    <div class="item">
+      <div><b style="color:var(--gold2)">${esc(r.from_name)}</b> <span class="meta">· ${esc(r.family||'')} · ${fmtDate(r.created_at)}</span></div>
+      <div class="body" style="margin-top:6px">${esc(r.body||'')}</div>
+      <div class="actions"><button class="btn small" onclick="respond(${r.id}, true, '${r.from_id}')">قبول</button>
+      <button class="btn small red" onclick="respond(${r.id}, false)">رفض</button></div>
+    </div>`).join('') : '<div class="empty">لا توجد طلبات</div>';
+  updateUnread();
+}
+async function respond(id, ok, fromId){
+  if(!ok && !confirm('رفض الطلب؟ لن يستطيع هذا اللاعب مراسلتك بعد ذلك.')) return;
+  const { error } = await sb.rpc('respond_request', { p_id: id, p_accept: ok });
+  if(error){ alert(cleanErr(error)); return; }
+  if(ok) openThread(fromId); else loadRequests();
+}
+async function openThread(other){
+  threadWith = other; inboxTab('thread');
+  const { data: msgs } = await sb.from('direct_messages').select('*')
+    .or(`and(from_id.eq.${me.id},to_id.eq.${other}),and(from_id.eq.${other},to_id.eq.${me.id})`).order('created_at').limit(300);
+  const { data: threads } = await sb.rpc('my_threads');
+  const t = (threads||[]).find(x => x.other_id === other);
+  $('thName').textContent = t ? t.other_name : '';
+  $('thMsgs').innerHTML = (msgs||[]).map(m => `<div class="bubble ${m.from_id===me.id?'me':'them'}">${esc(m.body)}<small>${new Date(m.created_at).toLocaleString('ar')}</small></div>`).join('');
+  $('thMsgs').scrollTop = 1e9; $('thMsg').textContent = '';
+  await sb.rpc('mark_thread_read', { p_other: other }); updateUnread();
+}
+async function sendReply(){
+  const body = $('thBody').value.trim(); if(!body) return;
+  const { error } = await sb.rpc('send_message', { p_to: threadWith, p_body: body });
+  if(error){ $('thMsg').textContent = cleanErr(error); $('thMsg').className='msg err'; return; }
+  $('thBody').value=''; openThread(threadWith);
+}
+let searchT;
+function searchTo(){
+  clearTimeout(searchT); newTo = null; $('toChosen').textContent='';
+  const q = $('toSearch').value.trim();
+  if(q.length < 2){ $('toResults').innerHTML=''; return; }
+  searchT = setTimeout(async () => {
+    const { data } = await sb.rpc('search_players', { p_q: q });
+    $('toResults').innerHTML = (data||[]).map(p => `<div class="row" style="cursor:pointer" onclick="chooseTo('${p.id}', this)" data-n="${esc(p.username)}"><span>${esc(p.username)} <span class="meta">· ${esc(p.family||'')}</span></span></div>`).join('') || '<div class="hint">لا نتائج</div>';
+  }, 300);
+}
+function chooseTo(id, el){ newTo = id; $('toSearch').value = el.dataset.n; $('toResults').innerHTML=''; $('toChosen').textContent = 'إلى: ' + el.dataset.n; }
+async function sendNew(){
+  const m = $('newMsg'), body = $('newBody').value.trim();
+  if(!newTo){ m.textContent='اختر اللاعب من نتائج البحث'; m.className='msg err'; return; }
+  if(!body){ m.textContent='اكتب الرسالة'; m.className='msg err'; return; }
+  const { data, error } = await sb.rpc('send_message', { p_to: newTo, p_body: body });
+  if(error){ m.textContent = cleanErr(error); m.className='msg err'; return; }
+  $('newBody').value='';
+  if(data === 'sent') return openThread(newTo);
+  m.textContent='أُرسل طلب المراسلة، وستُفتح المحادثة عندما يقبله'; m.className='msg ok';
+  newTo = null; $('toSearch').value=''; $('toChosen').textContent='';
+}
+function messageAuthor(id, name){ location.hash = '#inbox'; setTimeout(() => { inboxTab('new'); newTo = id; $('toSearch').value = name; $('toChosen').textContent = 'إلى: ' + name; }, 50); }
+async function loadInbox(){ inboxTab(inboxCurrent === 'thread' ? 'chats' : inboxCurrent); }
+async function loadBroadcastInbox(){
   const box = $('inboxList');
   box.innerHTML = '<div class="empty">...</div>';
   const [{ data: msgs }, { data: reads }] = await Promise.all([
@@ -916,12 +1071,24 @@ async function deleteBroadcast(id){
   await sb.rpc('delete_broadcast', { p_id: id });
   loadBroadcasts();
 }
+async function showCurTopic(){
+  const t = await loadTopic();
+  $('curTopic').textContent = t ? 'الموضوع الحالي: ' + t.title + ' · ينتهي ' + fmtDate(t.ends_at) : 'لا يوجد موضوع حالياً';
+}
+async function setTopic(){
+  const v = $('newTopic').value.trim(), m = $('topicMsg');
+  if(!v) return;
+  if(!confirm('نشر «' + v + '» موضوعاً للأسبوع؟ سينتهي الموضوع الحالي إن وُجد.')) return;
+  const { error } = await sb.rpc('set_weekly_topic', { p_title: v });
+  if(error){ m.textContent = cleanErr(error); m.className='msg err'; return; }
+  $('newTopic').value=''; m.textContent='نُشر موضوع الأسبوع'; m.className='msg ok'; showCurTopic();
+}
 async function loadBoard(target='board'){
   const { data, error } = await sb.rpc('writers_leaderboard');
   if(error){ $(target).innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
   $(target).innerHTML = (data||[]).length ? data.map(r => `
     <div class="row"><span><b style="color:var(--gold)">${r.rank}.</b> ${r.title ? `<span class="title-badge">${esc(r.title)}</span> ` : ''}${esc(r.username)} <span class="meta">· ${esc(r.family||'')}${r.login_code ? ' · '+esc(r.login_code) : ''}</span></span>
-    <span class="meta">${r.articles} مقال · ${r.words} كلمة</span></div>`).join('') : '<div class="empty">لا يوجد لاعبون بعد</div>';
+    ${r.influence != null ? `<span class="meta">النفوذ ${Number(r.influence).toLocaleString('ar')}</span>` : ''}</div>`).join('') : '<div class="empty">لا يوجد لاعبون بعد</div>';
 }
 
 // ===== منع النسخ =====
