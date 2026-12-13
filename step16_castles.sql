@@ -119,7 +119,8 @@ insert into castles (name_ar, region, home_family, owner_family, sort) values
 ('الأخوات الثلاث','وادي آرن','house_sunderland','house_sunderland',97),
 ('بيت القلوب','وادي آرن','house_corbray','house_corbray',98),
 ('رونستون','وادي آرن','house_royce','house_royce',99),
-('السنديانة الحديدية','وادي آرن','house_waynwood','house_waynwood',100)
+('السنديانة الحديدية','وادي آرن','house_waynwood','house_waynwood',100),
+('الأصابع','وادي آرن','house_baelish','house_baelish',101)
 on conflict (name_ar) do nothing;
 
 -- ثوابت القلاع
