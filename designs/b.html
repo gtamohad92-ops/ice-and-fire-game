@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=El+Messiri:wght@400;600;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--iron:#17191c;--iron2:#22252a;--steel:#8d939b;--bone:#e8e1d3;--blood:#7d1a17;--blood2:#a3261f;--brass:#b99550}
+*{box-sizing:border-box;margin:0}
+body{background:var(--iron);color:var(--bone);font-family:'Amiri',serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 56px;border-bottom:1px solid #2e3237}
+.logo{font-family:'El Messiri';font-weight:700;font-size:24px;letter-spacing:.5px}
+.logo span{display:inline-block;width:10px;height:10px;background:var(--blood2);transform:rotate(45deg);margin-left:12px}
+nav{display:flex;gap:30px;font-family:'El Messiri';font-size:17px;color:var(--steel)}
+nav a.on{color:var(--bone);border-bottom:2px solid var(--blood2);padding-bottom:6px}
+.hero{position:relative;padding:70px 56px 0;overflow:hidden;background:
+  radial-gradient(ellipse at 80% -10%,rgba(163,38,31,.35),transparent 55%),
+  linear-gradient(180deg,#1d2024,var(--iron))}
+.hero h1{font-family:'El Messiri';font-weight:700;font-size:96px;line-height:1.05;
+  background:linear-gradient(180deg,#f4efe6 0%,#bfc4ca 45%,#6f757d 52%,#d9dde1 100%);-webkit-background-clip:text;color:transparent;max-width:9em}
+.hero p{font-size:22px;line-height:1.9;color:#b9b2a4;max-width:30em;margin-top:18px}
+.actions{display:flex;gap:16px;margin-top:30px}
+.b1{font-family:'El Messiri';font-weight:600;font-size:18px;background:var(--blood);color:var(--bone);padding:14px 34px;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.b2{font-family:'El Messiri';font-weight:600;font-size:18px;color:var(--bone);padding:14px 30px;border:1px solid #4a4f56;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.banners{display:flex;gap:14px;margin-top:64px;align-items:flex-start}
+.ban{flex:1;height:170px;padding-top:22px;text-align:center;font-family:'El Messiri';font-weight:600;font-size:16px;writing-mode:horizontal-tb;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);box-shadow:inset 0 10px 0 rgba(0,0,0,.25)}
+.ban small{display:block;font-family:'Amiri';font-size:13px;opacity:.75;margin-top:8px}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:56px;padding:56px}
+h2{font-family:'El Messiri';font-weight:700;font-size:28px;margin-bottom:18px;display:flex;align-items:center;gap:14px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#3a3f45)}
+.art{display:grid;grid-template-columns:6px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid #2a2e33}
+.art::before{content:"";background:var(--blood);}
+.art h3{font-family:'El Messiri';font-weight:600;font-size:23px;line-height:1.5}
+.art p{font-size:18px;line-height:1.9;color:#a9a294;margin-top:6px}
+.meta{font-size:15px;color:var(--steel);margin-top:8px}
+.meta b{color:var(--brass);font-weight:400;font-family:'El Messiri'}
+.throne{background:var(--iron2);padding:26px 28px;border-top:3px solid var(--brass)}
+.r{display:flex;align-items:baseline;gap:14px;padding:12px 0;border-bottom:1px solid #30343a}
+.r .n{font-family:'El Messiri';font-weight:700;font-size:26px;color:#5d636b;width:28px}
+.r:first-child .n{color:var(--brass)}
+.r .who{flex:1}.r .t{font-family:'El Messiri';font-size:14px;color:var(--brass)}.r .nm{font-size:19px}
+.r .w{color:var(--steel);font-size:15px}
+.power{margin-top:26px;background:var(--iron2);padding:26px 28px}
+.power .big{font-family:'El Messiri';font-weight:700;font-size:44px;color:var(--bone)}
+.power .lbl{color:var(--steel);font-size:15px}
+.bar{height:6px;background:#30343a;margin:14px 0 4px}.bar i{display:block;height:100%;width:62%;background:linear-gradient(90deg,var(--blood),var(--blood2))}
+</style></head><body>
+<header><div class="logo"><span></span>عالم الجليد والنار</div>
+<nav><a class="on">المقالات</a><a>الترتيب</a><a>السوق</a><a>المعارك</a><a>الرسائل</a><a>حسابي</a></nav></header>
+<section class="hero">
+  <h1>الحبر يصنع الجيوش</h1>
+  <p>اكتب عن عالم أغنية الجليد والنار، واجمع الذهب، وجنّد جيشك، ثم اختر خصمك من أي مملكة.</p>
+  <div class="actions"><a class="b1">اكتب مقالاً</a><a class="b2">اختر خصمك</a></div>
+  <div class="banners">
+    <div class="ban" style="background:#4f5a63">الشمال<small>16 عائلة</small></div>
+    <div class="ban" style="background:#5b1414">أراضي التاج<small>11 عائلة</small></div>
+    <div class="ban" style="background:#2c4a63">أراضي الثالوث<small>12 عائلة</small></div>
+    <div class="ban" style="background:#3c3a1c">أراضي العاصفة<small>11 عائلة</small></div>
+    <div class="ban" style="background:#262a2e">جزر الحديد<small>10 عائلات</small></div>
+    <div class="ban" style="background:#8a4b14">دورن<small>10 عائلات</small></div>
+    <div class="ban" style="background:#7a1f1b">أراضي الغرب<small>12 عائلة</small></div>
+    <div class="ban" style="background:#2f5a2c">منطقة المرعى<small>15 عائلة</small></div>
+    <div class="ban" style="background:#2a4f7a">وادي آرن<small>11 عائلة</small></div>
+  </div>
+</section>
+<section class="grid">
+  <div>
+    <h2>أحدث المقالات</h2>
+    <div class="art"><div><h3>لماذا خسر روب ستارك الحرب وهو لم يُهزم في معركة؟</h3><p>انتصر الذئب الصغير في كل ميدان دخله، لكنه خسر التحالفات التي يقوم عليها أي عرش…</p><div class="meta"><b>يد الملك</b> سالم تلي · 1,240 كلمة · ❤ 18</div></div></div>
+    <div class="art"><div><h3>آل مارتل: صبرٌ يمتد قرناً</h3><p>كيف حوّلت دورن الهزيمة العسكرية إلى نصر سياسي حين انضمت إلى الممالك بالزواج لا بالسيف…</p><div class="meta"><b>سيدة الهمسات</b> نورة مارتل · 860 كلمة · ❤ 11</div></div></div>
+  </div>
+  <aside>
+    <h2>البلاط الملكي</h2>
+    <div class="throne">
+      <div class="r"><span class="n">1</span><div class="who"><div class="t">ملكة الممالك السبع</div><div class="nm">سارة ستارك</div></div><span class="w">9,420 كلمة</span></div>
+      <div class="r"><span class="n">2</span><div class="who"><div class="t">يد الملك</div><div class="nm">سالم تلي</div></div><span class="w">7,115</span></div>
+      <div class="r"><span class="n">3</span><div class="who"><div class="t">مايستر رئيس</div><div class="nm">خالد لانستر</div></div><span class="w">6,030</span></div>
+    </div>
+    <div class="power"><div class="lbl">قوة هجوم جيشك</div><div class="big">2,480</div><div class="lbl">قوة الدفاع: 2,910</div></div>
+  </aside>
+</section>
+</body></html>

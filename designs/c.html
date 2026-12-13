@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=El+Messiri:wght@400;600;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0f1a24;--night2:#152431;--frost:#d9e8f0;--ice:#86aec4;--silver:#a9b6bf;--weir:#a3302a;--snow:#f2f6f8}
+*{box-sizing:border-box;margin:0}
+body{background:var(--night);color:var(--frost);font-family:'Noto Naskh Arabic','Amiri',serif;font-family:'Amiri',serif}
+.wrap{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+aside.map{background:linear-gradient(180deg,#e9f1f5 0,#c9dbe5 150px,var(--night2) 162px);padding:34px 30px;position:relative}
+.logo{font-family:'Aref Ruqaa';font-weight:700;font-size:34px;color:#16324a;line-height:1.2}
+.logo small{display:block;font-family:'Amiri';font-size:15px;color:#3d6077;font-weight:400;margin-top:4px}
+.wall{margin:30px -30px 24px;height:34px;background:repeating-linear-gradient(90deg,#f7fbfd 0 46px,#dbe9f0 46px 48px);box-shadow:0 8px 16px rgba(0,0,0,.25)}
+.regions{list-style:none;padding:0;position:relative}
+.regions::before{content:"";position:absolute;right:7px;top:8px;bottom:8px;width:1px;background:repeating-linear-gradient(var(--ice) 0 4px,transparent 4px 9px)}
+.regions li{position:relative;padding:9px 30px 9px 0;font-size:18px;color:var(--silver)}
+.regions li::before{content:"";position:absolute;right:3px;top:17px;width:9px;height:9px;border-radius:50%;background:var(--night);border:1px solid var(--ice)}
+.regions li.on{color:var(--snow)} .regions li.on::before{background:var(--weir);border-color:var(--weir)}
+.regions li span{float:left;font-size:14px;color:#6f8ea1}
+main{padding:0 64px 60px}
+nav{display:flex;gap:30px;padding:30px 0;font-family:'Reem Kufi';font-weight:500;font-size:16px;color:var(--silver);border-bottom:1px solid #22384a}
+nav a.on{color:var(--snow)}
+.hero{padding:70px 0 54px;max-width:760px}
+.hero h1{font-family:'Aref Ruqaa';font-weight:700;font-size:72px;line-height:1.3;color:var(--snow);text-shadow:0 0 40px rgba(134,174,196,.35)}
+.hero p{font-size:22px;line-height:2;color:var(--silver);margin-top:12px;max-width:32em}
+.btns{display:flex;gap:14px;margin-top:28px}
+.b1{font-family:'Reem Kufi';font-weight:700;font-size:17px;background:var(--frost);color:#10283a;padding:13px 30px;border-radius:999px}
+.b2{font-family:'Reem Kufi';font-weight:500;font-size:17px;color:var(--frost);padding:13px 26px;border-radius:999px;border:1px solid #3c5a70}
+.cols{display:grid;grid-template-columns:1.5fr 1fr;gap:48px}
+h2{font-family:'Aref Ruqaa';font-size:30px;color:var(--snow);margin-bottom:10px}
+.art{padding:22px 0;border-top:1px solid #22384a}
+.art h3{font-family:'Amiri';font-weight:700;font-size:23px;color:var(--snow)}
+.art p{font-size:18px;line-height:1.95;color:#9fb0bc;margin-top:6px}
+.meta{font-size:15px;color:#6f8ea1;margin-top:8px}.meta b{color:var(--ice);font-family:'Reem Kufi';font-weight:500}
+.court{background:var(--night2);border:1px solid #22384a;border-radius:14px;padding:22px 24px}
+.r{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #1f3343}
+.r:last-child{border:none}
+.crest{width:38px;height:44px;clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%);background:#3b5568;display:grid;place-items:center;font-family:'Aref Ruqaa';color:var(--snow);font-size:18px}
+.r:first-child .crest{background:var(--weir)}
+.r .t{font-family:'Reem Kufi';font-size:14px;color:var(--ice)}.r .nm{font-size:19px;color:var(--snow)}
+.r .w{margin-right:auto;font-size:15px;color:#6f8ea1}
+</style></head><body>
+<div class="wrap">
+  <aside class="map">
+    <div class="logo">عالم الجليد والنار<small>من الجدار إلى دورن</small></div>
+    <div class="wall"></div>
+    <ul class="regions">
+      <li class="on">الشمال <span>16</span></li><li>جزر الحديد <span>10</span></li><li>أراضي الثالوث <span>12</span></li>
+      <li>وادي آرن <span>11</span></li><li>أراضي الغرب <span>12</span></li><li>أراضي التاج <span>11</span></li>
+      <li>منطقة المرعى <span>15</span></li><li>أراضي العاصفة <span>11</span></li><li>دورن <span>10</span></li>
+    </ul>
+  </aside>
+  <main>
+    <nav><a class="on">المقالات</a><a>الترتيب</a><a>السوق</a><a>المعارك</a><a>الرسائل</a><a>حسابي</a></nav>
+    <section class="hero">
+      <h1>الشتاء قادم، فاكتب قبل أن يصل</h1>
+      <p>مقالاتك عن عالم أغنية الجليد والنار تملأ خزينتك، وخزينتك تجنّد جيشاً يحمي عائلتك من الجدار حتى دورن.</p>
+      <div class="btns"><a class="b1">اكتب مقالاً</a><a class="b2">جيشي</a></div>
+    </section>
+    <div class="cols">
+      <div>
+        <h2>أحدث المقالات</h2>
+        <div class="art"><h3>لماذا خسر روب ستارك الحرب وهو لم يُهزم في معركة؟</h3><p>انتصر الذئب الصغير في كل ميدان دخله، لكنه خسر التحالفات التي يقوم عليها أي عرش…</p><div class="meta"><b>يد الملك</b> سالم تلي · 1,240 كلمة · ❤ 18</div></div>
+        <div class="art"><h3>آل مارتل: صبرٌ يمتد قرناً</h3><p>كيف حوّلت دورن الهزيمة العسكرية إلى نصر سياسي حين انضمت إلى الممالك بالزواج لا بالسيف…</p><div class="meta"><b>سيدة الهمسات</b> نورة مارتل · 860 كلمة · ❤ 11</div></div>
+      </div>
+      <div>
+        <h2>البلاط الملكي</h2>
+        <div class="court">
+          <div class="r"><div class="crest">س</div><div><div class="t">ملكة الممالك السبع</div><div class="nm">سارة ستارك</div></div><span class="w">9,420 كلمة</span></div>
+          <div class="r"><div class="crest">س</div><div><div class="t">يد الملك</div><div class="nm">سالم تلي</div></div><span class="w">7,115</span></div>
+          <div class="r"><div class="crest">خ</div><div><div class="t">مايستر رئيس</div><div class="nm">خالد لانستر</div></div><span class="w">6,030</span></div>
+          <div class="r"><div class="crest">م</div><div><div class="t">مايستر</div><div class="nm">مريم تارجارين</div></div><span class="w">5,280</span></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body></html>

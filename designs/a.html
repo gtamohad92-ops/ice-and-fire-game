@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=El+Messiri:wght@400;600;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--leather:#2a1411;--leather2:#1c0d0b;--vellum:#ecdfc3;--vellum2:#e2d2b0;--ink:#2b2118;--ink2:#5a4a38;--rubric:#8c2a1c;--gold:#a8822e;--gold2:#d6b45e}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(ellipse at 50% 0%,#3b1d18 0%,var(--leather) 45%,var(--leather2) 100%);font-family:'Amiri',serif;color:var(--ink);padding:0 0 70px}
+body::before{content:"";position:fixed;inset:0;background:repeating-radial-gradient(circle at 30% 20%,rgba(255,255,255,.012) 0 2px,transparent 2px 5px);pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:flex-end;max-width:1180px;margin:0 auto;padding:0 40px}
+.mark{font-family:'Aref Ruqaa';color:var(--gold2);font-size:34px;padding:22px 0 18px;text-shadow:0 1px 0 #000}
+.ribbons{display:flex;gap:8px}
+.ribbons a{font-family:'Reem Kufi';font-weight:500;font-size:15px;color:#f3e6c8;text-decoration:none;background:linear-gradient(#7d241a,#5e1a12);padding:16px 14px 22px;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);min-width:76px;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.ribbons a.on{background:linear-gradient(#b08a35,#7e6020);color:#1f160c;padding-bottom:30px}
+.book{max-width:1180px;margin:10px auto 0;display:grid;grid-template-columns:1.55fr 1fr;background:var(--vellum);border-radius:3px;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 0 1px #c9b48a,inset 0 0 120px rgba(120,80,30,.18);position:relative}
+.book::after{content:"";position:absolute;top:0;bottom:0;left:39.2%;width:40px;background:linear-gradient(90deg,transparent,rgba(90,60,20,.18),transparent);pointer-events:none}
+.page{padding:56px 64px}
+.page.side{background:linear-gradient(90deg,var(--vellum2),var(--vellum) 30%);border-right:1px solid #d3bf95}
+h1{font-family:'Aref Ruqaa';font-weight:700;font-size:62px;line-height:1.25;color:var(--ink)}
+.lede{font-size:21px;line-height:2;color:var(--ink2);margin-top:14px;max-width:34em}
+.cta{display:inline-flex;gap:14px;margin-top:28px;align-items:center}
+.btn{font-family:'Reem Kufi';font-weight:700;font-size:17px;background:var(--rubric);color:#f6ead0;padding:13px 28px;border-radius:2px;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.link{font-family:'Reem Kufi';color:var(--rubric);text-decoration:underline;text-underline-offset:6px;font-size:16px}
+.rule{height:14px;margin:44px 0 30px;background:
+  radial-gradient(circle,var(--gold) 3px,transparent 4px) center/14px 14px no-repeat,
+  linear-gradient(var(--gold),var(--gold)) center/100% 1px no-repeat}
+h2{font-family:'Aref Ruqaa';font-size:30px;color:var(--rubric);margin-bottom:6px}
+.art{padding:20px 0;border-bottom:1px solid #d6c39c}
+.art h3{font-family:'Amiri';font-weight:700;font-size:24px}
+.art p{font-size:18px;line-height:1.95;color:var(--ink2);margin-top:6px;max-width:38em}
+.by{font-size:16px;color:var(--ink2);margin-top:8px}
+.by b{color:var(--gold);font-family:'Reem Kufi';font-weight:500}
+.side h2{font-size:26px}
+.rank{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:10px;padding:13px 0;border-bottom:1px dotted #bfa77a}
+.rank .n{font-family:'Aref Ruqaa';font-size:30px;color:var(--gold);text-align:center}
+.rank .t{font-family:'Reem Kufi';font-size:14px;color:var(--rubric)}
+.rank .nm{font-size:19px;font-weight:700}
+.rank .w{font-size:15px;color:var(--ink2)}
+.seal{margin-top:40px;border:1px solid #c9b48a;padding:26px;position:relative;background:rgba(255,255,255,.25)}
+.seal::before{content:"";position:absolute;top:-22px;left:24px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b23a2a,#6d160d 70%);box-shadow:0 3px 6px rgba(0,0,0,.35)}
+.seal .k{font-family:'Reem Kufi';font-size:14px;color:var(--ink2)}
+.seal .v{font-family:'Aref Ruqaa';font-size:34px;color:var(--ink)}
+.seal .army{display:flex;justify-content:space-between;font-size:17px;padding:6px 0;border-bottom:1px dotted #c9b48a}
+</style></head><body>
+<div class="top">
+  <div class="mark">عالم الجليد والنار</div>
+  <nav class="ribbons"><a class="on">المقالات</a><a>الترتيب</a><a>السوق</a><a>المعارك</a><a>الرسائل</a><a>حسابي</a></nav>
+</div>
+<div class="book">
+  <div class="page">
+    <h1>اكتب ما تعرفه عن الممالك السبع، وابنِ بحبرك جيشاً</h1>
+    <p class="lede">كل مقال تكتبه عن عالم أغنية الجليد والنار يملأ خزينتك ذهباً. بالذهب تجنّد الرماة والفرسان، وبالجيش تهزم خصومك وتعلو عائلتك.</p>
+    <div class="cta"><a class="btn">اكتب مقالاً</a><a class="link">كيف تُكسب العملات؟</a></div>
+    <div class="rule"></div>
+    <h2>أحدث ما دُوّن</h2>
+    <div class="art"><h3>لماذا خسر روب ستارك الحرب وهو لم يُهزم في معركة؟</h3><p>انتصر الذئب الصغير في كل ميدان دخله، لكنه خسر التحالفات التي يقوم عليها أي عرش. في هذا المقال نتتبّع القرارات الثلاثة التي…</p><div class="by"><b>يد الملك</b> سالم تلي · 1,240 كلمة · ❤ 18</div></div>
+    <div class="art"><h3>آل مارتل: صبرٌ يمتد قرناً</h3><p>«لا نركع، لا ننحني، لا ننكسر». كيف حوّلت دورن الهزيمة العسكرية إلى نصر سياسي حين انضمت إلى الممالك بالزواج لا بالسيف…</p><div class="by"><b>سيدة الهمسات</b> نورة مارتل · 860 كلمة · ❤ 11</div></div>
+  </div>
+  <div class="page side">
+    <h2>بلاط الكتّاب</h2>
+    <div class="rank"><span class="n">١</span><div><div class="t">ملكة الممالك السبع</div><div class="nm">سارة ستارك</div></div><span class="w">9,420 كلمة</span></div>
+    <div class="rank"><span class="n">٢</span><div><div class="t">يد الملك</div><div class="nm">سالم تلي</div></div><span class="w">7,115 كلمة</span></div>
+    <div class="rank"><span class="n">٣</span><div><div class="t">مايستر رئيس</div><div class="nm">خالد لانستر</div></div><span class="w">6,030 كلمة</span></div>
+    <div class="rank"><span class="n">٤</span><div><div class="t">مايستر</div><div class="nm">مريم تارجارين</div></div><span class="w">5,280 كلمة</span></div>
+    <div class="seal">
+      <div class="k">خزينتك</div><div class="v">3 تنانين ذهبية و12 قمراً</div>
+      <div class="army"><span>الفلاحون المسلحون</span><span>140</span></div>
+      <div class="army"><span>الرماة بالأقواس</span><span>36</span></div>
+      <div class="army"><span>الفرسان المدرعون</span><span>4</span></div>
+    </div>
+  </div>
+</div>
+</body></html>
