@@ -1,0 +1,16 @@
+# الشمال
+وينترفل|house_stark
+معقل الخوف|house_bolton
+الغدران|house_ryswell
+الميناء الأبيض|house_manderly
+جزيرة الدببة|house_mormont
+كارهولد|house_karstark
+ربوة الغابة|house_glover
+بلدة الروابي|house_dustin
+قلعة المياة الرمادية|house_reed
+قلعة سروين|house_cerwyn
+برج الأرملة|house_flint
+القلعة العتيقة|house_locke
+قلعة هورنوود|house_hornwood
+المستوقد الأخير|house_umber
+مربع تورين|house_tallhart

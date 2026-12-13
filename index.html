@@ -36,6 +36,16 @@
   .msg.err{color:var(--red)}.msg.ok{color:var(--green)}
   .hint{color:var(--muted);font-size:14px;margin-top:6px}
   .hidden{display:none !important}
+  .ticker{position:sticky;top:0;z-index:50;width:100%;display:flex;align-items:stretch;height:40px;background:#16130e;border-bottom:1px solid var(--border);box-shadow:0 2px 12px rgba(0,0,0,.4)}
+  .tk-label{flex:none;display:flex;align-items:center;padding:0 16px;background:var(--gold);color:#1a140a;font-family:'Reem Kufi';font-weight:700;font-size:15px}
+  .tk-view{flex:1;overflow:hidden;position:relative;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+  .tk-track{display:flex;width:max-content;height:100%;align-items:center;animation:tk var(--tk-dur,60s) linear infinite}
+  .ticker:hover .tk-track{animation-play-state:paused}
+  .tk-item{white-space:nowrap;padding:0 26px;font-size:16px;color:var(--text)}
+  .tk-item::before{content:"◆";color:var(--gold);font-size:10px;margin-left:12px;vertical-align:middle}
+  .tk-item.maester{color:var(--gold2)}
+  @keyframes tk{from{transform:translateX(0)}to{transform:translateX(50%)}}
+  @media (prefers-reduced-motion:reduce){.tk-track{animation:none}.tk-view{overflow-x:auto}}
   #v-login label,#v-maester label,#v-changepw label{font-family:'Reem Kufi';font-size:15px;color:var(--gold2);margin:18px 0 6px}
   #v-login input,#v-login select,#v-maester input,#v-changepw input{height:48px;border-radius:6px;background:#121110;border:1px solid #4a4134;font-size:17px;transition:border-color .15s,box-shadow .15s}
   #v-login input:focus,#v-login select:focus,#v-maester input:focus,#v-changepw input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,74,.18)}
@@ -89,6 +99,10 @@
 </style>
 </head>
 <body>
+<div class="ticker hidden" id="ticker" aria-label="شريط الأخبار">
+  <div class="tk-label">الأخبار</div>
+  <div class="tk-view"><div class="tk-track" id="tkTrack"></div></div>
+</div>
 <header>
   <h1>عالم الجليد والنار</h1>
   <div class="sub">اكتب، اجمع الذهب، وابنِ جيشك</div>
@@ -334,6 +348,13 @@
   <button class="btn full" onclick="sendBroadcast()">إرسال إلى صناديق اللاعبين</button>
   <div class="msg" id="bcMsg"></div>
   <div id="bcList"></div>
+
+  <h3>شريط الأخبار</h3>
+  <label>خبر جديد</label>
+  <input id="newsBody" maxlength="200">
+  <button class="btn full" onclick="postNews()">نشر في الشريط</button>
+  <div class="msg" id="newsMsg"></div>
+  <div id="newsList"></div>
 
   <h3>موضوع الأسبوع</h3>
   <div class="hint" id="curTopic"></div>
@@ -719,7 +740,7 @@ async function loadMe(){
 
 // ===== لوحة المايستر =====
 async function loadAdmin(){
-  loadRegions(); loadBroadcasts(); loadBoard(); showCurTopic();
+  loadRegions(); loadBroadcasts(); loadBoard(); showCurTopic(); loadNewsAdmin();
   const box = $('adminList');
   box.innerHTML = '<div class="empty">...</div>';
   const { data, error } = await sb.from('articles').select('id,title,created_at,best_award,profiles!articles_author_id_fkey(username),likes(count)')
@@ -1071,6 +1092,21 @@ async function deleteBroadcast(id){
   await sb.rpc('delete_broadcast', { p_id: id });
   loadBroadcasts();
 }
+async function postNews(){
+  const v = $('newsBody').value.trim(), m = $('newsMsg'); if(!v) return;
+  const { error } = await sb.rpc('post_news', { p_body: v });
+  if(error){ m.textContent = cleanErr(error); m.className='msg err'; return; }
+  $('newsBody').value=''; m.textContent='نُشر الخبر'; m.className='msg ok'; loadNews(); loadNewsAdmin();
+}
+async function loadNewsAdmin(){
+  const { data } = await sb.from('news').select('*').order('created_at', { ascending:false }).limit(15);
+  $('newsList').innerHTML = (data||[]).map(n => `<div class="row"><span>${esc(n.body)}</span>
+    <button class="btn small red" onclick="deleteNews(${n.id})">حذف</button></div>`).join('');
+}
+async function deleteNews(id){
+  if(!confirm('حذف هذا الخبر من الشريط؟')) return;
+  await sb.rpc('delete_news', { p_id: id }); loadNews(); loadNewsAdmin();
+}
 async function showCurTopic(){
   const t = await loadTopic();
   $('curTopic').textContent = t ? 'الموضوع الحالي: ' + t.title + ' · ينتهي ' + fmtDate(t.ends_at) : 'لا يوجد موضوع حالياً';
@@ -1107,6 +1143,17 @@ document.querySelectorAll('input[type=password]').forEach(inp => {
   b.onclick = () => { const show = inp.type === 'password'; inp.type = show ? 'text' : 'password'; b.textContent = show ? '🙈' : '👁'; b.title = show ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'; };
   wrap.appendChild(b);
 });
+
+// ===== شريط الأخبار =====
+async function loadNews(){
+  const { data } = await sb.from('news').select('body,kind').order('created_at', { ascending:false }).limit(15);
+  if(!data || !data.length){ $('ticker').classList.add('hidden'); return; }
+  const items = data.map(n => `<span class="tk-item ${n.kind==='maester'?'maester':''}">${esc(n.body)}</span>`).join('');
+  $('tkTrack').innerHTML = items + items;   // نسختان لحركة متصلة
+  $('tkTrack').style.setProperty('--tk-dur', Math.max(25, data.length * 7) + 's');
+  $('ticker').classList.remove('hidden');
+}
+loadNews(); setInterval(loadNews, 120000);
 
 // ===== البداية =====
 (async () => { await refreshMe(); updateNav(); route(); })();
