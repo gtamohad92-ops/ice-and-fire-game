@@ -100,7 +100,6 @@
 آل بيزبري|house_beesbury
 آل كازويل|house_caswell
 آل تايرل|house_tyrell
-آل جاردنر|house_gardener
 آل أوزجري|house_osgrey
 آل وبر|house_webber
 # وادي آرن

@@ -36,6 +36,13 @@
   .msg.err{color:var(--red)}.msg.ok{color:var(--green)}
   .hint{color:var(--muted);font-size:14px;margin-top:6px}
   .hidden{display:none !important}
+  .lord-badge{color:#9fc4d9;font-family:'Reem Kufi';font-size:.88em}
+  .prot-badge{font-family:'Reem Kufi';font-size:.78em;color:#1a140a;background:var(--gold);padding:1px 7px;border-radius:9px}
+  .region-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:26px 0 6px;border-bottom:1px solid var(--border);padding-bottom:6px}
+  .region-h h3{margin:0;border:none;padding:0} .region-h .meta{font-size:14px}
+  .castle{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px dashed #2a2620}
+  .castle.mine b.cn{color:var(--gold)} .castle .cn{font-family:'Reem Kufi';font-size:18px;color:var(--gold2)}
+  .castle .lost{color:var(--red);font-size:13px}
   .ticker{position:sticky;top:0;z-index:50;width:100%;display:flex;align-items:stretch;height:40px;background:#16130e;border-bottom:1px solid var(--border);box-shadow:0 2px 12px rgba(0,0,0,.4)}
   .tk-label{flex:none;display:flex;align-items:center;padding:0 16px;background:var(--gold);color:#1a140a;font-family:'Reem Kufi';font-weight:700;font-size:15px}
   .tk-view{flex:1;overflow:hidden;position:relative;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
@@ -115,6 +122,7 @@
   <a href="#me" data-r="me" class="auth-only">حسابي</a>
   <a href="#market" data-r="market" class="player-only hidden">السوق</a>
   <a href="#war" data-r="war" class="player-only hidden">المعارك</a>
+  <a href="#castles" data-r="castles">القلاع</a>
   <a href="#inbox" data-r="inbox" class="player-only hidden">الرسائل <span id="unread" class="badge pending hidden"></span></a>
   <a href="#admin" data-r="admin" class="admin-only hidden">لوحة المايستر</a>
   <a href="#players" data-r="players" class="admin-only hidden">اللاعبون</a>
@@ -253,6 +261,8 @@
     <div class="treasury" id="pTreasury"></div>
     <h3>الجيش</h3>
     <div id="pArmy"></div>
+    <h3>القلاع</h3>
+    <div id="pCastles"></div>
   </div>
   <div style="margin-top:14px"><a href="#changepw" class="btn small ghost" style="text-decoration:none">تغيير كلمة المرور</a></div>
   <h3>مقالاتي</h3>
@@ -281,11 +291,31 @@
 
 <div id="toast" class="toast hidden"></div>
 
-<!-- ترتيب الكتّاب -->
+<!-- القلاع -->
+<section id="v-castles" class="card hidden">
+  <h2>القلاع</h2>
+  <div class="sub">لكل قلعة حامٍ يدافع عنها، ودخلها اليومي يُقسَّم على أفراد العائلة المسيطرة. العائلة تملك قلعتين كحد أقصى.</div>
+  <div id="castleResult"></div>
+  <input id="castleSearch" oninput="renderCastles()" style="margin-top:14px" aria-label="بحث في القلاع">
+  <div class="hint" style="margin-top:4px">ابحث باسم القلعة أو العائلة أو المنطقة</div>
+  <div id="castlesList"></div>
+</section>
+
+<!-- ترتيب الكتّاب والعائلات -->
 <section id="v-board" class="card hidden">
-  <h2>ترتيب الكتّاب</h2>
-  <div class="sub">أوائل الكتّاب يحملون ألقاب البلاط الملكي</div>
-  <div id="publicBoard"></div>
+  <h2>الترتيب</h2>
+  <div class="tabs2">
+    <button data-b="writers" class="on" onclick="boardTab('writers')">الكتّاب</button>
+    <button data-b="families" onclick="boardTab('families')">العائلات</button>
+  </div>
+  <div id="bWriters">
+    <div class="sub">أوائل الكتّاب يحملون ألقاب البلاط الملكي</div>
+    <div id="publicBoard"></div>
+  </div>
+  <div id="bFamilies" class="hidden">
+    <div class="sub">حسب عدد القلاع ثم قوة جيوش الأفراد. أفراد العائلة الأولى يحملون شارة «حامي الممالك»</div>
+    <div id="familyBoard"></div>
+  </div>
 </section>
 
 <!-- قائمة اللاعبين (المايستر) -->
@@ -370,6 +400,14 @@
   <h3>المقالات المنشورة</h3>
   <div class="sub">المكافآت تُصرف تلقائياً</div>
   <div id="adminList"></div>
+  <h3>إضافة قلعة جديدة</h3>
+  <label>اسم القلعة</label>
+  <input id="ncName">
+  <label>عائلتها</label>
+  <select id="ncFamily"></select>
+  <button class="btn full" onclick="addCastle()">إضافة القلعة</button>
+  <div class="msg" id="ncMsg"></div>
+
   <h3>إضافة عائلة جديدة</h3>
   <label>اسم العائلة بالعربي</label>
   <input id="nfAr" placeholder="مثال: آل ستارك">
@@ -438,11 +476,12 @@ async function route(){
   if(r === 'write')    loadTopic().then(t => { $('wTopic').classList.toggle('hidden', !t); $('wTopicCheck').checked = false; if(t) $('wTopicTitle').textContent = t.title; });
   if(r === 'maester')  loadMaesterSetup();
   if(r === 'inbox')    loadInbox();
-  if(r === 'board')    loadBoard('publicBoard');
+  if(r === 'board')    { loadTitles(true).then(() => loadBoard('publicBoard')); boardTab('writers'); }
   if(r === 'alerts')   loadAlerts();
   if(r === 'players')  loadPlayers();
   if(r === 'market')   loadMarket();
   if(r === 'war')      loadWar();
+  if(r === 'castles')  loadCastles();
 }
 window.addEventListener('hashchange', route);
 
@@ -617,14 +656,17 @@ async function logout(){
 let TITLES = null;
 async function loadTitles(force){
   if(TITLES && !force) return TITLES;
-  const { data } = await sb.rpc('writers_leaderboard');
-  TITLES = Object.fromEntries((data||[]).filter(r => r.title).map(r => [r.id, r.title]));
+  const { data } = await sb.rpc('player_honors');
+  TITLES = Object.fromEntries((data||[]).map(r => [r.id, r]));
   return TITLES;
 }
-function nameWithTitle(id, name){
-  const t = TITLES && TITLES[id];
-  return (t ? `<span class="title-badge">${esc(t)}</span> ` : '') + esc(name);
+function honorsHtml(id){
+  const h = TITLES && TITLES[id]; if(!h) return '';
+  return (h.court ? `<span class="title-badge">${esc(h.court)}</span> ` : '')
+       + (h.lord ? `<span class="lord-badge">${esc(h.lord)}</span> ` : '')
+       + (h.protector ? '<span class="prot-badge" title="من العائلة الأقوى في الممالك">حامي الممالك</span> ' : '');
 }
+function nameWithTitle(id, name){ return honorsHtml(id) + esc(name); }
 
 let TOPIC = null;
 async function loadTopic(){
@@ -723,6 +765,7 @@ async function loadMe(){
   $('pFamily').textContent = me.is_admin && !me.family_code ? 'مدير الممالك السبع' : fam ? fam.name_ar + ' · ' + fam.region : '';
   $('pCode').textContent = me.login_code || '';
   $('pPlayerOnly').classList.toggle('hidden', !!me.is_admin);
+  if(!me.is_admin) loadMyCastles();
   $('pTreasury').textContent = formatCoins(me.treasury_stars);
   const { data: army } = await sb.from('armies').select('*').eq('user_id', me.id);
   await loadUnits();
@@ -758,8 +801,15 @@ async function loadAdmin(){
       <div class="msg" id="admmsg-${a.id}"></div>
     </div>`).join('');
 }
+async function addCastle(){
+  const m = $('ncMsg');
+  const { error } = await sb.rpc('add_castle', { p_name: $('ncName').value, p_family: $('ncFamily').value });
+  if(error){ m.textContent = cleanErr(error); m.className='msg err'; return; }
+  m.textContent = 'أُضيفت القلعة'; m.className='msg ok'; $('ncName').value='';
+}
 async function loadRegions(){
   const { data } = await sb.rpc('families_with_counts');
+  $('ncFamily').innerHTML = (data||[]).map(f => `<option value="${f.code}">${esc(f.name_ar)} · ${esc(f.region)}</option>`).join('');
   const regions = [...new Set((data||[]).map(f => f.region))];
   $('nfRegion').innerHTML = regions.map(r => `<option>${esc(r)}</option>`).join('');
 }
@@ -883,12 +933,102 @@ async function loadBattleLog(){
   }).join('') : '<div class="empty">لا معارك بعد</div>';
 }
 
+// ===== القلاع =====
+let CASTLES = [];
+async function loadCastles(){
+  await Promise.all([loadUnits(), loadTitles(true)]);
+  const { data, error } = await sb.rpc('castles_list');
+  if(error){ $('castlesList').innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
+  CASTLES = data || [];
+  renderCastles();
+}
+function renderCastles(){
+  const q = $('castleSearch').value.trim();
+  const list = CASTLES.filter(c => !q || [c.name_ar, c.owner_name, c.region, c.holder_name].some(v => (v||'').includes(q)));
+  const regions = [...new Set(list.map(c => c.region))];
+  const myCastles = CASTLES.filter(c => c.mine).length;
+  const iHold = me && CASTLES.some(c => c.holder_id === me.id);
+  const lords = Object.entries(TITLES||{}).filter(([,h]) => h.lord);
+  $('castlesList').innerHTML = regions.map(r => {
+    const lordEntry = lords.find(([,h]) => h.lord.endsWith(r));
+    return `<div class="region-h"><h3>${esc(r)}</h3>${lordEntry ? `<span class="meta">${esc(lordEntry[1].lord)}</span>` : ''}</div>` +
+    list.filter(c => c.region === r).map(c => {
+      const lost = c.owner_family !== undefined && c.owner_name !== c.home_name;
+      let btn = '';
+      if(me && !me.is_admin){
+        if(c.mine && c.holder_id !== me.id && !iHold) btn = `<button class="btn small ghost" onclick="claimCastle(${c.id})">تولّي الحماية</button>`;
+        else if(c.holder_id === me.id) btn = `<button class="btn small ghost" onclick="releaseCastle()">ترك الحماية</button>`;
+        else if(!c.mine && myCastles < 2 && !iHold) btn = `<button class="btn small" onclick="attackCastle(${c.id})">⚔ هجوم</button>`;
+      }
+      return `<div class="castle ${c.mine?'mine':''}"><div>
+        <b class="cn">${esc(c.name_ar)}</b> <span class="meta">· ${esc(c.owner_name||'')}</span> ${lost ? `<span class="lost">(مقر ${esc(c.home_name)} الأصلي)</span>` : ''}
+        <div class="meta">${c.holder_id ? 'الحامي: ' + nameWithTitle(c.holder_id, c.holder_name) : 'يحرسها حرس ' + esc(c.owner_name||'')} · الدفاع ${Number(c.defense).toLocaleString('ar')}</div>
+      </div>${btn}</div>`;
+    }).join('');
+  }).join('') || '<div class="empty">لا نتائج</div>';
+}
+async function claimCastle(id){
+  const c = CASTLES.find(x => x.id === id);
+  if(!confirm('تولّي حماية ' + c.name_ar + '؟ سيدافع جيشك عنها.')) return;
+  const { error } = await sb.rpc('claim_castle', { p_castle: id });
+  $('castleResult').innerHTML = error ? `<div class="result lose">${esc(cleanErr(error))}</div>` : `<div class="result win">أصبحت حامي ${esc(c.name_ar)}</div>`;
+  loadCastles();
+}
+async function releaseCastle(){
+  if(!confirm('ترك حماية القلعة؟ ستعود الحامية للدفاع عنها.')) return;
+  await sb.rpc('release_castle'); loadCastles(); if(location.hash === '#me') loadMe();
+}
+async function attackCastle(id){
+  const c = CASTLES.find(x => x.id === id);
+  if(!confirm('الهجوم على ' + c.name_ar + '؟ تحريك الجيش يكلف 2 أيل.')) return;
+  const { data, error } = await sb.rpc('attack_castle', { p_castle: id });
+  if(error){ $('castleResult').innerHTML = `<div class="result lose">${esc(cleanErr(error))}</div>`; window.scrollTo(0,0); return; }
+  $('castleResult').innerHTML = `<div class="result ${data.won?'win':'lose'}">
+    <b style="font-size:20px">${data.won ? '🏰 استوليت على ' + esc(data.castle) : '💀 فشل الهجوم على ' + esc(data.castle)}</b><br>
+    قوة هجومك ${Number(data.attack).toLocaleString('ar')} مقابل دفاعها ${Number(data.defense).toLocaleString('ar')}<br>
+    ${data.loot ? 'الغنيمة: ' + formatCoins(data.loot) + '<br>' : ''}
+    خسائرك: ${lossesText(data.attacker_losses)}${Object.keys(data.defender_losses||{}).length ? '<br>خسائر الحامي: ' + lossesText(data.defender_losses) : ''}</div>`;
+  window.scrollTo(0,0);
+  loadCastles();
+}
+async function loadMyCastles(){
+  const { data } = await sb.rpc('castles_list');
+  const mine = (data||[]).filter(c => c.mine);
+  $('pCastles').innerHTML = mine.length ? mine.map(c => `<div class="row"><span>${esc(c.name_ar)} <span class="meta">· ${esc(c.region)}</span></span>
+      <span class="meta">${c.holder_id === me.id ? 'أنت حاميها' : c.holder_id ? 'الحامي: ' + esc(c.holder_name) : 'بلا حامٍ'}</span></div>`).join('')
+      + '<div class="hint">نصيبك من دخل قلاع عائلتك يُصرف يومياً مع مكافأة الدخول</div>'
+    : '<div class="empty">عائلتك لا تملك قلاعاً الآن. <a href="#castles" style="color:var(--gold)">تصفّح القلاع</a></div>';
+}
+
+// ===== ترتيب العائلات =====
+function arCount(n, one, two, few, many, zero){
+  if(n === 0) return zero || ('0 ' + few);
+  if(n === 1) return one + (one === 'فرد' ? ' واحد' : ' واحدة');
+  if(n === 2) return two;
+  if(n <= 10) return n + ' ' + few;
+  return n + ' ' + many;
+}
+function boardTab(t){
+  document.querySelectorAll('[data-b]').forEach(b => b.classList.toggle('on', b.dataset.b === t));
+  $('bWriters').classList.toggle('hidden', t !== 'writers');
+  $('bFamilies').classList.toggle('hidden', t !== 'families');
+  if(t === 'families') loadFamilyBoard();
+}
+async function loadFamilyBoard(){
+  const { data } = await sb.rpc('family_ranking');
+  $('familyBoard').innerHTML = (data||[]).length ? data.map(f => `
+    <div class="row"><span><b style="color:var(--gold)">${f.rank}.</b> ${f.rank===1 && f.castles>0 ? '<span class="prot-badge">حامي الممالك</span> ' : ''}${esc(f.name_ar)} <span class="meta">· ${esc(f.region)}</span></span>
+    <span class="meta">${arCount(f.castles,'قلعة','قلعتان','قلاع','قلعة','بلا قلاع')} · ${arCount(f.members,'فرد','فردان','أفراد','فرداً','')} · القوة ${Number(f.power).toLocaleString('ar')}</span></div>`).join('')
+    : '<div class="empty">لا توجد عائلات فيها لاعبون بعد</div>';
+}
+
 // ===== مكافأة الدخول اليومي =====
 function toast(t){ const e = $('toast'); e.textContent = t; e.classList.remove('hidden'); setTimeout(() => e.classList.add('hidden'), 5000); }
 async function claimDaily(){
   if(!me || me.is_admin) return;
   const { data } = await sb.rpc('claim_daily');
-  if(data && data.ok){ toast('🎁 مكافأة الدخول (اليوم ' + data.streak + ' من 7): ' + formatCoins(data.reward)); await refreshMe(); }
+  if(data && data.ok){ toast('🎁 مكافأة الدخول (اليوم ' + data.streak + ' من 7): ' + formatCoins(data.reward)
+      + (data.castle_share ? ' · نصيبك من دخل القلاع: ' + formatCoins(data.castle_share) : '')); await refreshMe(); }
 }
 
 // ===== قائمة اللاعبين =====
@@ -1123,7 +1263,7 @@ async function loadBoard(target='board'){
   const { data, error } = await sb.rpc('writers_leaderboard');
   if(error){ $(target).innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
   $(target).innerHTML = (data||[]).length ? data.map(r => `
-    <div class="row"><span><b style="color:var(--gold)">${r.rank}.</b> ${r.title ? `<span class="title-badge">${esc(r.title)}</span> ` : ''}${esc(r.username)} <span class="meta">· ${esc(r.family||'')}${r.login_code ? ' · '+esc(r.login_code) : ''}</span></span>
+    <div class="row"><span><b style="color:var(--gold)">${r.rank}.</b> ${nameWithTitle(r.id, r.username)} <span class="meta">· ${esc(r.family||'')}${r.login_code ? ' · '+esc(r.login_code) : ''}</span></span>
     ${r.influence != null ? `<span class="meta">النفوذ ${Number(r.influence).toLocaleString('ar')}</span>` : ''}</div>`).join('') : '<div class="empty">لا يوجد لاعبون بعد</div>';
 }
 

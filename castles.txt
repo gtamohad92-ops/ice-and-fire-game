@@ -14,3 +14,96 @@
 قلعة هورنوود|house_hornwood
 المستوقد الأخير|house_umber
 مربع تورين|house_tallhart
+# أراضي التاج
+دراجونستون|house_targaryen
+دريفتمارك|house_velaryon
+الحجر الراقص|house_massey
+الرأس الحاد|house_bar_emmon
+وادي الغسق|house_darklyn
+قلعة روزبي|house_rosby
+المرفأ العذب|house_sunglass
+جزيرة الخالب|house_celtigar
+قلعة هايفورد|house_hayford
+قلعة ستوكوورث|house_stokeworth
+# أراضي الثالوث
+الجدران البيضاء|house_butterwell
+السياج الحجري|house_bracken
+شجرة الغدفان|house_blackwood
+ريڤررن|house_tully
+قلعة داري|house_darry
+بهو البلوط|house_smallwood
+التوأمتان|house_frey
+سيجارد|house_mallister
+بركة العذارى|house_mooton
+هارنهال|house_whent
+الحجر العتيق|house_mudd
+# أراضي العاصفة
+ستورمز إند|house_baratheon
+بهو المساء|house_tarth
+الجزيرة الخضراء|house_estermont
+الرقوق|house_penrose
+المشنقة الرمادية|house_trant
+المرفأ الأسود|house_dondarrion
+ستونلهم|house_swann
+وكر الجرافن|house_connington
+بهو الحصاد|house_selmy
+عش الغراب|house_morrigen
+الغابة المطيرة|house_seaworth
+# جزر الحديد
+بلاكتايد|house_blacktyde
+لوردزپورت|house_botley
+پايك|house_greyjoy
+هامرهورن|house_goodbrother
+ويك القديمة|house_drumm
+جرف الملح|house_sunderly
+المنارة الوحيدة|house_farwynd
+ڤولمارك|house_volmark
+البروج العشرة|house_harlaw
+أوركمونت|house_hoare
+# دورن
+هضبة الجحيم|house_uller
+بلاكمونت|house_blackmont
+تل الأشباح|house_toland
+غابة الليمون|house_dalt
+ستارفول|house_dayne
+قلعة السماء|house_fowler
+صنسبير|house_martell
+مقبرة الملك|house_manwoody
+ويل|house_wyl
+يورنوود|house_yronwood
+# أراضي الغرب
+وادي القرون|house_brax
+بهو تاربك|house_tarbeck
+كاستمير|house_reyne
+حقل الذرة|house_swyft
+الجزيرة القصية|house_farman
+كراكهول|house_crakehall
+كاسترلي روك|house_lannister
+الناب الذهبي|house_lefford
+الجرف|house_westerling
+آشمارك|house_marbrand
+حصن كليجاين|house_clegane
+# منطقة المرعى
+هايجاردن|house_tyrell
+أشفورد|house_ashford
+السنديانة القديمة|house_oakheart
+ستارپيك|house_peake
+هورن هيل|house_tarly
+البستان الذهبي|house_rowan
+الكرمة|house_redwyne
+قلعة المياة الوضاءة|house_florent
+البرج العالي|house_hightower
+ربوة العسل|house_beesbury
+جسر العلقم|house_caswell
+ستاندفاست|house_osgrey
+كولدموت|house_webber
+# وادي آرن
+العش|house_arryn
+النجوم التسعة|house_templeton
+الوادي الرمادي|house_tollett
+بلدة النوارس|house_grafton
+ردفورت|house_redfort
+الأخوات الثلاث|house_sunderland
+بيت القلوب|house_corbray
+رونستون|house_royce
+السنديانة الحديدية|house_waynwood

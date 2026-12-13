@@ -110,7 +110,6 @@ insert into families (code, name_ar, region, sort) values
 ('house_beesbury','آل بيزبري','منطقة المرعى',92),
 ('house_caswell','آل كازويل','منطقة المرعى',93),
 ('house_tyrell','آل تايرل','منطقة المرعى',94),
-('house_gardener','آل جاردنر','منطقة المرعى',95),
 ('house_osgrey','آل أوزجري','منطقة المرعى',96),
 ('house_webber','آل وبر','منطقة المرعى',97),
 ('house_waynwood','آل واينوود','وادي آرن',98),
