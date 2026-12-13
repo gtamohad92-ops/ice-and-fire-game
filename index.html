@@ -43,6 +43,39 @@
   .msg.err{color:var(--red)}.msg.ok{color:var(--green)}
   .hint{color:var(--muted);font-size:14px;margin-top:6px}
   .hidden{display:none !important}
+  .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+  .brand svg{width:46px;height:46px;flex:none}
+  .ic{width:1.05em;height:1.05em;vertical-align:-.16em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .stats{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:14px;align-items:center}
+  .stats span{display:inline-flex;align-items:center;gap:5px}
+  .status{width:min(820px,94vw);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;margin:0 0 18px;padding:16px 22px;border-radius:18px;
+    background:linear-gradient(135deg,rgba(142,197,232,.14),rgba(142,197,232,.03));border:1px solid rgba(142,197,232,.22)}
+  .status .who{font-family:var(--fh);font-weight:600;font-size:18px;line-height:1.5}
+  .status .gold{font-family:var(--fh);font-weight:600;color:var(--royal);font-size:17px;text-align:left}
+  .status .gold small{display:block;color:var(--muted);font-family:var(--fb);font-weight:400;font-size:12px}
+  .hero{width:min(820px,94vw);margin:0 0 18px;padding:34px 30px;border-radius:20px;text-align:center;
+    background:radial-gradient(120% 140% at 50% 0%,rgba(142,197,232,.20),rgba(142,197,232,0) 60%),var(--panel);border:1px solid var(--line)}
+  .hero h2{font-size:32px;margin-bottom:8px} .hero p{color:var(--muted);max-width:34em;margin:0 auto 18px}
+  .acard{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .acard:last-child{border-bottom:none}
+  .acard .sig{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+  .acard .sig.ph{border-radius:12px;background:var(--field)}
+  .acard a.title{font-family:var(--fh);font-weight:600;color:var(--text);font-size:19px;text-decoration:none;line-height:1.5}
+  .acard a.title:hover{color:var(--gold)}
+  .acard .ex{color:var(--muted);font-size:15px;margin:4px 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .acard .by{font-size:14px;color:var(--text)}
+  .famgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;max-height:330px;overflow-y:auto;padding:4px;margin-top:8px;border:1px solid var(--border);border-radius:12px;background:var(--field)}
+  .famgrid h4{grid-column:1/-1;margin:8px 4px 0;font-family:var(--fh);font-weight:600;font-size:13px;color:var(--gold)}
+  .fam{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:1px solid transparent;border-radius:10px;background:none;color:var(--text);font-family:var(--fb);font-size:12px;cursor:pointer;line-height:1.3;text-align:center}
+  .fam img{width:40px;height:40px;object-fit:contain}
+  .fam:hover{background:rgba(255,255,255,.04)} .fam.on{border-color:var(--gold);background:rgba(142,197,232,.12)}
+  .fam:disabled{opacity:.35;cursor:not-allowed}
+  .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 8px;align-items:end}
+  .pod{text-align:center;padding:16px 10px;border-radius:16px;background:var(--field);border:1px solid var(--line)}
+  .pod.p1{padding-top:26px;transform:translateY(-12px);border-color:rgba(232,196,126,.5);background:linear-gradient(180deg,rgba(232,196,126,.14),var(--field))}
+  .pod img{width:54px;height:54px;object-fit:contain} .pod .n{font-family:var(--fh);font-weight:700;font-size:22px;color:var(--royal)}
+  .pod .nm{font-family:var(--fh);font-weight:600;font-size:15px;line-height:1.5} .pod .t{color:var(--royal);font-size:13px;font-family:var(--fh)}
+  @media (max-width:640px){.status{grid-template-columns:auto minmax(0,1fr)}.status .gold{grid-column:1/-1;text-align:right}.hero{padding:26px 18px}.hero h2{font-size:25px}.podium{gap:6px}}
   .sigil{width:1.6em;height:1.6em;object-fit:contain;vertical-align:middle;margin-inline-end:6px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
   .sigil.lg{width:64px;height:64px;margin:0 0 6px} .sigil.md{width:40px;height:40px}
   .lord-badge{color:#a9d3ec;font-family:var(--fh);font-size:.88em}
@@ -58,7 +91,7 @@
   .tk-track{display:flex;width:max-content;height:100%;align-items:center;animation:tk var(--tk-dur,60s) linear infinite}
   .ticker:hover .tk-track{animation-play-state:paused}
   .tk-item{white-space:nowrap;padding:0 26px;font-size:15px;color:var(--text)}
-  .tk-item::before{content:"◆";color:var(--gold);font-size:10px;margin-left:12px;vertical-align:middle}
+  .tk-item::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-left:12px;vertical-align:middle}
   .tk-item.maester{color:var(--royal)}
   @keyframes tk{from{transform:translateX(0)}to{transform:translateX(50%)}}
   @media (prefers-reduced-motion:reduce){.tk-track{animation:none}.tk-view{overflow-x:auto}}
@@ -122,7 +155,17 @@
   <div class="tk-view"><div class="tk-track" id="tkTrack"></div></div>
 </div>
 <header>
-  <div><h1>عالم الجليد والنار</h1><div class="sub">اكتب، اجمع الذهب، وابنِ جيشك</div></div>
+  <a class="brand" href="#articles" aria-label="عالم الجليد والنار">
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="22" fill="#1a2430" stroke="#344352" stroke-width="1.5"/>
+      <g stroke="#8ec5e8" stroke-width="2.2" stroke-linecap="round" fill="none">
+        <path d="M24 9v30"/><path d="M24 14l-4-3M24 14l4-3"/><path d="M24 34l-4 3M24 34l4 3"/>
+        <path d="M24 24L12 17M24 24L12 31"/><path d="M15.5 19l-.5-4.5M15.5 29l-.5 4.5"/>
+      </g>
+      <path d="M24 39c7 0 11-5 11-10.5 0-4.2-2.6-6.6-4.3-9.5-.6 2.4-1.8 3.7-3.4 4.4.6-4.7-1.6-9-5.3-11.4.3 4.6-1.3 7.2-3 9.3" fill="none" stroke="#e8c47e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div><h1>عالم الجليد والنار</h1><div class="sub">اكتب، اجمع الذهب، وابنِ جيشك</div></div>
+  </a>
 </header>
 
 <nav id="nav">
@@ -165,7 +208,10 @@
     <label>اسمك الأول (كلمة واحدة)</label>
     <input id="firstName" maxlength="15" autocomplete="given-name" oninput="previewSignup()">
     <label>العائلة</label>
-    <select id="family" onchange="previewSignup()"><option value="">— اختر عائلتك —</option></select>
+    <select id="family" class="hidden" onchange="previewSignup()"><option value="">— اختر عائلتك —</option></select>
+    <input id="famSearch" oninput="renderFamGrid()" aria-label="ابحث عن عائلة" autocomplete="off">
+    <div class="hint">ابحث باسم العائلة أو المنطقة، ثم اختر شعار عائلتك</div>
+    <div class="famgrid" id="famGrid"></div>
     <div id="preview" class="preview hidden"></div>
     <label>كلمة المرور</label>
     <input id="pass1" type="password" dir="ltr" autocomplete="new-password" oninput="checkPass()">
@@ -229,6 +275,12 @@
 </section>
 
 <!-- قائمة المقالات -->
+<div id="statusBand" class="status hidden"></div>
+<div id="guestHero" class="hero hidden">
+  <h2>اكتب تاريخك في الممالك السبع</h2>
+  <p>انضم إلى عائلة من عائلات الممالك السبع، واكتب عن عالم أغنية الجليد والنار، واجمع الذهب لتبني جيشاً وتنتزع القلاع.</p>
+  <a class="btn" href="#login" onclick="setTimeout(()=>showTab('signup'),60)">انضم الآن</a>
+</div>
 <section id="v-articles" class="card hidden">
   <h2>المقالات</h2>
   <div class="sub">ما كتبه اللاعبون عن عالم أغنية الجليد والنار</div>
@@ -475,6 +527,7 @@ async function route(){
   if(r === 'changepw') $('cpSub').textContent = me.must_change_password
     ? 'دخلت بكلمة مرور مؤقتة. أنشئ كلمة مرور جديدة خاصة بك لتكمل' : 'اختر كلمة مرور جديدة خاصة بك';
   document.querySelectorAll('section.card').forEach(s => s.classList.add('hidden'));
+  if(r !== 'articles'){ $('statusBand').classList.add('hidden'); $('guestHero').classList.add('hidden'); }
   const v = $('v-'+r) || $('v-articles');
   v.classList.remove('hidden');
   document.querySelectorAll('nav a[data-r]').forEach(a => a.classList.toggle('active', a.dataset.r === r));
@@ -538,7 +591,18 @@ async function loadFamilies(){
     `<optgroup label="${esc(r)}">` + data.filter(f => f.region===r).map(f =>
       `<option value="${f.code}" ${f.members>=30?'disabled':''}>${esc(f.name_ar)}${f.members>=30?' (ممتلئة)':''}</option>`).join('') + '</optgroup>').join('');
   sel.value = cur;
+  renderFamGrid();
 }
+function renderFamGrid(){
+  const q = ($('famSearch').value||'').trim(), cur = $('family').value;
+  const list = families.filter(f => !q || f.name_ar.includes(q) || f.region.includes(q));
+  const regions = [...new Set(list.map(f => f.region))];
+  $('famGrid').innerHTML = regions.map(r => `<h4>${esc(r)}</h4>` + list.filter(f => f.region===r).map(f =>
+    `<button type="button" class="fam ${f.code===cur?'on':''}" ${f.members>=30?'disabled title="ممتلئة"':''} onclick="pickFamily('${f.code}')">
+      <img src="sigils/${f.code}.webp" alt="" onerror="this.style.visibility='hidden'">${esc(f.name_ar.replace(/^آل /,''))}${f.members>=30?'<small>ممتلئة</small>':''}</button>`).join('')).join('')
+    || '<div class="hint" style="padding:10px">لا توجد عائلة بهذا الاسم</div>';
+}
+function pickFamily(code){ $('family').value = code; renderFamGrid(); previewSignup(); }
 
 const FIRST_RE = /^[ء-يa-zA-Z]{2,15}$/;
 let previewTimer;
@@ -662,6 +726,18 @@ async function logout(){
 }
 
 // ===== المقالات =====
+// ===== الأيقونات =====
+const ICONS = {
+  heart:'<path d="M12 20s-7-4.4-9.2-8.6C1.3 8.4 3 5 6.4 5c2 0 3.3 1.1 4.1 2.3.8-1.2 2.1-2.3 4.1-2.3C18 5 19.7 8.4 18.2 11.4 16 15.6 12 20 12 20z"/>',
+  eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  swords:'<path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M9.5 6.5L13 3h3v3l-3.5 3.5M5 14l-2 2 3 3 2-2"/>',
+  trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9.5 17h5"/>',
+  skull:'<path d="M12 3a8 8 0 0 0-5 14.2V20h10v-2.8A8 8 0 0 0 12 3z"/><circle cx="9" cy="11" r="1.6"/><circle cx="15" cy="11" r="1.6"/><path d="M10 20v-2M14 20v-2"/>',
+  castle:'<path d="M4 21V8l2-1V4h2v2h2V4h4v2h2V4h2v3l2 1v13H4zM10 21v-5a2 2 0 0 1 4 0v5"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'
+};
+function icon(n){ return `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`; }
+
 // ===== الشعارات =====
 let FAM_BY_NAME = {};
 async function loadFamilyMap(){
@@ -698,21 +774,37 @@ async function loadTopic(){
   TOPIC = data && data.id ? data : null;
   return TOPIC;
 }
+function renderStatus(){
+  const band = $('statusBand'), hero = $('guestHero');
+  hero.classList.toggle('hidden', !!me);
+  if(!me || me.is_admin){ band.classList.add('hidden'); return; }
+  band.innerHTML = `${sigil(me.family_code, 'md')}
+    <div class="who">${nameWithTitle(me.id, me.username)}</div>
+    <div class="gold">${formatCoins(me.treasury_stars)}<small>خزينتك</small></div>`;
+  band.classList.remove('hidden');
+}
 async function loadArticles(){
   await loadTitles();
+  renderStatus();
   loadTopic().then(t => { $('aTopic').classList.toggle('hidden', !t); if(t) $('aTopicTitle').textContent = t.title; });
   const box = $('articlesList');
   box.innerHTML = '<div class="empty">...</div>';
   const { data, error } = await sb.from('articles')
-    .select('id,author_id,title,view_count,approved_at,best_award,topic_id,profiles!articles_author_id_fkey(username,family_code),likes(count)')
-    .eq('status','approved').order('approved_at', { ascending:false }).limit(100);
+    .select('id,author_id,title,body,view_count,approved_at,best_award,topic_id,profiles!articles_author_id_fkey(username,family_code),likes(count)')
+    .eq('status','approved').order('approved_at', { ascending:false }).limit(60);
   if(error) return box.innerHTML = `<div class="empty">تعذر تحميل المقالات: ${esc(error.message)}</div>`;
   if(!data.length) return box.innerHTML = '<div class="empty">لا توجد مقالات منشورة بعد. كن أول من يكتب!</div>';
   box.innerHTML = data.map(a => `
-    <div class="item">
-      <a class="title" href="#article/${a.id}">${esc(a.title)}</a> ${a.topic_id ? '<span class="badge">موضوع الأسبوع</span>' : ''} ${a.best_award ? '<span class="badge approved">🏆 أفضل مقال</span>' : ''}
-      <div class="meta">بقلم ${sigil(a.profiles?.family_code)}${nameWithTitle(a.author_id, a.profiles?.username)} · ❤ ${a.likes?.[0]?.count || 0} · 👁 ${a.view_count || 0} · ${fmtDate(a.approved_at)}</div>
-    </div>`).join('');
+    <article class="acard">
+      ${a.profiles?.family_code ? `<img class="sig" src="sigils/${a.profiles.family_code}.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '<div class="sig ph"></div>'}
+      <div>
+        <a class="title" href="#article/${a.id}">${esc(a.title)}</a>
+        ${a.topic_id ? '<span class="badge">موضوع الأسبوع</span>' : ''} ${a.best_award ? `<span class="badge approved">${icon('trophy')} أفضل مقال</span>` : ''}
+        <div class="ex">${esc((a.body||'').slice(0,220))}</div>
+        <div class="stats"><span class="by">${nameWithTitle(a.author_id, a.profiles?.username)}</span>
+          <span>${icon('heart')} ${a.likes?.[0]?.count || 0}</span><span>${icon('eye')} ${a.view_count || 0}</span><span>${fmtDate(a.approved_at)}</span></div>
+      </div>
+    </article>`).join('');
 }
 
 async function loadArticle(id){
@@ -722,7 +814,7 @@ async function loadArticle(id){
     .select('id,author_id,title,body,status,created_at,best_award,view_count,profiles!articles_author_id_fkey(username,family_code),likes(count)').eq('id', id).maybeSingle();
   if(error || !a){ $('aTitle').textContent = 'المقال غير موجود'; return; }
   $('aTitle').textContent = a.title;
-  $('aMeta').innerHTML = `بقلم ${sigil(a.profiles?.family_code)}${nameWithTitle(a.author_id, a.profiles?.username)} · 👁 ${a.view_count || 0} · ${fmtDate(a.created_at)} ` +
+  $('aMeta').innerHTML = `بقلم ${sigil(a.profiles?.family_code)}${nameWithTitle(a.author_id, a.profiles?.username)} · ${icon('eye')} ${a.view_count || 0} · ${fmtDate(a.created_at)} ` +
     (a.status !== 'approved' ? `<span class="badge ${a.status}">${STATUS[a.status]}</span>` : '');
   $('aBody').textContent = a.body;
   const mark = (me ? me.username + ' · ' + me.login_code : 'عالم الجليد والنار') + ' ';
@@ -734,7 +826,7 @@ async function loadArticle(id){
     const own = me && me.id === a.author_id;
     const liked = myLikes.has(a.id);
     $('aActions').innerHTML = `<button class="btn small ${liked?'':'ghost'}" id="likeBtn" ${(!me||own||liked)?'disabled':''}
-      onclick="likeArticle(${a.id})">❤ ${liked?'أعجبك':'إعجاب'} (${likes})</button>` +
+      onclick="likeArticle(${a.id})">${icon('heart')} ${liked?'أعجبك':'إعجاب'} (${likes})</button>` +
       (!me ? '<span class="meta">سجّل الدخول لتعجب بالمقال</span>' : own ? '<span class="meta">لا يمكنك الإعجاب بمقالك</span>' : '') +
       (me && !own && !me.is_admin ? ` <button class="btn small ghost" onclick="messageAuthor('${a.author_id}', this.dataset.n)" data-n="${esc(a.profiles?.username||'')}">مراسلة الكاتب</button>` : '');
   }
@@ -801,7 +893,7 @@ async function loadMe(){
     .eq('author_id', me.id).neq('status','rejected').order('created_at', { ascending:false });
   $('pArticles').innerHTML = (arts||[]).map(a => `
     <div class="row"><a class="title" style="color:var(--gold2);text-decoration:none" href="#article/${a.id}">${esc(a.title)}</a>
-    <span class="meta">❤ ${a.likes?.[0]?.count || 0} · ${fmtDate(a.created_at)}</span></div>`).join('')
+    <span class="meta">${icon('heart')} ${a.likes?.[0]?.count || 0} · ${fmtDate(a.created_at)}</span></div>`).join('')
     || '<div class="empty">لم تكتب أي مقال بعد. <a href="#write" style="color:var(--gold)">اكتب الآن</a></div>';
 }
 
@@ -816,10 +908,10 @@ async function loadAdmin(){
   if(!data.length) return box.innerHTML = '<div class="empty">لا توجد مقالات بعد</div>';
   box.innerHTML = data.map(a => `
     <div class="item" id="adm-${a.id}">
-      <a class="title" href="#article/${a.id}">${esc(a.title)}</a> ${a.best_award ? '<span class="badge approved">🏆</span>' : ''}
-      <div class="meta">بقلم ${esc(a.profiles?.username)} · ❤ ${a.likes?.[0]?.count || 0} · ${fmtDate(a.created_at)}</div>
+      <a class="title" href="#article/${a.id}">${esc(a.title)}</a> ${a.best_award ? `<span class="badge approved">${icon('trophy')}</span>` : ''}
+      <div class="meta">بقلم ${esc(a.profiles?.username)} · ${icon('heart')} ${a.likes?.[0]?.count || 0} · ${fmtDate(a.created_at)}</div>
       <div class="actions">
-        ${a.best_award ? '' : `<button class="btn small" onclick="awardBest(${a.id}, true)">🏆 أفضل مقال</button>`}
+        ${a.best_award ? '' : `<button class="btn small" onclick="awardBest(${a.id}, true)">${icon('trophy')} أفضل مقال</button>`}
         <button class="btn small red" onclick="removeArticle(${a.id})">حذف واسترجاع المكافأة</button>
       </div>
       <div class="msg" id="admmsg-${a.id}"></div>
@@ -860,7 +952,7 @@ loadArticle = async function(id){
   if(!me || !me.is_admin) return;
   const { data: a } = await sb.from('articles').select('status,best_award').eq('id', id).maybeSingle();
   if(a && a.status === 'approved' && !a.best_award){
-    $('aActions').insertAdjacentHTML('beforeend', `<button class="btn small" onclick="awardBest(${id})">🏆 منح جائزة أفضل مقال (2 تنين ذهبي)</button>`);
+    $('aActions').insertAdjacentHTML('beforeend', `<button class="btn small" onclick="awardBest(${id})">${icon('trophy')} منح جائزة أفضل مقال (2 تنين ذهبي)</button>`);
   }
 };
 async function awardBest(id, fromAdmin){
@@ -927,7 +1019,7 @@ function renderTargets(){
   const list = targets.filter(t => !q || [t.username, t.family, t.region].some(v => (v||'').includes(q)));
   $('targetsList').innerHTML = list.length ? list.map(t => `
     <div class="row"><span>${sigilByName(t.family)}<b style="color:var(--gold2)">${esc(t.username)}</b> <span class="meta">· ${esc(t.family||'')} · ${esc(t.region||'')} · دفاع تقريبي ${Number(t.defense).toLocaleString('ar')}</span></span>
-    ${t.protected ? '<span class="badge">محمي (جديد)</span>' : `<button class="btn small" onclick="attack('${t.id}')">⚔ هجوم</button>`}</div>`).join('')
+    ${t.protected ? '<span class="badge">محمي (جديد)</span>' : `<button class="btn small" onclick="attack('${t.id}')">${icon('swords')} هجوم</button>`}</div>`).join('')
     : '<div class="empty">لا توجد أهداف</div>';
 }
 function lossesText(l){
@@ -940,7 +1032,7 @@ async function attack(id){
   const { data, error } = await sb.rpc('attack_player', { p_target: id });
   if(error){ $('warResult').innerHTML = `<div class="result lose">${esc(cleanErr(error))}</div>`; return; }
   $('warResult').innerHTML = `<div class="result ${data.won?'win':'lose'}">
-    <b style="font-size:20px">${data.won ? '🏆 انتصرت على ' : '💀 هُزمت أمام '}${esc(t.username)}</b><br>
+    <b style="font-size:20px">${data.won ? icon('trophy') + ' انتصرت على ' : icon('skull') + ' هُزمت أمام '}${esc(t.username)}</b><br>
     قوة هجومك ${Number(data.attack).toLocaleString('ar')} مقابل دفاعه ${Number(data.defense).toLocaleString('ar')}<br>
     ${data.won ? 'الغنيمة: ' + formatCoins(data.loot) + '<br>' : ''}
     خسائرك: ${lossesText(data.attacker_losses)}<br>خسائره: ${lossesText(data.defender_losses)}</div>`;
@@ -952,7 +1044,7 @@ async function loadBattleLog(){
     const iAttacked = b.attacker_id === me.id;
     const iWon = iAttacked ? b.attacker_won : !b.attacker_won;
     const other = iAttacked ? b.defender_name : b.attacker_name;
-    return `<div class="item"><div>${iWon ? '🏆' : '💀'} ${iAttacked ? 'هاجمتَ' : 'هاجمك'} <b style="color:var(--gold2)">${esc(other)}</b> و${iWon ? 'انتصرت' : 'خسرت'}
+    return `<div class="item"><div>${iWon ? icon('trophy') : icon('skull')} ${iAttacked ? 'هاجمتَ' : 'هاجمك'} <b style="color:var(--gold2)">${esc(other)}</b> و${iWon ? 'انتصرت' : 'خسرت'}
       ${b.loot_stars ? ' · ' + (iWon ? 'غنمت ' : 'خسرت من خزينتك ') + formatCoins(b.loot_stars) : ''}</div>
       <div class="meta">خسائرك: ${lossesText(iAttacked ? b.attacker_losses : b.defender_losses)} · ${new Date(b.created_at).toLocaleString('ar')}</div></div>`;
   }).join('') : '<div class="empty">لا معارك بعد</div>';
@@ -983,7 +1075,7 @@ function renderCastles(){
       if(me && !me.is_admin){
         if(c.mine && c.holder_id !== me.id && !iHold) btn = `<button class="btn small ghost" onclick="claimCastle(${c.id})">تولّي السيادة</button>`;
         else if(c.holder_id === me.id) btn = `<button class="btn small ghost" onclick="releaseCastle()">التخلي عن السيادة</button>`;
-        else if(!c.mine && myCastles < 2 && !iHold) btn = `<button class="btn small" onclick="attackCastle(${c.id})">⚔ هجوم</button>`;
+        else if(!c.mine && myCastles < 2 && !iHold) btn = `<button class="btn small" onclick="attackCastle(${c.id})">${icon('swords')} هجوم</button>`;
       }
       return `<div class="castle ${c.mine?'mine':''}"><div>
         ${sigil(c.owner_family)}<b class="cn">${esc(c.name_ar)}</b> <span class="meta">· ${esc(c.owner_name||'')}</span> ${lost ? `<span class="lost">(مقر ${esc(c.home_name)} الأصلي)</span>` : ''}
@@ -1009,7 +1101,7 @@ async function attackCastle(id){
   const { data, error } = await sb.rpc('attack_castle', { p_castle: id });
   if(error){ $('castleResult').innerHTML = `<div class="result lose">${esc(cleanErr(error))}</div>`; window.scrollTo(0,0); return; }
   $('castleResult').innerHTML = `<div class="result ${data.won?'win':'lose'}">
-    <b style="font-size:20px">${data.won ? '🏰 استوليت على ' + esc(data.castle) : '💀 فشل الهجوم على ' + esc(data.castle)}</b><br>
+    <b style="font-size:20px">${data.won ? icon('castle') + ' استوليت على ' + esc(data.castle) : icon('skull') + ' فشل الهجوم على ' + esc(data.castle)}</b><br>
     قوة هجومك ${Number(data.attack).toLocaleString('ar')} مقابل دفاعها ${Number(data.defense).toLocaleString('ar')}<br>
     ${data.loot ? 'الغنيمة: ' + formatCoins(data.loot) + '<br>' : ''}
     خسائرك: ${lossesText(data.attacker_losses)}${Object.keys(data.defender_losses||{}).length ? '<br>خسائر سيد القلعة: ' + lossesText(data.defender_losses) : ''}</div>`;
@@ -1052,7 +1144,7 @@ function toast(t){ const e = $('toast'); e.textContent = t; e.classList.remove('
 async function claimDaily(){
   if(!me || me.is_admin) return;
   const { data } = await sb.rpc('claim_daily');
-  if(data && data.ok){ toast('🎁 مكافأة الدخول (اليوم ' + data.streak + ' من 7): ' + formatCoins(data.reward)
+  if(data && data.ok){ toast('مكافأة الدخول (اليوم ' + data.streak + ' من 7): ' + formatCoins(data.reward)
       + (data.castle_share ? ' · نصيبك من دخل القلاع: ' + formatCoins(data.castle_share) : '')); await refreshMe(); }
 }
 
@@ -1110,7 +1202,7 @@ async function loadAlerts(){
   if(!data.length){ box.innerHTML = '<div class="empty">لا توجد تنبيهات بعد</div>'; return; }
   box.innerHTML = data.map(a => `
     <div class="item">
-      <div><b style="color:var(--gold2)">⚔ انضم لاعب جديد:</b> ${esc(a.player_name)} ${a.is_read ? '' : '<span class="badge pending">جديد</span>'}</div>
+      <div><b style="color:var(--gold2)">انضم لاعب جديد:</b> ${esc(a.player_name)} ${a.is_read ? '' : '<span class="badge pending">جديد</span>'}</div>
       <div class="meta">${esc(a.family||'')} · ${esc(a.region||'')} · <span dir="ltr">${esc(a.login_code||'')}</span> · ${new Date(a.created_at).toLocaleString('ar')}</div>
     </div>`).join('');
   if(data.some(a => !a.is_read)){ await sb.rpc('mark_alerts_read'); updateAlertCount(); }
@@ -1228,7 +1320,7 @@ async function loadBroadcastInbox(){
   if(!msgs || !msgs.length){ box.innerHTML = '<div class="empty">لا توجد رسائل</div>'; return; }
   box.innerHTML = msgs.map(m => `
     <div class="item">
-      <div class="meta">✉ رسالة من المايستر الأكبر · ${fmtDate(m.created_at)} ${readSet.has(m.id) ? '' : '<span class="badge pending">جديدة</span>'}</div>
+      <div class="meta">${icon('mail')} رسالة من المايستر الأكبر · ${fmtDate(m.created_at)} ${readSet.has(m.id) ? '' : '<span class="badge pending">جديدة</span>'}</div>
       <div class="title" style="font-family:var(--fh);color:var(--gold2);font-size:20px;margin-top:4px">${esc(m.title)}</div>
       <div class="body" style="margin-top:8px">${esc(m.body)}</div>
     </div>`).join('');
@@ -1288,9 +1380,13 @@ async function loadBoard(target='board'){
   await loadFamilyMap();
   const { data, error } = await sb.rpc('writers_leaderboard');
   if(error){ $(target).innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
-  $(target).innerHTML = (data||[]).length ? data.map(r => `
+  const top = (data||[]).slice(0,3);
+  const podium = target === 'publicBoard' && top.length === 3 && top[2].rank === 3 ? `<div class="podium">${[top[1],top[0],top[2]].map(r => `
+    <div class="pod ${r.rank===1?'p1':''}">${FAM_BY_NAME[r.family] ? `<img src="sigils/${FAM_BY_NAME[r.family]}.webp" alt="" onerror="this.remove()">` : ''}
+      <div class="n">${r.rank}</div><div class="nm">${esc(r.username)}</div>${TITLES&&TITLES[r.id]&&TITLES[r.id].court ? `<div class="t">${esc(TITLES[r.id].court)}</div>` : ''}</div>`).join('')}</div>` : '';
+  $(target).innerHTML = podium + ((data||[]).length ? data.map(r => `
     <div class="row"><span><b style="color:var(--gold)">${r.rank}.</b> ${sigilByName(r.family)}${nameWithTitle(r.id, r.username)} <span class="meta">· ${esc(r.family||'')}${r.login_code ? ' · '+esc(r.login_code) : ''}</span></span>
-    ${r.influence != null ? `<span class="meta">النفوذ ${Number(r.influence).toLocaleString('ar')}</span>` : ''}</div>`).join('') : '<div class="empty">لا يوجد لاعبون بعد</div>';
+    ${r.influence != null ? `<span class="meta">النفوذ ${Number(r.influence).toLocaleString('ar')}</span>` : ''}</div>`).join('') : '<div class="empty">لا يوجد لاعبون بعد</div>');
 }
 
 // ===== منع النسخ =====
@@ -1305,8 +1401,8 @@ document.addEventListener('keydown', e => {
 document.querySelectorAll('input[type=password]').forEach(inp => {
   const wrap = document.createElement('div'); wrap.className = 'pw';
   inp.parentNode.insertBefore(wrap, inp); wrap.appendChild(inp);
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'eye'; b.title = 'إظهار كلمة المرور'; b.textContent = '👁';
-  b.onclick = () => { const show = inp.type === 'password'; inp.type = show ? 'text' : 'password'; b.textContent = show ? '🙈' : '👁'; b.title = show ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'; };
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'eye'; b.title = 'إظهار كلمة المرور'; b.innerHTML = icon('eye');
+  b.onclick = () => { const show = inp.type === 'password'; inp.type = show ? 'text' : 'password'; b.style.color = show ? 'var(--gold)' : ''; b.title = show ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'; };
   wrap.appendChild(b);
 });
 
