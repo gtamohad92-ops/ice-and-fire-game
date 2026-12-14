@@ -46,13 +46,13 @@
   /* شارة الحساب في الأعلى */
   header{position:relative;z-index:40}
   .hdrme{position:relative}
-  .mechip{display:flex;align-items:center;gap:10px;padding:5px 5px 5px 16px;border-radius:40px;border:1px solid rgba(255,255,255,.18);color:#fff;cursor:pointer;font-family:var(--fh);
+  .mechip{display:flex;align-items:center;gap:10px;padding:5px 5px 5px 18px;border-radius:40px;border:1px solid rgba(255,255,255,.18);color:#fff;cursor:pointer;font-family:var(--fh);
     background:linear-gradient(180deg,rgba(8,12,18,.15),rgba(8,12,18,.45)),var(--grad,linear-gradient(135deg,#2f4a5e,#1a2430));box-shadow:0 6px 18px rgba(0,0,0,.3)}
   .mechip:hover{filter:brightness(1.08)}
   .mechip .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.4)}
   .mechip .av img{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
   .mechip .av .ic{width:22px;height:22px}
-  .mechip .nm{font-weight:600;font-size:15px;line-height:1.2;text-align:right}
+  .mechip .nm{font-weight:600;font-size:16px;line-height:1.2;text-align:right;text-shadow:0 1px 6px rgba(0,0,0,.35)}
   .mechip .nm small{display:block;font-weight:500;font-size:12px;opacity:.85}
   .mepanel{position:absolute;top:calc(100% + 10px);right:0;width:330px;border-radius:20px;overflow:hidden;background:var(--panel);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5);z-index:60}
   .mepanel .mhd{position:relative;padding:22px 20px 18px;color:#fff;text-align:center;background:linear-gradient(180deg,rgba(8,12,18,.2),rgba(8,12,18,.6)),var(--grad)}
@@ -77,7 +77,12 @@
   .mhead{position:relative;padding:26px 24px 20px;text-align:center;color:#fff;background:linear-gradient(180deg,rgba(8,12,18,.15),rgba(8,12,18,.55)),var(--grad,linear-gradient(135deg,#2f4a5e,#1a2430))}
   .mhead .crest{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.4)}
   .mhead .crest img{width:44px;height:44px;object-fit:contain} .mhead .crest .ic{width:30px;height:30px}
+  .mhead .msub{font-family:var(--fh);font-size:13px;opacity:.88;text-shadow:0 1px 4px rgba(0,0,0,.35)} .mhead .msub:empty{display:none}
+  .mhead.big{padding:32px 24px 24px} .mhead.big .crest{width:92px;height:92px;box-shadow:0 10px 30px rgba(0,0,0,.35)} .mhead.big .crest img{width:66px;height:66px}
+  .mhead.big h3{font-size:26px;margin:4px 0 2px}
+  .mhead::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent)}
   .mhead h3{margin:0;border:none;padding:0;color:#fff;font-size:20px;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+  .mbox{max-height:92vh;display:flex;flex-direction:column} .mbody{overflow-y:auto}
   .mbody{padding:20px 24px 6px;text-align:center;line-height:1.9;color:var(--text);white-space:pre-line}
   .mbody code{direction:ltr;display:inline-block;font-family:ui-monospace,Menlo,monospace;background:var(--field);padding:6px 12px;border-radius:8px;margin-top:6px;user-select:all}
   .mact{display:flex;gap:10px;padding:16px 24px 22px}
@@ -297,6 +302,7 @@
   <a href="#inbox" data-r="inbox" class="player-only hidden">الرسائل <span id="unread" class="badge pending hidden"></span></a>
   <a href="#admin" data-r="admin" class="admin-only hidden">لوحة المايستر</a>
   <a href="#players" data-r="players" class="admin-only hidden">اللاعبون</a>
+  <a href="#moderation" data-r="moderation" class="admin-only hidden">الرقابة <span id="repCount" class="badge pending hidden"></span></a>
   <a href="#alerts" data-r="alerts" class="admin-only hidden">التنبيهات <span id="alertCount" class="badge pending hidden"></span></a>
 </nav>
 
@@ -480,7 +486,7 @@
 
 <div id="toast" class="toast hidden"></div>
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-  <div class="mbox"><div class="mhead" id="mHead"><div class="crest" id="mCrest"></div><h3 id="mTitle"></h3></div>
+  <div class="mbox"><div class="mhead" id="mHead"><div class="crest" id="mCrest"></div><div class="msub" id="mPre"></div><h3 id="mTitle"></h3><div class="msub" id="mSub"></div></div>
   <div class="mbody" id="mBody"></div><div class="mact" id="mAct"></div></div>
 </div>
 
@@ -507,6 +513,24 @@
   <div id="bFamilies" class="hidden">
     <div class="sub">حسب عدد القلاع ثم قوة جيوش الأفراد. أفراد العائلة الأولى يحملون شارة «حامي الممالك»</div>
     <div id="familyBoard"></div>
+  </div>
+</section>
+
+<!-- الرقابة على الرسائل (المايستر) -->
+<section id="v-moderation" class="card hidden">
+  <h2>الرقابة على الرسائل</h2>
+  <div class="tabs2">
+    <button data-m="reports" onclick="modTab('reports')">البلاغات</button>
+    <button data-m="threads" onclick="modTab('threads')">كل المحادثات</button>
+    <button data-m="words" onclick="modTab('words')">الكلمات الممنوعة</button>
+  </div>
+  <div id="modReports"></div>
+  <div id="modThreads" class="hidden"></div>
+  <div id="modThread" class="hidden"></div>
+  <div id="modWords" class="hidden">
+    <div class="hint">أي رسالة تحتوي على كلمة من هذه الكلمات تُرفض تلقائياً قبل أن تصل</div>
+    <div id="wordList" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0"></div>
+    <div style="display:flex;gap:8px"><input id="newWord" aria-label="كلمة ممنوعة جديدة"><button class="btn" onclick="addWord()">إضافة</button></div>
   </div>
 </section>
 
@@ -648,8 +672,8 @@ async function route(){
   let r = (location.hash || '#articles').slice(1);
   let id = null;
   if(r.startsWith('article/')){ id = r.split('/')[1]; r = 'article'; }
-  if(['write','me','admin','inbox','alerts','players','market','war','castles','board'].includes(r) && !me){ location.hash = '#login'; return; }
-  if(['admin','alerts','players'].includes(r) && !me.is_admin){ location.hash = '#articles'; return; }
+  if(['write','me','admin','inbox','alerts','players','market','war','castles','board','moderation'].includes(r) && !me){ location.hash = '#login'; return; }
+  if(['admin','alerts','players','moderation'].includes(r) && !me.is_admin){ location.hash = '#articles'; return; }
   if(r === 'login' && me && $('doneBox').classList.contains('hidden')){ location.hash = '#articles'; return; }
   if(r === 'login' && !me) showTab($('tabSignup').classList.contains('active') ? 'signup' : 'login');
 
@@ -673,6 +697,7 @@ async function route(){
   if(r === 'board')    { loadTitles(true).then(() => loadBoard('publicBoard')); boardTab('writers'); }
   if(r === 'alerts')   loadAlerts();
   if(r === 'players')  loadPlayers();
+  if(r === 'moderation') modTab('reports');
   if(r === 'market')   loadMarket();
   if(r === 'war')      loadWar();
   if(r === 'castles')  loadCastles();
@@ -684,7 +709,7 @@ function updateNav(){
   document.querySelectorAll('.guest-only').forEach(e => e.classList.toggle('hidden', !!me));
   document.querySelectorAll('.admin-only').forEach(e => e.classList.toggle('hidden', !(me && me.is_admin)));
   document.querySelectorAll('.player-only').forEach(e => e.classList.toggle('hidden', !(me && !me.is_admin)));
-  updateUnread(); updateAlertCount(); claimDaily(); renderHeaderMe();
+  updateUnread(); updateAlertCount(); claimDaily(); renderHeaderMe(); updateRepCount();
 }
 
 async function refreshMe(){
@@ -883,12 +908,14 @@ function gradFor(code){
 
 // ===== النوافذ المنبثقة (بدل التنبيهات العادية) =====
 let modalResolve = null;
-function uiModal({ title, html, text, buttons, iconName }){
+function uiModal({ title, html, text, buttons, iconName, pre, sub, big }){
   if(!SIG_COLORS) sigilColors().then(() => { if(!$('modal').classList.contains('hidden') && me && !me.is_admin) $('mHead').style.setProperty('--grad', gradFor(me.family_code)); });
   const head = $('mHead');
   head.style.setProperty('--grad', me && !me.is_admin ? gradFor(me.family_code) : 'linear-gradient(135deg,#8a6d2c,#2a2010)');
   $('mCrest').innerHTML = iconName ? icon(iconName) : (me && me.family_code ? `<img src="sigils/${me.family_code}.webp" alt="">` : icon('crown'));
   $('mTitle').textContent = title || '';
+  $('mPre').textContent = pre || ''; $('mSub').textContent = sub || '';
+  head.classList.toggle('big', !!big);
   if(html != null) $('mBody').innerHTML = html; else $('mBody').textContent = text || '';
   $('mBody').classList.toggle('hidden', html == null && !text);
   $('mAct').innerHTML = (buttons || [{ label:'حسناً', value:true }]).map((b,i) =>
@@ -916,7 +943,7 @@ async function renderHeaderMe(){
   const g = me.is_admin ? 'linear-gradient(135deg,#e8c47e,#5a4318)' : gradFor(me.family_code);
   const av = me.family_code ? `<img src="sigils/${me.family_code}.webp" alt="">` : icon('crown');
   box.innerHTML = `<button class="mechip" style="--grad:${g}" onclick="toggleMePanel(event)" aria-haspopup="true" aria-expanded="false">
-      <span class="av">${av}</span><span class="nm">${esc(me.username)}<small>${me.is_admin ? 'مدير الممالك السبع' : formatCoins(me.treasury_stars)}</small></span></button>
+      <span class="av">${av}</span><span class="nm">${esc(me.username)}</span></button>
     <div class="mepanel hidden" id="mePanel" style="--grad:${g}"></div>`;
 }
 async function toggleMePanel(e){
@@ -933,7 +960,7 @@ async function toggleMePanel(e){
   }
   const chips = honorList(me.id).map(([k,v]) => `<span class="chip ${k==='court'?'royal':''}">${icon(TITLE_ICON[k])}${esc(v)}</span>`).join('');
   p.innerHTML = `<div class="mhd"><div class="crest">${me.family_code ? `<img src="sigils/${me.family_code}.webp" alt="">` : icon('crown')}</div>
-      <b>${esc(me.username)}</b><div class="fm">${me.is_admin ? 'مدير الممالك السبع' : esc(fam ? fam.name_ar + ' · ' + fam.region : '')}</div>
+      <b>${esc(me.username)}</b>${me.is_admin ? '' : `<div class="fm">${esc(fam ? fam.name_ar + ' · ' + fam.region : '')}</div>`}
       ${chips ? `<div class="chips">${chips}</div>` : ''}</div>
     <div class="mbd">
       ${me.is_admin ? '' : `<div class="tiles"><div class="tile gold"><b>${formatCoins(me.treasury_stars)}</b><span>الخزينة</span></div>
@@ -1129,7 +1156,7 @@ async function loadMe(){
   hero.style.setProperty('--sig', me.family_code ? `url(sigils/${me.family_code}.webp)` : 'none');
   $('pCrest').innerHTML = me.family_code ? `<img src="sigils/${me.family_code}.webp" alt="">` : `<svg class="ic" viewBox="0 0 24 24" style="width:56px;height:56px">${ICONS.crown}</svg>`;
   $('pName').textContent = me.username;
-  $('pFamily').textContent = me.is_admin && !me.family_code ? 'مدير الممالك السبع' : fam ? fam.name_ar + ' · ' + fam.region : '';
+  $('pFamily').textContent = fam ? fam.name_ar + ' · ' + fam.region : '';
   $('pChips').innerHTML = honorList(me.id).map(([k,v]) => `<span class="chip ${k==='court'?'royal':''}">${icon(TITLE_ICON[k])}${esc(v)}</span>`).join('');
   $('pCode').innerHTML = icon('key') + ' ' + esc(me.login_code || '');
   $('pPlayerOnly').classList.toggle('hidden', !!me.is_admin);
@@ -1330,6 +1357,7 @@ function renderCastles(){
     list.filter(c => c.region === r).map(c => {
       const lost = c.owner_family !== undefined && c.owner_name !== c.home_name;
       let btn = '';
+      if(me && me.is_admin) btn = `<button class="btn small ghost" onclick="manageCastle(${c.id})">إدارة</button>`;
       if(me && !me.is_admin){
         if(c.mine && c.holder_id !== me.id && !iHold) btn = `<button class="btn small ghost" onclick="claimCastle(${c.id})">تولّي السيادة</button>`;
         else if(c.holder_id === me.id) btn = `<button class="btn small ghost" onclick="releaseCastle()">التخلي عن السيادة</button>`;
@@ -1341,6 +1369,22 @@ function renderCastles(){
       </div></div>${btn}</div>`;
     }).join('');
   }).join('') || '<div class="empty">لا نتائج</div>';
+}
+async function manageCastle(id){
+  const c = CASTLES.find(x => x.id === id);
+  const { data: fams } = await sb.rpc('families_with_counts');
+  const regions = [...new Set((fams||[]).map(f => f.region))];
+  const ok = await uiModal({ title: c.name_ar, sub: (c.owner_name||'') + (c.holder_name ? ' · السيد: ' + c.holder_name : ''), iconName:'castle',
+    html:`<div style="text-align:right;display:grid;gap:10px">
+      <label style="margin:0">نقل القلعة إلى عائلة
+        <select id="mcF" style="width:100%;margin-top:4px">${regions.map(r => `<optgroup label="${esc(r)}">${fams.filter(f => f.region===r).map(f => `<option value="${f.code}" ${f.code===c.owner_family?'selected':''}>${esc(f.name_ar)}</option>`).join('')}</optgroup>`).join('')}</select></label>
+      <label style="display:flex;align-items:center;gap:8px;margin:0;color:var(--text)"><input id="mcH" type="checkbox" style="width:auto"> إزالة سيد القلعة الحالي</label>
+    </div>`,
+    buttons:[{ label:'إلغاء', value:false, kind:'ghost' }, { label:'حفظ', value:true }] });
+  if(!ok) return;
+  const { error } = await sb.rpc('admin_set_castle', { p_castle: id, p_family: $('mcF').value, p_clear_holder: $('mcH').checked });
+  if(error){ uiAlert(cleanErr(error), 'تعذر الحفظ'); return; }
+  loadCastles();
 }
 async function claimCastle(id){
   const c = CASTLES.find(x => x.id === id);
@@ -1399,13 +1443,82 @@ async function claimDaily(){
   const { data } = await sb.rpc('claim_daily');
   if(data && data.ok){
     await refreshMe(); renderHeaderMe();
-    uiModal({ title:'مكافأة الدخول', iconName:'coin',
-      html:`<div style="font-family:var(--fh);font-size:15px;color:var(--muted)">اليوم ${data.streak} من 7</div>
-        <div style="font-family:var(--fh);font-weight:700;font-size:26px;color:var(--royal);margin:6px 0">${formatCoins(data.reward)}</div>
-        ${data.castle_share ? `<div>ونصيبك من دخل قلاع عائلتك: <b style="color:var(--royal)">${formatCoins(data.castle_share)}</b></div>` : ''}`,
+    const fam = (await sb.from('families').select('name_ar').eq('code', me.family_code).maybeSingle()).data;
+    uiModal({ big:true, pre:'مرحباً بعودتك', title: me.username, sub: fam ? fam.name_ar : '',
+      html:`<div style="font-family:var(--fh);font-size:14px;color:var(--muted)">مكافأة الدخول · اليوم ${data.streak} من 7</div>
+        <div style="display:flex;justify-content:center;gap:6px;margin:10px 0 4px">${[1,2,3,4,5,6,7].map(d => `<span style="width:26px;height:6px;border-radius:6px;background:${d<=data.streak?'var(--royal)':'var(--line)'}"></span>`).join('')}</div>
+        <div style="font-family:var(--fh);font-weight:700;font-size:28px;color:var(--royal);margin:8px 0 2px">${formatCoins(data.reward)}</div>
+        ${data.castle_share ? `<div style="color:var(--muted)">ونصيبك من دخل قلاع عائلتك: <b style="color:var(--royal)">${formatCoins(data.castle_share)}</b></div>` : ''}`,
       buttons:[{ label:'إلى الخزينة', value:true }] });
   }
 }
+
+// ===== الرقابة =====
+function modTab(t){
+  document.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === t));
+  ['reports','threads','words'].forEach(k => $('mod' + k[0].toUpperCase() + k.slice(1)).classList.toggle('hidden', k !== t));
+  $('modThread').classList.add('hidden');
+  if(t === 'reports') loadReports();
+  if(t === 'threads') loadAllThreads();
+  if(t === 'words') loadWords();
+}
+async function loadReports(){
+  const { data, error } = await sb.rpc('admin_reports');
+  if(error){ $('modReports').innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
+  $('modReports').innerHTML = (data||[]).length ? data.map(r => `
+    <div class="item"><div><b style="font-family:var(--fh)">${esc(r.from_name)}</b> <span class="meta">إلى ${esc(r.to_name)} · ${new Date(r.sent_at).toLocaleString('ar')}</span></div>
+      <div class="bubble them" style="max-width:100%;margin-top:8px">${esc(r.body)}</div>
+      <div class="actions"><button class="btn small red" onclick="resolveReport(${r.id}, true)">حذف الرسالة</button>
+        <button class="btn small ghost" onclick="resolveReport(${r.id}, false)">تجاهل البلاغ</button>
+        <button class="btn small ghost" onclick="banFromReport('${r.from_id}')">إيقاف المرسل</button></div></div>`).join('')
+    : '<div class="empty">لا توجد بلاغات</div>';
+  updateRepCount();
+}
+async function resolveReport(id, del){
+  if(del && !(await uiConfirm('ستُحذف الرسالة من محادثة اللاعبين.', 'حذف الرسالة؟', 'حذف', true))) return;
+  await sb.rpc('admin_resolve_report', { p_id: id, p_delete_message: del }); loadReports();
+}
+async function banFromReport(uid){
+  if(!(await uiConfirm('لن يستطيع هذا اللاعب الدخول حتى ترفع الإيقاف.', 'إيقاف الحساب؟', 'إيقاف', true))) return;
+  const { data, error } = await sb.rpc('admin_update_player', { p_id: uid, p_treasury_delta: 0, p_influence_delta: 0, p_army: null, p_banned: true });
+  uiAlert(error ? cleanErr(error) : data, error ? 'تعذر الإيقاف' : 'تم');
+}
+async function updateRepCount(){
+  if(!me || !me.is_admin) return;
+  const { data } = await sb.rpc('admin_reports');
+  const n = (data||[]).length, e = $('repCount'); e.textContent = n; e.classList.toggle('hidden', !n);
+}
+async function loadAllThreads(){
+  const { data, error } = await sb.rpc('admin_threads');
+  if(error){ $('modThreads').innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
+  $('modThreads').innerHTML = (data||[]).length ? data.map(t => `
+    <div class="conv" onclick="viewThread('${t.a}','${t.b}', this.dataset.n)" data-n="${esc(t.a_name)} و ${esc(t.b_name)}">
+      <div class="av">${icon('mail')}</div>
+      <div><div class="t">${esc(t.a_name)} · ${esc(t.b_name)}</div><div class="l">${esc((t.last_body||'').slice(0,80))}</div></div>
+      <div class="r">${fmtDate(t.last_at)}<br><span class="meta">${t.messages} رسالة</span></div></div>`).join('')
+    : '<div class="empty">لا توجد محادثات بعد</div>';
+}
+async function viewThread(a, b, names){
+  const { data } = await sb.rpc('admin_thread', { p_a: a, p_b: b });
+  $('modThreads').classList.add('hidden'); const box = $('modThread'); box.classList.remove('hidden');
+  box.innerHTML = `<a href="#" onclick="modTab('threads');return false" class="meta" style="text-decoration:none">← كل المحادثات</a><h3>${esc(names)}</h3>` +
+    (data||[]).map(m => `<div class="bubble ${m.from_id===a?'them':'me'}" style="max-width:85%">${esc(m.body)}<small>${new Date(m.created_at).toLocaleString('ar')} · <a href="#" style="color:var(--red)" onclick="delMsg(${m.id},'${a}','${b}','${esc(names)}');return false">حذف</a></small></div>`).join('');
+}
+async function delMsg(id, a, b, names){
+  if(!(await uiConfirm('ستُحذف هذه الرسالة نهائياً.', 'حذف الرسالة؟', 'حذف', true))) return;
+  await sb.rpc('admin_delete_message', { p_id: id }); viewThread(a, b, names);
+}
+async function loadWords(){
+  const { data } = await sb.from('banned_words').select('word').order('word');
+  $('wordList').innerHTML = (data||[]).map(w => `<span class="tchip" style="font-size:14px;padding:6px 12px">${esc(w.word)} <a href="#" style="color:var(--red);text-decoration:none" onclick="removeWord(this.dataset.w);return false" data-w="${esc(w.word)}">×</a></span>`).join('') || '<span class="hint">لا توجد كلمات</span>';
+}
+async function addWord(){
+  const v = $('newWord').value.trim(); if(!v) return;
+  const { error } = await sb.rpc('admin_word', { p_word: v, p_add: true });
+  if(error){ uiAlert(cleanErr(error), 'تعذر الإضافة'); return; }
+  $('newWord').value = ''; loadWords();
+}
+async function removeWord(w){ await sb.rpc('admin_word', { p_word: w, p_add: false }); loadWords(); }
 
 // ===== قائمة اللاعبين =====
 let allPlayers = [];
@@ -1425,11 +1538,36 @@ function renderPlayers(){
     <div class="item" id="pl-${p.id}">
       <div class="row" style="border:none;padding:0">
         <span class="who">${medal(FAM_BY_NAME[p.family])}<span><b style="color:var(--text);font-family:var(--fh);font-weight:600">${esc(p.username)}</b> <span class="meta">· ${p.gender==='f'?'أنثى':'ذكر'} · ${esc(p.family||'')} · ${esc(p.region||'')}</span></span></span>
-        <span class="actions" style="margin:0"><button class="btn small ghost" onclick="resetPassword('${p.id}')">كلمة مرور مؤقتة</button>
+        <span class="actions" style="margin:0">${p.banned ? '<span class="badge" style="color:var(--red);border-color:rgba(236,124,104,.45)">موقوف</span>' : ''}<button class="btn small" onclick="managePlayer('${p.id}')">إدارة</button><button class="btn small ghost" onclick="resetPassword('${p.id}')">كلمة مرور مؤقتة</button>
         <button class="btn small red" onclick="deletePlayer('${p.id}')">حذف</button></span>
       </div>
       <div class="meta"><span dir="ltr">${esc(p.login_code||'')}</span> · ${p.articles} مقال · النفوذ ${Number(p.influence).toLocaleString('ar')} · الخزينة: ${formatCoins(p.treasury_stars)} · انضم ${fmtDate(p.created_at)}</div>
     </div>`).join('') : '<div class="empty">لا يوجد لاعبون</div>';
+}
+async function managePlayer(id){
+  const p = allPlayers.find(x => x.id === id);
+  await loadUnits();
+  const { data: army } = await sb.from('armies').select('unit,quantity').eq('user_id', id);
+  const have = Object.fromEntries((army||[]).map(a => [a.unit, a.quantity]));
+  const field = 'width:100%;padding:8px 10px;background:var(--field);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:15px';
+  const ok = await uiModal({ title: p.username, sub: (p.family||'') + (p.banned ? ' · موقوف' : ''), iconName:'crown',
+    html:`<div style="text-align:right;display:grid;gap:10px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <label style="margin:0">إضافة أو خصم من الخزينة (أيائل)<input id="mgT" type="number" value="0" style="${field}"></label>
+        <label style="margin:0">إضافة أو خصم من النفوذ<input id="mgI" type="number" value="0" style="${field}"></label>
+      </div>
+      <div class="hint" style="margin:0">الخزينة الآن: ${formatCoins(p.treasury_stars)} · النفوذ الآن: ${Number(p.influence||0).toLocaleString('ar')} · اكتب رقماً سالباً للخصم</div>
+      <b style="font-family:var(--fh);font-size:14px;margin-top:4px">الجيش</b>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${UNITS.map(u => `<label style="margin:0;font-size:13px">${esc(u.name_ar)}<input data-u="${u.code}" class="mgU" type="number" min="0" value="${have[u.code]||0}" style="${field}"></label>`).join('')}</div>
+      <label style="display:flex;align-items:center;gap:8px;margin:6px 0 0;color:var(--text)"><input id="mgB" type="checkbox" ${p.banned?'checked':''} style="width:auto;accent-color:var(--red)"> إيقاف الحساب (يُمنع من الدخول)</label>
+    </div>`,
+    buttons:[{ label:'إلغاء', value:false, kind:'ghost' }, { label:'حفظ', value:true }] });
+  if(!ok) return;
+  const armyJ = {}; document.querySelectorAll('.mgU').forEach(i => armyJ[i.dataset.u] = Math.max(0, parseInt(i.value||'0',10)));
+  const { data, error } = await sb.rpc('admin_update_player', { p_id: id, p_treasury_delta: Math.round((parseFloat($('mgT').value)||0) * 7),
+    p_influence_delta: parseInt($('mgI').value||'0',10), p_army: armyJ, p_banned: $('mgB').checked });
+  if(error){ uiAlert(cleanErr(error), 'تعذر الحفظ'); return; }
+  uiAlert(data, 'تم'); loadPlayers();
 }
 async function resetPassword(id){
   const p = allPlayers.find(x => x.id === id);
@@ -1563,9 +1701,14 @@ async function openThread(other){
     sb.rpc('my_threads'), sb.from('profiles').select('family_code').eq('id', other).maybeSingle()]);
   const t = (threads||[]).find(x => x.other_id === other);
   $('thHead').innerHTML = avatar('player', pr?.family_code) + `<b>${esc(t ? t.other_name : '')}</b>`;
-  $('thMsgs').innerHTML = (msgs||[]).map(m => `<div class="bubble ${m.from_id===me.id?'me':'them'}">${esc(m.body)}<small>${new Date(m.created_at).toLocaleString('ar')}</small></div>`).join('');
+  $('thMsgs').innerHTML = (msgs||[]).map(m => `<div class="bubble ${m.from_id===me.id?'me':'them'}">${esc(m.body)}<small>${new Date(m.created_at).toLocaleString('ar')}${m.from_id!==me.id ? ` · <a href="#" style="color:var(--muted)" onclick="reportMsg(${m.id});return false">إبلاغ</a>` : ''}</small></div>`).join('');
   $('thMsgs').scrollTop = 1e9; $('thMsg').textContent = '';
   await sb.rpc('mark_thread_read', { p_other: other }); updateUnread();
+}
+async function reportMsg(id){
+  if(!(await uiConfirm('سيطّلع المايستر الأكبر على هذه الرسالة ويتخذ الإجراء المناسب.', 'الإبلاغ عن رسالة مسيئة؟', 'إبلاغ', true))) return;
+  const { error } = await sb.rpc('report_message', { p_msg: id });
+  uiAlert(error ? cleanErr(error) : 'وصل بلاغك إلى المايستر الأكبر. شكراً لك.', error ? 'تعذر الإبلاغ' : 'تم الإبلاغ');
 }
 async function openSpecial(kind){
   threadWith = null; inboxTab('thread'); $('thReply').classList.add('hidden'); $('thMsgs').style.maxHeight = 'none';
