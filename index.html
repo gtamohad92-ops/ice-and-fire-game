@@ -246,6 +246,34 @@
   .gender{display:flex;gap:12px} .gender label{flex:1;margin:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border:1px solid var(--border);border-radius:4px;background:var(--field);color:var(--text);cursor:pointer;font-size:17px}
   .gender label:has(input:checked){border-color:var(--gold);color:var(--gold2)} .gender input{width:auto;accent-color:var(--gold)}
   .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--gold);color:var(--gold2);padding:12px 22px;border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.6);z-index:99;font-size:17px}
+  .mkhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .mkhead h2{margin:0}
+  .mktr{display:flex;flex-direction:column;align-items:flex-start;padding:8px 16px;border-radius:12px;background:rgba(232,196,126,.08);border:1px solid rgba(232,196,126,.3)}
+  .mktr span{font-size:12px;color:var(--muted)} .mktr b{font-family:var(--fh);font-weight:700;color:var(--royal);font-size:17px}
+  .ugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  .ucard{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg2);display:flex;flex-direction:column;transition:border-color .2s}
+  .ucard:hover{border-color:rgba(232,196,126,.45)}
+  .uart{position:relative;aspect-ratio:3/2;background:var(--grad,linear-gradient(135deg,#2f4a5e,#1a2430));overflow:hidden}
+  .uart img{width:100%;height:100%;object-fit:cover;display:block}
+  .uart .uph{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.55);background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.45))}
+  .uart .uph .ic{width:56px;height:56px;stroke-width:1.3}
+  .uart::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,transparent,rgba(10,14,19,.85))}
+  .uart .un{position:absolute;right:14px;bottom:10px;z-index:1;font-family:var(--fh);font-weight:700;font-size:18px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+  .uart .uown{position:absolute;top:10px;left:10px;z-index:1;font-family:var(--fh);font-size:13px;font-weight:600;color:#fff;background:rgba(10,14,19,.7);border:1px solid rgba(255,255,255,.2);padding:3px 10px;border-radius:20px;backdrop-filter:blur(4px)}
+  .ubody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .ustats{display:flex;gap:8px}
+  .ustats span{flex:1;display:flex;flex-direction:column;align-items:center;padding:6px 4px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:12px;color:var(--muted)}
+  .ustats b{font-family:var(--fh);font-size:16px;color:var(--text)}
+  .uprice{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+  .uprice b{font-family:var(--fh);color:var(--royal);font-size:15px}
+  .ubuy{display:flex;gap:8px;margin-top:auto} .ubuy input{width:84px;padding:8px 10px;font-size:15px;margin:0} .ubuy .btn{flex:1}
+  #pPlayerOnly{grid-column:1/-1}
+  .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:14px}
+  .acell{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg2)}
+  .acell .uart .un{font-size:15px;right:10px;bottom:8px}
+  .acell .uart .uown{font-size:15px;left:8px;top:8px;background:rgba(232,196,126,.92);color:#1d1608;border:0}
+  .acell .aps{display:flex;justify-content:space-around;padding:8px 6px;font-size:12px;color:var(--muted)}
+  .acell .aps b{color:var(--text);font-family:var(--fh)}
   .unit{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
   .unit .buy{display:flex;gap:6px;align-items:center} .unit .buy input{width:90px;padding:6px 8px;font-size:15px}
   .result{margin:14px 0;padding:14px;border-radius:6px;border:1px solid var(--border);line-height:1.9}
@@ -608,8 +636,7 @@
 
 <!-- السوق -->
 <section id="v-market" class="card hidden">
-  <h2>سوق الجيش</h2>
-  <div class="sub">خزينتك: <span class="treasury" id="mkTreasury" style="font-size:18px"></span></div>
+  <div class="mkhead"><h2>سوق الجيش</h2><div class="mktr"><span>خزينتك</span><b id="mkTreasury"></b></div></div>
   <div id="marketList"></div>
   <div class="msg" id="mkMsg"></div>
 </section>
@@ -1387,9 +1414,11 @@ async function loadMe(){
     const { data: army } = await sb.from('armies').select('*').eq('user_id', me.id);
     const pw = armyPower(army);
     $('pPower').textContent = pw.atk.toLocaleString('ar') + ' / ' + pw.def.toLocaleString('ar');
-    $('pArmy').innerHTML = (army||[]).filter(u=>u.quantity>0)
-      .map(u=>`<div class="row"><span>${UNIT_NAMES[u.unit]}</span><span>${u.quantity.toLocaleString('ar')}</span></div>`).join('')
-      || '<div class="empty">لا يوجد جيش. <a href="#market" style="color:var(--gold)">اذهب إلى السوق</a></div>';
+    const mine = (army||[]).filter(u => u.quantity > 0).sort((a, b) => (UNITS.find(x => x.code === a.unit)?.sort || 0) - (UNITS.find(x => x.code === b.unit)?.sort || 0));
+    $('pArmy').innerHTML = mine.length ? `<div class="agrid">${mine.map(a => { const u = UNITS.find(x => x.code === a.unit) || {}; return `
+      <div class="acell">${unitArt(a.unit, me.family_code, `<span class="un">${esc(UNIT_NAMES[a.unit] || u.name_ar || '')}</span>`, `<span class="uown">× ${a.quantity.toLocaleString('ar')}</span>`)}
+        <div class="aps"><span>هجوم <b>${((u.attack||0) * a.quantity).toLocaleString('ar')}</b></span><span>دفاع <b>${((u.defense||0) * a.quantity).toLocaleString('ar')}</b></span></div></div>`; }).join('')}</div>`
+      : '<div class="empty">لا يوجد جيش. <a href="#market" style="color:var(--gold)">اذهب إلى السوق</a></div>';
   }
   const { data: arts } = await sb.from('articles').select('id,title,status,created_at,likes(count)')
     .eq('author_id', me.id).neq('status','rejected').order('created_at', { ascending:false });
@@ -1501,16 +1530,25 @@ function armyPower(army){
   (army||[]).forEach(a => { const u = UNITS.find(x => x.code === a.unit); if(u){ atk += a.quantity*u.attack; def += a.quantity*u.defense; } });
   return { atk, def };
 }
+const UNIT_ART = { peasants:true };
+function unitArt(code, fam, nameHtml, ownHtml){
+  const img = UNIT_ART[code] && fam ? `<img src="units/${code}/${fam}.webp" alt="" loading="lazy" onerror="this.remove()">` : `<div class="uph">${icon(ICONS[code] ? code : 'swords')}</div>`;
+  return `<div class="uart" style="--grad:${gradFor(fam)}">${img}${ownHtml || ''}${nameHtml || ''}</div>`;
+}
 async function loadMarket(){
-  await loadUnits(); await refreshMe();
+  await Promise.all([loadUnits(), refreshMe(), sigilColors()]);
   const { data: army } = await sb.from('armies').select('*').eq('user_id', me.id);
   const have = Object.fromEntries((army||[]).map(a => [a.unit, a.quantity]));
   $('mkTreasury').textContent = formatCoins(me.treasury_stars);
+  $('marketList').className = 'ugrid';
   $('marketList').innerHTML = UNITS.map(u => `
-    <div class="unit">
-      <div><b style="color:var(--gold2)">${esc(u.name_ar)}</b> <span class="meta">· تملك ${(have[u.code]||0).toLocaleString('ar')}</span>
-        <div class="meta">السعر: ${formatCoins(u.price_stars)} · هجوم ${u.attack.toLocaleString('ar')} · دفاع ${u.defense.toLocaleString('ar')}${u.max_per_player ? ' · الحد ' + u.max_per_player : ''}</div></div>
-      <div class="buy"><input type="number" min="1" value="1" id="q-${u.code}"><button class="btn small" onclick="buy('${u.code}')">شراء</button></div>
+    <div class="ucard">
+      ${unitArt(u.code, me.family_code, `<span class="un">${esc(u.name_ar)}</span>`, have[u.code] ? `<span class="uown">تملك ${(have[u.code]).toLocaleString('ar')}</span>` : '')}
+      <div class="ubody">
+        <div class="ustats"><span><b>${u.attack.toLocaleString('ar')}</b>هجوم</span><span><b>${u.defense.toLocaleString('ar')}</b>دفاع</span></div>
+        <div class="uprice"><span>السعر${u.max_per_player ? ' · الحد ' + u.max_per_player : ''}</span><b>${formatCoins(u.price_stars)}</b></div>
+        <div class="ubuy"><input type="number" min="1" value="1" id="q-${u.code}" aria-label="الكمية"><button class="btn" onclick="buy('${u.code}')">شراء</button></div>
+      </div>
     </div>`).join('');
 }
 async function buy(code){
