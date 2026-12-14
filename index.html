@@ -12,6 +12,13 @@
     --gold:#8ec5e8;--gold2:#dcebf5;--royal:#e8c47e;--text:#e7edf2;--muted:#94a4b2;--green:#8fd0a8;--red:#ec7c68;
     --fh:'Alexandria','IBM Plex Sans Arabic',system-ui,sans-serif;--fb:'IBM Plex Sans Arabic',system-ui,sans-serif}
   *{box-sizing:border-box}
+  body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:52vh;background:url(bg.svg) center bottom/cover no-repeat;opacity:.7;z-index:-1;pointer-events:none}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.45;
+    background-image:radial-gradient(1.6px 1.6px at 40px 60px,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 170px 220px,#dfeaf3 50%,transparent 51%),radial-gradient(2px 2px at 260px 410px,#fff 50%,transparent 51%),
+      radial-gradient(1.2px 1.2px at 90px 150px,#cfe0ee 50%,transparent 51%),radial-gradient(1.6px 1.6px at 150px 330px,#fff 50%,transparent 51%);
+    background-size:300px 600px,300px 600px,300px 600px,200px 400px,200px 400px;animation:snow 38s linear infinite}
+  @keyframes snow{to{background-position:30px 600px,30px 600px,30px 600px,-20px 400px,-20px 400px}}
+  @media (prefers-reduced-motion:reduce){body::after{animation:none}}
   body{margin:0;min-height:100vh;background:linear-gradient(180deg,#1f2a37 0,var(--bg) 420px);color:var(--text);font-family:var(--fb);font-size:17px;line-height:1.75;display:flex;flex-direction:column;align-items:center}
   ::selection{background:rgba(142,197,232,.3)}
   header{width:min(1100px,94vw);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0 8px}
@@ -46,10 +53,10 @@
   /* شارة الحساب في الأعلى */
   header{position:relative;z-index:40}
   .hdrme{position:relative}
-  .mechip{display:flex;align-items:center;gap:10px;padding:5px 5px 5px 18px;border-radius:40px;border:1px solid rgba(255,255,255,.18);color:#fff;cursor:pointer;font-family:var(--fh);
+  .mechip{display:flex;align-items:center;gap:10px;padding:5px 5px 5px 18px;border-radius:40px;border:0;color:#fff;cursor:pointer;font-family:var(--fh);
     background:linear-gradient(180deg,rgba(8,12,18,.15),rgba(8,12,18,.45)),var(--grad,linear-gradient(135deg,#2f4a5e,#1a2430));box-shadow:0 6px 18px rgba(0,0,0,.3)}
   .mechip:hover{filter:brightness(1.08)}
-  .mechip .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.4)}
+  .mechip .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.18);border:0}
   .mechip .av img{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
   .mechip .av .ic{width:22px;height:22px}
   .mechip .nm{font-weight:600;font-size:16px;line-height:1.2;text-align:right;text-shadow:0 1px 6px rgba(0,0,0,.35)}
@@ -269,6 +276,30 @@
   .badge{font-size:12px;padding:1px 8px;border-radius:20px;border:1px solid var(--border);color:var(--muted);font-family:var(--fh)}
   .badge.pending{color:#0f1c27;background:var(--gold);border-color:var(--gold)}.badge.approved{color:var(--green);border-color:rgba(143,208,168,.45)}.badge.rejected{color:var(--red);border-color:rgba(236,124,104,.45)}
   .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .catgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
+  .catcard{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;text-align:right;padding:16px 18px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;color:var(--text);cursor:pointer;font:inherit}
+  .catcard:hover,.catcard:focus-visible{border-color:var(--gold);outline:none}
+  .catcard .ci{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(142,197,232,.12);color:var(--gold)}
+  .catcard .ci .ic{width:24px;height:24px}
+  .catcard b{display:block;font-family:var(--fh);font-weight:600;font-size:17px}
+  .catcard span{display:block;color:var(--muted);font-size:14px;line-height:1.5}
+  .wbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+  .catpill{display:inline-flex;align-items:center;gap:8px;font-family:var(--fh);font-weight:600;color:var(--gold);background:rgba(142,197,232,.1);border:1px solid rgba(142,197,232,.25);padding:6px 14px;border-radius:30px}
+  #wPages{margin-top:18px}
+  .sheet{--lh:34px;position:relative;width:100%;max-width:680px;margin:0 auto 22px;aspect-ratio:210/297;background:#f6f1e6;border-radius:3px;box-shadow:0 2px 0 rgba(0,0,0,.08),0 22px 44px rgba(0,0,0,.4);overflow:hidden}
+  .sheet::before{content:"";position:absolute;top:72px;bottom:56px;left:0;right:0;background:linear-gradient(to bottom,transparent calc(var(--lh) - 5px),#c3d2e0 calc(var(--lh) - 5px),#c3d2e0 calc(var(--lh) - 4px),transparent calc(var(--lh) - 4px)) 0 0/100% var(--lh)}
+  .sheet::after{content:"";position:absolute;top:0;bottom:0;right:64px;width:3px;border-right:1px solid #e0a3a3;border-left:1px solid #e0a3a3}
+  .sheet .stop{position:absolute;top:0;left:0;right:0;height:46px;border-bottom:2px solid #c3d2e0}
+  .sheet textarea{position:absolute;top:72px;bottom:56px;right:84px;left:36px;width:auto;height:auto;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;resize:none;overflow:hidden;
+    color:#1f2630;font-family:var(--fb);font-size:19px;line-height:var(--lh);box-shadow:none}
+  .sheet textarea:focus{outline:none;box-shadow:none}
+  .sheet .pno{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#8d8270;font-size:13px}
+  .sheet .pdel{position:absolute;bottom:12px;left:16px;background:none;border:0;color:#a05a4a;font:inherit;font-size:13px;cursor:pointer;padding:6px 8px}
+  @media (max-width:700px){.sheet{--lh:26px}.sheet textarea{font-size:15px;top:56px;right:56px;left:18px;bottom:44px}.sheet::before{top:56px;bottom:44px}.sheet::after{right:42px}.sheet .stop{height:36px}}
+  .catbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+  .catbar button{background:var(--bg2);border:1px solid var(--line);color:var(--muted);font:inherit;font-size:14px;padding:6px 14px;border-radius:30px;cursor:pointer}
+  .catbar button.on{color:#14202b;background:var(--gold);border-color:var(--gold);font-weight:600}
+  .badge.cat{color:var(--gold);border-color:rgba(142,197,232,.35)}
   .counter{display:flex;justify-content:space-between;color:var(--muted);font-size:15px;margin-top:6px}
   .empty{color:var(--muted);text-align:center;padding:24px 0}
 </style>
@@ -397,6 +428,7 @@
   <h2>المقالات</h2>
   <div class="sub">ما كتبه اللاعبون عن عالم أغنية الجليد والنار</div>
   <div class="topic hidden" id="aTopic"><b>موضوع الأسبوع:</b> <span id="aTopicTitle"></span></div>
+  <div class="catbar" id="aCats"></div>
   <div id="articlesList"></div>
 </section>
 
@@ -413,16 +445,23 @@
 <!-- كتابة مقال -->
 <section id="v-write" class="card hidden">
   <h2>اكتب مقالاً</h2>
-  <div class="sub">اكتب عن عالم أغنية الجليد والنار، وكل مقال يقرّبك من جيش أقوى</div>
-  <div class="topic hidden" id="wTopic"><b>موضوع الأسبوع:</b> <span id="wTopicTitle"></span>
-    <label><input type="checkbox" id="wTopicCheck"> مقالي عن موضوع الأسبوع</label></div>
-  <label>العنوان</label>
-  <input id="wTitle" maxlength="120">
-  <label>المقال</label>
-  <textarea id="wBody" oninput="updateCounter()"></textarea>
-  <div class="counter"><span id="wCount">0 كلمة</span></div>
-  <button class="btn full" id="wBtn" onclick="submitArticle()">نشر المقال</button>
-  <div class="msg" id="wMsg"></div>
+  <div id="wStep1">
+    <div class="sub">أين سيكون مقالك؟</div>
+    <div class="catgrid" id="wCats"></div>
+  </div>
+  <div id="wStep2" class="hidden">
+    <div class="wbar"><span class="catpill" id="wCatPill"></span><button class="btn small ghost" onclick="wShowStep(1)">تغيير الفئة</button></div>
+    <div class="topic hidden" id="wTopic"><b>موضوع الأسبوع:</b> <span id="wTopicTitle"></span>
+      <label><input type="checkbox" id="wTopicCheck"> مقالي عن موضوع الأسبوع</label></div>
+    <label for="wTitle">العنوان</label>
+    <input id="wTitle" maxlength="120">
+    <div id="wPages"></div>
+    <div class="actions" style="justify-content:space-between">
+      <button class="btn ghost" onclick="addPage(true, true)"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> صفحة جديدة</button>
+      <button class="btn" id="wBtn" onclick="submitArticle()">نشر المقال</button>
+    </div>
+    <div class="msg" id="wMsg"></div>
+  </div>
 </section>
 
 <!-- حسابي -->
@@ -682,6 +721,7 @@ async function route(){
   if(r === 'article')  loadArticle(id);
   if(r === 'me')       loadMe();
   if(r === 'admin')    loadAdmin();
+  if(r === 'write'){ initWrite(); }
   if(r === 'write')    loadTopic().then(t => { $('wTopic').classList.toggle('hidden', !t); $('wTopicCheck').checked = false; if(t) $('wTopicTitle').textContent = t.title; });
   if(r === 'maester')  loadMaesterSetup();
   if(r === 'inbox')    loadInbox();
@@ -968,6 +1008,10 @@ window.addEventListener('hashchange', () => { const p = $('mePanel'); if(p) p.cl
 
 // ===== الأيقونات =====
 const ICONS = {
+  bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
+  book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
   heart:'<path d="M12 20s-7-4.4-9.2-8.6C1.3 8.4 3 5 6.4 5c2 0 3.3 1.1 4.1 2.3.8-1.2 2.1-2.3 4.1-2.3C18 5 19.7 8.4 18.2 11.4 16 15.6 12 20 12 20z"/>',
   eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   swords:'<path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M9.5 6.5L13 3h3v3l-3.5 3.5M5 14l-2 2 3 3 2-2"/>',
@@ -1041,22 +1085,29 @@ function renderStatus(){
     <div class="gold">${formatCoins(me.treasury_stars)}<small>خزينتك</small></div>`;
   band.classList.remove('hidden');
 }
+let ACAT = '';
+function setACat(c){ ACAT = c; loadArticles(); }
 async function loadArticles(){
   await loadTitles();
+  $('aCats').innerHTML = [['', 'الكل'], ...Object.entries(CATS).map(([k, c]) => [k, c[0]])]
+    .map(([k, n]) => `<button class="${k === ACAT ? 'on' : ''}" onclick="setACat('${k}')">${n}</button>`).join('');
   $('statusBand').classList.add('hidden'); $('guestHero').classList.toggle('hidden', !!me);
   loadTopic().then(t => { $('aTopic').classList.toggle('hidden', !t); if(t) $('aTopicTitle').textContent = t.title; });
   const box = $('articlesList');
   box.innerHTML = '<div class="empty">...</div>';
-  const { data, error } = await sb.from('articles')
-    .select('id,author_id,title,body,view_count,approved_at,best_award,topic_id,profiles!articles_author_id_fkey(username,family_code),likes(count)')
-    .eq('status','approved').order('approved_at', { ascending:false }).limit(60);
+  let q = sb.from('articles')
+    .select('id,author_id,title,body,view_count,approved_at,best_award,topic_id,category,profiles!articles_author_id_fkey(username,family_code),likes(count)')
+    .eq('status','approved');
+  if(ACAT) q = q.eq('category', ACAT);
+  const { data, error } = await q.order('approved_at', { ascending:false }).limit(60);
   if(error) return box.innerHTML = `<div class="empty">تعذر تحميل المقالات: ${esc(error.message)}</div>`;
-  if(!data.length) return box.innerHTML = '<div class="empty">لا توجد مقالات منشورة بعد. كن أول من يكتب!</div>';
+  if(!data.length) return box.innerHTML = `<div class="empty">${ACAT ? 'لا توجد مقالات في «' + catName(ACAT) + '» بعد' : 'لا توجد مقالات منشورة بعد. كن أول من يكتب!'}</div>`;
   box.innerHTML = data.map(a => `
     <article class="acard">
       ${a.profiles?.family_code ? `<img class="sig" src="sigils/${a.profiles.family_code}.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '<div class="sig ph"></div>'}
       <div>
         <a class="title" href="#article/${a.id}">${esc(a.title)}</a>
+        ${catName(a.category) ? `<span class="badge cat">${catName(a.category)}</span>` : ''}
         ${a.topic_id ? '<span class="badge">موضوع الأسبوع</span>' : ''} ${a.best_award ? `<span class="badge approved">${icon('trophy')} أفضل مقال</span>` : ''}
         <div class="ex">${esc((a.body||'').slice(0,220))}</div>
         <div class="stats"><span class="by">${nameWithTitle(a.author_id, a.profiles?.username)}</span>
@@ -1069,11 +1120,11 @@ async function loadArticle(id){
   await loadTitles();
   $('aTitle').textContent = '...'; $('aMeta').textContent = ''; $('aBody').textContent = ''; $('aActions').innerHTML = ''; $('aMsg').textContent = '';
   const { data: a, error } = await sb.from('articles')
-    .select('id,author_id,title,body,status,created_at,best_award,view_count,profiles!articles_author_id_fkey(username,family_code),likes(count)').eq('id', id).maybeSingle();
+    .select('id,author_id,title,body,status,created_at,best_award,view_count,category,profiles!articles_author_id_fkey(username,family_code),likes(count)').eq('id', id).maybeSingle();
   if(error || !a){ $('aTitle').textContent = 'المقال غير موجود'; return; }
   $('aTitle').textContent = a.title;
   $('aMeta').innerHTML = `بقلم ${sigil(a.profiles?.family_code)}${nameWithTitle(a.author_id, a.profiles?.username)} · ${icon('eye')} ${a.view_count || 0} · ${fmtDate(a.created_at)} ` +
-    (a.status !== 'approved' ? `<span class="badge ${a.status}">${STATUS[a.status]}</span>` : '');
+    (catName(a.category) ? `<span class="badge cat">${catName(a.category)}</span> ` : '') + (a.status !== 'approved' ? `<span class="badge ${a.status}">${STATUS[a.status]}</span>` : '');
   $('aBody').textContent = a.body;
   const mark = (me ? me.username + ' · ' + me.login_code : 'عالم الجليد والنار') + ' ';
   $('aWm').textContent = mark.repeat(Math.ceil(a.body.length / 25) + 20);
@@ -1105,24 +1156,74 @@ async function likeArticle(id){
 }
 
 // ===== كتابة مقال =====
-function updateCounter(){
-  const w = countWords($('wBody').value);
-  $('wCount').textContent = w + ' كلمة';
+const CATS = {
+  theories:   ['النظريات', 'bulb', 'نظرياتك وتفسيراتك لأسرار الرواية'],
+  houses:     ['معلومات عن العوائل', 'shield', 'تاريخ العوائل وأمجادها وشعاراتها'],
+  characters: ['الشخصيات', 'user', 'دراسة شخصية من شخصيات الرواية'],
+  chapters:   ['تحليل الفصول', 'book', 'قراءة وتحليل فصل من الفصول'],
+  castle:     ['آراء القلعة', 'castle', 'توقعات وتساؤلات وأخبار عن عالم الجليد والنار']
+};
+let wCat = null;
+function catName(c){ return CATS[c] ? CATS[c][0] : ''; }
+function initWrite(){
+  $('wCats').innerHTML = Object.entries(CATS).map(([k, c]) =>
+    `<button class="catcard" onclick="wChoose('${k}')"><span class="ci">${icon(c[1])}</span><div><b>${c[0]}</b><span>${c[2]}</span></div></button>`).join('');
+  if(!document.querySelector('#wPages textarea')) addPage(false);
+  wShowStep(wCat ? 2 : 1);
 }
+function wChoose(k){ wCat = k; $('wCatPill').innerHTML = icon(CATS[k][1]) + ' ' + CATS[k][0]; wShowStep(2); $('wTitle').focus(); }
+function wShowStep(n){ $('wStep1').classList.toggle('hidden', n !== 1); $('wStep2').classList.toggle('hidden', n !== 2); }
+function wSheets(){ return [...document.querySelectorAll('#wPages textarea')]; }
+function addPage(focus, manual){
+  const pages = wSheets();
+  if(manual && pages.length){ const last = pages[pages.length-1]; if(last.value && !/\s$/.test(last.value)) last.value += '\n'; }
+  const d = document.createElement('div'); d.className = 'sheet';
+  d.innerHTML = '<div class="stop"></div><textarea aria-label="صفحة المقال" oninput="flowPage(this)"></textarea><div class="pno"></div><button class="pdel" type="button" onclick="delPage(this)">حذف الصفحة</button>';
+  $('wPages').appendChild(d); numberPages();
+  const ta = d.querySelector('textarea');
+  if(focus){ ta.focus(); d.scrollIntoView({ behavior:'smooth', block:'start' }); }
+  return ta;
+}
+function numberPages(){
+  const ps = [...document.querySelectorAll('#wPages .sheet')];
+  ps.forEach((d, i) => { d.querySelector('.pno').textContent = 'صفحة ' + (i+1) + ' من ' + ps.length; d.querySelector('.pdel').style.display = i ? '' : 'none'; });
+}
+async function delPage(btn){
+  const d = btn.closest('.sheet'), ta = d.querySelector('textarea');
+  if(ta.value.trim() && !(await uiConfirm('سيُحذف ما كتبته في هذه الصفحة.', 'حذف الصفحة؟', 'حذف', true))) return;
+  d.remove(); numberPages();
+}
+function fits(ta){ return ta.scrollHeight <= ta.clientHeight + 2; }
+function flowPage(ta){
+  if(fits(ta)) return;
+  const text = ta.value, caret = ta.selectionStart;
+  let lo = 0, hi = text.length;
+  while(lo < hi){ const mid = Math.ceil((lo + hi) / 2); ta.value = text.slice(0, mid); if(fits(ta)) lo = mid; else hi = mid - 1; }
+  let k = lo; const b = Math.max(text.lastIndexOf(' ', k - 1), text.lastIndexOf('\n', k - 1));
+  if(b > k * 0.6) k = b + 1;
+  ta.value = text.slice(0, k);
+  const pages = wSheets(), i = pages.indexOf(ta);
+  const next = pages[i+1] || addPage(false);
+  next.value = text.slice(k) + next.value;
+  if(caret > k){ next.focus(); next.setSelectionRange(caret - k, caret - k); } else ta.setSelectionRange(caret, caret);
+  flowPage(next);
+}
+function updateCounter(){}
 
 async function submitArticle(){
-  const title = $('wTitle').value.trim(), body = $('wBody').value.trim();
+  const title = $('wTitle').value.trim(), body = wSheets().map(t => t.value).join('').trim();
   const m = $('wMsg');
+  if(!wCat){ wShowStep(1); return; }
   if(title.length < 3){ m.textContent='اكتب عنواناً (3 أحرف على الأقل)'; m.className='msg err'; return; }
   if(countWords(body) < 20){ m.textContent='المقال قصير جداً'; m.className='msg err'; return; }
   $('wBtn').disabled = true; m.textContent='...'; m.className='msg';
   const before = me.treasury_stars;
-  const row = { title, body, author_id: me.id };
+  const row = { title, body, author_id: me.id, category: wCat };
   if(TOPIC && $('wTopicCheck').checked) row.topic_id = TOPIC.id;
   const { error } = await sb.from('articles').insert(row);
   $('wBtn').disabled = false;
   if(error){ m.textContent = cleanErr(error); m.className='msg err'; return; }
-  $('wTitle').value=''; $('wBody').value=''; updateCounter();
+  $('wTitle').value=''; $('wPages').innerHTML=''; addPage(false);
   await refreshMe();
   const gained = (me?.treasury_stars || 0) - before;
   m.textContent = 'تم نشر المقال!' + (gained > 0 ? ' أُضيف إلى خزينتك: ' + formatCoins(gained) : '');
@@ -1431,13 +1532,14 @@ async function loadFamilyBoard(){
 function toast(t){ const e = $('toast'); e.textContent = t; e.classList.remove('hidden'); setTimeout(() => e.classList.add('hidden'), 5000); }
 async function claimDaily(){
   if(!me || me.is_admin) return;
+  const first = !me.last_login_bonus;
   const { data } = await sb.rpc('claim_daily');
   if(data && data.ok){
     await refreshMe(); renderHeaderMe();
     const fam = (await sb.from('families').select('name_ar').eq('code', me.family_code).maybeSingle()).data;
-    uiModal({ big:true, pre:'مرحباً بعودتك', title: me.username, sub: fam ? fam.name_ar : '',
-      html:`<div style="font-family:var(--fh);font-size:14px;color:var(--muted)">مكافأة الدخول · اليوم ${data.streak} من 7</div>
-        <div style="display:flex;justify-content:center;gap:6px;margin:10px 0 4px">${[1,2,3,4,5,6,7].map(d => `<span style="width:26px;height:6px;border-radius:6px;background:${d<=data.streak?'var(--royal)':'var(--line)'}"></span>`).join('')}</div>
+    uiModal({ big:true, pre: first ? 'أهلاً بك في الممالك السبع' : 'مرحباً بعودتك', title: me.username, sub: fam ? fam.name_ar : '',
+      html:`<div style="font-family:var(--fh);font-size:14px;color:var(--muted)">${first ? 'هدية الانضمام' : 'مكافأة الدخول · اليوم ' + data.streak + ' من 7'}</div>
+        <div style="display:${first?'none':'flex'};justify-content:center;gap:6px;margin:10px 0 4px">${[1,2,3,4,5,6,7].map(d => `<span style="width:26px;height:6px;border-radius:6px;background:${d<=data.streak?'var(--royal)':'var(--line)'}"></span>`).join('')}</div>
         <div style="font-family:var(--fh);font-weight:700;font-size:28px;color:var(--royal);margin:8px 0 2px">${formatCoins(data.reward)}</div>
         ${data.castle_share ? `<div style="color:var(--muted)">ونصيبك من دخل قلاع عائلتك: <b style="color:var(--royal)">${formatCoins(data.castle_share)}</b></div>` : ''}`,
       buttons:[{ label:'إلى الخزينة', value:true }] });
