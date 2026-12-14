@@ -1087,13 +1087,12 @@ function honorsHtml(id){
   const h = TITLES && TITLES[id]; if(!h) return '';
   return (h.court ? `<span class="title-badge">${esc(h.court)}</span> ` : '')
        + (h.lord ? `<span class="lord-badge">${esc(h.lord)}</span> ` : '')
-       + (h.castle_title ? `<span class="lord-badge">${esc(h.castle_title)}</span> ` : '')
-       + (h.protector ? '<span class="prot-badge" title="من العائلة الأقوى في الممالك">حامي الممالك</span> ' : '');
+       + (h.castle_title ? `<span class="lord-badge">${esc(h.castle_title)}</span> ` : '');
 }
-const TITLE_ICON = { court:'crown', lord:'map', castle_title:'castle', protector:'shield' };
+const TITLE_ICON = { court:'crown', lord:'map', castle_title:'castle' };
 function honorList(id){
   const h = TITLES && TITLES[id]; if(!h) return [];
-  return [['court',h.court],['lord',h.lord],['castle_title',h.castle_title],['protector',h.protector ? 'حامي الممالك' : null]].filter(x => x[1]);
+  return [['court',h.court],['lord',h.lord],['castle_title',h.castle_title]].filter(x => x[1]);
 }
 function nameWithTitle(id, name){
   const t = honorList(id)[0];
@@ -1570,7 +1569,7 @@ async function loadFamilyBoard(){
     <div class="frank ${f.rank===1 && f.castles>0 ? 'top' : ''}">
       <span class="no">${f.rank}</span>
       ${medal(f.code, 52)}
-      <div class="fn"><b>${esc(f.name_ar)}</b><span>${esc(f.region)}${f.rank===1 && f.castles>0 ? ' · <em>حامي الممالك</em>' : ''}</span></div>
+      <div class="fn"><b>${esc(f.name_ar)}</b><span>${esc(f.region)}</span></div>
       <div class="fs"><span><b>${Number(f.castles)}</b>قلاع</span><span><b>${Number(f.members)}</b>أفراد</span><span><b>${Number(f.power).toLocaleString('ar')}</b>القوة</span></div>
     </div>`).join('')
     : '<div class="empty">لا توجد عائلات فيها لاعبون بعد</div>';
