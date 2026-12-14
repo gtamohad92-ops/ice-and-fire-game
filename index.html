@@ -1435,10 +1435,19 @@ loadArticle = async function(id){
   }
 };
 async function awardBest(id){
-  const { data: a } = await sb.from('articles').select('id,title,profiles!articles_author_id_fkey(username)').eq('id', id).maybeSingle();
+  const { data: a } = await sb.from('articles').select('id,title,profiles!articles_author_id_fkey(username,gender)').eq('id', id).maybeSingle();
   if(!a) return;
   const author = a.profiles?.username || '';
-  const body = `اختار المايستر الأكبر مقال «${a.title}» بقلم ${author} ليكون أفضل مقال لهذا الأسبوع.\nتهانينا للكاتب، وندعو الجميع إلى قراءته في صفحة المقالات.`;
+  const f = a.profiles?.gender === 'f';
+  const body = `إلى سادة الممالك السبع وسيداتها،
+
+بعد أن قرأتُ ما خطّته أقلامكم هذا الأسبوع، وقع اختياري على مقال «${a.title}» ${f ? 'للكاتبة' : 'للكاتب'} ${author}، ليكون مقال الأسبوع.
+
+مقالٌ يستحق أن يُحفظ في مكتبة القلعة، وأن يقرأه كل من في الممالك. فتهانينا ${f ? 'لكاتبته' : 'لكاتبه'}، وليكن هذا المقال حافزاً لكل من يحمل قلماً.
+
+تجدونه في صفحة المقالات.
+
+المايستر الأكبر`;
   const ok = await uiModal({ title:'أفضل مقال للأسبوع', iconName:'trophy',
     html:`<div style="text-align:right"><div class="meta" style="margin-bottom:8px">ستصل هذه الرسالة منك إلى كل اللاعبين:</div>
       <div style="background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;white-space:pre-line;line-height:1.9">${esc(body)}</div></div>`,
@@ -1446,7 +1455,7 @@ async function awardBest(id){
   if(!ok) return;
   const { error } = await sb.rpc('award_best_article', { p_id: id });
   if(error){ uiAlert(cleanErr(error), 'تعذر الاختيار'); return; }
-  const { error: e2 } = await sb.rpc('send_broadcast', { p_title: 'أفضل مقال للأسبوع', p_body: body });
+  const { error: e2 } = await sb.rpc('send_broadcast', { p_title: 'مقال الأسبوع', p_body: body });
   uiAlert(e2 ? 'اختير المقال، لكن تعذر إرسال الرسالة: ' + cleanErr(e2) : 'اختير المقال، ووصلت رسالتك إلى كل اللاعبين.', 'تم', 'trophy');
   if(location.hash.startsWith('#article/')) loadArticle(id); else loadAdmin();
 }
