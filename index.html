@@ -342,6 +342,8 @@
   .icobtn{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:none;border:1px solid var(--line);color:var(--muted);cursor:pointer}
   .icobtn:hover{color:var(--red);border-color:var(--red)}
   @media (max-width:640px){.arow{grid-template-columns:36px minmax(0,1fr)}.arow .acts{grid-column:1/-1;justify-content:flex-end}}
+  svg.mm{stroke:none}
+  .av svg.mm,.crest svg.mm,.mechip .av svg.mm{width:84%!important;height:84%!important}
   .catbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
   .catbar button{background:var(--bg2);border:1px solid var(--line);color:var(--muted);font:inherit;font-size:14px;padding:6px 14px;border-radius:30px;cursor:pointer}
   .catbar button.on{color:#14202b;background:var(--gold);border-color:var(--gold);font-weight:600}
@@ -1030,7 +1032,7 @@ function uiModal({ title, html, text, buttons, iconName, pre, sub, big }){
   if(!SIG_COLORS) sigilColors().then(() => { if(!$('modal').classList.contains('hidden') && me && !me.is_admin) $('mHead').style.setProperty('--grad', gradFor(me.family_code)); });
   const head = $('mHead');
   head.style.setProperty('--grad', me && !me.is_admin ? gradFor(me.family_code) : 'linear-gradient(135deg,#8a6d2c,#2a2010)');
-  $('mCrest').innerHTML = iconName ? icon(iconName) : (me && me.family_code ? `<img src="sigils/${me.family_code}.webp" alt="">` : icon('crown'));
+  $('mCrest').innerHTML = iconName ? icon(iconName) : (me && me.family_code ? `<img src="sigils/${me.family_code}.webp" alt="">` : maesterMark());
   $('mTitle').textContent = title || '';
   $('mPre').textContent = pre || ''; $('mSub').textContent = sub || '';
   head.classList.toggle('big', !!big);
@@ -1059,7 +1061,7 @@ async function renderHeaderMe(){
   if(!me){ box.innerHTML = `<a class="btn small" href="#login">دخول / تسجيل</a>`; return; }
   await sigilColors();
   const g = me.is_admin ? 'linear-gradient(135deg,#e8c47e,#5a4318)' : gradFor(me.family_code);
-  const av = me.family_code ? `<img src="sigils/${me.family_code}.webp" alt="">` : icon('crown');
+  const av = me.family_code ? `<img src="sigils/${me.family_code}.webp" alt="">` : maesterMark();
   box.innerHTML = `<button class="mechip" style="--grad:${g}" onclick="toggleMePanel(event)" aria-haspopup="true" aria-expanded="false">
       <span class="av">${av}</span><span class="nm">${esc(me.username)}</span></button>
     <div class="mepanel hidden" id="mePanel" style="--grad:${g}"></div>`;
@@ -1077,13 +1079,13 @@ async function toggleMePanel(e){
     fam = f; pw = armyPower(army);
   }
   const chips = honorList(me.id).map(([k,v]) => `<span class="chip ${k==='court'?'royal':''}">${icon(TITLE_ICON[k])}${esc(v)}</span>`).join('');
-  p.innerHTML = `<div class="mhd"><div class="crest">${me.family_code ? `<img src="sigils/${me.family_code}.webp" alt="">` : icon('crown')}</div>
+  p.innerHTML = `<div class="mhd"><div class="crest">${me.family_code ? `<img src="sigils/${me.family_code}.webp" alt="">` : maesterMark()}</div>
       <b>${esc(me.username)}</b>${me.is_admin ? '' : `<div class="fm">${esc(fam ? fam.name_ar + ' · ' + fam.region : '')}</div>`}
       ${chips ? `<div class="chips">${chips}</div>` : ''}</div>
     <div class="mbd">
       ${me.is_admin ? '' : `<div class="tiles"><div class="tile gold"><b>${formatCoins(me.treasury_stars)}</b><span>الخزينة</span></div>
         <div class="tile"><b>${pw.atk.toLocaleString('ar')} / ${pw.def.toLocaleString('ar')}</b><span>هجوم / دفاع</span></div></div>`}
-      ${me.is_admin ? `<a class="lnk" href="#admin">${icon('crown')} لوحة المايستر</a>` : `<a class="lnk" href="#me">${icon('shield')} ملفي الكامل</a>`}
+      ${me.is_admin ? `<a class="lnk" href="#admin">${maesterMark()} لوحة المايستر</a>` : `<a class="lnk" href="#me">${icon('shield')} ملفي الكامل</a>`}
       <a class="lnk" href="#changepw">${icon('key')} تغيير كلمة المرور</a>
       <button class="lnk out" onclick="logout()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg> خروج</button>
       <div class="code">${esc(me.login_code || '')}</div>
@@ -1113,6 +1115,8 @@ const ICONS = {
   pen:'<path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/>',
   coin:'<circle cx="12" cy="12" r="8"/><path d="M12 7.5v9M9.8 10c0-1.1 1-1.8 2.2-1.8s2.2.7 2.2 1.8-1 1.6-2.2 1.9-2.2.9-2.2 2 1 1.9 2.2 1.9 2.2-.8 2.2-1.9"/>'
 };
+const MAESTER_MARK = '<rect x="10.50" y="2.00" width="3" height="5.2" rx="1.5" transform="rotate(90.0 12.00 4.60)" fill="none" stroke="#e8c47e" stroke-width="1.35"/><rect x="15.10" y="3.29" width="1.2" height="4.6" rx=".6" transform="rotate(120.0 15.70 5.59)" fill="#c9d3dc"/><rect x="16.91" y="5.70" width="3" height="5.2" rx="1.5" transform="rotate(150.0 18.41 8.30)" fill="none" stroke="#c7774a" stroke-width="1.35"/><rect x="18.80" y="9.70" width="1.2" height="4.6" rx=".6" transform="rotate(180.0 19.40 12.00)" fill="#8a949e"/><rect x="16.91" y="13.10" width="3" height="5.2" rx="1.5" transform="rotate(210.0 18.41 15.70)" fill="none" stroke="#d9a441" stroke-width="1.35"/><rect x="15.10" y="16.11" width="1.2" height="4.6" rx=".6" transform="rotate(240.0 15.70 18.41)" fill="#5b6470"/><rect x="10.50" y="16.80" width="3" height="5.2" rx="1.5" transform="rotate(270.0 12.00 19.40)" fill="none" stroke="#e8c47e" stroke-width="1.35"/><rect x="7.70" y="16.11" width="1.2" height="4.6" rx=".6" transform="rotate(300.0 8.30 18.41)" fill="#c9d3dc"/><rect x="4.09" y="13.10" width="3" height="5.2" rx="1.5" transform="rotate(330.0 5.59 15.70)" fill="none" stroke="#c7774a" stroke-width="1.35"/><rect x="4.00" y="9.70" width="1.2" height="4.6" rx=".6" transform="rotate(360.0 4.60 12.00)" fill="#8a949e"/><rect x="4.09" y="5.70" width="3" height="5.2" rx="1.5" transform="rotate(390.0 5.59 8.30)" fill="none" stroke="#d9a441" stroke-width="1.35"/><rect x="7.70" y="3.29" width="1.2" height="4.6" rx=".6" transform="rotate(420.0 8.30 5.59)" fill="#5b6470"/><path d="M14.9 8.6 C12.6 9.1 10.6 11.2 9.6 14.6 C11.6 14.2 13.9 12.2 14.9 8.6 Z" fill="#f3e2bd"/><path d="M14.4 9.2 L9.1 15.4" stroke="#7a5a22" stroke-width=".55" stroke-linecap="round"/><path d="M9.6 14.6 L8.9 15.6" stroke="#f3e2bd" stroke-width=".9" stroke-linecap="round"/>';
+function maesterMark(){ return `<svg class="ic mm" viewBox="0 0 24 24" aria-hidden="true">${MAESTER_MARK}</svg>`; }
 function icon(n){ return `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`; }
 
 // ===== الشعارات =====
@@ -1857,7 +1861,7 @@ function inboxTab(t){
   if(t === 'new'){ $('newMsg').textContent=''; }
 }
 function avatar(kind, code){
-  if(kind === 'maester') return `<div class="av" style="--grad:linear-gradient(135deg,#e8c47e,#7a5a22)">${icon('crown')}</div>`;
+  if(kind === 'maester') return `<div class="av" style="--grad:linear-gradient(135deg,#3a3122,#16120b)">${maesterMark()}</div>`;
   if(kind === 'army') return `<div class="av" style="--grad:${gradFor(me.family_code)}">${icon('swords')}</div>`;
   return `<div class="av" style="--grad:${gradFor(code)}">${code ? `<img src="sigils/${code}.webp" alt="" onerror="this.remove()">` : ''}</div>`;
 }
