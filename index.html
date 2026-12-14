@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>عالم الجليد والنار</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=Rakkas&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   :root{--bg:#1b2430;--bg2:#16202b;--panel:#232e3b;--field:#1a2430;--border:#344352;--line:#2c3947;
@@ -160,7 +160,8 @@
   .tile.gold b{color:var(--royal)}
   @media (max-width:700px){.phero{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center;padding:28px 20px}.phero .chips{justify-content:center}.pgrid{grid-template-columns:minmax(0,1fr)}.pcrest{width:96px;height:96px}.pcrest img{width:68px;height:68px}.phero h2{font-size:28px}}
   .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
-  .brand svg{width:46px;height:46px;flex:none}
+  .brand .wordmark{font-family:'Rakkas',serif;font-weight:400;font-size:44px;line-height:1.3;color:#fff;margin:0;white-space:nowrap}
+  @media (max-width:700px){.brand .wordmark{font-size:32px}}
   .ic{width:1.05em;height:1.05em;vertical-align:-.16em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .stats{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:14px;align-items:center}
   .stats span{display:inline-flex;align-items:center;gap:5px}
@@ -279,17 +280,7 @@
 </div>
 <header>
   <div class="hdrme" id="hdrMe"></div>
-  <a class="brand" href="#articles" aria-label="عالم الجليد والنار">
-    <svg viewBox="0 0 48 48" aria-hidden="true">
-      <circle cx="24" cy="24" r="22" fill="#1a2430" stroke="#344352" stroke-width="1.5"/>
-      <g stroke="#8ec5e8" stroke-width="2.2" stroke-linecap="round" fill="none">
-        <path d="M24 9v30"/><path d="M24 14l-4-3M24 14l4-3"/><path d="M24 34l-4 3M24 34l4 3"/>
-        <path d="M24 24L12 17M24 24L12 31"/><path d="M15.5 19l-.5-4.5M15.5 29l-.5 4.5"/>
-      </g>
-      <path d="M24 39c7 0 11-5 11-10.5 0-4.2-2.6-6.6-4.3-9.5-.6 2.4-1.8 3.7-3.4 4.4.6-4.7-1.6-9-5.3-11.4.3 4.6-1.3 7.2-3 9.3" fill="none" stroke="#e8c47e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    <div><h1>عالم الجليد والنار</h1><div class="sub">اكتب، اجمع الذهب، وابنِ جيشك</div></div>
-  </a>
+  <a class="brand" href="#articles"><h1 class="wordmark">عالم الجليد والنار</h1></a>
 </header>
 
 <nav id="nav">
