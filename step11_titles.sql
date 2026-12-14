@@ -16,8 +16,7 @@ insert into titles (rank, title_m, title_f) values
   (8,  'قيم السفن',           'قيم السفن'),
   (9,  'قائد الحرس الملكي',   'قائدة الحرس الملكي'),
   (10, 'لورد',                'ليدي'),
-  (11, 'فارس مالك للأراضي',   'فارسة مالكة للأراضي'),
-  (12, 'مرافق',               'مرافق')
+  (11, 'فارس مالك للأراضي',   'فارسة مالكة للأراضي')
 on conflict (rank) do update set title_m = excluded.title_m, title_f = excluded.title_f;
 alter table titles enable row level security;
 drop policy if exists "titles readable" on titles;
