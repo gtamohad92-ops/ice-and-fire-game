@@ -329,6 +329,19 @@
   .frank .fs span{display:block;color:var(--muted);font-size:12px;min-width:44px}
   .frank .fs b{display:block;font-family:var(--fh);font-weight:600;font-size:17px;color:var(--text)}
   @media (max-width:640px){.frank{grid-template-columns:24px 44px minmax(0,1fr)}.frank .medal{--sz:44px!important}.frank .fs{grid-column:1/-1;justify-content:space-around}}
+  .alist{margin-top:10px;max-height:560px;overflow-y:auto;border:1px solid var(--line);border-radius:14px}
+  .arow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .arow:last-child{border-bottom:0}
+  .arow:hover{background:rgba(142,197,232,.04)}
+  .arow .t{font-family:var(--fh);font-weight:600;font-size:16px;color:var(--text);text-decoration:none;line-height:1.5;display:block}
+  .arow .t:hover{color:var(--gold)}
+  .arow .m{color:var(--muted);font-size:13px}
+  .arow.won{background:linear-gradient(90deg,rgba(232,196,126,0),rgba(232,196,126,.08))}
+  .arow .won-b{display:inline-flex;align-items:center;gap:6px;font-family:var(--fh);font-size:13px;color:var(--royal);white-space:nowrap}
+  .arow .acts{display:flex;gap:6px;align-items:center}
+  .icobtn{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:none;border:1px solid var(--line);color:var(--muted);cursor:pointer}
+  .icobtn:hover{color:var(--red);border-color:var(--red)}
+  @media (max-width:640px){.arow{grid-template-columns:36px minmax(0,1fr)}.arow .acts{grid-column:1/-1;justify-content:flex-end}}
   .catbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
   .catbar button{background:var(--bg2);border:1px solid var(--line);color:var(--muted);font:inherit;font-size:14px;padding:6px 14px;border-radius:30px;cursor:pointer}
   .catbar button.on{color:#14202b;background:var(--gold);border-color:var(--gold);font-weight:600}
@@ -688,6 +701,11 @@
 <section id="v-admin" class="card hidden">
   <h2>لوحة المايستر</h2>
 
+  <h3>أفضل مقال للأسبوع</h3>
+  <div class="sub">اختر من المقالات المنشورة، وستصل رسالة منك إلى كل اللاعبين</div>
+  <input id="admSearch" aria-label="بحث في عناوين المقالات" placeholder="بحث بالعنوان أو الكاتب" oninput="renderAdminList()" style="margin-top:12px">
+  <div id="adminList" class="alist"></div>
+
   <h3>رسالة جماعية إلى كل اللاعبين</h3>
   <label>العنوان</label>
   <input id="bcTitle" maxlength="150">
@@ -715,9 +733,6 @@
   <div class="hint">حسب النفوذ (يراه المايستر فقط)</div>
   <div id="board"></div>
 
-  <h3>المقالات المنشورة</h3>
-  <div class="sub">المكافآت تُصرف تلقائياً</div>
-  <div id="adminList"></div>
   <h3>إضافة قلعة جديدة</h3>
   <label>اسم القلعة</label>
   <input id="ncName">
@@ -1361,20 +1376,27 @@ async function loadAdmin(){
   loadRegions(); loadBroadcasts(); loadBoard(); showCurTopic(); loadNewsAdmin();
   const box = $('adminList');
   box.innerHTML = '<div class="empty">...</div>';
-  const { data, error } = await sb.from('articles').select('id,title,created_at,best_award,profiles!articles_author_id_fkey(username,family_code),likes(count)')
-    .eq('status','approved').order('created_at', { ascending:false }).limit(200);
+  await sigilColors();
+  const { data, error } = await sb.from('articles').select('id,title,created_at,best_award,category,profiles!articles_author_id_fkey(username,family_code)')
+    .eq('status','approved').order('created_at', { ascending:false }).limit(300);
   if(error) return box.innerHTML = `<div class="empty">${esc(error.message)}</div>`;
-  if(!data.length) return box.innerHTML = '<div class="empty">لا توجد مقالات بعد</div>';
-  box.innerHTML = data.map(a => `
-    <div class="item" id="adm-${a.id}">
-      <a class="title" href="#article/${a.id}">${esc(a.title)}</a> ${a.best_award ? `<span class="badge approved">${icon('trophy')}</span>` : ''}
-      <div class="meta">بقلم ${esc(a.profiles?.username)} · ${icon('heart')} ${a.likes?.[0]?.count || 0} · ${fmtDate(a.created_at)}</div>
-      <div class="actions">
-        ${a.best_award ? '' : `<button class="btn small" onclick="awardBest(${a.id}, true)">${icon('trophy')} أفضل مقال</button>`}
-        <button class="btn small red" onclick="removeArticle(${a.id})">حذف واسترجاع المكافأة</button>
+  ADM_ARTS = data || [];
+  renderAdminList();
+}
+let ADM_ARTS = [];
+function renderAdminList(){
+  const q = ($('admSearch').value || '').trim();
+  const list = ADM_ARTS.filter(a => !q || a.title.includes(q) || (a.profiles?.username || '').includes(q));
+  $('adminList').innerHTML = list.length ? list.map(a => `
+    <div class="arow ${a.best_award ? 'won' : ''}" id="adm-${a.id}">
+      ${medal(a.profiles?.family_code, 40)}
+      <div><a class="t" href="#article/${a.id}">${esc(a.title)}</a>
+        <div class="m">${esc(a.profiles?.username || '')} · ${catName(a.category) ? catName(a.category) + ' · ' : ''}${fmtDate(a.created_at)}</div></div>
+      <div class="acts">
+        ${a.best_award ? `<span class="won-b">${icon('trophy')} أفضل مقال</span>` : `<button class="btn small" onclick="awardBest(${a.id})">${icon('trophy')} اختيار</button>`}
+        <button class="icobtn" aria-label="حذف المقال" title="حذف المقال" onclick="removeArticle(${a.id})"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
       </div>
-      <div class="msg" id="admmsg-${a.id}"></div>
-    </div>`).join('');
+    </div>`).join('') : `<div class="empty">${q ? 'لا توجد نتائج' : 'لا توجد مقالات منشورة بعد'}</div>`;
 }
 async function addCastle(){
   const m = $('ncMsg');
@@ -1396,12 +1418,10 @@ async function addFamily(){
   $('nfAr').value=''; $('nfEn').value='';
 }
 async function removeArticle(id){
-  if(!(await uiConfirm('حذف هذا المقال واسترجاع كل ما كسبه الكاتب منه؟'))) return;
+  if(!(await uiConfirm('سيُحذف المقال من الموقع.', 'حذف المقال؟', 'حذف', true))) return;
   const { error } = await sb.rpc('remove_article', { p_id: id });
-  const m = $('admmsg-'+id);
-  if(error){ m.textContent = cleanErr(error); m.className='msg err'; return; }
-  m.textContent = 'تم الحذف واسترجاع المكافأة'; m.className='msg';
-  $('adm-'+id).querySelectorAll('button').forEach(b => b.disabled = true);
+  if(error){ uiAlert(cleanErr(error), 'تعذر الحذف'); return; }
+  if(location.hash.startsWith('#article/')) location.hash = '#admin'; else loadAdmin();
 }
 
 // زر جائزة أفضل مقال يظهر للمشرف داخل صفحة المقال
@@ -1411,20 +1431,24 @@ loadArticle = async function(id){
   if(!me || !me.is_admin) return;
   const { data: a } = await sb.from('articles').select('status,best_award').eq('id', id).maybeSingle();
   if(a && a.status === 'approved' && !a.best_award){
-    $('aActions').insertAdjacentHTML('beforeend', `<button class="btn small" onclick="awardBest(${id})">${icon('trophy')} منح جائزة أفضل مقال (2 تنين ذهبي)</button>`);
+    $('aActions').insertAdjacentHTML('beforeend', `<button class="btn small" onclick="awardBest(${id})">${icon('trophy')} اختيار أفضل مقال للأسبوع</button>`);
   }
 };
-async function awardBest(id, fromAdmin){
-  if(!(await uiConfirm('منح جائزة أفضل مقال لهذا المقال؟'))) return;
+async function awardBest(id){
+  const { data: a } = await sb.from('articles').select('id,title,profiles!articles_author_id_fkey(username)').eq('id', id).maybeSingle();
+  if(!a) return;
+  const author = a.profiles?.username || '';
+  const body = `اختار المايستر الأكبر مقال «${a.title}» بقلم ${author} ليكون أفضل مقال لهذا الأسبوع.\nتهانينا للكاتب، وندعو الجميع إلى قراءته في صفحة المقالات.`;
+  const ok = await uiModal({ title:'أفضل مقال للأسبوع', iconName:'trophy',
+    html:`<div style="text-align:right"><div class="meta" style="margin-bottom:8px">ستصل هذه الرسالة منك إلى كل اللاعبين:</div>
+      <div style="background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;white-space:pre-line;line-height:1.9">${esc(body)}</div></div>`,
+    buttons:[{ label:'إلغاء', value:false, kind:'ghost' }, { label:'اختيار وإرسال', value:true }] });
+  if(!ok) return;
   const { error } = await sb.rpc('award_best_article', { p_id: id });
-  if(fromAdmin){
-    const m = $('admmsg-'+id); m.textContent = error ? cleanErr(error) : 'تم منح الجائزة'; m.className = 'msg ' + (error ? 'err' : 'ok');
-    if(!error) loadAdmin();
-    return;
-  }
-  $('aMsg').textContent = error ? cleanErr(error) : 'تم منح الجائزة';
-  $('aMsg').className = 'msg ' + (error ? 'err' : 'ok');
-  if(!error) loadArticle(id);
+  if(error){ uiAlert(cleanErr(error), 'تعذر الاختيار'); return; }
+  const { error: e2 } = await sb.rpc('send_broadcast', { p_title: 'أفضل مقال للأسبوع', p_body: body });
+  uiAlert(e2 ? 'اختير المقال، لكن تعذر إرسال الرسالة: ' + cleanErr(e2) : 'اختير المقال، ووصلت رسالتك إلى كل اللاعبين.', 'تم', 'trophy');
+  if(location.hash.startsWith('#article/')) loadArticle(id); else loadAdmin();
 }
 
 // ===== الجيش والسوق =====
