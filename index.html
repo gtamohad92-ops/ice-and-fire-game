@@ -344,6 +344,29 @@
   @media (max-width:640px){.arow{grid-template-columns:36px minmax(0,1fr)}.arow .acts{grid-column:1/-1;justify-content:flex-end}}
   svg.mm{stroke:none}
   .av svg.mm,.crest svg.mm,.mechip .av svg.mm{width:84%!important;height:84%!important}
+  .mhero{position:relative;overflow:hidden;color:#f6ead0;text-align:center;
+    background:radial-gradient(120% 90% at 50% 0%,rgba(232,196,126,.26),rgba(232,196,126,0) 62%),url(chain.svg),linear-gradient(180deg,#2b2418,#120f0a)}
+  .mhero .crest{display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#2a2216,#0e0b07);border:1.5px solid rgba(232,196,126,.55);box-shadow:0 0 0 5px rgba(232,196,126,.08),0 10px 26px rgba(0,0,0,.45)}
+  .mhero .crest svg.mm{width:78%!important;height:78%!important}
+  .mhero .msub{color:#cdb88f;font-size:13px;letter-spacing:.2px}
+  .mrule{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px auto 0;max-width:180px}
+  .mrule span{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(232,196,126,.6),transparent)}
+  .mrule i{width:7px;height:7px;transform:rotate(45deg);border:1.2px solid #e8c47e}
+  .mepanel .mhd.mhero{background:radial-gradient(120% 90% at 50% 0%,rgba(232,196,126,.26),rgba(232,196,126,0) 62%),url(chain.svg),linear-gradient(180deg,#2b2418,#120f0a)}
+  .mepanel .mhd.mhero .crest{width:84px;height:84px;background:radial-gradient(circle,#2a2216,#0e0b07);border:1.5px solid rgba(232,196,126,.55)}
+  .mepanel .mhd.mhero b{font-family:'Rakkas',serif;font-weight:400;font-size:28px;line-height:1.3;color:#f6ead0}
+  .mpage{margin:-30px -30px 26px;padding:34px 24px 28px;border-radius:18px 18px 0 0;border-bottom:1px solid rgba(232,196,126,.25)}
+  .mpage .crest{width:96px;height:96px;margin:0 auto 12px}
+  .mpage h2{font-family:'Rakkas',serif;font-weight:400;font-size:40px;color:#f6ead0;margin:0}
+  .mletter{border:1px solid rgba(232,196,126,.28);border-radius:16px;overflow:hidden;margin:0 0 18px;background:var(--bg2)}
+  .mlh{display:flex;align-items:center;justify-content:flex-start;gap:14px;padding:14px 18px;text-align:right;border-bottom:1px solid rgba(232,196,126,.25)}
+  .mlh .crest{width:52px;height:52px;flex:none}
+  .mlh b{display:block;font-family:'Rakkas',serif;font-weight:400;font-size:22px;line-height:1.3;color:#f6ead0}
+  .mlb{padding:20px 24px 16px}
+  .mlb h4{font-family:var(--fh);font-weight:700;font-size:19px;margin:0 0 10px;color:var(--royal)}
+  .mlb .mtx{white-space:pre-line;line-height:2;font-size:16px;color:#e3e9ef}
+  .mlb .mdt{margin-top:14px;color:var(--muted);font-size:12px;text-align:left}
+  @media (max-width:640px){.mpage{margin:-20px -20px 20px}.mlb{padding:16px}}
   .catbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
   .catbar button{background:var(--bg2);border:1px solid var(--line);color:var(--muted);font:inherit;font-size:14px;padding:6px 14px;border-radius:30px;cursor:pointer}
   .catbar button.on{color:#14202b;background:var(--gold);border-color:var(--gold);font-weight:600}
@@ -701,7 +724,7 @@
 
 <!-- لوحة المشرف -->
 <section id="v-admin" class="card hidden">
-  <h2>لوحة المايستر</h2>
+  <div class="mhero mpage"><div class="crest" id="admCrest"></div><h2>لوحة المايستر</h2><div class="msub">من هنا تُدار الممالك السبع</div></div>
 
   <h3>أفضل مقال للأسبوع</h3>
   <div class="sub">اختر من المقالات المنشورة، وستصل رسالة منك إلى كل اللاعبين</div>
@@ -1079,8 +1102,8 @@ async function toggleMePanel(e){
     fam = f; pw = armyPower(army);
   }
   const chips = honorList(me.id).map(([k,v]) => `<span class="chip ${k==='court'?'royal':''}">${icon(TITLE_ICON[k])}${esc(v)}</span>`).join('');
-  p.innerHTML = `<div class="mhd"><div class="crest">${me.family_code ? `<img src="sigils/${me.family_code}.webp" alt="">` : maesterMark()}</div>
-      <b>${esc(me.username)}</b>${me.is_admin ? '' : `<div class="fm">${esc(fam ? fam.name_ar + ' · ' + fam.region : '')}</div>`}
+  p.innerHTML = `<div class="mhd ${me.is_admin ? 'mhero' : ''}"><div class="crest">${me.family_code ? `<img src="sigils/${me.family_code}.webp" alt="">` : maesterMark()}</div>
+      <b>${esc(me.username)}</b>${me.is_admin ? `<div class="msub">حافظ المعرفة في المعقل</div>${MH_RULE}` : `<div class="fm">${esc(fam ? fam.name_ar + ' · ' + fam.region : '')}</div>`}
       ${chips ? `<div class="chips">${chips}</div>` : ''}</div>
     <div class="mbd">
       ${me.is_admin ? '' : `<div class="tiles"><div class="tile gold"><b>${formatCoins(me.treasury_stars)}</b><span>الخزينة</span></div>
@@ -1115,6 +1138,7 @@ const ICONS = {
   pen:'<path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/>',
   coin:'<circle cx="12" cy="12" r="8"/><path d="M12 7.5v9M9.8 10c0-1.1 1-1.8 2.2-1.8s2.2.7 2.2 1.8-1 1.6-2.2 1.9-2.2.9-2.2 2 1 1.9 2.2 1.9 2.2-.8 2.2-1.9"/>'
 };
+const MH_RULE = '<div class="mrule" aria-hidden="true"><span></span><i></i><span></span></div>';
 const MAESTER_MARK = '<rect x="10.50" y="2.00" width="3" height="5.2" rx="1.5" transform="rotate(90.0 12.00 4.60)" fill="none" stroke="#e8c47e" stroke-width="1.35"/><rect x="15.10" y="3.29" width="1.2" height="4.6" rx=".6" transform="rotate(120.0 15.70 5.59)" fill="#c9d3dc"/><rect x="16.91" y="5.70" width="3" height="5.2" rx="1.5" transform="rotate(150.0 18.41 8.30)" fill="none" stroke="#c7774a" stroke-width="1.35"/><rect x="18.80" y="9.70" width="1.2" height="4.6" rx=".6" transform="rotate(180.0 19.40 12.00)" fill="#8a949e"/><rect x="16.91" y="13.10" width="3" height="5.2" rx="1.5" transform="rotate(210.0 18.41 15.70)" fill="none" stroke="#d9a441" stroke-width="1.35"/><rect x="15.10" y="16.11" width="1.2" height="4.6" rx=".6" transform="rotate(240.0 15.70 18.41)" fill="#5b6470"/><rect x="10.50" y="16.80" width="3" height="5.2" rx="1.5" transform="rotate(270.0 12.00 19.40)" fill="none" stroke="#e8c47e" stroke-width="1.35"/><rect x="7.70" y="16.11" width="1.2" height="4.6" rx=".6" transform="rotate(300.0 8.30 18.41)" fill="#c9d3dc"/><rect x="4.09" y="13.10" width="3" height="5.2" rx="1.5" transform="rotate(330.0 5.59 15.70)" fill="none" stroke="#c7774a" stroke-width="1.35"/><rect x="4.00" y="9.70" width="1.2" height="4.6" rx=".6" transform="rotate(360.0 4.60 12.00)" fill="#8a949e"/><rect x="4.09" y="5.70" width="3" height="5.2" rx="1.5" transform="rotate(390.0 5.59 8.30)" fill="none" stroke="#d9a441" stroke-width="1.35"/><rect x="7.70" y="3.29" width="1.2" height="4.6" rx=".6" transform="rotate(420.0 8.30 5.59)" fill="#5b6470"/><path d="M14.9 8.6 C12.6 9.1 10.6 11.2 9.6 14.6 C11.6 14.2 13.9 12.2 14.9 8.6 Z" fill="#f3e2bd"/><path d="M14.4 9.2 L9.1 15.4" stroke="#7a5a22" stroke-width=".55" stroke-linecap="round"/><path d="M9.6 14.6 L8.9 15.6" stroke="#f3e2bd" stroke-width=".9" stroke-linecap="round"/>';
 function maesterMark(){ return `<svg class="ic mm" viewBox="0 0 24 24" aria-hidden="true">${MAESTER_MARK}</svg>`; }
 function icon(n){ return `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`; }
@@ -1377,6 +1401,7 @@ async function loadMe(){
 
 // ===== لوحة المايستر =====
 async function loadAdmin(){
+  $('admCrest').innerHTML = maesterMark();
   loadRegions(); loadBroadcasts(); loadBoard(); showCurTopic(); loadNewsAdmin();
   const box = $('adminList');
   box.innerHTML = '<div class="empty">...</div>';
@@ -1936,7 +1961,10 @@ async function openSpecial(kind){
     const [{ data: msgs }, { data: reads }] = await Promise.all([
       sb.from('messages').select('*').order('created_at').limit(200),
       sb.from('message_reads').select('message_id').eq('user_id', me.id)]);
-    $('thMsgs').innerHTML = (msgs||[]).map(m => `<div class="bubble them"><b style="font-family:var(--fh)">${esc(m.title)}</b>\n${esc(m.body)}<small>${new Date(m.created_at).toLocaleString('ar')}</small></div>`).join('') || '<div class="empty">لا رسائل</div>';
+    $('thMsgs').innerHTML = (msgs||[]).slice().reverse().map(m => `<article class="mletter">
+      <div class="mhero mlh"><div class="crest">${maesterMark()}</div><div><b>المايستر الأكبر</b><div class="msub">من المعقل في البلدة القديمة</div></div></div>
+      <div class="mlb"><h4>${esc(m.title)}</h4><div class="mtx">${esc(m.body)}</div><div class="mdt">${new Date(m.created_at).toLocaleDateString('ar', { day:'numeric', month:'long', year:'numeric' })}</div></div>
+    </article>`).join('') || '<div class="empty">لا رسائل</div>';
     const readSet = new Set((reads||[]).map(r => r.message_id));
     const un = (msgs||[]).filter(m => !readSet.has(m.id)).map(m => ({ message_id: m.id, user_id: me.id }));
     if(un.length) await sb.from('message_reads').insert(un);
