@@ -1103,7 +1103,7 @@ async function toggleMePanel(e){
   }
   const chips = honorList(me.id).map(([k,v]) => `<span class="chip ${k==='court'?'royal':''}">${icon(TITLE_ICON[k])}${esc(v)}</span>`).join('');
   p.innerHTML = `<div class="mhd ${me.is_admin ? 'mhero' : ''}"><div class="crest">${me.family_code ? `<img src="sigils/${me.family_code}.webp" alt="">` : maesterMark()}</div>
-      <b>${esc(me.username)}</b>${me.is_admin ? `<div class="msub">حافظ المعرفة في المعقل</div>${MH_RULE}` : `<div class="fm">${esc(fam ? fam.name_ar + ' · ' + fam.region : '')}</div>`}
+      <b>${esc(me.username)}</b>${me.is_admin ? `<div class="msub">حافظ المعرفة في القلعة</div>${MH_RULE}` : `<div class="fm">${esc(fam ? fam.name_ar + ' · ' + fam.region : '')}</div>`}
       ${chips ? `<div class="chips">${chips}</div>` : ''}</div>
     <div class="mbd">
       ${me.is_admin ? '' : `<div class="tiles"><div class="tile gold"><b>${formatCoins(me.treasury_stars)}</b><span>الخزينة</span></div>
@@ -1962,7 +1962,7 @@ async function openSpecial(kind){
       sb.from('messages').select('*').order('created_at').limit(200),
       sb.from('message_reads').select('message_id').eq('user_id', me.id)]);
     $('thMsgs').innerHTML = (msgs||[]).slice().reverse().map(m => `<article class="mletter">
-      <div class="mhero mlh"><div class="crest">${maesterMark()}</div><div><b>المايستر الأكبر</b><div class="msub">من المعقل في البلدة القديمة</div></div></div>
+      <div class="mhero mlh"><div class="crest">${maesterMark()}</div><div><b>المايستر الأكبر</b><div class="msub">من القلعة في البلدة القديمة</div></div></div>
       <div class="mlb"><h4>${esc(m.title)}</h4><div class="mtx">${esc(m.body)}</div><div class="mdt">${new Date(m.created_at).toLocaleDateString('ar', { day:'numeric', month:'long', year:'numeric' })}</div></div>
     </article>`).join('') || '<div class="empty">لا رسائل</div>';
     const readSet = new Set((reads||[]).map(r => r.message_id));
