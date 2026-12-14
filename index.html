@@ -125,6 +125,11 @@
   .tchip{display:inline-flex;align-items:center;gap:4px;font-family:var(--fh);font-weight:500;font-size:12px;line-height:1;padding:4px 8px;border-radius:20px;background:rgba(142,197,232,.1);color:#b9dcf2;vertical-align:2px;white-space:nowrap}
   .tchip.royal{background:rgba(232,196,126,.13);color:var(--royal)}
   .tchip .ic{width:12px;height:12px}
+  .medal{--sz:48px;width:var(--sz);height:var(--sz);border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;
+    background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.22),rgba(255,255,255,0) 60%),linear-gradient(180deg,rgba(8,12,18,.15),rgba(8,12,18,.5)),var(--grad,linear-gradient(135deg,#2f4a5e,#1a2430));
+    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28),0 4px 12px rgba(0,0,0,.35)}
+  .medal img{width:68%;height:68%;object-fit:contain;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+  .who{display:flex;align-items:center;gap:12px;min-width:0}
   .sframe{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--field);border:1px solid var(--border);vertical-align:middle;margin-inline-end:10px;flex:none}
   .sframe img{width:26px;height:26px;object-fit:contain}
   section.profile{background:none;border:none;box-shadow:none;padding:0;width:min(900px,94vw)}
@@ -168,7 +173,7 @@
   .acard .sig.ph{border-radius:12px;background:var(--field)}
   .acard a.title{font-family:var(--fh);font-weight:600;color:var(--text);font-size:19px;text-decoration:none;line-height:1.5}
   .acard a.title:hover{color:var(--gold)}
-  .acard .ex{color:var(--muted);font-size:15px;margin:4px 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .acard .ex{-webkit-user-select:none;user-select:none;color:var(--muted);font-size:15px;margin:4px 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .acard .by{font-size:14px;color:var(--text)}
   .famlist{margin-top:10px;max-height:360px;overflow-y:auto;border:1px solid var(--border);border-radius:12px;background:var(--field);padding:4px}
   .famrow{display:flex;align-items:center;gap:12px;width:100%;padding:9px 12px;border:1px solid transparent;border-radius:10px;background:none;color:var(--text);font-family:var(--fb);font-size:16px;cursor:pointer;text-align:right}
@@ -284,11 +289,11 @@
 
 <nav id="nav">
   <a href="#articles" data-r="articles">المقالات</a>
-  <a href="#board" data-r="board">ترتيب الكتّاب</a>
+  <a href="#board" data-r="board" class="auth-only">ترتيب الكتّاب</a>
   <a href="#write" data-r="write" class="auth-only">اكتب مقالاً</a>
   <a href="#market" data-r="market" class="player-only hidden">السوق</a>
   <a href="#war" data-r="war" class="player-only hidden">المعارك</a>
-  <a href="#castles" data-r="castles">القلاع</a>
+  <a href="#castles" data-r="castles" class="auth-only">القلاع</a>
   <a href="#inbox" data-r="inbox" class="player-only hidden">الرسائل <span id="unread" class="badge pending hidden"></span></a>
   <a href="#admin" data-r="admin" class="admin-only hidden">لوحة المايستر</a>
   <a href="#players" data-r="players" class="admin-only hidden">اللاعبون</a>
@@ -317,7 +322,7 @@
       <label><input type="radio" name="gender" value="f"> أنثى</label>
     </div>
     <label>اسمك الأول (كلمة واحدة)</label>
-    <input id="firstName" maxlength="15" autocomplete="given-name" oninput="previewSignup()">
+    <input id="firstName" maxlength="15" autocomplete="off" oninput="previewSignup()">
     <label>اختر منطقتك ثم عائلتك</label>
     <select id="family" class="hidden" onchange="previewSignup()"><option value="">— اختر عائلتك —</option></select>
     <select id="regionSel" onchange="renderFamGrid()" aria-label="المنطقة"><option value="">اختر المنطقة</option></select>
@@ -471,8 +476,6 @@
   <h3>الأهداف</h3>
   <input id="warSearch" placeholder="بحث بالاسم أو العائلة أو المنطقة" oninput="renderTargets()">
   <div id="targetsList"></div>
-  <h3>سجل معاركك</h3>
-  <div id="battleLog"></div>
 </section>
 
 <div id="toast" class="toast hidden"></div>
@@ -645,9 +648,10 @@ async function route(){
   let r = (location.hash || '#articles').slice(1);
   let id = null;
   if(r.startsWith('article/')){ id = r.split('/')[1]; r = 'article'; }
-  if(['write','me','admin','inbox','alerts','players','market','war'].includes(r) && !me){ location.hash = '#login'; return; }
+  if(['write','me','admin','inbox','alerts','players','market','war','castles','board'].includes(r) && !me){ location.hash = '#login'; return; }
   if(['admin','alerts','players'].includes(r) && !me.is_admin){ location.hash = '#articles'; return; }
   if(r === 'login' && me && $('doneBox').classList.contains('hidden')){ location.hash = '#articles'; return; }
+  if(r === 'login' && !me) showTab($('tabSignup').classList.contains('active') ? 'signup' : 'login');
 
   if(me && me.must_change_password && r !== 'changepw'){ location.hash = '#changepw'; return; }
   if(r === 'changepw' && !me){ location.hash = '#login'; return; }
@@ -697,7 +701,17 @@ async function refreshMe(){
 // ===== الدخول والتسجيل =====
 const DOMAIN = '@players.ice-and-fire-game.app';
 let families = [];
+function resetAuthForms(){
+  ['loginCode','loginPass','firstName','pass1','pass2'].forEach(id => { const e = $(id); if(e){ e.value = ''; if(e.type === 'text' && id.startsWith('pass')) e.type = 'password'; } });
+  document.querySelectorAll('input[name=gender]').forEach(r => r.checked = false);
+  $('family').value = ''; $('regionSel').value = ''; $('famGrid').innerHTML = ''; $('famGrid').classList.add('hidden');
+  $('preview').classList.add('hidden'); $('preview').innerHTML = '';
+  document.querySelectorAll('#rules li').forEach(li => li.classList.remove('ok'));
+  $('doneName').innerHTML = ''; $('doneCode').textContent = '';
+  setMsg('');
+}
 function showTab(t){
+  resetAuthForms();
   $('tabLogin').classList.toggle('active', t==='login');
   $('tabSignup').classList.toggle('active', t==='signup');
   $('loginBox').classList.toggle('hidden', t!=='login');
@@ -856,7 +870,7 @@ $('loginBox').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); 
 
 async function logout(){
   await sb.auth.signOut();
-  me = null; myLikes = new Set(); updateNav();
+  me = null; myLikes = new Set(); TITLES = null; resetAuthForms(); updateNav();
   location.hash = '#articles';
 }
 
@@ -964,6 +978,10 @@ function sigil(code, cls=''){
   return `<img class="sigil ${cls}" src="sigils/${code}.webp" alt="" loading="lazy" onerror="this.remove()">`;
 }
 function sigilByName(name, cls=''){ return sigil(FAM_BY_NAME[name], cls); }
+function medal(code, size){
+  if(!code) return `<span class="medal" style="${size ? '--sz:'+size+'px;' : ''}"></span>`;
+  return `<span class="medal" style="--grad:${gradFor(code)};${size ? '--sz:'+size+'px' : ''}"><img src="sigils/${code}.webp" alt="" loading="lazy" onerror="this.remove()"></span>`;
+}
 
 // ===== الألقاب =====
 let TITLES = null;
@@ -1249,7 +1267,7 @@ async function loadWar(){
   $('warAtk').textContent = armyPower(army).atk.toLocaleString('ar');
   const { data } = await sb.rpc('battle_targets');
   targets = data || [];
-  renderTargets(); loadBattleLog();
+  renderTargets();
 }
 function renderTargets(){
   const q = $('warSearch').value.trim();
@@ -1293,7 +1311,7 @@ async function loadBattleLog(){
 // ===== القلاع =====
 let CASTLES = [];
 async function loadCastles(){
-  await Promise.all([loadUnits(), loadTitles(true)]);
+  await Promise.all([loadUnits(), loadTitles(true), sigilColors()]);
   const { data, error } = await sb.rpc('castles_list');
   if(error){ $('castlesList').innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
   CASTLES = data || [];
@@ -1317,10 +1335,10 @@ function renderCastles(){
         else if(c.holder_id === me.id) btn = `<button class="btn small ghost" onclick="releaseCastle()">التخلي عن السيادة</button>`;
         else if(!c.mine && myCastles < 2 && !iHold) btn = `<button class="btn small" onclick="attackCastle(${c.id})">${icon('swords')} هجوم</button>`;
       }
-      return `<div class="castle ${c.mine?'mine':''}"><div>
-        ${sigil(c.owner_family)}<b class="cn">${esc(c.name_ar)}</b> <span class="meta">· ${esc(c.owner_name||'')}</span> ${lost ? `<span class="lost">(مقر ${esc(c.home_name)} الأصلي)</span>` : ''}
+      return `<div class="castle ${c.mine?'mine':''}"><div class="who">${medal(c.owner_family)}<div>
+        <b class="cn">${esc(c.name_ar)}</b> <span class="meta">· ${esc(c.owner_name||'')}</span> ${lost ? `<span class="lost">(مقر ${esc(c.home_name)} الأصلي)</span>` : ''}
         <div class="meta">${c.holder_id ? 'السيد: ' + esc(c.holder_name) : 'بلا سيد، يحرسها حرس ' + esc(c.owner_name||'')} · الدفاع ${Number(c.defense).toLocaleString('ar')}</div>
-      </div>${btn}</div>`;
+      </div></div>${btn}</div>`;
     }).join('');
   }).join('') || '<div class="empty">لا نتائج</div>';
 }
@@ -1392,7 +1410,7 @@ async function claimDaily(){
 // ===== قائمة اللاعبين =====
 let allPlayers = [];
 async function loadPlayers(){
-  await loadFamilyMap();
+  await Promise.all([loadFamilyMap(), sigilColors()]);
   $('playersList').innerHTML = '<div class="empty">...</div>';
   const { data, error } = await sb.rpc('admin_players');
   if(error){ $('playersList').innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
@@ -1406,7 +1424,7 @@ function renderPlayers(){
   $('playersList').innerHTML = list.length ? list.map(p => `
     <div class="item" id="pl-${p.id}">
       <div class="row" style="border:none;padding:0">
-        <span style="display:flex;align-items:center">${FAM_BY_NAME[p.family] ? `<span class="sframe"><img src="sigils/${FAM_BY_NAME[p.family]}.webp" alt=""></span>` : ''}<span><b style="color:var(--text);font-family:var(--fh);font-weight:600">${esc(p.username)}</b> <span class="meta">· ${p.gender==='f'?'أنثى':'ذكر'} · ${esc(p.family||'')} · ${esc(p.region||'')}</span></span></span>
+        <span class="who">${medal(FAM_BY_NAME[p.family])}<span><b style="color:var(--text);font-family:var(--fh);font-weight:600">${esc(p.username)}</b> <span class="meta">· ${p.gender==='f'?'أنثى':'ذكر'} · ${esc(p.family||'')} · ${esc(p.region||'')}</span></span></span>
         <span class="actions" style="margin:0"><button class="btn small ghost" onclick="resetPassword('${p.id}')">كلمة مرور مؤقتة</button>
         <button class="btn small red" onclick="deletePlayer('${p.id}')">حذف</button></span>
       </div>
