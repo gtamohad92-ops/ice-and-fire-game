@@ -259,6 +259,26 @@
   .rules{list-style:none;padding:0;margin:8px 0 0;font-size:14px;color:var(--muted);display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}
   .rules li::before{content:"○ "} .rules li.ok{color:var(--green)} .rules li.ok::before{content:"✓ "}
   /* حماية المقال من النسخ */
+  .card.article{padding:0 0 30px;overflow:hidden}
+  .card.article::before{content:"";display:block;height:5px;background:var(--fg,linear-gradient(90deg,#2f4a5e,#1a2430))}
+  .aback{display:inline-block;margin:22px 34px 0;color:var(--muted);text-decoration:none;font-size:14px}
+  .aback::before{content:"→ "}
+  .aback:hover{color:var(--gold)}
+  .ahead{padding:26px 34px 26px;text-align:center;border-bottom:1px solid var(--line)}
+  .ahead .acat{display:inline-flex;align-items:center;gap:7px;font-family:var(--fh);font-weight:600;font-size:14px;color:var(--gold);background:rgba(142,197,232,.1);border:1px solid rgba(142,197,232,.25);padding:4px 14px;border-radius:30px}
+  .ahead h2{font-size:clamp(28px,4.4vw,40px);line-height:1.45;margin:16px auto 20px;max-width:22em}
+  .aauthor{display:inline-flex;align-items:center;gap:12px;text-align:right}
+  .aauthor .nm{font-family:var(--fh);font-weight:600;font-size:16px;line-height:1.6}
+  .aauthor .dt{color:var(--muted);font-size:13px}
+  .astats{display:flex;justify-content:center;gap:18px;color:var(--muted);font-size:14px;margin-top:14px}
+  .astats span{display:inline-flex;align-items:center;gap:5px}
+  .abody{max-width:640px;margin:34px auto 0;padding:0 34px;font-size:19px;line-height:2.1;white-space:pre-wrap;color:#e3e9ef}
+  .aorn{display:flex;align-items:center;justify-content:center;gap:14px;margin:34px auto 6px;max-width:300px}
+  .aorn span{flex:1;height:1px;background:var(--line)}
+  .aorn i{width:9px;height:9px;transform:rotate(45deg);border:1.5px solid var(--royal)}
+  .aact{justify-content:center}
+  .card.article .msg{text-align:center}
+  @media (max-width:640px){.aback{margin:18px 20px 0}.ahead{padding:20px}.abody{padding:0 20px;font-size:17px}}
   .protected{position:relative;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   .protected .wm{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.07;font-family:var(--fh);font-size:22px;line-height:90px;color:var(--gold2);word-spacing:40px;transform:rotate(-18deg) scale(1.3);white-space:normal}
   @media print{body{display:none !important}}
@@ -276,26 +296,36 @@
   .badge{font-size:12px;padding:1px 8px;border-radius:20px;border:1px solid var(--border);color:var(--muted);font-family:var(--fh)}
   .badge.pending{color:#0f1c27;background:var(--gold);border-color:var(--gold)}.badge.approved{color:var(--green);border-color:rgba(143,208,168,.45)}.badge.rejected{color:var(--red);border-color:rgba(236,124,104,.45)}
   .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-  .catgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
-  .catcard{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;text-align:right;padding:16px 18px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;color:var(--text);cursor:pointer;font:inherit}
-  .catcard:hover,.catcard:focus-visible{border-color:var(--gold);outline:none}
-  .catcard .ci{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(142,197,232,.12);color:var(--gold)}
-  .catcard .ci .ic{width:24px;height:24px}
-  .catcard b{display:block;font-family:var(--fh);font-weight:600;font-size:17px}
-  .catcard span{display:block;color:var(--muted);font-size:14px;line-height:1.5}
-  .wbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
-  .catpill{display:inline-flex;align-items:center;gap:8px;font-family:var(--fh);font-weight:600;color:var(--gold);background:rgba(142,197,232,.1);border:1px solid rgba(142,197,232,.25);padding:6px 14px;border-radius:30px}
-  #wPages{margin-top:18px}
-  .sheet{--lh:34px;position:relative;width:100%;max-width:680px;margin:0 auto 22px;aspect-ratio:210/297;background:#f6f1e6;border-radius:3px;box-shadow:0 2px 0 rgba(0,0,0,.08),0 22px 44px rgba(0,0,0,.4);overflow:hidden}
-  .sheet::before{content:"";position:absolute;top:72px;bottom:56px;left:0;right:0;background:linear-gradient(to bottom,transparent calc(var(--lh) - 5px),#c3d2e0 calc(var(--lh) - 5px),#c3d2e0 calc(var(--lh) - 4px),transparent calc(var(--lh) - 4px)) 0 0/100% var(--lh)}
-  .sheet::after{content:"";position:absolute;top:0;bottom:0;right:64px;width:3px;border-right:1px solid #e0a3a3;border-left:1px solid #e0a3a3}
-  .sheet .stop{position:absolute;top:0;left:0;right:0;height:46px;border-bottom:2px solid #c3d2e0}
-  .sheet textarea{position:absolute;top:72px;bottom:56px;right:84px;left:36px;width:auto;height:auto;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;resize:none;overflow:hidden;
-    color:#1f2630;font-family:var(--fb);font-size:19px;line-height:var(--lh);box-shadow:none}
+  .catsel{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:var(--field);border:1px solid var(--border);border-radius:10px;color:var(--text);font:inherit;cursor:pointer;text-align:right}
+  .catsel:hover,.catsel:focus-visible{border-color:var(--gold);outline:none}
+  .catsel b{font-family:var(--fh);font-weight:600;color:var(--gold);display:inline-flex;align-items:center;gap:8px}
+  .catlist{display:grid;gap:8px;text-align:right}
+  .catopt{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--text);font:inherit;cursor:pointer;text-align:right}
+  .catopt:hover,.catopt:focus-visible{border-color:var(--gold);outline:none}
+  .catopt.on{border-color:var(--gold);background:rgba(142,197,232,.08)}
+  .catopt .ci{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(142,197,232,.12);color:var(--gold)}
+  .catopt .ci .ic{width:22px;height:22px}
+  .catopt b{display:block;font-family:var(--fh);font-weight:600;font-size:16px}
+  .catopt span.d{display:block;color:var(--muted);font-size:13px;line-height:1.5}
+  #wPages{display:grid;gap:18px}
+  .sheet{position:relative;width:100%;aspect-ratio:210/297;background:var(--field);border:1px solid var(--border);border-radius:12px}
+  .sheet:focus-within{border-color:rgba(142,197,232,.55)}
+  .sheet textarea{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:36px 40px 52px;box-sizing:border-box;border:0;border-radius:12px;background:transparent;resize:none;overflow:hidden;color:var(--text);font-family:var(--fb);font-size:18px;line-height:2}
   .sheet textarea:focus{outline:none;box-shadow:none}
-  .sheet .pno{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#8d8270;font-size:13px}
-  .sheet .pdel{position:absolute;bottom:12px;left:16px;background:none;border:0;color:#a05a4a;font:inherit;font-size:13px;cursor:pointer;padding:6px 8px}
-  @media (max-width:700px){.sheet{--lh:26px}.sheet textarea{font-size:15px;top:56px;right:56px;left:18px;bottom:44px}.sheet::before{top:56px;bottom:44px}.sheet::after{right:42px}.sheet .stop{height:36px}}
+  .sheet .pno{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:var(--muted);font-size:13px;pointer-events:none}
+  .sheet .pdel{position:absolute;bottom:8px;left:12px;background:none;border:0;color:var(--red);font:inherit;font-size:13px;cursor:pointer;padding:6px 8px}
+  @media (max-width:700px){.sheet textarea{padding:22px 20px 44px;font-size:16px}}
+  .frank{display:grid;grid-template-columns:32px 52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);margin-top:10px}
+  .frank.top{border-color:rgba(232,196,126,.55);background:linear-gradient(135deg,rgba(232,196,126,.10),rgba(232,196,126,.02)),var(--bg2)}
+  .frank .no{font-family:var(--fh);font-weight:700;font-size:20px;color:var(--muted);text-align:center}
+  .frank.top .no{color:var(--royal)}
+  .frank .fn b{display:block;font-family:var(--fh);font-weight:600;font-size:17px;line-height:1.4}
+  .frank .fn span{display:block;color:var(--muted);font-size:14px}
+  .frank .fn em{font-style:normal;color:var(--royal)}
+  .frank .fs{display:flex;gap:18px;text-align:center}
+  .frank .fs span{display:block;color:var(--muted);font-size:12px;min-width:44px}
+  .frank .fs b{display:block;font-family:var(--fh);font-weight:600;font-size:17px;color:var(--text)}
+  @media (max-width:640px){.frank{grid-template-columns:24px 44px minmax(0,1fr)}.frank .medal{--sz:44px!important}.frank .fs{grid-column:1/-1;justify-content:space-around}}
   .catbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
   .catbar button{background:var(--bg2);border:1px solid var(--line);color:var(--muted);font:inherit;font-size:14px;padding:6px 14px;border-radius:30px;cursor:pointer}
   .catbar button.on{color:#14202b;background:var(--gold);border-color:var(--gold);font-weight:600}
@@ -433,35 +463,35 @@
 </section>
 
 <!-- مقال واحد -->
-<section id="v-article" class="card hidden">
-  <a href="#articles" class="meta" style="text-decoration:none">← رجوع إلى المقالات</a>
-  <h2 id="aTitle" style="margin-top:12px"></h2>
-  <div class="meta" id="aMeta"></div>
-  <div class="protected" id="aProt"><div class="wm" id="aWm"></div><div class="body" id="aBody"></div></div>
-  <div class="actions" id="aActions"></div>
+<section id="v-article" class="card article hidden">
+  <a href="#articles" class="aback">رجوع إلى المقالات</a>
+  <div class="ahead">
+    <div id="aCat"></div>
+    <h2 id="aTitle"></h2>
+    <div class="aauthor" id="aAuthor"></div>
+  </div>
+  <div class="protected" id="aProt"><div class="wm" id="aWm"></div><div class="body abody" id="aBody"></div></div>
+  <div class="aorn" aria-hidden="true"><span></span><i></i><span></span></div>
+  <div class="actions aact" id="aActions"></div>
   <div class="msg" id="aMsg"></div>
 </section>
 
 <!-- كتابة مقال -->
 <section id="v-write" class="card hidden">
   <h2>اكتب مقالاً</h2>
-  <div id="wStep1">
-    <div class="sub">أين سيكون مقالك؟</div>
-    <div class="catgrid" id="wCats"></div>
+  <label>الفئة</label>
+  <button type="button" class="catsel" id="wCatBtn" onclick="pickCategory()"><span id="wCatName">اختر الفئة</span><span class="meta">تغيير</span></button>
+  <div class="topic hidden" id="wTopic"><b>موضوع الأسبوع:</b> <span id="wTopicTitle"></span>
+    <label><input type="checkbox" id="wTopicCheck"> مقالي عن موضوع الأسبوع</label></div>
+  <label for="wTitle">العنوان</label>
+  <input id="wTitle" maxlength="120">
+  <label>المقال</label>
+  <div id="wPages"></div>
+  <div class="actions" style="justify-content:space-between">
+    <button class="btn ghost" onclick="addPage(true, true)"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> صفحة جديدة</button>
+    <button class="btn" id="wBtn" onclick="submitArticle()">نشر المقال</button>
   </div>
-  <div id="wStep2" class="hidden">
-    <div class="wbar"><span class="catpill" id="wCatPill"></span><button class="btn small ghost" onclick="wShowStep(1)">تغيير الفئة</button></div>
-    <div class="topic hidden" id="wTopic"><b>موضوع الأسبوع:</b> <span id="wTopicTitle"></span>
-      <label><input type="checkbox" id="wTopicCheck"> مقالي عن موضوع الأسبوع</label></div>
-    <label for="wTitle">العنوان</label>
-    <input id="wTitle" maxlength="120">
-    <div id="wPages"></div>
-    <div class="actions" style="justify-content:space-between">
-      <button class="btn ghost" onclick="addPage(true, true)"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> صفحة جديدة</button>
-      <button class="btn" id="wBtn" onclick="submitArticle()">نشر المقال</button>
-    </div>
-    <div class="msg" id="wMsg"></div>
-  </div>
+  <div class="msg" id="wMsg"></div>
 </section>
 
 <!-- حسابي -->
@@ -541,7 +571,7 @@
     <div id="publicBoard"></div>
   </div>
   <div id="bFamilies" class="hidden">
-    <div class="sub">حسب عدد القلاع ثم قوة جيوش الأفراد. أفراد العائلة الأولى يحملون شارة «حامي الممالك»</div>
+    <div class="sub">حسب عدد القلاع ثم قوة جيوش أفرادها</div>
     <div id="familyBoard"></div>
   </div>
 </section>
@@ -1117,27 +1147,35 @@ async function loadArticles(){
 }
 
 async function loadArticle(id){
-  await loadTitles();
-  $('aTitle').textContent = '...'; $('aMeta').textContent = ''; $('aBody').textContent = ''; $('aActions').innerHTML = ''; $('aMsg').textContent = '';
+  await Promise.all([loadTitles(), sigilColors(), loadFamilyMap()]);
+  $('aTitle').textContent = '...'; $('aCat').innerHTML = ''; $('aAuthor').innerHTML = ''; $('aBody').textContent = ''; $('aActions').innerHTML = ''; $('aMsg').textContent = '';
   const { data: a, error } = await sb.from('articles')
     .select('id,author_id,title,body,status,created_at,best_award,view_count,category,profiles!articles_author_id_fkey(username,family_code),likes(count)').eq('id', id).maybeSingle();
   if(error || !a){ $('aTitle').textContent = 'المقال غير موجود'; return; }
+  const fc = a.profiles?.family_code;
+  $('v-article').style.setProperty('--fg', gradFor(fc).replace('135deg', '90deg'));
   $('aTitle').textContent = a.title;
-  $('aMeta').innerHTML = `بقلم ${sigil(a.profiles?.family_code)}${nameWithTitle(a.author_id, a.profiles?.username)} · ${icon('eye')} ${a.view_count || 0} · ${fmtDate(a.created_at)} ` +
-    (catName(a.category) ? `<span class="badge cat">${catName(a.category)}</span> ` : '') + (a.status !== 'approved' ? `<span class="badge ${a.status}">${STATUS[a.status]}</span>` : '');
+  const fam = Object.keys(FAM_BY_NAME).find(n => FAM_BY_NAME[n] === fc) || '';
+  $('aCat').innerHTML = (CATS[a.category] ? `<span class="acat">${icon(CATS[a.category][1])} ${CATS[a.category][0]}</span>` : '') +
+    (a.best_award ? ` <span class="badge approved">${icon('trophy')} أفضل مقال</span>` : '') +
+    (a.status !== 'approved' ? ` <span class="badge ${a.status}">${STATUS[a.status]}</span>` : '');
+  const likes = a.likes?.[0]?.count || 0;
+  $('aAuthor').innerHTML = `${medal(fc, 52)}<div class="awho"><div class="nm">${nameWithTitle(a.author_id, a.profiles?.username)}</div><div class="dt">${fam ? esc(fam) + ' · ' : ''}${fmtDate(a.created_at)}</div></div>`;
+  const st = document.querySelector('#v-article .astats') || Object.assign(document.createElement('div'), { className:'astats' });
+  st.innerHTML = `<span>${icon('eye')} ${Number(a.view_count||0).toLocaleString('ar')}</span><span>${icon('heart')} ${Number(likes).toLocaleString('ar')}</span>`;
+  $('aAuthor').parentNode.appendChild(st);
   $('aBody').textContent = a.body;
   const mark = (me ? me.username + ' · ' + me.login_code : 'عالم الجليد والنار') + ' ';
   $('aWm').textContent = mark.repeat(Math.ceil(a.body.length / 25) + 20);
 
   if(me && !me.is_admin && me.id !== a.author_id && a.status === 'approved') trackView(a.id);
-  const likes = a.likes?.[0]?.count || 0;
   if(a.status === 'approved'){
     const own = me && me.id === a.author_id;
     const liked = myLikes.has(a.id);
-    $('aActions').innerHTML = `<button class="btn small ${liked?'':'ghost'}" id="likeBtn" ${(!me||own||liked)?'disabled':''}
-      onclick="likeArticle(${a.id})">${icon('heart')} ${liked?'أعجبك':'إعجاب'} (${likes})</button>` +
-      (!me ? '<span class="meta">سجّل الدخول لتعجب بالمقال</span>' : own ? '<span class="meta">لا يمكنك الإعجاب بمقالك</span>' : '') +
-      (me && !own && !me.is_admin ? ` <button class="btn small ghost" onclick="messageAuthor('${a.author_id}', this.dataset.n)" data-n="${esc(a.profiles?.username||'')}">مراسلة الكاتب</button>` : '');
+    $('aActions').innerHTML = `<button class="btn ${liked?'':'ghost'}" id="likeBtn" ${(!me||own||liked)?'disabled':''}
+      onclick="likeArticle(${a.id})">${icon('heart')} ${liked?'أعجبك':'إعجاب'}</button>` +
+      (me && !own && !me.is_admin ? ` <button class="btn ghost" onclick="messageAuthor('${a.author_id}', this.dataset.n)" data-n="${esc(a.profiles?.username||'')}">${icon('mail')} مراسلة الكاتب</button>` : '') +
+      (!me ? '<div class="meta" style="width:100%;text-align:center">سجّل الدخول لتعجب بالمقال</div>' : '');
   }
 }
 
@@ -1166,22 +1204,28 @@ const CATS = {
 let wCat = null;
 function catName(c){ return CATS[c] ? CATS[c][0] : ''; }
 function initWrite(){
-  $('wCats').innerHTML = Object.entries(CATS).map(([k, c]) =>
-    `<button class="catcard" onclick="wChoose('${k}')"><span class="ci">${icon(c[1])}</span><div><b>${c[0]}</b><span>${c[2]}</span></div></button>`).join('');
   if(!document.querySelector('#wPages textarea')) addPage(false);
-  wShowStep(wCat ? 2 : 1);
+  if(!wCat) pickCategory();
 }
-function wChoose(k){ wCat = k; $('wCatPill').innerHTML = icon(CATS[k][1]) + ' ' + CATS[k][0]; wShowStep(2); $('wTitle').focus(); }
-function wShowStep(n){ $('wStep1').classList.toggle('hidden', n !== 1); $('wStep2').classList.toggle('hidden', n !== 2); }
+async function pickCategory(){
+  const k = await uiModal({ title:'أين سيكون مقالك؟', iconName:'pen',
+    html:`<div class="catlist">${Object.entries(CATS).map(([k, c]) =>
+      `<button type="button" class="catopt ${k===wCat?'on':''}" onclick="closeModal('${k}')"><span class="ci">${icon(c[1])}</span><span><b>${c[0]}</b><span class="d">${c[2]}</span></span></button>`).join('')}</div>`,
+    buttons:[{ label:'إلغاء', value:false, kind:'ghost' }] });
+  if(!k) return;
+  wCat = k;
+  $('wCatName').innerHTML = `<b>${icon(CATS[k][1])} ${CATS[k][0]}</b>`;
+  $('wTitle').focus();
+}
 function wSheets(){ return [...document.querySelectorAll('#wPages textarea')]; }
 function addPage(focus, manual){
   const pages = wSheets();
   if(manual && pages.length){ const last = pages[pages.length-1]; if(last.value && !/\s$/.test(last.value)) last.value += '\n'; }
   const d = document.createElement('div'); d.className = 'sheet';
-  d.innerHTML = '<div class="stop"></div><textarea aria-label="صفحة المقال" oninput="flowPage(this)"></textarea><div class="pno"></div><button class="pdel" type="button" onclick="delPage(this)">حذف الصفحة</button>';
+  d.innerHTML = '<textarea aria-label="صفحة المقال" oninput="flowPage(this)"></textarea><div class="pno"></div><button class="pdel" type="button" onclick="delPage(this)">حذف الصفحة</button>';
   $('wPages').appendChild(d); numberPages();
   const ta = d.querySelector('textarea');
-  if(focus){ ta.focus(); d.scrollIntoView({ behavior:'smooth', block:'start' }); }
+  if(focus){ ta.focus(); d.scrollIntoView({ behavior:'smooth', block:'center' }); }
   return ta;
 }
 function numberPages(){
@@ -1213,7 +1257,7 @@ function updateCounter(){}
 async function submitArticle(){
   const title = $('wTitle').value.trim(), body = wSheets().map(t => t.value).join('').trim();
   const m = $('wMsg');
-  if(!wCat){ wShowStep(1); return; }
+  if(!wCat){ pickCategory(); return; }
   if(title.length < 3){ m.textContent='اكتب عنواناً (3 أحرف على الأقل)'; m.className='msg err'; return; }
   if(countWords(body) < 20){ m.textContent='المقال قصير جداً'; m.className='msg err'; return; }
   $('wBtn').disabled = true; m.textContent='...'; m.className='msg';
@@ -1521,10 +1565,14 @@ function boardTab(t){
   if(t === 'families') loadFamilyBoard();
 }
 async function loadFamilyBoard(){
-  const { data } = await sb.rpc('family_ranking');
+  const [{ data }] = await Promise.all([sb.rpc('family_ranking'), sigilColors()]);
   $('familyBoard').innerHTML = (data||[]).length ? data.map(f => `
-    <div class="row"><span><b style="color:var(--gold)">${f.rank}.</b> ${sigil(f.code)}${f.rank===1 && f.castles>0 ? '<span class="prot-badge">حامي الممالك</span> ' : ''}${esc(f.name_ar)} <span class="meta">· ${esc(f.region)}</span></span>
-    <span class="meta">${arCount(f.castles,'قلعة','قلعتان','قلاع','قلعة','بلا قلاع')} · ${arCount(f.members,'فرد','فردان','أفراد','فرداً','')} · القوة ${Number(f.power).toLocaleString('ar')}</span></div>`).join('')
+    <div class="frank ${f.rank===1 && f.castles>0 ? 'top' : ''}">
+      <span class="no">${f.rank}</span>
+      ${medal(f.code, 52)}
+      <div class="fn"><b>${esc(f.name_ar)}</b><span>${esc(f.region)}${f.rank===1 && f.castles>0 ? ' · <em>حامي الممالك</em>' : ''}</span></div>
+      <div class="fs"><span><b>${Number(f.castles)}</b>قلاع</span><span><b>${Number(f.members)}</b>أفراد</span><span><b>${Number(f.power).toLocaleString('ar')}</b>القوة</span></div>
+    </div>`).join('')
     : '<div class="empty">لا توجد عائلات فيها لاعبون بعد</div>';
 }
 
