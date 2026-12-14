@@ -43,6 +43,34 @@
   .msg.err{color:var(--red)}.msg.ok{color:var(--green)}
   .hint{color:var(--muted);font-size:14px;margin-top:6px}
   .hidden{display:none !important}
+  .pname{font-weight:600}
+  .tchip{display:inline-flex;align-items:center;gap:4px;font-family:var(--fh);font-weight:500;font-size:12px;line-height:1;padding:4px 8px;border-radius:20px;background:rgba(142,197,232,.1);color:#b9dcf2;vertical-align:2px;white-space:nowrap}
+  .tchip.royal{background:rgba(232,196,126,.13);color:var(--royal)}
+  .tchip .ic{width:12px;height:12px}
+  .sframe{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--field);border:1px solid var(--border);vertical-align:middle;margin-inline-end:10px;flex:none}
+  .sframe img{width:26px;height:26px;object-fit:contain}
+  section.profile{background:none;border:none;box-shadow:none;padding:0;width:min(900px,94vw)}
+  .phero{position:relative;overflow:hidden;border-radius:22px;padding:34px 32px 28px;color:#fff;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;
+    background:linear-gradient(135deg,var(--c1,#2a3b4c),var(--c2,#1a2430));box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  .phero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,18,.28),rgba(8,12,18,.62));pointer-events:none}
+  .phero::after{content:"";position:absolute;left:-60px;bottom:-80px;width:280px;height:280px;background:var(--sig) center/contain no-repeat;opacity:.12;transform:rotate(-12deg);pointer-events:none}
+  .phero > *{position:relative;z-index:1}
+  .pcrest{width:118px;height:118px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);backdrop-filter:blur(4px);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .pcrest img{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+  .phero h2{color:#fff;font-size:34px;margin:0;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+  .phero .pfam{opacity:.92;margin-top:4px;font-size:16px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+  .phero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .phero .chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);font-family:var(--fh);font-weight:500;font-size:13px;backdrop-filter:blur(6px)}
+  .phero .chip.royal{background:rgba(232,196,126,.28);border-color:rgba(232,196,126,.5)}
+  .phero .code{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:13px;opacity:.85;direction:ltr;font-family:ui-monospace,Menlo,monospace;background:rgba(0,0,0,.22);padding:4px 10px;border-radius:8px}
+  .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+  .pcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .pcard h3{margin:0 0 12px;border:none;padding:0;display:flex;align-items:center;gap:8px}
+  .pcard.wide{grid-column:1/-1}
+  .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+  .tile{background:var(--field);border-radius:12px;padding:12px 14px} .tile b{display:block;font-family:var(--fh);font-weight:600;font-size:20px;color:var(--text)} .tile span{color:var(--muted);font-size:13px}
+  .tile.gold b{color:var(--royal)}
+  @media (max-width:700px){.phero{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center;padding:28px 20px}.phero .chips{justify-content:center}.pgrid{grid-template-columns:minmax(0,1fr)}.pcrest{width:96px;height:96px}.pcrest img{width:68px;height:68px}.phero h2{font-size:28px}}
   .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
   .brand svg{width:46px;height:46px;flex:none}
   .ic{width:1.05em;height:1.05em;vertical-align:-.16em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -320,21 +348,35 @@
 </section>
 
 <!-- حسابي -->
-<section id="v-me" class="card narrow hidden">
-  <h2 id="pName"></h2>
-  <div class="sub" id="pFamily"></div>
-  <div class="hint" style="margin-top:8px">رمزية الدخول: <span class="code" style="font-size:16px;padding:2px 8px;border:none" id="pCode"></span></div>
-  <div id="pPlayerOnly">
-    <h3>الخزينة</h3>
-    <div class="treasury" id="pTreasury"></div>
-    <h3>الجيش</h3>
-    <div id="pArmy"></div>
-    <h3>القلاع</h3>
-    <div id="pCastles"></div>
+<section id="v-me" class="card profile hidden">
+  <div class="phero" id="pHero">
+    <div class="pcrest" id="pCrest"></div>
+    <div>
+      <h2 id="pName"></h2>
+      <div class="pfam" id="pFamily"></div>
+      <div class="chips" id="pChips"></div>
+      <div class="code" id="pCodeWrap"><span id="pCode"></span></div>
+    </div>
   </div>
-  <div style="margin-top:14px"><a href="#changepw" class="btn small ghost" style="text-decoration:none">تغيير كلمة المرور</a></div>
-  <h3>مقالاتي</h3>
-  <div id="pArticles"></div>
+  <div class="pgrid">
+    <div class="pcard" id="pPlayerOnly">
+      <h3>الخزينة والجيش</h3>
+      <div class="tiles"><div class="tile gold"><b id="pTreasury"></b><span>الخزينة</span></div><div class="tile"><b id="pPower"></b><span>هجوم / دفاع</span></div></div>
+      <div id="pArmy"></div>
+    </div>
+    <div class="pcard" id="pCastlesCard">
+      <h3>قلاع العائلة</h3>
+      <div id="pCastles"></div>
+    </div>
+    <div class="pcard wide">
+      <h3>مقالاتي</h3>
+      <div id="pArticles"></div>
+    </div>
+    <div class="pcard wide" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <span class="meta">الأمان</span>
+      <a href="#changepw" class="btn small ghost">تغيير كلمة المرور</a>
+    </div>
+  </div>
 </section>
 
 <!-- السوق -->
@@ -362,7 +404,6 @@
 <!-- القلاع -->
 <section id="v-castles" class="card hidden">
   <h2>القلاع</h2>
-  <div class="sub">لكل قلعة سيد يدافع عنها بجيشه، ودخلها اليومي يُقسَّم على أفراد العائلة المسيطرة. العائلة تملك قلعتين كحد أقصى.</div>
   <div id="castleResult"></div>
   <input id="castleSearch" oninput="renderCastles()" style="margin-top:14px" aria-label="بحث في القلاع">
   <div class="hint" style="margin-top:4px">ابحث باسم القلعة أو العائلة أو المنطقة</div>
@@ -748,7 +789,12 @@ const ICONS = {
   trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9.5 17h5"/>',
   skull:'<path d="M12 3a8 8 0 0 0-5 14.2V20h10v-2.8A8 8 0 0 0 12 3z"/><circle cx="9" cy="11" r="1.6"/><circle cx="15" cy="11" r="1.6"/><path d="M10 20v-2M14 20v-2"/>',
   castle:'<path d="M4 21V8l2-1V4h2v2h2V4h4v2h2V4h2v3l2 1v13H4zM10 21v-5a2 2 0 0 1 4 0v5"/>',
-  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/>',
+  map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',
+  shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/>',
+  key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>',
+  pen:'<path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/>'
 };
 function icon(n){ return `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`; }
 
@@ -780,7 +826,15 @@ function honorsHtml(id){
        + (h.castle_title ? `<span class="lord-badge">${esc(h.castle_title)}</span> ` : '')
        + (h.protector ? '<span class="prot-badge" title="من العائلة الأقوى في الممالك">حامي الممالك</span> ' : '');
 }
-function nameWithTitle(id, name){ return honorsHtml(id) + esc(name); }
+const TITLE_ICON = { court:'crown', lord:'map', castle_title:'castle', protector:'shield' };
+function honorList(id){
+  const h = TITLES && TITLES[id]; if(!h) return [];
+  return [['court',h.court],['lord',h.lord],['castle_title',h.castle_title],['protector',h.protector ? 'حامي الممالك' : null]].filter(x => x[1]);
+}
+function nameWithTitle(id, name){
+  const t = honorList(id)[0];
+  return `<span class="pname">${esc(name)}</span>` + (t ? ` <span class="tchip ${t[0]==='court'?'royal':''}">${icon(TITLE_ICON[t[0]])}${esc(t[1])}</span>` : '');
+}
 
 let TOPIC = null;
 async function loadTopic(){
@@ -886,27 +940,42 @@ async function submitArticle(){
 }
 
 // ===== حسابي =====
+let SIG_COLORS = null;
+async function sigilColors(){
+  if(SIG_COLORS) return SIG_COLORS;
+  try{ SIG_COLORS = await (await fetch('sigils/colors.json')).json(); }catch(e){ SIG_COLORS = {}; }
+  return SIG_COLORS;
+}
 async function loadMe(){
   await refreshMe();
   if(!me) return;
-  await loadTitles(true);
-  $('pName').innerHTML = nameWithTitle(me.id, me.username);
-  const fam = (await sb.from('families').select('name_ar,region').eq('code', me.family_code).maybeSingle()).data;
-  $('pFamily').innerHTML = me.is_admin && !me.family_code ? 'مدير الممالك السبع' : fam ? sigil(me.family_code, 'md') + esc(fam.name_ar + ' · ' + fam.region) : '';
-  $('pCode').textContent = me.login_code || '';
+  await Promise.all([loadTitles(true), loadUnits(), sigilColors()]);
+  const hero = $('pHero');
+  const fam = me.family_code ? (await sb.from('families').select('name_ar,region').eq('code', me.family_code).maybeSingle()).data : null;
+  const cols = (me.family_code && SIG_COLORS[me.family_code]) || ['#2f4a5e', '#1a2430'];
+  hero.style.setProperty('--c1', cols[0]); hero.style.setProperty('--c2', cols[1]);
+  hero.style.setProperty('--sig', me.family_code ? `url(sigils/${me.family_code}.webp)` : 'none');
+  $('pCrest').innerHTML = me.family_code ? `<img src="sigils/${me.family_code}.webp" alt="">` : `<svg class="ic" viewBox="0 0 24 24" style="width:56px;height:56px">${ICONS.crown}</svg>`;
+  $('pName').textContent = me.username;
+  $('pFamily').textContent = me.is_admin && !me.family_code ? 'مدير الممالك السبع' : fam ? fam.name_ar + ' · ' + fam.region : '';
+  $('pChips').innerHTML = honorList(me.id).map(([k,v]) => `<span class="chip ${k==='court'?'royal':''}">${icon(TITLE_ICON[k])}${esc(v)}</span>`).join('');
+  $('pCode').innerHTML = icon('key') + ' ' + esc(me.login_code || '');
   $('pPlayerOnly').classList.toggle('hidden', !!me.is_admin);
-  if(!me.is_admin) loadMyCastles();
-  $('pTreasury').textContent = formatCoins(me.treasury_stars);
-  const { data: army } = await sb.from('armies').select('*').eq('user_id', me.id);
-  await loadUnits();
-  $('pArmy').innerHTML = (army||[]).filter(u=>u.quantity>0)
-    .map(u=>`<div class="row"><span>${UNIT_NAMES[u.unit]}</span><span>${u.quantity.toLocaleString('ar')}</span></div>`).join('')
-    + `<div class="row"><span class="meta">قوة الهجوم / الدفاع</span><span class="meta">${armyPower(army).atk.toLocaleString('ar')} / ${armyPower(army).def.toLocaleString('ar')}</span></div>`
-    || '<div class="empty">لا يوجد جيش</div>';
+  $('pCastlesCard').classList.toggle('hidden', !!me.is_admin);
+  if(!me.is_admin){
+    loadMyCastles();
+    $('pTreasury').textContent = formatCoins(me.treasury_stars);
+    const { data: army } = await sb.from('armies').select('*').eq('user_id', me.id);
+    const pw = armyPower(army);
+    $('pPower').textContent = pw.atk.toLocaleString('ar') + ' / ' + pw.def.toLocaleString('ar');
+    $('pArmy').innerHTML = (army||[]).filter(u=>u.quantity>0)
+      .map(u=>`<div class="row"><span>${UNIT_NAMES[u.unit]}</span><span>${u.quantity.toLocaleString('ar')}</span></div>`).join('')
+      || '<div class="empty">لا يوجد جيش. <a href="#market" style="color:var(--gold)">اذهب إلى السوق</a></div>';
+  }
   const { data: arts } = await sb.from('articles').select('id,title,status,created_at,likes(count)')
     .eq('author_id', me.id).neq('status','rejected').order('created_at', { ascending:false });
   $('pArticles').innerHTML = (arts||[]).map(a => `
-    <div class="row"><a class="title" style="color:var(--gold2);text-decoration:none" href="#article/${a.id}">${esc(a.title)}</a>
+    <div class="row"><a class="title" style="color:var(--text);text-decoration:none;font-family:var(--fh);font-weight:500" href="#article/${a.id}">${esc(a.title)}</a>
     <span class="meta">${icon('heart')} ${a.likes?.[0]?.count || 0} · ${fmtDate(a.created_at)}</span></div>`).join('')
     || '<div class="empty">لم تكتب أي مقال بعد. <a href="#write" style="color:var(--gold)">اكتب الآن</a></div>';
 }
@@ -1165,6 +1234,7 @@ async function claimDaily(){
 // ===== قائمة اللاعبين =====
 let allPlayers = [];
 async function loadPlayers(){
+  await loadFamilyMap();
   $('playersList').innerHTML = '<div class="empty">...</div>';
   const { data, error } = await sb.rpc('admin_players');
   if(error){ $('playersList').innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
@@ -1178,7 +1248,7 @@ function renderPlayers(){
   $('playersList').innerHTML = list.length ? list.map(p => `
     <div class="item" id="pl-${p.id}">
       <div class="row" style="border:none;padding:0">
-        <span><b style="color:var(--gold2)">${esc(p.username)}</b> <span class="meta">· ${p.gender==='f'?'أنثى':'ذكر'} · ${esc(p.family||'')} · ${esc(p.region||'')}</span></span>
+        <span style="display:flex;align-items:center">${FAM_BY_NAME[p.family] ? `<span class="sframe"><img src="sigils/${FAM_BY_NAME[p.family]}.webp" alt=""></span>` : ''}<span><b style="color:var(--text);font-family:var(--fh);font-weight:600">${esc(p.username)}</b> <span class="meta">· ${p.gender==='f'?'أنثى':'ذكر'} · ${esc(p.family||'')} · ${esc(p.region||'')}</span></span></span>
         <span class="actions" style="margin:0"><button class="btn small ghost" onclick="resetPassword('${p.id}')">كلمة مرور مؤقتة</button>
         <button class="btn small red" onclick="deletePlayer('${p.id}')">حذف</button></span>
       </div>
