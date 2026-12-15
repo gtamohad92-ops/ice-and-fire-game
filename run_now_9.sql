@@ -78,7 +78,6 @@ insert into castles (name_ar, region, home_family, owner_family, sort) values
 ('ڤولمارك','جزر الحديد','house_volmark','house_volmark',55),
 ('البروج العشرة','جزر الحديد','house_harlaw','house_harlaw',56),
 ('هضبة الجحيم','دورن','house_uller','house_uller',58),
-('بلاكمونت','دورن','house_blackmont','house_blackmont',59),
 ('تل الأشباح','دورن','house_toland','house_toland',60),
 ('غابة الليمون','دورن','house_dalt','house_dalt',61),
 ('ستارفول','دورن','house_dayne','house_dayne',62),

@@ -71,7 +71,6 @@
 آل داين|house_dayne
 آل دالت|house_dalt
 آل تولاند|house_toland
-آل بلاكمونت|house_blackmont
 آل أولر|house_uller
 # أراضي الغرب
 آل ويسترلينج|house_westerling

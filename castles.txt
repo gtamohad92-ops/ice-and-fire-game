@@ -61,7 +61,6 @@
 البروج العشرة|house_harlaw
 # دورن
 هضبة الجحيم|house_uller
-بلاكمونت|house_blackmont
 تل الأشباح|house_toland
 غابة الليمون|house_dalt
 ستارفول|house_dayne

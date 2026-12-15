@@ -83,7 +83,6 @@ insert into families (code, name_ar, region, sort) values
 ('house_dayne','آل داين','دورن',66),
 ('house_dalt','آل دالت','دورن',67),
 ('house_toland','آل تولاند','دورن',68),
-('house_blackmont','آل بلاكمونت','دورن',69),
 ('house_uller','آل أولر','دورن',70),
 ('house_westerling','آل ويسترلينج','أراضي الغرب',71),
 ('house_lefford','آل ليفورد','أراضي الغرب',72),
