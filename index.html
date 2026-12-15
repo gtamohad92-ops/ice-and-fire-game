@@ -879,7 +879,7 @@ function updateNav(){
   document.querySelectorAll('.guest-only').forEach(e => e.classList.toggle('hidden', !!me));
   document.querySelectorAll('.admin-only').forEach(e => e.classList.toggle('hidden', !(me && me.is_admin)));
   document.querySelectorAll('.player-only').forEach(e => e.classList.toggle('hidden', !(me && !me.is_admin)));
-  updateUnread(); updateAlertCount(); claimDaily(); renderHeaderMe(); updateRepCount();
+  updateUnread(); updateAlertCount(); claimDaily(); renderHeaderMe(); updateRepCount(); loadNews();
 }
 
 async function refreshMe(){
@@ -2181,6 +2181,7 @@ document.querySelectorAll('input[type=password]').forEach(inp => {
 
 // ===== شريط الأخبار =====
 async function loadNews(){
+  if(!me){ $('ticker').classList.add('hidden'); return; }
   const { data } = await sb.from('news').select('body,kind').order('created_at', { ascending:false }).limit(15);
   if(!data || !data.length){ $('ticker').classList.add('hidden'); return; }
   const items = data.map(n => `<span class="tk-item ${n.kind==='maester'?'maester':''}">${esc(n.body)}</span>`).join('');
@@ -2188,7 +2189,7 @@ async function loadNews(){
   $('tkTrack').style.setProperty('--tk-dur', Math.max(25, data.length * 7) + 's');
   $('ticker').classList.remove('hidden');
 }
-loadNews(); setInterval(loadNews, 120000);
+setInterval(loadNews, 120000);
 
 sigilColors();
 
