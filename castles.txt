@@ -59,7 +59,6 @@
 المنارة الوحيدة|house_farwynd
 ڤولمارك|house_volmark
 البروج العشرة|house_harlaw
-أوركمونت|house_hoare
 # دورن
 هضبة الجحيم|house_uller
 بلاكمونت|house_blackmont

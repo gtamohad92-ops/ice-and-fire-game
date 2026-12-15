@@ -151,7 +151,6 @@ insert into families (code, name_ar, region, sort) values
 ('house_baratheon','آل باراثيون','أراضي العاصفة',48),
 ('house_estermont','آل إيسترومنت','أراضي العاصفة',49),
 ('house_seaworth','آل سيوورث','أراضي العاصفة',50),
-('house_hoare','آل هور','جزر الحديد',51),
 ('house_harlaw','آل هارلو','جزر الحديد',52),
 ('house_volmark','آل ڤولمارك','جزر الحديد',53),
 ('house_farwynd','آل فارويند','جزر الحديد',54),
