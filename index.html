@@ -412,6 +412,24 @@
   .hsign{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:26px;text-align:center}
   .hsign .sig{font-family:'Rakkas',serif;font-size:24px;color:#f0dcae}
   @media (max-width:560px){.hstep{grid-template-columns:48px minmax(0,1fr);gap:12px;padding:16px}.hstep .hi{width:48px;height:48px}}
+  .trhead{background:radial-gradient(90% 160% at 95% 0%,rgba(232,196,126,.25),rgba(232,196,126,0) 60%),linear-gradient(135deg,#5a1414,#2a0b0b)!important;border-color:rgba(232,196,126,.4)!important}
+  .trcard{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:18px 20px;border-radius:16px;margin:0 0 22px;color:#f6ead0;border:1px solid rgba(232,196,126,.4);background:radial-gradient(90% 160% at 95% 0%,rgba(232,196,126,.25),rgba(232,196,126,0) 60%),linear-gradient(135deg,#5a1414,#2a0b0b)}
+  .trcard:empty{display:none}
+  .trseal{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;flex:none;background:radial-gradient(circle,#3a1010,#150505);border:1.5px solid rgba(232,196,126,.7);color:#e8c47e}
+  .trseal .ic{width:30px;height:30px}
+  .trcard .tt{flex:1;min-width:200px}
+  .trcard .tt b{display:block;font-family:'Rakkas',serif;font-weight:400;font-size:24px;line-height:1.35}
+  .trcard .tt span{display:block;font-size:14px;color:#e3c9a0}
+  .trcard .cd{display:flex;gap:6px;direction:ltr}
+  .trcard .cd span{min-width:50px;padding:6px 4px;border-radius:10px;background:rgba(0,0,0,.35);text-align:center;font-family:var(--fh);font-weight:700;font-size:20px;color:#f6ead0}
+  .trcard .cd small{display:block;font-size:10px;font-weight:500;color:#e3c9a0}
+  .trcard .btn{background:#e8c47e;color:#2a1d06;border:0}
+  .trcard .live{font-size:12px;font-weight:600;color:#1d2a12;background:#9fd88c;padding:3px 10px;border-radius:20px}
+  .ubadge{position:absolute;top:10px;left:10px;z-index:2;font-family:var(--fh);font-weight:700;font-size:14px;color:#2a1d06;background:#e8c47e;padding:4px 11px;border-radius:20px}
+  .uprice s{font-size:13px;color:#8391a0;margin-left:8px}
+  .mletter.tr{border-color:rgba(232,196,126,.4)}
+  .mletter.tr .mlh{background:radial-gradient(90% 160% at 95% 0%,rgba(232,196,126,.25),rgba(232,196,126,0) 60%),linear-gradient(135deg,#5a1414,#2a0b0b)}
+  .mletter.tr .crest{background:radial-gradient(circle,#3a1010,#150505)}
   .catbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
   .catbar button{background:var(--bg2);border:1px solid var(--line);color:var(--muted);font:inherit;font-size:14px;padding:6px 14px;border-radius:30px;cursor:pointer}
   .catbar button.on{color:#14202b;background:var(--gold);border-color:var(--gold);font-weight:600}
@@ -660,6 +678,7 @@
 <!-- السوق -->
 <section id="v-market" class="card hidden">
   <div class="mkhead"><h2>سوق الجيش</h2><div class="mktr"><span>خزينتك</span><b id="mkTreasury"></b></div></div>
+  <div id="saleBanner"></div>
   <div id="marketList"></div>
   <div class="msg" id="mkMsg"></div>
 </section>
@@ -775,6 +794,7 @@
 <!-- لوحة المشرف -->
 <section id="v-admin" class="card hidden">
   <div class="mhero mpage"><div class="crest" id="admCrest"></div><h2>لوحة المايستر</h2><div class="msub">من هنا تُدار الممالك السبع</div></div>
+  <div class="trcard" id="trCard"></div>
 
   <h3>أفضل مقال للأسبوع</h3>
   <div class="sub">اختر من المقالات المنشورة، وستصل رسالة منك إلى كل اللاعبين</div>
@@ -905,7 +925,7 @@ function updateNav(){
   document.querySelectorAll('.guest-only').forEach(e => e.classList.toggle('hidden', !!me));
   document.querySelectorAll('.admin-only').forEach(e => e.classList.toggle('hidden', !(me && me.is_admin)));
   document.querySelectorAll('.player-only').forEach(e => e.classList.toggle('hidden', !(me && !me.is_admin)));
-  updateUnread(); updateAlertCount(); claimDaily(); renderHeaderMe(); updateRepCount(); loadNews();
+  updateUnread(); updateAlertCount(); claimDaily(); renderHeaderMe(); updateRepCount(); loadNews(); treasuryReminder();
   if(me && !me.is_admin){ let seen = true; try { seen = !!localStorage.getItem('tut_seen_' + me.id); } catch(e){}
     if(!seen) location.hash = '#howto'; }
 }
@@ -1459,7 +1479,7 @@ async function loadMe(){
 // ===== لوحة المايستر =====
 async function loadAdmin(){
   $('admCrest').innerHTML = maesterMark();
-  loadRegions(); loadBroadcasts(); loadBoard(); showCurTopic(); loadNewsAdmin();
+  loadRegions(); loadBroadcasts(); loadBoard(); showCurTopic(); loadNewsAdmin(); renderTreasury();
   const box = $('adminList');
   box.innerHTML = '<div class="empty">...</div>';
   await sigilColors();
@@ -1564,17 +1584,20 @@ function unitArt(code, fam, nameHtml, ownHtml){
   return `<div class="uart" style="--grad:${gradFor(fam)}">${img}${ownHtml || ''}${nameHtml || ''}</div>`;
 }
 async function loadMarket(){
-  await Promise.all([loadUnits(), refreshMe(), sigilColors()]);
+  await Promise.all([loadUnits(), refreshMe(), sigilColors(), loadSale()]);
+  $('saleBanner').innerHTML = SALE ? `<div class="trcard"><span class="trseal">${TR_ICON}</span>
+    <div class="tt"><b>تخفيض الخزانة الملكية ${SALE.percent}%</b><span>على كل الجنود في السوق، بأمر من كينجزلاندينج</span></div>
+    <div><div style="font-size:12px;color:#e3c9a0;margin-bottom:4px;text-align:center">ينتهي خلال</div>${countdownHtml(new Date(SALE.ends_at) - new Date())}</div></div>` : '';
   const { data: army } = await sb.from('armies').select('*').eq('user_id', me.id);
   const have = Object.fromEntries((army||[]).map(a => [a.unit, a.quantity]));
   $('mkTreasury').textContent = formatCoins(me.treasury_stars);
   $('marketList').className = 'ugrid';
   $('marketList').innerHTML = UNITS.map(u => `
     <div class="ucard">
-      ${unitArt(u.code, me.family_code, `<span class="un">${esc(u.name_ar)}</span>`, have[u.code] ? `<span class="uown">تملك ${(have[u.code]).toLocaleString('ar')}</span>` : '')}
+      ${unitArt(u.code, me.family_code, `<span class="un">${esc(u.name_ar)}</span>` + (SALE ? `<span class="ubadge">−${SALE.percent}%</span>` : ''), have[u.code] ? `<span class="uown" style="${SALE ? 'left:auto;right:10px' : ''}">تملك ${(have[u.code]).toLocaleString('ar')}</span>` : '')}
       <div class="ubody">
         <div class="ustats"><span><b>${u.attack.toLocaleString('ar')}</b>هجوم</span><span><b>${u.defense.toLocaleString('ar')}</b>دفاع</span></div>
-        <div class="uprice"><span>السعر${u.max_per_player ? ' · الحد ' + u.max_per_player : ''}</span><b>${formatCoins(u.price_stars)}</b></div>
+        <div class="uprice"><span>السعر${u.max_per_player ? ' · الحد ' + u.max_per_player : ''}</span><span>${SALE ? `<s>${formatCoins(u.price_stars)}</s>` : ''}<b>${formatCoins(salePrice(u.price_stars))}</b></span></div>
         <div class="ubuy"><input type="number" min="1" value="1" id="q-${u.code}" aria-label="الكمية"><button class="btn" onclick="buy('${u.code}')">شراء</button></div>
       </div>
     </div>`).join('');
@@ -1953,6 +1976,7 @@ function inboxTab(t){
 }
 function avatar(kind, code){
   if(kind === 'maester') return `<div class="av" style="--grad:linear-gradient(135deg,#3a3122,#16120b)">${maesterMark()}</div>`;
+  if(kind === 'treasury') return `<div class="av" style="--grad:linear-gradient(135deg,#5a1414,#2a0b0b);color:#e8c47e">${TR_ICON}</div>`;
   if(kind === 'army') return `<div class="av" style="--grad:${gradFor(me.family_code)}">${icon('swords')}</div>`;
   return `<div class="av" style="--grad:${gradFor(code)}">${code ? `<img src="sigils/${code}.webp" alt="" onerror="this.remove()">` : ''}</div>`;
 }
@@ -1960,16 +1984,17 @@ async function loadChats(){
   await Promise.all([loadFamilyMap(), sigilColors()]);
   const [{ data: threads }, { data: bc }, { data: br }, { data: rd }, { data: bt }] = await Promise.all([
     sb.rpc('my_threads'),
-    sb.from('messages').select('id,title,created_at').order('created_at', { ascending:false }).limit(100),
+    sb.from('messages').select('*').order('created_at', { ascending:false }).limit(100),
     sb.from('message_reads').select('message_id').eq('user_id', me.id),
     sb.from('battle_reads').select('battle_id').eq('user_id', me.id),
     sb.from('battles').select('id,attacker_id,attacker_won,attacker_name,defender_name,created_at').order('created_at', { ascending:false }).limit(100)
   ]);
   const items = [];
-  if((bc||[]).length){
-    const readSet = new Set((br||[]).map(x => x.message_id));
-    items.push({ kind:'maester', name:'المايستر الأكبر', last:bc[0].title, at:bc[0].created_at, unread:bc.filter(m => !readSet.has(m.id)).length });
-  }
+  { const readSet = new Set((br||[]).map(x => x.message_id));
+    [['maester','المايستر الأكبر'], ['treasury','الخزانة الملكية']].forEach(([k, n]) => {
+      const list = (bc||[]).filter(m => (m.sender || 'maester') === k);
+      if(list.length) items.push({ kind:k, name:n, last:list[0].title, at:list[0].created_at, unread:list.filter(m => !readSet.has(m.id)).length });
+    }); }
   if((bt||[]).length){
     const readSet = new Set((rd||[]).map(x => x.battle_id)), b0 = bt[0];
     const won = b0.attacker_id === me.id ? b0.attacker_won : !b0.attacker_won;
@@ -2022,13 +2047,15 @@ async function reportMsg(id){
 }
 async function openSpecial(kind){
   threadWith = null; inboxTab('thread'); $('thReply').classList.add('hidden'); $('thMsgs').style.maxHeight = 'none';
-  if(kind === 'maester'){
-    $('thHead').innerHTML = avatar('maester') + '<b>المايستر الأكبر</b>';
-    const [{ data: msgs }, { data: reads }] = await Promise.all([
-      sb.from('messages').select('*').order('created_at').limit(200),
+  if(kind === 'maester' || kind === 'treasury'){
+    const tr = kind === 'treasury';
+    $('thHead').innerHTML = avatar(kind) + `<b>${tr ? 'الخزانة الملكية' : 'المايستر الأكبر'}</b>`;
+    const [{ data: all }, { data: reads }] = await Promise.all([
+      sb.from('messages').select('*').order('created_at').limit(300),
       sb.from('message_reads').select('message_id').eq('user_id', me.id)]);
-    $('thMsgs').innerHTML = (msgs||[]).slice().reverse().map(m => `<article class="mletter">
-      <div class="mhero mlh"><div class="crest">${maesterMark()}</div><div><b>المايستر الأكبر</b><div class="msub">من القلعة في البلدة القديمة</div></div></div>
+    const msgs = (all||[]).filter(m => (m.sender || 'maester') === kind);
+    $('thMsgs').innerHTML = (msgs||[]).slice().reverse().map(m => `<article class="mletter ${tr ? 'tr' : ''}">
+      <div class="mhero mlh"><div class="crest">${tr ? TR_ICON : maesterMark()}</div><div><b>${tr ? 'الخزانة الملكية' : 'المايستر الأكبر'}</b><div class="msub">${tr ? 'من كينجزلاندينج' : 'من القلعة في البلدة القديمة'}</div></div></div>
       <div class="mlb"><h4>${esc(m.title)}</h4><div class="mtx">${esc(m.body)}</div><div class="mdt">${new Date(m.created_at).toLocaleDateString('ar', { day:'numeric', month:'long', year:'numeric' })}</div></div>
     </article>`).join('') || '<div class="empty">لا رسائل</div>';
     const readSet = new Set((reads||[]).map(r => r.message_id));
@@ -2206,6 +2233,64 @@ document.querySelectorAll('input[type=password]').forEach(inp => {
   b.onclick = () => { const show = inp.type === 'password'; inp.type = show ? 'text' : 'password'; b.style.color = show ? 'var(--gold)' : ''; b.title = show ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'; };
   wrap.appendChild(b);
 });
+
+// ===== الخزانة الملكية =====
+const TR_ICON = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l3 2.5L12 5l5 6.5L20 9l-1.5 8h-13z"/><path d="M5.5 20h13"/><circle cx="12" cy="13" r="1.4"/></svg>';
+const SALE_SLOTS = [{ day:1, pct:15, days:3, word:'ثلاثة أيام' }, { day:15, pct:20, days:2, word:'يومين' }];
+let SALE = null, TR_REMINDED = false;
+async function loadSale(){ if(!me){ SALE = null; return; } const { data } = await sb.rpc('active_sale'); SALE = (data && data[0]) || null; }
+function salePrice(stars){ return SALE ? Math.ceil(stars * (100 - SALE.percent) / 100) : stars; }
+function isoDay(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+function nextSlot(){
+  const now = new Date(), y = now.getFullYear(), m = now.getMonth(), c = [];
+  for(const mm of [m, m+1]) for(const s of SALE_SLOTS){ const start = new Date(y, mm, s.day), end = new Date(y, mm, s.day + s.days); c.push({ ...s, start, end, slot: isoDay(start) }); }
+  return c.filter(x => x.end > now).sort((a, b) => a.start - b.start)[0];
+}
+function countdownHtml(ms){
+  ms = Math.max(0, ms); const d = Math.floor(ms/864e5), h = Math.floor(ms/36e5)%24, mi = Math.floor(ms/6e4)%60;
+  const p = n => String(n).padStart(2,'0');
+  return `<div class="cd"><span>${p(d)}<small>يوم</small></span><span>${p(h)}<small>ساعة</small></span><span>${p(mi)}<small>دقيقة</small></span></div>`;
+}
+function saleMessage(s){ return `إلى سادة الممالك السبع وسيداتها،\n\nتعلن الخزانة الملكية تخفيض أسعار الجنود في السوق بنسبة ${s.pct}%، ابتداءً من اليوم ولمدة ${s.word}. ويعود العمل بالأسعار المعتادة بانتهاء هذه المدة.\n\nالخزانة الملكية`; }
+async function treasuryState(){
+  await loadSale(); const s = nextSlot(); const now = new Date();
+  const { data: done } = await sb.from('market_sales').select('id').eq('slot', s.slot).limit(1);
+  return { s, due: now >= s.start && now < s.end && !(done||[]).length, launched: !!(done||[]).length };
+}
+async function renderTreasury(){
+  const box = $('trCard'); if(!box || !me || !me.is_admin) return;
+  const { s, due } = await treasuryState();
+  const seal = `<span class="trseal">${TR_ICON}</span>`;
+  if(SALE){
+    box.innerHTML = `${seal}<div class="tt"><b>الخزانة الملكية · تخفيض ${SALE.percent}% <span class="live" style="display:inline-block;font-family:var(--fb)">جارٍ الآن</span></b><span>ينتهي خلال</span></div>${countdownHtml(new Date(SALE.ends_at) - new Date())}`;
+  } else if(due){
+    box.innerHTML = `${seal}<div class="tt"><b>حان موعد تخفيض ${s.pct}%</b><span>لمدة ${s.word} · أطلقه الآن ليصل إلى السوق وإلى كل اللاعبين</span></div><button class="btn" onclick="launchSale()">أطلق التخفيض</button>`;
+  } else {
+    box.innerHTML = `${seal}<div class="tt"><b>الخزانة الملكية</b><span>التخفيض القادم ${s.pct}% لمدة ${s.word} · ${s.start.toLocaleDateString('ar', { day:'numeric', month:'long' })}</span></div><div><div style="font-size:12px;color:#e3c9a0;margin-bottom:4px;text-align:center">باقي على إطلاق التخفيض</div>${countdownHtml(s.start - new Date())}</div>`;
+  }
+}
+async function launchSale(){
+  const { s, due } = await treasuryState();
+  if(!due){ renderTreasury(); return; }
+  const ok = await uiModal({ title:'تخفيض ' + s.pct + '% لمدة ' + s.word, sub:'من الخزانة الملكية في كينجزلاندينج', iconName:'coin',
+    html:`<div style="text-align:right"><div class="meta" style="margin-bottom:8px">هذه الرسالة ستصل إلى كل اللاعبين، وتستطيع تعديلها:</div>
+      <textarea id="trMsg" style="width:100%;min-height:170px;line-height:1.9">${esc(saleMessage(s))}</textarea></div>`,
+    buttons:[{ label:'إلغاء', value:false, kind:'ghost' }, { label:'أطلق التخفيض وأرسل الرسالة', value:true }] });
+  if(!ok) return;
+  const { error } = await sb.rpc('launch_sale', { p_body: $('trMsg') ? $('trMsg').value : saleMessage(s) });
+  if(error){ uiAlert(cleanErr(error), 'تعذر الإطلاق'); return; }
+  uiAlert('بدأ التخفيض في السوق، ووصلت رسالة الخزانة إلى كل اللاعبين.', 'تم', 'coin');
+  renderTreasury();
+}
+async function treasuryReminder(){
+  if(TR_REMINDED || !me || !me.is_admin) return; TR_REMINDED = true;
+  const { s, due } = await treasuryState(); if(!due) return;
+  const go = await uiModal({ title:'تذكير من الخزانة الملكية', iconName:'coin',
+    text:`حان موعد تخفيض ${s.pct}% في السوق لمدة ${s.word}. هل تطلقه الآن وترسل رسالة الخزانة إلى كل اللاعبين؟`,
+    buttons:[{ label:'لاحقاً', value:false, kind:'ghost' }, { label:'أطلق التخفيض', value:true }] });
+  if(go) launchSale();
+}
+setInterval(() => { if(me && me.is_admin && location.hash === '#admin') renderTreasury(); }, 60000);
 
 // ===== نافذة التعليم =====
 const TUT = [
