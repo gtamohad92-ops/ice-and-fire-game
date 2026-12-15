@@ -261,6 +261,23 @@
   .uart .un{position:absolute;right:14px;bottom:10px;z-index:1;font-family:var(--fh);font-weight:700;font-size:18px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
   .uart .uown{position:absolute;top:10px;left:10px;z-index:1;font-family:var(--fh);font-size:13px;font-weight:600;color:#fff;background:rgba(10,14,19,.7);border:1px solid rgba(255,255,255,.2);padding:3px 10px;border-radius:20px;backdrop-filter:blur(4px)}
   .ubody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .urole{min-height:52px;display:flex;align-items:center;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:13px;line-height:1.7;color:var(--muted)}
+  .cbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .unk{font-family:var(--fh);letter-spacing:2px;color:var(--muted)}
+  .spied{color:#9fd88c}
+  .mletter.sp{border-color:rgba(159,216,140,.25)}
+  .mletter.sp .mlh{background:radial-gradient(90% 160% at 95% 0%,rgba(159,216,140,.14),rgba(159,216,140,0) 60%),linear-gradient(135deg,#1c2a22,#0d1410)}
+  .mletter.sp .crest{background:radial-gradient(circle,#1e2c22,#0b120d);color:#b9dca9;display:grid;place-items:center}
+  .mletter.sp .crest .ic{width:28px;height:28px}
+  .mletter.sp .mlh{border-bottom-color:rgba(159,216,140,.2)}
+  .mletter.sp h4{color:#b9dca9}
+  .spnums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+  .spnums div{padding:10px;border-radius:10px;background:rgba(0,0,0,.25);border:1px solid var(--line);text-align:center}
+  .spnums b{display:block;font-family:var(--fh);font-size:18px;color:var(--text)}
+  .spnums span{font-size:12px;color:var(--muted)}
+  .sptag{display:inline-block;font-size:12px;padding:2px 10px;border-radius:20px;margin-top:10px}
+  .sptag.on{background:rgba(159,216,140,.15);color:#9fd88c}
+  .sptag.off{background:rgba(255,255,255,.05);color:var(--muted)}
   .ustats{display:flex;gap:8px}
   .ustats span{flex:1;display:flex;flex-direction:column;align-items:center;padding:6px 4px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:12px;color:var(--muted)}
   .ustats b{font-family:var(--fh);font-size:16px;color:var(--text)}
@@ -855,7 +872,7 @@ const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const UNIT_NAMES = {
   peasants:'الفلاحون المسلحون', spearmen:'حملة الرماح', archers:'الرماة بالأقواس',
   swordsmen:'المشاة بالسيوف والدروع', crossbowmen:'رماة النشاب', light_cavalry:'الخيالة الخفيفة',
-  knights:'الفرسان المدرعون', siege:'آلات الحصار', kingsguard:'حرس الملك', dragon:'التنين'
+  knights:'الفرسان المدرعون', siege:'آلات الحصار', kingsguard:'حرس الملك', dragon:'التنين', spies:'الجواسيس', watchmen:'حراس المراقبة'
 };
 const STATUS = { pending:'بانتظار المراجعة', approved:'منشور', rejected:'مرفوض' };
 
@@ -1208,6 +1225,8 @@ const ICONS = {
   mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
   crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/>',
   map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',
+  spies:'<path d="M12 3c-4.2 0-7 3.6-7 8.2V21h14v-9.8C19 6.6 16.2 3 12 3z"/><path d="M8.5 13.5c0-2.6 1.6-4.5 3.5-4.5s3.5 1.9 3.5 4.5V17h-7z"/><path d="M10.4 13.4h.01M13.6 13.4h.01"/>',
+  watchmen:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/><path d="M8 12s1.6-3 4-3 4 3 4 3-1.6 3-4 3-4-3-4-3z"/><circle cx="12" cy="12" r="1"/>',
   shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/>',
   key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>',
   pen:'<path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/>',
@@ -1579,6 +1598,7 @@ function armyPower(army){
   return { atk, def };
 }
 const UNIT_ART = { peasants:true };
+const UNIT_ROLE = { spies:'تتسلل إلى القلاع وتكشف قوتها. لا تقاتل.', watchmen:'تحرس قلعتك من جواسيس الأعداء إن كنت سيدها. لا تقاتل.' };
 function unitArt(code, fam, nameHtml, ownHtml){
   const img = UNIT_ART[code] && fam ? `<img src="units/${code}/${fam}.webp" alt="" loading="lazy" onerror="this.remove()">` : `<div class="uph">${icon(ICONS[code] ? code : 'swords')}</div>`;
   return `<div class="uart" style="--grad:${gradFor(fam)}">${img}${ownHtml || ''}${nameHtml || ''}</div>`;
@@ -1596,7 +1616,7 @@ async function loadMarket(){
     <div class="ucard">
       ${unitArt(u.code, me.family_code, `<span class="un">${esc(u.name_ar)}</span>` + (SALE ? `<span class="ubadge">−${SALE.percent}%</span>` : ''), have[u.code] ? `<span class="uown" style="${SALE ? 'left:auto;right:10px' : ''}">تملك ${(have[u.code]).toLocaleString('ar')}</span>` : '')}
       <div class="ubody">
-        <div class="ustats"><span><b>${u.attack.toLocaleString('ar')}</b>هجوم</span><span><b>${u.defense.toLocaleString('ar')}</b>دفاع</span></div>
+        ${UNIT_ROLE[u.code] ? `<div class="urole">${UNIT_ROLE[u.code]}</div>` : `<div class="ustats"><span><b>${u.attack.toLocaleString('ar')}</b>هجوم</span><span><b>${u.defense.toLocaleString('ar')}</b>دفاع</span></div>`}
         <div class="uprice"><span>السعر${u.max_per_player ? ' · الحد ' + u.max_per_player : ''}</span><span>${SALE ? `<s>${formatCoins(u.price_stars)}</s>` : ''}<b>${formatCoins(salePrice(u.price_stars))}</b></span></div>
         <div class="ubuy"><input type="number" min="1" value="1" id="q-${u.code}" aria-label="الكمية"><button class="btn" onclick="buy('${u.code}')">شراء</button></div>
       </div>
@@ -1690,10 +1710,14 @@ function renderCastles(){
         if(c.mine && c.holder_id !== me.id && !iHold) btn = `<button class="btn small ghost" onclick="claimCastle(${c.id})">تولّي السيادة</button>`;
         else if(c.holder_id === me.id) btn = `<button class="btn small ghost" onclick="releaseCastle()">التخلي عن السيادة</button>`;
         else if(!c.mine && myCastles < 2 && !iHold) btn = `<button class="btn small" onclick="attackCastle(${c.id})">${icon('swords')} هجوم</button>`;
+        if(!c.mine) btn = `<div class="cbtns"><button class="btn small ghost" onclick="spyCastle(${c.id})">${icon('spies')} أرسل جواسيس</button>${btn}</div>`;
       }
+      const left = c.spied_until ? Math.max(1, Math.ceil((new Date(c.spied_until) - new Date()) / 36e5)) : 0;
+      const defTxt = c.defense == null ? 'الدفاع <span class="unk">؟؟؟</span>'
+        : 'الدفاع ' + Number(c.defense).toLocaleString('ar') + (left ? ` <span class="spied">(كشفها جواسيسك · ${left === 1 ? 'ساعة واحدة باقية' : 'باقي ' + left + ' ساعة'})</span>` : '');
       return `<div class="castle ${c.mine?'mine':''}"><div class="who">${medal(c.owner_family)}<div>
         <b class="cn">${esc(c.name_ar)}</b> <span class="meta">· ${esc(c.owner_name||'')}</span> ${lost ? `<span class="lost">(مقر ${esc(c.home_name)} الأصلي)</span>` : ''}
-        <div class="meta">${c.holder_id ? 'السيد: ' + esc(c.holder_name) : 'بلا سيد، يحرسها حرس ' + esc(c.owner_name||'')} · الدفاع ${Number(c.defense).toLocaleString('ar')}</div>
+        <div class="meta">${c.holder_id ? 'السيد: ' + esc(c.holder_name) : 'بلا سيد، يحرسها حرس ' + esc(c.owner_name||'')} · ${defTxt}</div>
       </div></div>${btn}</div>`;
     }).join('');
   }).join('') || '<div class="empty">لا نتائج</div>';
@@ -1733,6 +1757,55 @@ async function attackCastle(id){
   battleOutcome(data.won, data.won ? 'سقطت ' + data.castle + ' بأيدينا' : 'صمدت ' + data.castle + ' أمام جيشنا');
   loadCastles();
 }
+function spiesWord(n){ return n === 1 ? 'جاسوساً واحداً' : n === 2 ? 'جاسوسين' : n + ' جواسيس'; }
+async function spyCastle(id){
+  const c = CASTLES.find(x => x.id === id);
+  const { data: row } = await sb.from('armies').select('quantity').eq('user_id', me.id).eq('unit', 'spies').maybeSingle();
+  const have = (row && row.quantity) || 0;
+  if(!have){
+    const go = await uiModal({ title:'لا جواسيس لديك', iconName:'spies', text:'اشترِ جواسيس من السوق أولاً، سعر الواحد 2 أيل.',
+      buttons:[{ label:'لاحقاً', value:false, kind:'ghost' }, { label:'اذهب إلى السوق', value:true }] });
+    if(go) location.hash = '#market';
+    return;
+  }
+  const max = Math.min(5, have);
+  const n = await uiModal({ title:'التجسس على ' + c.name_ar, sub:'تملك ' + have.toLocaleString('ar') + ' · ثلاث مهمات في اليوم', iconName:'spies',
+    html:`<div style="text-align:right;line-height:1.9">
+      <div class="meta" style="margin-bottom:10px">كلما أرسلت أكثر زادت فرصة النجاح. إن نجحت المهمة تفقد جاسوساً واحداً، وإن فشلت تفقد كل من أرسلتهم.</div>
+      <label style="margin:0">عدد الجواسيس
+        <select id="spN" style="width:100%;margin-top:4px">${Array.from({ length:max }, (_, i) => `<option value="${i+1}" ${i+1 === max ? 'selected' : ''}>${spiesWord(i+1)}</option>`).join('')}</select></label></div>`,
+    buttons:[{ label:'إلغاء', value:false, kind:'ghost' }, { label:'أرسلهم', value:'go' }] });
+  if(n !== 'go') return;
+  const { data, error } = await sb.rpc('spy_castle', { p_castle: id, p_count: parseInt($('spN') ? $('spN').value : max, 10) });
+  if(error){ uiAlert(cleanErr(error), 'تعذر الإرسال'); return; }
+  const go = await uiModal({ title: data.success ? 'عاد جواسيسك' : 'أُمسك جواسيسك', iconName: data.success ? 'spies' : 'skull',
+    text: data.success ? 'عاد رجالك من ' + data.castle + ' بما رأوه، وصارت قوتها ظاهرة لك 24 ساعة.' : 'أُمسك رجالك في ' + data.castle + ' ولم يعد منهم أحد.',
+    buttons:[{ label:'لاحقاً', value:false, kind:'ghost' }, { label:'اقرأ التقرير', value:true }] });
+  loadCastles();
+  if(go){ location.hash = '#inbox'; setTimeout(() => openSpecial('spies'), 80); }
+}
+function spyLetter(r){
+  const lord = me.gender === 'f' ? 'سيدتي' : 'سيدي';
+  let title, text, extra = '';
+  if(r.role === 'caught'){
+    title = 'أُمسك جواسيس في ' + r.castle_name;
+    text = `${lord}، أمسك حراسنا ${spiesWord(r.sent)} من ${r.spy_family || 'عائلة مجهولة'} يتسللون إلى ${r.castle_name}. لم يأخذوا شيئاً، لكنهم يعرفون الطريق إلينا الآن.`;
+  } else if(r.success){
+    title = 'تقرير عن ' + r.castle_name;
+    text = `${lord}، عاد رجالنا من ${r.castle_name}. ` + (r.holder_name
+      ? `سيدها ${r.holder_name}، وهذا ما رأوه من دفاعها وجيشه.` : 'لا سيد لها، ويحرسها حرس العائلة.') + ' بقي أحدنا هناك ولن يعود.';
+    extra = `<div class="spnums"><div><b>${Number(r.defense||0).toLocaleString('ar')}</b><span>دفاع القلعة</span></div>
+      <div><b>${r.army_high != null ? Number(r.army_low).toLocaleString('ar') + ' – ' + Number(r.army_high).toLocaleString('ar') : '—'}</b><span>${r.holder_name ? 'هجوم جيش سيدها تقريباً' : 'لا جيش لسيد'}</span></div></div>
+      <span class="sptag ${r.live ? 'on' : 'off'}">${r.live ? 'التقرير صالح حتى ' + new Date(new Date(r.created_at).getTime() + 864e5).toLocaleString('ar', { weekday:'long', hour:'numeric', minute:'2-digit' }) : 'انتهت صلاحية هذا التقرير'}</span>`;
+  } else {
+    title = 'فشلت المهمة في ' + r.castle_name;
+    text = `${lord}، أُمسك رجالنا الذين أرسلناهم إلى ${r.castle_name}، ${spiesWord(r.sent)}، ولم يعد منهم أحد. حراستها أشد مما ظننا.` + (r.holder_name ? ` وسيعلم ${r.holder_name} أننا من أرسلناهم.` : '');
+  }
+  return `<article class="mletter sp">
+    <div class="mhero mlh"><div class="crest">${icon('spies')}</div><div><b>رئيس جواسيسك</b><div class="msub">رسالة مختومة لك وحدك</div></div></div>
+    <div class="mlb"><h4>${esc(title)}</h4><div class="mtx">${esc(text)}</div>${extra}<div class="mdt">${new Date(r.created_at).toLocaleString('ar', { day:'numeric', month:'long', hour:'numeric', minute:'2-digit' })}</div></div></article>`;
+}
+
 async function loadMyCastles(){
   const { data } = await sb.rpc('castles_list');
   const mine = (data||[]).filter(c => c.mine);
@@ -1953,13 +2026,15 @@ async function updateUnread(){
     sb.from('battles').select('id', { count:'exact', head:true }),
     sb.from('battle_reads').select('battle_id', { count:'exact', head:true }).eq('user_id', me.id)
   ]);
+  const { data: sp } = await sb.rpc('my_spy_reports');
+  const sU = (sp||[]).filter(x => !x.seen).length;
   const b = Math.max(0, (total||0) - (read||0));
   const c = (threads||[]).reduce((n,t) => n + (t.unread||0), 0);
   const w = Math.max(0, (bTotal||0) - (bRead||0));
   const r = (reqs||[]).length;
   const setB = (id, n) => { const e = $(id); e.textContent = n; e.classList.toggle('hidden', !n); };
-  setB('cUnread', b + c + w); setB('rCount', r);
-  const n = b + c + w + r;
+  setB('cUnread', b + c + w + sU); setB('rCount', r);
+  const n = b + c + w + sU + r;
   el.textContent = n; el.classList.toggle('hidden', n === 0);
 }
 let inboxCurrent = 'msgs', threadWith = null, newTo = null;
@@ -1977,6 +2052,7 @@ function inboxTab(t){
 function avatar(kind, code){
   if(kind === 'maester') return `<div class="av" style="--grad:linear-gradient(135deg,#3a3122,#16120b)">${maesterMark()}</div>`;
   if(kind === 'treasury') return `<div class="av" style="--grad:linear-gradient(135deg,#5a1414,#2a0b0b);color:#e8c47e">${TR_ICON}</div>`;
+  if(kind === 'spies') return `<div class="av" style="--grad:linear-gradient(135deg,#1c2a22,#0d1410);color:#b9dca9">${icon('spies')}</div>`;
   if(kind === 'army') return `<div class="av" style="--grad:${gradFor(me.family_code)}">${icon('swords')}</div>`;
   return `<div class="av" style="--grad:${gradFor(code)}">${code ? `<img src="sigils/${code}.webp" alt="" onerror="this.remove()">` : ''}</div>`;
 }
@@ -1989,6 +2065,7 @@ async function loadChats(){
     sb.from('battle_reads').select('battle_id').eq('user_id', me.id),
     sb.from('battles').select('id,attacker_id,attacker_won,attacker_name,defender_name,created_at').order('created_at', { ascending:false }).limit(100)
   ]);
+  const { data: sp } = await sb.rpc('my_spy_reports');
   const items = [];
   { const readSet = new Set((br||[]).map(x => x.message_id));
     [['maester','المايستر الأكبر'], ['treasury','الخزانة الملكية']].forEach(([k, n]) => {
@@ -1999,6 +2076,11 @@ async function loadChats(){
     const readSet = new Set((rd||[]).map(x => x.battle_id)), b0 = bt[0];
     const won = b0.attacker_id === me.id ? b0.attacker_won : !b0.attacker_won;
     items.push({ kind:'army', name:'قائد جيشك', last:(won ? 'نصر' : 'هزيمة') + ' · ' + (b0.attacker_id === me.id ? b0.defender_name : b0.attacker_name), at:b0.created_at, unread:bt.filter(b => !readSet.has(b.id)).length });
+  }
+  if((sp||[]).length){
+    const r = sp[0];
+    items.push({ kind:'spies', name:'رئيس جواسيسك', last: r.role === 'caught' ? 'أُمسك جواسيس في ' + r.castle_name : (r.success ? 'تقرير عن ' : 'فشلت المهمة في ') + r.castle_name,
+      at:r.created_at, unread:sp.filter(x => !x.seen).length });
   }
   const ids = (threads||[]).map(t => t.other_id);
   const fams = ids.length ? Object.fromEntries(((await sb.from('profiles').select('id,family_code').in('id', ids)).data||[]).map(p => [p.id, p.family_code])) : {};
@@ -2061,6 +2143,11 @@ async function openSpecial(kind){
     const readSet = new Set((reads||[]).map(r => r.message_id));
     const un = (msgs||[]).filter(m => !readSet.has(m.id)).map(m => ({ message_id: m.id, user_id: me.id }));
     if(un.length) await sb.from('message_reads').insert(un);
+  } else if(kind === 'spies'){
+    $('thHead').innerHTML = avatar('spies') + '<b>رئيس جواسيسك</b>';
+    const { data: sp } = await sb.rpc('my_spy_reports');
+    $('thMsgs').innerHTML = (sp||[]).map(spyLetter).join('') || '<div class="empty">لا تقارير بعد</div>';
+    if((sp||[]).some(r => !r.seen)) await sb.rpc('mark_spy_reports_read');
   } else {
     $('thHead').innerHTML = avatar('army') + '<b>قائد جيشك</b>';
     await Promise.all([loadFamilyMap(), loadUnits()]);
