@@ -18,9 +18,31 @@ yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
 grain=np.random.default_rng(3).normal(0,1,(H,W,1)).astype(np.float32)
 grain=gaussian_filter(grain,(0.7,0.7,0))*0.028
 
+from scipy.ndimage import binary_erosion
+def field_colors(code):
+    s=load_sigil(code).copy(); s.thumbnail((400,400)); a=np.asarray(s).astype(np.float32)/255
+    m=a[...,3]>0.5; n=m.shape[0]
+    inner=binary_erosion(m,iterations=max(2,int(n*0.05)))
+    ring=inner & ~binary_erosion(inner,iterations=max(2,int(n*0.06)))
+    px=a[...,:3][ring]
+    # simple 2-means
+    c1=np.median(px,0); d=np.linalg.norm(px-c1,1)
+    c2=px[d.argmax()]
+    for _ in range(12):
+        l=np.linalg.norm(px-c1,axis=1)>np.linalg.norm(px-c2,axis=1)
+        if l.all() or (~l).all(): break
+        c1=np.median(px[~l],0); c2=np.median(px[l],0)
+    share=l.mean(); share=min(share,1-share)
+    sep=np.linalg.norm(c1-c2)
+    if (~l).mean()<l.mean(): c1,c2=c2,c1
+    return c1,c2,share,sep
+
 def render(code):
     field,charge,_,_=sci(code)
     A=lift(field); B=lift(charge)
+    c1,c2,share,sep=field_colors(code)
+    if share>0.22 and sep>0.35:          # field of two colours: use only the field colours
+        A=lift(c1); B=lift(c2); field=c1; charge=c2
     if code=='house_targaryen': A=np.array([0.10,0.09,0.09])
     fig=im*(1-wm[...,None])+tint(A,lum,refm)*wm[...,None]
     fig=fig*(1-wg[...,None])+tint(B,lum,refg)*wg[...,None]
