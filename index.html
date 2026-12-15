@@ -395,6 +395,23 @@
   .mlb .mtx{white-space:pre-line;line-height:2;font-size:16px;color:#e3e9ef}
   .mlb .mdt{margin-top:14px;color:var(--muted);font-size:12px;text-align:left}
   @media (max-width:640px){.mpage{margin:-20px -20px 20px}.mlb{padding:16px}}
+  .hdrside{display:flex;align-items:center;gap:10px}
+  .howbtn{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 16px 0 6px;border-radius:40px;text-decoration:none;font-family:var(--fh);font-weight:600;font-size:14px;color:#f0dcae;background:linear-gradient(180deg,rgba(232,196,126,.12),rgba(232,196,126,.04));border:1px solid rgba(232,196,126,.42);transition:border-color .2s,background .2s}
+  .howbtn:hover,.howbtn.on{border-color:#e8c47e;background:linear-gradient(180deg,rgba(232,196,126,.2),rgba(232,196,126,.08));color:#fff}
+  .hb-seal{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#2a2216,#0e0b07);border:1px solid rgba(232,196,126,.55)}
+  .hb-seal svg.mm{width:26px!important;height:26px!important}
+  @media (max-width:560px){.howbtn{padding:0 6px}.howbtn span:last-child{display:none}}
+  .hsteps{display:grid;gap:14px;margin-top:6px}
+  .hstep{display:grid;grid-template-columns:60px minmax(0,1fr);gap:18px;align-items:start;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+  .hstep .hi{position:relative;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#2a2216,#0e0b07);border:1.5px solid rgba(232,196,126,.55);color:#e8c47e}
+  .hstep .hi .ic{width:28px;height:28px}
+  .hstep .hi em{position:absolute;bottom:-4px;left:-4px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--fh);font-size:12px;font-weight:700;background:#e8c47e;color:#1d1608}
+  .hstep h3{border:0;padding:0;margin:0 0 6px;font-family:var(--fh);font-weight:700;font-size:19px;color:#fff}
+  .hstep p{margin:0;line-height:2;color:#c9d4de;font-size:16px}
+  .hstep .ttip{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:6px 12px;border-radius:10px;background:rgba(142,197,232,.08);border:1px solid rgba(142,197,232,.22);font-size:13.5px;color:#a9d4ef}
+  .hsign{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:26px;text-align:center}
+  .hsign .sig{font-family:'Rakkas',serif;font-size:24px;color:#f0dcae}
+  @media (max-width:560px){.hstep{grid-template-columns:48px minmax(0,1fr);gap:12px;padding:16px}.hstep .hi{width:48px;height:48px}}
   .catbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
   .catbar button{background:var(--bg2);border:1px solid var(--line);color:var(--muted);font:inherit;font-size:14px;padding:6px 14px;border-radius:30px;cursor:pointer}
   .catbar button.on{color:#14202b;background:var(--gold);border-color:var(--gold);font-weight:600}
@@ -448,7 +465,7 @@
   <div class="tk-view"><div class="tk-track" id="tkTrack"></div></div>
 </div>
 <header>
-  <div class="hdrme" id="hdrMe"></div>
+  <div class="hdrside"><div class="hdrme" id="hdrMe"></div><a class="howbtn" href="#howto"><span class="hb-seal" id="howSeal"></span><span>كيف تلعب</span></a></div>
   <a class="brand" href="#articles"><h1 class="wordmark">عالم الجليد والنار</h1></a>
 </header>
 
@@ -585,6 +602,12 @@
 </section>
 
 <!-- كتابة مقال -->
+<section id="v-howto" class="card hidden">
+  <div class="mhero mpage"><div class="crest" id="howCrest"></div><h2>كيف تلعب</h2><div class="msub">رسالة من المايستر الأكبر إلى كل قادم جديد</div></div>
+  <div class="hsteps" id="howSteps"></div>
+  <div class="hsign"><span class="sig">المايستر الأكبر</span><a class="btn" id="howCta" href="#login">سجّل الآن</a></div>
+</section>
+
 <section id="v-write" class="card hidden">
   <h2>اكتب مقالاً</h2>
   <label>الفئة</label>
@@ -856,6 +879,8 @@ async function route(){
   v.classList.remove('hidden');
   document.querySelectorAll('nav a[data-r]').forEach(a => a.classList.toggle('active', a.dataset.r === r));
 
+  document.querySelectorAll('.howbtn').forEach(a => a.classList.toggle('on', r === 'howto'));
+  if(r === 'howto') loadHowto();
   if(r === 'articles') loadArticles();
   if(r === 'article')  loadArticle(id);
   if(r === 'me')       loadMe();
@@ -875,11 +900,14 @@ async function route(){
 window.addEventListener('hashchange', route);
 
 function updateNav(){
+  if($('howSeal') && !$('howSeal').innerHTML) $('howSeal').innerHTML = maesterMark();
   document.querySelectorAll('.auth-only').forEach(e => e.classList.toggle('hidden', !me));
   document.querySelectorAll('.guest-only').forEach(e => e.classList.toggle('hidden', !!me));
   document.querySelectorAll('.admin-only').forEach(e => e.classList.toggle('hidden', !(me && me.is_admin)));
   document.querySelectorAll('.player-only').forEach(e => e.classList.toggle('hidden', !(me && !me.is_admin)));
   updateUnread(); updateAlertCount(); claimDaily(); renderHeaderMe(); updateRepCount(); loadNews();
+  if(me && !me.is_admin){ let seen = true; try { seen = !!localStorage.getItem('tut_seen_' + me.id); } catch(e){}
+    if(!seen) location.hash = '#howto'; }
 }
 
 async function refreshMe(){
@@ -2178,6 +2206,23 @@ document.querySelectorAll('input[type=password]').forEach(inp => {
   b.onclick = () => { const show = inp.type === 'password'; inp.type = show ? 'text' : 'password'; b.style.color = show ? 'var(--gold)' : ''; b.title = show ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'; };
   wrap.appendChild(b);
 });
+
+// ===== نافذة التعليم =====
+const TUT = [
+  { icon:'maester', t:'مرحباً بك في عالم الجليد والنار', b:'أنا المايستر الأكبر، حافظ المعرفة في القلعة. هنا تكتب عن عالم الرواية، فتكسب الذهب والنفوذ، وتبني جيشاً يرفع اسم عائلتك بين الممالك السبع.', tip:'رحلتك تبدأ بقلم وتنتهي بعرش' },
+  { icon:'shield', t:'اختر عائلتك', b:'عند التسجيل تختار منطقتك ثم عائلتك، فتحمل اسمها، وتقاتل تحت رايتها، وتكتب ليعلو شأنها بين العائلات.', tip:'اختيار العائلة نهائي، فاختر بعناية' },
+  { icon:'pen', t:'اكتب مقالاتك', b:'اختر فئة المقال، ثم عنوانه، ثم اكتب. المقالات الأصيلة والمفيدة يقرؤها الجميع، وتكسبك ذهباً ونفوذاً.', tip:'اكتب بأسلوبك، فالمقالات المنسوخة لا تُقبل' },
+  { icon:'swords', t:'ابنِ جيشك', b:'بذهبك تشتري جنودك من السوق، من الفلاحين المسلحين حتى الفرسان. كل وحدة تزيد هجومك ودفاعك.', tip:'جيش قوي يحمي ذهبك من المهاجمين' },
+  { icon:'crown', t:'قاتل وارتقِ', b:'هاجم لاعبي العائلات الأخرى، وانتزع القلاع، وارتقِ في الترتيب حتى تنال ألقاب البلاط، وأعلاها ملك الممالك السبع.', tip:'الكلمة تبني الجيش، والجيش يصنع المجد' }
+];
+function loadHowto(){
+  $('howCrest').innerHTML = maesterMark();
+  $('howSteps').innerHTML = TUT.map((x, k) => `<div class="hstep"><span class="hi">${x.icon === 'maester' ? maesterMark() : icon(x.icon)}<em>${k+1}</em></span>
+    <div><h3>${esc(x.t)}</h3><p>${esc(x.b)}</p><span class="ttip">${icon('bulb')} ${esc(x.tip)}</span></div></div>`).join('');
+  const cta = $('howCta');
+  if(me){ cta.textContent = 'ابدأ رحلتك'; cta.href = '#articles'; } else { cta.textContent = 'سجّل الآن'; cta.href = '#login'; cta.onclick = () => setTimeout(() => { try { showTab('signup'); } catch(e){} }, 60); }
+  if(me){ try { localStorage.setItem('tut_seen_' + me.id, '1'); } catch(e){} }
+}
 
 // ===== شريط الأخبار =====
 async function loadNews(){
