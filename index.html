@@ -1600,7 +1600,7 @@ function armyPower(army){
 const UNIT_ART = { peasants:true };
 const UNIT_ROLE = { spies:'تتسلل إلى القلاع وتكشف قوتها. لا تقاتل.', watchmen:'تحرس قلعتك من جواسيس الأعداء إن كنت سيدها. لا تقاتل.' };
 function unitArt(code, fam, nameHtml, ownHtml){
-  const img = UNIT_ART[code] && fam ? `<img src="units/${code}/${fam}.webp?v=2" alt="" loading="lazy" onerror="this.remove()">` : `<div class="uph">${icon(ICONS[code] ? code : 'swords')}</div>`;
+  const img = UNIT_ART[code] && fam ? `<img src="units/${code}/${fam}.webp?v=3" alt="" loading="lazy" onerror="this.remove()">` : `<div class="uph">${icon(ICONS[code] ? code : 'swords')}</div>`;
   return `<div class="uart" style="--grad:${gradFor(fam)}">${img}${ownHtml || ''}${nameHtml || ''}</div>`;
 }
 async function loadMarket(){
