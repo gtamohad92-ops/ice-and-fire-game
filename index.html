@@ -2060,7 +2060,7 @@ function reportData(b, fams){
   if(!enemyCode && iAtt && castle){ const m = /^حرس (آل .+)$/.exec(enemy); if(m) enemyCode = FAM_BY_NAME[m[1]] || null; }
   const myLoss = iAtt ? b.attacker_losses : b.defender_losses, theirLoss = iAtt ? b.defender_losses : b.attacker_losses;
   const myPow = Number((iAtt ? b.attack_power : b.defense_power) || 0), theirPow = Number((iAtt ? b.defense_power : b.attack_power) || 0);
-  const lord = me.gender === 'f' ? 'مولاتي' : 'مولاي';
+  const lord = me.gender === 'f' ? 'سيدتي' : 'سيدي';
   const loot = b.loot_stars ? formatCoins(b.loot_stars) : '';
   let text;
   if(iAtt && won) text = `${lord}، نفّذنا أمرك وزحفنا على ${enemy}${castle ? ' في ' + castle : ''}. كسرنا صفوفهم وعدنا منتصرين${castle ? '، وصارت ' + castle + ' لنا' : ''}${loot ? '، وغنمنا ' + loot : ''}.`;
