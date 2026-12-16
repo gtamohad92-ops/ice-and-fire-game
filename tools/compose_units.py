@@ -38,6 +38,12 @@ def render(code):
     if code=='house_targaryen': Ac=np.array([0.10,0.09,0.09])
     fig=im*(1-wm[...,None])+tint(Ac,lum,refm)*wm[...,None]
     fig=fig*(1-wg[...,None])+tint(Bc,lum,refg)*wg[...,None]
+    if os.environ.get('NEUTRAL_STEEL'):
+        # steel and mail: remove the warm cast from low-saturation, non-cloth pixels
+        mx=im.max(-1); mn=im.min(-1); sat=(mx-mn)/(mx+1e-6)
+        k=np.clip((0.42-sat)/0.2,0,1)*(1-np.clip(wm+wg,0,1))*0.75
+        grey=fig.mean(-1,keepdims=True)*np.array([0.97,1.0,1.05])
+        fig=fig*(1-k[...,None])+grey*k[...,None]
     fig=warp(fig)
     bg=np.asarray(Image.open(f'{ROOT}/backgrounds/{code}.webp').convert('RGB').resize((W,H))).astype(np.float32)/255
     amb=bg.reshape(-1,3).mean(0)
