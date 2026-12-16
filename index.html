@@ -1635,7 +1635,7 @@ function armyPower(army){
   (army||[]).forEach(a => { const u = UNITS.find(x => x.code === a.unit); if(u){ atk += a.quantity*u.attack; def += a.quantity*u.defense; } });
   return { atk, def };
 }
-const UNIT_ART = { peasants:true, spearmen:true, archers:true, swordsmen:true, crossbowmen:true, light_cavalry:true, knights:true, siege:true };
+const UNIT_ART = { peasants:true, spearmen:true, archers:true, swordsmen:true, crossbowmen:true, light_cavalry:true, knights:true, siege:true, kingsguard:true };
 const UNIT_ROLE = { spies:'تتسلل إلى القلاع وتكشف قوتها. لا تقاتل.', watchmen:'تحرس قلعتك من جواسيس الأعداء إن كنت سيدها. لا تقاتل.' };
 function unitArt(code, fam, nameHtml, ownHtml){
   const img = UNIT_ART[code] && fam ? `<img src="units/${code}/${fam}.webp?v=5" alt="" loading="lazy" onerror="this.remove()">` : `<div class="uph">${icon(ICONS[code] ? code : 'swords')}</div>`;
