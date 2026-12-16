@@ -456,6 +456,12 @@
   .hb-seal{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#2a2216,#0e0b07);border:1px solid rgba(232,196,126,.55)}
   .hb-seal svg.mm{width:26px!important;height:26px!important}
   @media (max-width:560px){.howbtn{padding:0 6px}.howbtn span:last-child{display:none}}
+  .ahero{position:relative;aspect-ratio:3/2;margin:0 0 22px;border-radius:16px;overflow:hidden;border:1px solid rgba(232,196,126,.3);background:url(art/maester_admin.webp?v=1) center/100% 100% no-repeat}
+  .ahero::after{content:'';position:absolute;inset:0;background:linear-gradient(to left,rgba(10,13,22,.88) 0%,rgba(10,13,22,.5) 22%,rgba(10,13,22,0) 34%)}
+  .ahero-txt{position:absolute;z-index:1;top:0;bottom:0;right:0;width:30%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;padding:0 34px 0 10px;text-align:right}
+  .ahero-txt h2{margin:0;border:0;padding:0;font-family:'Rakkas',serif;font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1.2;white-space:nowrap;color:#f6ead0;text-shadow:0 3px 18px rgba(0,0,0,.6)}
+  .ahero .hseal{width:52px;height:52px}.ahero .hseal svg{width:32px;height:32px}
+  @media (max-width:720px){ .ahero{aspect-ratio:auto;background:none;border:0;border-radius:0} .ahero::before{content:'';display:block;aspect-ratio:3/2;border-radius:14px;background:url(art/maester_admin.webp?v=1) center/100% 100% no-repeat} .ahero::after{display:none} .ahero-txt{position:static;width:auto;padding:16px 4px 0;gap:6px} .ahero-txt .hseal{display:none} }
   .howto{padding:0!important;overflow:hidden}
   .hhero{position:relative;aspect-ratio:3/2;background:url(art/maester_howto.webp?v=1) center/100% 100% no-repeat;border-bottom:1px solid rgba(232,196,126,.25)}
   .hhero::after{content:'';position:absolute;inset:0;background:linear-gradient(to left,rgba(12,14,19,.9) 0%,rgba(12,14,19,.6) 26%,rgba(12,14,19,0) 40%),linear-gradient(to top,rgba(12,14,19,.85) 0%,rgba(12,14,19,0) 30%)}
@@ -888,7 +894,7 @@
 
 <!-- لوحة المشرف -->
 <section id="v-admin" class="card hidden">
-  <div class="mhero mpage"><div class="crest" id="admCrest"></div><h2>لوحة المايستر</h2><div class="msub">من هنا تُدار الممالك السبع</div></div>
+  <div class="ahero"><div class="ahero-txt"><span class="hseal" id="admCrest"></span><h2>لوحة المايستر</h2><p class="hlead">من هنا تُدار الممالك السبع</p></div></div>
   <div class="trcard" id="trCard"></div>
   <div class="trcard mcard" id="mcCard"></div>
 
