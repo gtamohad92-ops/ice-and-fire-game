@@ -2534,7 +2534,9 @@ const MC_PLACE = { 'الشمال':'عند شاطئ خليج الفقمات', 'أ
   'أراضي الغرب':'عند شاطئ بحر الغروب', 'جزر الحديد':'في ويك القديمة', 'أراضي التاج':'عند الضفة الجنوبية للنهر الأسود' };
 let MC_REMINDED = false, MY_REGION = null;
 let SCHED = null;
-async function loadSched(){ const { data } = await sb.rpc('events_schedule'); SCHED = data || null; return SCHED; }
+let SCHED_ERR = '';
+async function loadSched(){ const { data, error } = await sb.rpc('events_schedule'); SCHED = data || null; SCHED_ERR = error ? (error.message || String(error)) : ''; return SCHED; }
+function schedErrHtml(seal, title){ return `${seal}<div class="tt"><b>${title}</b><span>تعذر تحميل المواعيد: ${esc(SCHED_ERR || 'لا رد من قاعدة البيانات')}</span></div>`; }
 async function runAutoEvents(){ if(!me) return; await sb.rpc('auto_events'); updateUnread(); loadWatch(); loadSale(); setTimeout(threatAlert, 1200); }
 function dayName(d){ return new Date(d).toLocaleDateString('ar', { weekday:'long', day:'numeric', month:'long' }); }
 function nextBlock(label, when, ms, btn){
@@ -2546,7 +2548,8 @@ async function renderMerchant(){
   const { data: v } = await sb.rpc('active_merchant'); await loadSched();
   const seal = `<span class="trseal">${icon('ship')}</span>`;
   if(v) box.innerHTML = `${seal}<div class="tt"><b>التاجر اللايسيني <span class="live" style="display:inline-block;font-family:var(--fb)">في الميناء</span></b><span>يغادر خلال</span></div>${countdownHtml(new Date(v.ends_at) - new Date())}`;
-  else if(SCHED) box.innerHTML = seal + nextBlock('التاجر اللايسيني', SCHED.merchant.starts, new Date(SCHED.merchant.starts) - new Date(), `<button class="btn small" onclick="launchMerchant()">أطلقه الآن</button>`);
+  else if(!SCHED) box.innerHTML = schedErrHtml(seal, 'التاجر اللايسيني');
+  else box.innerHTML = seal + nextBlock('التاجر اللايسيني', SCHED.merchant.starts, new Date(SCHED.merchant.starts) - new Date(), `<button class="btn small" onclick="launchMerchant()">أطلقه الآن</button>`);
 }
 async function launchMerchant(){
   const ok = await uiModal({ title:'إطلاق التاجر مبكراً', iconName:'ship',
@@ -2643,7 +2646,8 @@ async function renderWatch(){
   if(open){
     const pct = Math.min(100, Math.round(c.total / Math.max(1, c.goal) * 100));
     box.innerHTML = `${seal}<div class="tt"><b>نداء حرس الليل <span class="live" style="display:inline-block;font-family:var(--fb)">مفتوح</span></b><span>عطايا الممالك ${c.total.toLocaleString('ar')} من ${c.goal.toLocaleString('ar')} (${pct}%)</span></div><div><div style="font-size:12px;color:#cfe3f3;margin-bottom:4px;text-align:center">ينتهي خلال</div>${countdownHtml(new Date(c.ends_at) - now)}</div>`;
-  } else if(SCHED){
+  } else if(!SCHED){ box.innerHTML = schedErrHtml(seal, 'نداء حرس الليل');
+  } else {
     const last = c ? (c.status === 'won' ? 'صمد الجدار في النداء الأخير · صديق حرس الليل: ' + esc(WATCH.friend_name || '—') : WINTER ? 'سقط الجدار · الشتاء يزحف حتى ' + new Date(WINTER).toLocaleDateString('ar', { day:'numeric', month:'long' }) : 'سقط الجدار في النداء الأخير') : '';
     box.innerHTML = seal + nextBlock('نداء حرس الليل · كل شهرين لسبعة أيام', SCHED.watch.starts, new Date(SCHED.watch.starts) - now, `<button class="btn small" onclick="launchWatch()">أطلقه الآن</button>`)
       + (last ? `<div class="meta" style="flex-basis:100%;color:#cfe3f3">${last}</div>` : '');
@@ -2703,7 +2707,8 @@ async function threatAlert(){
 }
 async function renderThreats(){
   const box = $('thCard'); if(!box || !me || !me.is_admin) return;
-  const { data } = await sb.rpc('threats_admin'); const now = new Date();
+  const { data, error } = await sb.rpc('threats_admin'); const now = new Date();
+  if(error){ box.innerHTML = `<div style="display:flex;align-items:center;gap:14px"><span class="trseal">${icon('skull')}</span><div class="tt"><b>تهديدات المناطق</b><span>تعذر التحميل: ${esc(error.message || '')}</span></div></div>`; return; }
   box.innerHTML = `<div style="display:flex;align-items:center;gap:14px"><span class="trseal">${icon('skull')}</span><div class="tt"><b>تهديدات المناطق</b><span>تقع على القلاع المملوكة كل أسبوعين تقريباً في يوم عشوائي، بإنذار قبل 24 ساعة</span></div></div>
     <div class="thrs">${(data||[]).map(r => `<div class="thr"><div><b>${esc(r.region)}</b><span>${r.strikes_at ? 'الغارة خلال ' + fmtLeft(new Date(r.strikes_at) - now)
       : 'التهديد القادم ' + new Date(r.next_at).toLocaleDateString('ar', { day:'numeric', month:'long' })} · ${r.held ? r.held.toLocaleString('ar') + ' قلعة مملوكة' : 'لا قلاع مملوكة'}</span></div>
@@ -2737,6 +2742,7 @@ async function renderTreasury(){
   const seal = `<span class="trseal">${TR_ICON}</span>`, s = SCHED && SCHED.sale;
   if(SALE){
     box.innerHTML = `${seal}<div class="tt"><b>الخزانة الملكية · تخفيض ${SALE.percent}% <span class="live" style="display:inline-block;font-family:var(--fb)">جارٍ الآن</span></b><span>ينتهي خلال</span></div>${countdownHtml(new Date(SALE.ends_at) - new Date())}`;
+  } else if(!SCHED){ box.innerHTML = schedErrHtml(seal, 'الخزانة الملكية');
   } else if(s){
     box.innerHTML = seal + nextBlock(`الخزانة الملكية · تخفيض ${s.pct}% لمدة ${saleWord(s.days)}`, s.starts, new Date(s.starts) - new Date(),
       WINTER ? '<span class="meta">لا تخفيضات أثناء الشتاء</span>' : `<button class="btn small" onclick="launchSale()">أطلقه الآن</button>`);
