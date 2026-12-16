@@ -456,6 +456,11 @@
   .hb-seal{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#2a2216,#0e0b07);border:1px solid rgba(232,196,126,.55)}
   .hb-seal svg.mm{width:26px!important;height:26px!important}
   @media (max-width:560px){.howbtn{padding:0 6px}.howbtn span:last-child{display:none}}
+  .mhd.mportrait{position:relative;aspect-ratio:3/2;padding:0!important;background:url(art/maester_portrait.webp?v=1) center/100% 100% no-repeat!important;display:block;text-align:right}
+  .mhd.mportrait::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(12,14,19,.92) 0%,rgba(12,14,19,.4) 30%,rgba(12,14,19,0) 50%)}
+  .mhd.mportrait .mpt-txt{position:absolute;z-index:1;bottom:12px;right:16px;left:16px}
+  .mhd.mportrait b{display:block;font-family:'Rakkas',serif;font-weight:400;font-size:24px;color:#f6ead0}
+  .mhd.mportrait .msub{font-size:12.5px;color:#d9c08a}
   .ahero{position:relative;aspect-ratio:3/2;margin:0 0 22px;border-radius:16px;overflow:hidden;border:1px solid rgba(232,196,126,.3);background:url(art/maester_admin.webp?v=1) center/100% 100% no-repeat}
   .ahero::after{content:'';position:absolute;inset:0;background:linear-gradient(to left,rgba(10,13,22,.88) 0%,rgba(10,13,22,.5) 22%,rgba(10,13,22,0) 34%)}
   .ahero-txt{position:absolute;z-index:1;top:0;bottom:0;right:0;width:30%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;padding:0 34px 0 10px;text-align:right}
@@ -1279,9 +1284,9 @@ async function toggleMePanel(e){
     fam = f; pw = armyPower(army);
   }
   const chips = honorList(me.id).map(([k,v]) => `<span class="chip ${k==='court'?'royal':''}">${icon(TITLE_ICON[k])}${esc(v)}</span>`).join('');
-  p.innerHTML = `<div class="mhd ${me.is_admin ? 'mhero' : ''}"><div class="crest">${me.family_code ? `<img src="sigils/${me.family_code}.webp" alt="">` : maesterMark()}</div>
+  p.innerHTML = (me.is_admin ? `<div class="mhd mportrait"><div class="mpt-txt"><b>${esc(me.username)}</b><div class="msub">حافظ المعرفة في القلعة</div></div></div>` : `<div class="mhd ${me.is_admin ? 'mhero' : ''}"><div class="crest">${me.family_code ? `<img src="sigils/${me.family_code}.webp" alt="">` : maesterMark()}</div>
       <b>${esc(me.username)}</b>${me.is_admin ? `<div class="msub">حافظ المعرفة في القلعة</div>${MH_RULE}` : `<div class="fm">${esc(fam ? fam.name_ar + ' · ' + fam.region : '')}</div>`}
-      ${chips ? `<div class="chips">${chips}</div>` : ''}</div>
+      ${chips ? `<div class="chips">${chips}</div>` : ''}</div>`) + `
     <div class="mbd">
       ${me.is_admin ? '' : `<div class="tiles"><div class="tile gold"><b>${formatCoins(me.treasury_stars)}</b><span>الخزينة</span></div>
         <div class="tile"><b>${pw.atk.toLocaleString('ar')} / ${pw.def.toLocaleString('ar')}</b><span>هجوم / دفاع</span></div></div>
