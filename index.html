@@ -459,6 +459,8 @@
   .mlh.mimg.trimg b{color:#f3d58f}
   .mletter.mc .mlh.mimg.mcimg{background:linear-gradient(to left,rgba(14,17,24,.55) 0%,rgba(14,17,24,0) 40%),url(art/merchant_letters.webp?v=1) center/100% 100% no-repeat!important}
   .mlh.mimg.mcimg b{color:#e3c8f5}
+  .repimg{position:relative;aspect-ratio:3/2;margin:-1px -1px 0;background:center/100% 100% no-repeat;border-bottom:1px solid var(--line)}
+  .repimg span{position:absolute;bottom:12px;right:16px;font-family:'Rakkas',serif;font-size:20px;color:#f6ead0;text-shadow:0 2px 10px rgba(0,0,0,.8)}
   .mlh.mimg.award{background:linear-gradient(to left,rgba(14,17,24,.55) 0%,rgba(14,17,24,0) 40%),url(art/maester_award.webp?v=1) center/100% 100% no-repeat!important}
   .mlh.mimg.award b{color:#f3d58f}
   @media (max-width:640px){ .mlh.mimg{aspect-ratio:auto;padding:0;display:block;background:#0e1118!important} .mlh.mimg::before{content:'';display:block;aspect-ratio:3/2;background:url(art/maester_letters.webp?v=1) center/100% 100% no-repeat} .mlh.mimg.award::before{background-image:url(art/maester_award.webp?v=1)} .mlh.mimg.trimg::before{background-image:url(art/treasury_letters.webp?v=1)} .mlh.mimg.mcimg::before{background-image:url(art/merchant_letters.webp?v=1)} .mlh.mimg>*{display:none} }
@@ -2302,6 +2304,7 @@ async function openSpecial(kind){
 
 // ===== تقارير قائد الجيش =====
 let REPORT_STYLE = 'B';
+const CMD_ART = { win:true, lose:false };
 function reportData(b, fams){
   const iAtt = b.attacker_id === me.id, won = iAtt ? b.attacker_won : !b.attacker_won;
   const castleM = /\((.+)\)$/.exec(b.defender_name||''), castle = castleM ? castleM[1] : null;
@@ -2325,7 +2328,8 @@ function renderReport(b, fams, style){
   const title = d.won ? (d.iAtt ? (d.castle ? 'سقطت ' + d.castle : 'نصر في الميدان') : 'صددنا الهجوم') : (d.iAtt ? 'تراجع جيشنا' : (d.castle ? 'خسرنا ' + d.castle : 'هُزمنا في الدفاع'));
   if(st === 'B'){
     const tot = Math.max(1, Number(d.myPow) + Number(d.theirPow)), pct = Math.round(Number(d.myPow) / tot * 100);
-    return `<div class="repB ${d.won?'win':'lose'}">
+    const art = me.family_code && CMD_ART[d.won ? 'win' : 'lose'] ? `<div class="repimg" style="background-image:url(art/commander_${d.won ? 'win' : 'lose'}/${me.family_code}.webp?v=1)"></div>` : '';
+    return `<div class="repB ${d.won?'win':'lose'}">${art}
       <div class="top"><b>${d.won ? 'انتصار' : 'هزيمة'}</b><small>${esc(title)} · ${when}</small></div>
       <div class="vs">
         <div class="side">${me.family_code ? `<img src="sigils/${me.family_code}.webp" alt="">` : ''}<b>جيشك</b><span>${Number(d.myPow).toLocaleString('ar')}</span></div>
