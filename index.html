@@ -461,6 +461,21 @@
   .mlh.mimg.mcimg b{color:#e3c8f5}
   .repimg{position:relative;aspect-ratio:3/2;margin:-1px -1px 0;background:center/100% 100% no-repeat;border-bottom:1px solid var(--line)}
   .repimg span{position:absolute;bottom:12px;right:16px;font-family:'Rakkas',serif;font-size:20px;color:#f6ead0;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+  .clv{display:inline-block;font-family:var(--fh);font-size:12px;padding:1px 9px;border-radius:999px;border:1px solid currentColor;margin-inline-start:4px}
+  .clv.l1{color:#ec7c68} .clv.l2{color:#d9b77a} .clv.l3{color:#8ec5e8} .clv.l4{color:#9fd88c} .clv.l5{color:#e8c47e;background:rgba(232,196,126,.12)}
+  .thcard{background:radial-gradient(90% 160% at 95% 0%,rgba(236,124,104,.18),rgba(236,124,104,0) 60%),linear-gradient(135deg,#3a1a14,#140806)!important;border-color:rgba(236,124,104,.35)!important;display:block!important}
+  .thcard .thrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:12px}
+  .thcard .thr{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(0,0,0,.25);border-radius:12px;padding:8px 12px;font-size:13px}
+  .thcard .thr .btn{white-space:nowrap;flex:none}
+  .thcard .thr b{font-family:var(--fh);font-size:14px;display:block} .thcard .thr span{color:#e0bfb4}
+  .thl{border:1px solid rgba(236,124,104,.3);border-radius:16px;overflow:hidden;margin:12px 0;background:var(--field)}
+  .thl .top{padding:14px 18px;color:#fff;background:radial-gradient(120% 140% at 50% 0%,#c0453a 0,#5e1c20 55%,#2a1316 100%)}
+  .thl.ok .top{background:radial-gradient(120% 140% at 50% 0%,#e8c47e 0,#3d8a64 55%,#1f4a3a 100%)}
+  .thl.warn .top{background:radial-gradient(120% 140% at 50% 0%,#d08a3a 0,#6a3a16 55%,#2a160a 100%)}
+  .thl .top b{font-family:var(--fh);font-size:22px;display:block} .thl .top small{opacity:.85;font-size:13px}
+  .thl .tx{padding:14px 18px;line-height:2;white-space:pre-line} .thl .tx .sig{display:block;color:var(--muted);font-family:var(--fh);text-align:left}
+  .thl .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 18px 16px}
+  .thl .nums div{background:var(--panel);border-radius:12px;padding:10px;text-align:center} .thl .nums b{display:block;font-family:var(--fh);font-size:16px} .thl .nums span{font-size:12px;color:var(--muted)}
   .wcard{background:radial-gradient(90% 160% at 95% 0%,rgba(207,227,243,.18),rgba(207,227,243,0) 60%),linear-gradient(135deg,#1c2733,#06090d)!important;border-color:rgba(207,227,243,.3)!important;color:#e6f0f8}
   .wcard .trseal{background:radial-gradient(circle,#1c2733,#06090d);border-color:rgba(207,227,243,.55);color:#cfe3f3}
   .wcard .tt span{color:#b9cfe0}
@@ -946,6 +961,7 @@
   <div class="trcard" id="trCard"></div>
   <div class="trcard mcard" id="mcCard"></div>
   <div class="trcard wcard" id="wcCard"></div>
+  <div class="trcard thcard" id="thCard"></div>
 
   <h3>أفضل مقال للأسبوع</h3>
   <div class="sub">اختر من المقالات المنشورة، وستصل رسالة منك إلى كل اللاعبين</div>
@@ -1640,7 +1656,7 @@ async function loadMe(){
 // ===== لوحة المايستر =====
 async function loadAdmin(){
   $('admCrest').innerHTML = maesterMark();
-  loadRegions(); loadBroadcasts(); loadBoard(); showCurTopic(); loadNewsAdmin(); renderTreasury(); renderMerchant(); renderWatch();
+  loadRegions(); loadBroadcasts(); loadBoard(); showCurTopic(); loadNewsAdmin(); renderTreasury(); renderMerchant(); renderWatch(); renderThreats();
   const box = $('adminList');
   box.innerHTML = '<div class="empty">...</div>';
   await sigilColors();
@@ -1866,8 +1882,9 @@ function renderCastles(){
         if(!c.mine) btn = `<div class="cbtns"><button class="btn small ghost" onclick="spyCastle(${c.id})">${icon('spies')} أرسل جواسيس</button>${btn}</div>`;
       }
       const left = c.spied_until ? Math.max(1, Math.ceil((new Date(c.spied_until) - new Date()) / 36e5)) : 0;
-      const defTxt = c.defense == null ? 'الدفاع <span class="unk">؟؟؟</span>'
-        : 'الدفاع ' + Number(c.defense).toLocaleString('ar') + (left ? ` <span class="spied">(كشفها جواسيسك · ${left === 1 ? 'ساعة واحدة باقية' : 'باقي ' + left + ' ساعة'})</span>` : '');
+      const lvl = c.level ? `<span class="clv l${c.level}">${CASTLE_LEVELS[c.level]}</span> ` : '';
+      const defTxt = lvl + (c.defense == null ? 'الدفاع <span class="unk">؟؟؟</span>'
+        : 'الدفاع ' + Number(c.defense).toLocaleString('ar') + (left ? ` <span class="spied">(كشفها جواسيسك · ${left === 1 ? 'ساعة واحدة باقية' : 'باقي ' + left + ' ساعة'})</span>` : ''));
       return `<div class="castle ${c.mine?'mine':''}"><div class="who">${medal(c.owner_family)}<div>
         <b class="cn">${esc(c.name_ar)}</b> <span class="meta">· ${esc(c.owner_name||'')}</span> ${lost ? `<span class="lost">(مقر ${esc(c.home_name)} الأصلي)</span>` : ''}
         <div class="meta">${c.holder_id ? 'السيد: ' + esc(c.holder_name) : 'بلا سيد، يحرسها حرس ' + esc(c.owner_name||'')} · ${defTxt}</div>
@@ -2183,8 +2200,8 @@ async function updateUnread(){
     sb.from('battles').select('id', { count:'exact', head:true }),
     sb.from('battle_reads').select('battle_id', { count:'exact', head:true }).eq('user_id', me.id)
   ]);
-  const { data: sp } = await sb.rpc('my_spy_reports');
-  const sU = (sp||[]).filter(x => !x.seen).length;
+  const [{ data: sp }, { data: th }] = await Promise.all([sb.rpc('my_spy_reports'), sb.rpc('my_threat_letters')]);
+  const sU = (sp||[]).filter(x => !x.seen).length + (th||[]).filter(x => !x.seen).length;
   const b = Math.max(0, (total||0) - (read||0));
   const c = (threads||[]).reduce((n,t) => n + (t.unread||0), 0);
   const w = Math.max(0, (bTotal||0) - (bRead||0));
@@ -2231,10 +2248,13 @@ async function loadChats(){
       const list = (bc||[]).filter(m => (m.sender || 'maester') === k);
       if(list.length) items.push({ kind:k, name:n, last:list[0].title, at:list[0].created_at, unread:list.filter(m => !readSet.has(m.id)).length });
     }); }
-  if((bt||[]).length){
-    const readSet = new Set((rd||[]).map(x => x.battle_id)), b0 = bt[0];
-    const won = b0.attacker_id === me.id ? b0.attacker_won : !b0.attacker_won;
-    items.push({ kind:'army', name:'قائد جيشك', last:(won ? 'نصر' : 'هزيمة') + ' · ' + (b0.attacker_id === me.id ? b0.defender_name : b0.attacker_name), at:b0.created_at, unread:bt.filter(b => !readSet.has(b.id)).length });
+  const { data: thl } = await sb.rpc('my_threat_letters');
+  if((bt||[]).length || (thl||[]).length){
+    const readSet = new Set((rd||[]).map(x => x.battle_id)), b0 = (bt||[])[0], t0 = (thl||[])[0];
+    let last, at;
+    if(b0){ const won = b0.attacker_id === me.id ? b0.attacker_won : !b0.attacker_won; last = (won ? 'نصر' : 'هزيمة') + ' · ' + (b0.attacker_id === me.id ? b0.defender_name : b0.attacker_name); at = b0.created_at; }
+    if(t0 && (!at || new Date(t0.created_at) > new Date(at))){ last = threatTitle(t0); at = t0.created_at; }
+    items.push({ kind:'army', name:'قائد جيشك', last, at, unread:(bt||[]).filter(b => !readSet.has(b.id)).length + (thl||[]).filter(x => !x.seen).length });
   }
   if((sp||[]).length){
     const r = sp[0];
@@ -2318,7 +2338,11 @@ async function openSpecial(kind){
       sb.from('battle_reads').select('battle_id').eq('user_id', me.id)]);
     const others = [...new Set((bt||[]).map(b => b.attacker_id === me.id ? b.defender_id : b.attacker_id).filter(Boolean))];
     const fams = others.length ? Object.fromEntries(((await sb.from('profiles').select('id,family_code').in('id', others)).data||[]).map(p => [p.id, p.family_code])) : {};
-    $('thMsgs').innerHTML = (bt||[]).map(b => renderReport(b, fams)).join('') || '<div class="empty">لا تقارير بعد</div>';
+    const { data: thl } = await sb.rpc('my_threat_letters');
+    const all = (bt||[]).map(b => ({ at:b.created_at, html:renderReport(b, fams) })).concat((thl||[]).map(t => ({ at:t.created_at, html:threatLetter(t) })));
+    all.sort((a, b) => new Date(b.at) - new Date(a.at));
+    $('thMsgs').innerHTML = all.map(x => x.html).join('') || '<div class="empty">لا تقارير بعد</div>';
+    if((thl||[]).some(t => !t.seen)) await sb.rpc('mark_threat_letters_read');
     const readSet = new Set((reads||[]).map(r => r.battle_id));
     const un = (bt||[]).filter(b => !readSet.has(b.id)).map(b => ({ battle_id: b.id, user_id: me.id }));
     if(un.length) await sb.from('battle_reads').insert(un);
@@ -2511,7 +2535,7 @@ const MC_PLACE = { 'الشمال':'عند شاطئ خليج الفقمات', 'أ
 let MC_REMINDED = false, MY_REGION = null;
 let SCHED = null;
 async function loadSched(){ const { data } = await sb.rpc('events_schedule'); SCHED = data || null; return SCHED; }
-async function runAutoEvents(){ if(!me) return; await sb.rpc('auto_events'); updateUnread(); loadWatch(); loadSale(); }
+async function runAutoEvents(){ if(!me) return; await sb.rpc('auto_events'); updateUnread(); loadWatch(); loadSale(); setTimeout(threatAlert, 1200); }
 function dayName(d){ return new Date(d).toLocaleDateString('ar', { weekday:'long', day:'numeric', month:'long' }); }
 function nextBlock(label, when, ms, btn){
   return `<div class="tt"><b>${label}</b><span>ينطلق تلقائياً ${dayName(when)}، أو أطلقه الآن مبكراً</span></div>
@@ -2636,6 +2660,64 @@ async function launchWatch(){
   renderWatch();
 }
 
+// ===== تهديدات المناطق =====
+const CASTLE_LEVELS = { 1:'أسوار متصدعة', 2:'حصن صامد', 3:'قلعة منيعة', 4:'معقل حصين', 5:'قلعة لا تسقط' };
+const THREATS = {
+  'الشمال':        { who:'الشعب الحر', via:'عبروا جسر الجماجم', at:'في غابة الذئاب' },
+  'أراضي الثالوث': { who:'المرتزقة', via:'عبروا شمال طريق الذهب', at:'قرب السپت الحجري' },
+  'وادي آرن':      { who:'مقاتلو عشائر الجبال', via:'نزلوا عند سفح جبال القمر', at:'قرب بوابة القمر' },
+  'أراضي التاج':   { who:'القراصنة الپنتوسيون', via:'عبروا البحر الضيق', at:'عند مدخل خليج السراطين' },
+  'أراضي العاصفة': { who:'القراصنة التايروشيون', via:'عبروا البحر الضيق', at:'عند رأس الغضب' },
+  'دورن':          { who:'قراصنة جزر الصيف', via:'تجاوزوا الساحل البرتقالي', at:'غرب مدينة ليس' },
+  'منطقة المرعى':  { who:'الخارجون عن القانون', via:'عبروا غابة الملوك', at:'غرب تمبلتون' },
+  'أراضي الغرب':   { who:'المحاربون غير النظاميين', via:'عبروا الغابة الهامسة', at:'جنوب نهر الجلمود' },
+  'جزر الحديد':    { who:'الحديديون المتمردون', via:'عبروا رأس الكراكن', at:'شمال رأس الفقمات' }
+};
+function threatOf(r){ return THREATS[r] || { who:'الغزاة', via:'عبروا الحدود', at:'قرب أراضينا' }; }
+function threatTitle(t){ const th = threatOf(t.region); return t.kind === 'warn' ? 'إنذار: ' + th.who + ' يقتربون' : t.repelled ? 'صددنا ' + th.who : 'أغار ' + th.who + ' على ' + t.castle_name; }
+function threatLetter(t){
+  const th = threatOf(t.region), lord = me.gender === 'f' ? 'سيدتي' : 'سيدي', when = new Date(t.created_at).toLocaleString('ar');
+  if(t.kind === 'warn'){
+    const left = new Date(t.created_at).getTime() + 864e5 - Date.now();
+    return `<div class="thl warn"><div class="top"><b>${esc(threatTitle(t))}</b><small>${left > 0 ? 'يصلون خلال ' + fmtLeft(left) : 'وصلوا'} · ${when}</small></div>
+      <div class="tx">${lord}، عاد كشّافونا بخبر سيئ: ${esc(th.who)} ${esc(th.via)}، ويتجمعون ${esc(th.at)}. ويُتوقع أن يغيروا على ${esc(t.castle_name)} خلال يوم.
+
+إن كان دفاعنا قوياً صددناهم، وإلا نهبوا من مخازننا. قوِّ جيشك قبل وصولهم.<span class="sig">— قائد جيشك</span></div></div>`;
+  }
+  const nums = `<div class="nums"><div><b>${Number(t.defense).toLocaleString('ar')}</b><span>دفاع ${esc(t.castle_name)}</span></div><div><b>${Number(t.strength).toLocaleString('ar')}</b><span>قوة ${esc(th.who)}</span></div></div>`;
+  if(t.repelled) return `<div class="thl ok"><div class="top"><b>${esc(threatTitle(t))}</b><small>${when}</small></div>
+    <div class="tx">${lord}، أغار ${esc(th.who)} على ${esc(t.castle_name)}، فصددناهم عن أسوارها. ثبت جنودنا، ولم نخسر شيئاً من مخازننا.<span class="sig">— قائد جيشك</span></div>${nums}</div>`;
+  const l = t.loss || {}, lost = RES.filter(r => l[r.k] > 0).map(r => Number(l[r.k]).toLocaleString('ar') + ' ' + r.n).join('، ');
+  return `<div class="thl"><div class="top"><b>${esc(threatTitle(t))}</b><small>${when}</small></div>
+    <div class="tx">${lord}، أغار ${esc(th.who)} على ${esc(t.castle_name)}، وكانوا أكثر مما يحتمل دفاعنا. ${lost ? 'نهبوا من مخازننا: ' + lost + '.' : 'لم يجدوا في مخازننا ما ينهبونه.'}<span class="sig">— قائد جيشك</span></div>${nums}</div>`;
+}
+let TH_ALERTED = false;
+async function threatAlert(){
+  if(TH_ALERTED || !me || me.is_admin) return; TH_ALERTED = true;
+  const { data } = await sb.rpc('my_threat_letters');
+  const t = (data||[]).find(x => !x.seen); if(!t) return;
+  const go = await uiModal({ title: threatTitle(t), iconName: t.kind === 'warn' || !t.repelled ? 'skull' : 'trophy',
+    text: t.kind === 'warn' ? 'وصلتك رسالة من قائد جيشك عن غزاة يقتربون من ' + t.castle_name + '.' : 'وصلك تقرير قائد جيشك عن الغارة على ' + t.castle_name + '.',
+    buttons:[{ label:'لاحقاً', value:false, kind:'ghost' }, { label:'اقرأ الرسالة', value:true }] });
+  if(go){ location.hash = '#inbox'; setTimeout(() => openSpecial('army'), 80); }
+}
+async function renderThreats(){
+  const box = $('thCard'); if(!box || !me || !me.is_admin) return;
+  const { data } = await sb.rpc('threats_admin'); const now = new Date();
+  box.innerHTML = `<div style="display:flex;align-items:center;gap:14px"><span class="trseal">${icon('skull')}</span><div class="tt"><b>تهديدات المناطق</b><span>تقع على القلاع المملوكة كل أسبوعين تقريباً في يوم عشوائي، بإنذار قبل 24 ساعة</span></div></div>
+    <div class="thrs">${(data||[]).map(r => `<div class="thr"><div><b>${esc(r.region)}</b><span>${r.strikes_at ? 'الغارة خلال ' + fmtLeft(new Date(r.strikes_at) - now)
+      : 'التهديد القادم ' + new Date(r.next_at).toLocaleDateString('ar', { day:'numeric', month:'long' })} · ${r.held ? r.held.toLocaleString('ar') + ' قلعة مملوكة' : 'لا قلاع مملوكة'}</span></div>
+      ${!r.strikes_at && r.held ? `<button class="btn small" onclick="launchThreat('${esc(r.region)}')">أطلقه الآن</button>` : ''}</div>`).join('')}</div>`;
+}
+async function launchThreat(region){
+  const th = threatOf(region);
+  if(!(await uiConfirm(`سيصل إنذار من قائد الجيش إلى سادة القلاع في ${region}: ${th.who} ${th.via}. وتقع الغارة بعد 24 ساعة.`, 'إطلاق تهديد ' + region, 'أطلق التهديد'))) return;
+  const { error } = await sb.rpc('launch_threat', { p_region: region });
+  if(error){ uiAlert(cleanErr(error), 'تعذر الإطلاق'); return; }
+  uiAlert('وصل الإنذار إلى سادة القلاع في ' + region + '.', 'تم', 'skull');
+  renderThreats();
+}
+
 // ===== الخزانة الملكية =====
 const TR_ICON = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l3 2.5L12 5l5 6.5L20 9l-1.5 8h-13z"/><path d="M5.5 20h13"/><circle cx="12" cy="13" r="1.4"/></svg>';
 let SALE = null;
@@ -2672,7 +2754,7 @@ async function launchSale(){
   uiAlert('بدأ التخفيض في السوق، ووصلت رسالة الخزانة إلى كل اللاعبين.', 'تم', 'coin');
   renderTreasury();
 }
-setInterval(() => { if(me && me.is_admin && location.hash === '#admin'){ renderTreasury(); renderMerchant(); renderWatch(); } }, 60000);
+setInterval(() => { if(me && me.is_admin && location.hash === '#admin'){ renderTreasury(); renderMerchant(); renderWatch(); renderThreats(); } }, 60000);
 
 // ===== نافذة التعليم =====
 const TUT = [
