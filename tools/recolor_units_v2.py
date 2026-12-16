@@ -22,13 +22,14 @@ hue=np.asarray(srcimg.convert('HSV')).astype(np.float32)[...,0]/255*360
 def hw(c,h):
     d=np.abs((hue-c+180)%360-180); return np.clip((h-d)/(h*0.35),0,1)
 sw=np.clip((sat-0.16)/0.22,0,1)
-wm=hw(312,40)*sw; wg=hw(100,40)*sw
+GH=float(os.environ.get('GREEN_HUE',100)); GW=float(os.environ.get('GREEN_HALF',40))
+wm=hw(312,40)*sw; wg=hw(GH,GW)*sw
 wm=np.maximum(wm, maximum_filter(wm,3)*hw(312,58)*np.clip((sat-0.08)/0.2,0,1))
-wg=np.maximum(wg, maximum_filter(wg,3)*hw(100,55)*np.clip((sat-0.08)/0.2,0,1))
+wg=np.maximum(wg, maximum_filter(wg,3)*hw(GH,GW*1.35)*np.clip((sat-0.08)/0.2,0,1))
 # misty figures in the back have dull olive hoods: grow the green mask through
 # connected olive/green areas that touch clearly green pixels
 from scipy.ndimage import label, binary_dilation
-cand=(hue>36)&(hue<150)&(sat>0.18)&(np.asarray(srcimg.convert('HSV'))[...,2]>40)
+cand=(hue>max(36,GH-GW-8))&(hue<GH+GW+40)&(sat>0.18)&(np.asarray(srcimg.convert('HSV'))[...,2]>40)
 lab,_=label(cand); keep=np.unique(lab[(wg>0.9)&cand]); keep=keep[keep>0]
 grown=np.isin(lab,keep)&~(wm>0.3)
 # optional boxes (x0,y0,x1,y1) for dull hoods not touching any clear green, via GREEN_BOXES env
