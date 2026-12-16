@@ -456,6 +456,39 @@
   .hb-seal{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#2a2216,#0e0b07);border:1px solid rgba(232,196,126,.55)}
   .hb-seal svg.mm{width:26px!important;height:26px!important}
   @media (max-width:560px){.howbtn{padding:0 6px}.howbtn span:last-child{display:none}}
+  .howto{padding:0!important;overflow:hidden}
+  .hhero{position:relative;aspect-ratio:3/2;background:url(art/maester_howto.webp?v=1) center/100% 100% no-repeat;border-bottom:1px solid rgba(232,196,126,.25)}
+  .hhero::after{content:'';position:absolute;inset:0;background:linear-gradient(to left,rgba(12,14,19,.9) 0%,rgba(12,14,19,.6) 26%,rgba(12,14,19,0) 40%),linear-gradient(to top,rgba(12,14,19,.85) 0%,rgba(12,14,19,0) 30%)}
+  .hhero-txt{position:absolute;z-index:1;top:0;bottom:0;right:0;width:34%;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:0 42px 0 24px;text-align:right}
+  .hhero-txt h2{margin:0;border:0;padding:0;font-family:'Rakkas',serif;font-weight:400;font-size:clamp(40px,5.2vw,64px);line-height:1.15;color:#f6ead0;text-shadow:0 3px 18px rgba(0,0,0,.6)}
+  .hlead{margin:0;font-size:clamp(15px,1.5vw,18px);line-height:2;color:#e6d7b5}
+  .hfrom{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;color:#c9b48a}
+  .hseal{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle,#2a2216,#0e0b07);border:1.5px solid rgba(232,196,126,.6);flex:none}
+  .hseal svg{width:24px;height:24px}
+  .hseal.big{width:64px;height:64px}.hseal.big svg{width:40px;height:40px}
+  .hpath{list-style:none;margin:0;padding:34px 40px 10px;position:relative}
+  .hpath::before{content:'';position:absolute;top:58px;bottom:58px;right:69px;width:2px;background:linear-gradient(to bottom,rgba(232,196,126,.7),rgba(232,196,126,.15))}
+  .hpath li{position:relative;display:grid;grid-template-columns:60px minmax(0,1fr);gap:22px;align-items:start;padding:0 0 26px}
+  .hpath .hi{position:relative;z-index:1;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#2a2216,#0e0b07);border:1.5px solid rgba(232,196,126,.6);color:#e8c47e;box-shadow:0 0 0 6px var(--panel)}
+  .hpath .hi .ic,.hpath .hi svg{width:28px;height:28px}
+  .hpath .hi em{position:absolute;bottom:-4px;left:-4px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--fh);font-size:12px;font-weight:700;background:#e8c47e;color:#1d1608}
+  .hpath .hb{padding:16px 22px 18px;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+  .hpath h3{border:0;padding:0;margin:0 0 6px;font-family:var(--fh);font-weight:700;font-size:20px;color:#fff}
+  .hpath p{margin:0;line-height:2;color:#c9d4de;font-size:16px}
+  .hpath .ttip{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:6px 12px;border-radius:10px;background:rgba(232,196,126,.07);border:1px solid rgba(232,196,126,.22);font-size:13.5px;color:#e8c47e}
+  .hpath .ttip .ic{width:16px;height:16px}
+  .howto .hsign{padding:10px 24px 40px;margin-top:0;gap:8px}
+  .howto .hsign .sigsub{font-size:13px;color:var(--muted);margin-bottom:10px}
+  @media (max-width:720px){
+    .hhero{aspect-ratio:auto;background:none;border:0}
+    .hhero::before{content:'';display:block;aspect-ratio:3/2;background:url(art/maester_howto.webp?v=1) center/100% 100% no-repeat}
+    .hhero::after{display:none}
+    .hhero-txt{position:static;width:auto;padding:22px 20px 6px;gap:12px}
+    .hpath{padding:24px 16px 6px}
+    .hpath::before{right:43px}
+    .hpath li{grid-template-columns:52px minmax(0,1fr);gap:14px}
+    .hpath .hi{width:52px;height:52px}
+  }
   .hsteps{display:grid;gap:14px;margin-top:6px}
   .hstep{display:grid;grid-template-columns:60px minmax(0,1fr);gap:18px;align-items:start;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
   .hstep .hi{position:relative;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#2a2216,#0e0b07);border:1.5px solid rgba(232,196,126,.55);color:#e8c47e}
@@ -675,10 +708,16 @@
 </section>
 
 <!-- كتابة مقال -->
-<section id="v-howto" class="card hidden">
-  <div class="mhero mpage"><div class="crest" id="howCrest"></div><h2>كيف تلعب</h2><div class="msub">رسالة من المايستر الأكبر إلى كل قادم جديد</div></div>
-  <div class="hsteps" id="howSteps"></div>
-  <div class="hsign"><span class="sig">المايستر الأكبر</span><a class="btn" id="howCta" href="#login">سجّل الآن</a></div>
+<section id="v-howto" class="card hidden howto">
+  <div class="hhero">
+    <div class="hhero-txt">
+      <h2>كيف تلعب</h2>
+      <p class="hlead">«كل من عبر أبواب القلعة جاء يطلب شيئاً. أنت جئت تطلب مجداً لعائلتك، وهذا طريقه.»</p>
+      <span class="hfrom"><span class="hseal" id="howCrest"></span>رسالة من المايستر الأكبر إلى كل قادم جديد</span>
+    </div>
+  </div>
+  <ol class="hpath" id="howSteps"></ol>
+  <div class="hsign"><span class="hseal big" id="howSeal2"></span><span class="sig">المايستر الأكبر</span><span class="sigsub">حافظ المعرفة في القلعة، البلدة القديمة</span><a class="btn" id="howCta" href="#login">سجّل الآن</a></div>
 </section>
 
 <section id="v-write" class="card hidden">
@@ -2545,9 +2584,9 @@ const TUT = [
   { icon:'crown', t:'قاتل وارتقِ', b:'هاجم لاعبي العائلات الأخرى، وانتزع القلاع، وارتقِ في الترتيب حتى تنال ألقاب البلاط، وأعلاها ملك الممالك السبع.', tip:'الكلمة تبني الجيش، والجيش يصنع المجد' }
 ];
 function loadHowto(){
-  $('howCrest').innerHTML = maesterMark();
-  $('howSteps').innerHTML = TUT.map((x, k) => `<div class="hstep"><span class="hi">${x.icon === 'maester' ? maesterMark() : icon(x.icon)}<em>${k+1}</em></span>
-    <div><h3>${esc(x.t)}</h3><p>${esc(x.b)}</p><span class="ttip">${icon('bulb')} ${esc(x.tip)}</span></div></div>`).join('');
+  $('howCrest').innerHTML = maesterMark(); $('howSeal2').innerHTML = maesterMark();
+  $('howSteps').innerHTML = TUT.map((x, k) => `<li><span class="hi">${x.icon === 'maester' ? maesterMark() : icon(x.icon)}<em>${k+1}</em></span>
+    <div class="hb"><h3>${esc(x.t)}</h3><p>${esc(x.b)}</p><span class="ttip">${icon('bulb')} ${esc(x.tip)}</span></div></li>`).join('');
   const cta = $('howCta');
   if(me){ cta.textContent = 'ابدأ رحلتك'; cta.href = '#articles'; } else { cta.textContent = 'سجّل الآن'; cta.href = '#login'; cta.onclick = () => setTimeout(() => { try { showTab('signup'); } catch(e){} }, 60); }
   if(me){ try { localStorage.setItem('tut_seen_' + me.id, '1'); } catch(e){} }
