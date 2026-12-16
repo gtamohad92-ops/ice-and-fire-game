@@ -1935,7 +1935,9 @@ function spyLetter(r){
     title = 'فشلت المهمة في ' + r.castle_name;
     text = `${lord}، أُمسك رجالنا الذين أرسلناهم إلى ${r.castle_name}، ${spiesWord(r.sent)}، ولم يعد منهم أحد. حراستها أشد مما ظننا.` + (r.holder_name ? ` وسيعلم ${r.holder_name} أننا من أرسلناهم.` : '');
   }
-  return `<article class="mletter sp">
+  const good = r.role === 'spy' && r.success, kind = good ? 'win' : 'lose';
+  const art = me.family_code && SPY_ART[kind] ? `<div class="repimg" style="background-image:url(art/spymaster_${kind}/${me.family_code}.webp?v=1)"></div>` : '';
+  return `<article class="mletter sp">${art}
     <div class="mhero mlh"><div class="crest">${icon('spies')}</div><div><b>رئيس جواسيسك</b><div class="msub">رسالة مختومة لك وحدك</div></div></div>
     <div class="mlb"><h4>${esc(title)}</h4><div class="mtx">${esc(text)}</div>${extra}<div class="mdt">${new Date(r.created_at).toLocaleString('ar', { day:'numeric', month:'long', hour:'numeric', minute:'2-digit' })}</div></div></article>`;
 }
@@ -2305,6 +2307,7 @@ async function openSpecial(kind){
 // ===== تقارير قائد الجيش =====
 let REPORT_STYLE = 'B';
 const CMD_ART = { win:true, lose:true };
+const SPY_ART = { win:true, lose:false };
 function reportData(b, fams){
   const iAtt = b.attacker_id === me.id, won = iAtt ? b.attacker_won : !b.attacker_won;
   const castleM = /\((.+)\)$/.exec(b.defender_name||''), castle = castleM ? castleM[1] : null;
