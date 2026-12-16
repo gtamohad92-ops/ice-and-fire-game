@@ -438,9 +438,9 @@
   .mpage{margin:-30px -30px 26px;padding:34px 24px 28px;border-radius:18px 18px 0 0;border-bottom:1px solid rgba(232,196,126,.25)}
   .mpage .crest{width:96px;height:96px;margin:0 auto 12px}
   .mpage h2{font-family:'Rakkas',serif;font-weight:400;font-size:40px;color:#f6ead0;margin:0}
-  .mlh.mimg{min-height:240px;align-items:flex-end;padding:18px 22px;background:linear-gradient(to left,rgba(14,17,24,.95) 0%,rgba(14,17,24,.6) 32%,rgba(14,17,24,0) 58%),linear-gradient(to top,rgba(14,17,24,.7),rgba(14,17,24,0) 45%),url(art/maester_letters.webp?v=1) left 10%/cover no-repeat!important}
+  .mlh.mimg{aspect-ratio:3/2;min-height:0;align-items:flex-end;padding:22px 26px;background:linear-gradient(to left,rgba(14,17,24,.55) 0%,rgba(14,17,24,0) 40%),url(art/maester_letters.webp?v=1) center/100% 100% no-repeat!important}
   .mlh.mimg b{font-size:22px}
-  @media (max-width:640px){ .mlh.mimg{min-height:170px;background-position:20% center!important} }
+  @media (max-width:640px){ .mlh.mimg{aspect-ratio:auto;padding:0;display:block;background:#0e1118!important} .mlh.mimg::before{content:'';display:block;aspect-ratio:3/2;background:url(art/maester_letters.webp?v=1) center/100% 100% no-repeat} .mlh.mimg>*{display:none} }
   .mletter{border:1px solid rgba(232,196,126,.28);border-radius:16px;overflow:hidden;margin:0 0 18px;background:var(--bg2)}
   .mlh{display:flex;align-items:center;justify-content:flex-start;gap:14px;padding:14px 18px;text-align:right;border-bottom:1px solid rgba(232,196,126,.25)}
   .mlh .crest{width:52px;height:52px;flex:none}
