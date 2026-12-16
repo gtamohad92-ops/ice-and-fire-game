@@ -455,7 +455,9 @@
   .mpage h2{font-family:'Rakkas',serif;font-weight:400;font-size:40px;color:#f6ead0;margin:0}
   .mlh.mimg{aspect-ratio:3/2;min-height:0;align-items:flex-end;padding:22px 26px;background:linear-gradient(to left,rgba(14,17,24,.55) 0%,rgba(14,17,24,0) 40%),url(art/maester_letters.webp?v=1) center/100% 100% no-repeat!important}
   .mlh.mimg b{font-size:22px}
-  @media (max-width:640px){ .mlh.mimg{aspect-ratio:auto;padding:0;display:block;background:#0e1118!important} .mlh.mimg::before{content:'';display:block;aspect-ratio:3/2;background:url(art/maester_letters.webp?v=1) center/100% 100% no-repeat} .mlh.mimg>*{display:none} }
+  .mlh.mimg.award{background:linear-gradient(to left,rgba(14,17,24,.55) 0%,rgba(14,17,24,0) 40%),url(art/maester_award.webp?v=1) center/100% 100% no-repeat!important}
+  .mlh.mimg.award b{color:#f3d58f}
+  @media (max-width:640px){ .mlh.mimg{aspect-ratio:auto;padding:0;display:block;background:#0e1118!important} .mlh.mimg::before{content:'';display:block;aspect-ratio:3/2;background:url(art/maester_letters.webp?v=1) center/100% 100% no-repeat} .mlh.mimg.award::before{background-image:url(art/maester_award.webp?v=1)} .mlh.mimg>*{display:none} }
   .mletter{border:1px solid rgba(232,196,126,.28);border-radius:16px;overflow:hidden;margin:0 0 18px;background:var(--bg2)}
   .mlh{display:flex;align-items:center;justify-content:flex-start;gap:14px;padding:14px 18px;text-align:right;border-bottom:1px solid rgba(232,196,126,.25)}
   .mlh .crest{width:52px;height:52px;flex:none}
@@ -2267,7 +2269,7 @@ async function openSpecial(kind){
     if(mc) $('thMsgs').innerHTML = await merchantLetters(msgs||[]);
     else $('thMsgs').innerHTML = (msgs||[]).slice().reverse().map(m => `<article class="mletter ${tr ? 'tr' : ''}">
       ${tr ? `<div class="mhero mlh"><div class="crest">${TR_ICON}</div><div><b>الخزانة الملكية</b><div class="msub">من كينجزلاندينج</div></div></div>`
-        : `<div class="mhero mlh mimg"><div class="crest">${maesterMark()}</div><div><b>المايستر الأكبر</b><div class="msub">من القلعة في البلدة القديمة</div></div></div>`}
+        : `<div class="mhero mlh mimg ${m.title === 'مقال الأسبوع' ? 'award' : ''}"><div class="crest">${maesterMark()}</div><div><b>${m.title === 'مقال الأسبوع' ? 'مقال الأسبوع' : 'المايستر الأكبر'}</b><div class="msub">${m.title === 'مقال الأسبوع' ? 'بختم المايستر الأكبر' : 'من القلعة في البلدة القديمة'}</div></div></div>`}
       <div class="mlb"><h4>${esc(m.title)}</h4><div class="mtx">${esc(m.body)}</div><div class="mdt">${new Date(m.created_at).toLocaleDateString('ar', { day:'numeric', month:'long', year:'numeric' })}</div></div>
     </article>`).join('') || '<div class="empty">لا رسائل</div>';
     const readSet = new Set((reads||[]).map(r => r.message_id));
