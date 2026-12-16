@@ -229,6 +229,21 @@
   @keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   @media (max-width:640px){.ticker{height:62px}.tk-art{height:62px}.tk-word{font-size:21px}.tk-label{gap:8px;padding-right:12px}}
   @media (prefers-reduced-motion:reduce){.tk-track{animation:none}.tk-view{overflow-x:auto}}
+  #v-login.lgwrap{max-width:1000px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:0;padding:0;overflow:hidden;align-items:stretch}
+  .lgform{padding:34px 38px 38px}
+  .lgwel{margin:0 0 20px}
+  .lgwel b{display:block;font-family:'Rakkas',serif;font-weight:400;font-size:32px;color:#f6ead0;line-height:1.3}
+  .lgwel span{display:block;margin-top:4px;font-size:14.5px;color:var(--muted);line-height:1.8}
+  .lgart{position:relative;aspect-ratio:2/3;align-self:start;background:url(art/maester_gate.webp?v=1) center/100% 100% no-repeat;border-right:1px solid rgba(232,196,126,.25)}
+  .lgart::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(10,12,18,.9) 0%,rgba(10,12,18,0) 26%)}
+  .lgcap{position:absolute;z-index:1;bottom:18px;right:20px;left:20px;text-align:center}
+  .lgcap span{display:block;font-size:15px;color:#f0e2c0;line-height:1.8}
+  .lgcap em{display:block;margin-top:4px;font-style:normal;font-family:'Rakkas',serif;font-size:18px;color:#e8c47e}
+  @media (max-width:820px){
+    #v-login.lgwrap{grid-template-columns:minmax(0,1fr)}
+    .lgart{order:-1;aspect-ratio:2/3;width:min(100%,260px);margin:22px auto 0;border-radius:14px;overflow:hidden;border:1px solid rgba(232,196,126,.3)} .lgart::after,.lgcap{display:none}
+    .lgform{padding:24px 20px 28px}
+  }
   #v-login label,#v-maester label,#v-changepw label{font-family:var(--fh);font-size:15px;color:var(--gold2);margin:18px 0 6px}
   #v-login input,#v-login select,#v-maester input,#v-changepw input{height:48px;border-radius:6px;background:var(--field);border:1px solid var(--border);font-size:17px;transition:border-color .15s,box-shadow .15s}
   #v-login input:focus,#v-login select:focus,#v-maester input:focus,#v-changepw input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(142,197,232,.18)}
@@ -601,7 +616,9 @@
 </nav>
 
 <!-- الدخول والتسجيل -->
-<section id="v-login" class="card narrow hidden">
+<section id="v-login" class="card hidden lgwrap">
+ <div class="lgform">
+  <div class="lgwel"><b>عند أبواب القلعة</b><span>ادخل باسمك، أو سجّل لتنضم إلى إحدى عائلات الممالك السبع</span></div>
   <div class="tabs">
     <button id="tabLogin" class="active" onclick="showTab('login')">دخول</button>
     <button id="tabSignup" onclick="showTab('signup')">تسجيل جديد</button>
@@ -641,6 +658,8 @@
     <input id="pass2" type="password" dir="ltr" autocomplete="new-password">
     <button class="btn full" onclick="doSignup()">تسجيل</button>
   </div>
+ </div>
+ <div class="lgart" aria-hidden="true"><div class="lgcap"><span>«المصباح موقد، والباب مفتوح. ادخل.»</span><em>المايستر الأكبر</em></div></div>
 
   <div id="doneBox" class="hidden" style="text-align:center">
     <h2>مرحباً بك في الممالك السبع</h2>
