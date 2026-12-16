@@ -1731,7 +1731,7 @@ async function awardBest(id){
 let UNITS = [];
 async function loadUnits(){
   if(UNITS.length) return;
-  const { data } = await sb.from('units').select('*').order('sort');
+  const { data } = await sb.from('units').select('*').order('price_stars').order('sort');
   UNITS = data || [];
 }
 function armyPower(army){
