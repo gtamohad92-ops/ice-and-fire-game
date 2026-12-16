@@ -46,6 +46,9 @@ def render(code):
         fig=fig*(1-k[...,None])+grey*k[...,None]
     fig=warp(fig)
     bg=np.asarray(Image.open(f'{ROOT}/backgrounds/{code}.webp').convert('RGB').resize((W,H))).astype(np.float32)/255
+    if os.environ.get('DIM_BG'):
+        k=float(os.environ['DIM_BG']); g=bg.mean(-1,keepdims=True)
+        bg=(bg*0.6+g*0.4)*k          # darker and a little desaturated: a somber mood
     amb=bg.reshape(-1,3).mean(0)
     # shadows on the background
     bg=bg*(1-(shadow+ground)[...,None])
