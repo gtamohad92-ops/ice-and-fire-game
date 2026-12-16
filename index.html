@@ -1076,7 +1076,7 @@ function updateNav(){
   document.querySelectorAll('.guest-only').forEach(e => e.classList.toggle('hidden', !!me));
   document.querySelectorAll('.admin-only').forEach(e => e.classList.toggle('hidden', !(me && me.is_admin)));
   document.querySelectorAll('.player-only').forEach(e => e.classList.toggle('hidden', !(me && !me.is_admin)));
-  updateUnread(); updateAlertCount(); claimDaily(); renderHeaderMe(); updateRepCount(); loadNews(); loadWatch(); treasuryReminder(); setTimeout(merchantReminder, 1500); setTimeout(watchReminder, 3000);
+  updateUnread(); updateAlertCount(); claimDaily(); renderHeaderMe(); updateRepCount(); loadNews(); loadWatch(); runAutoEvents();
   if(me && !me.is_admin){ let seen = true; try { seen = !!localStorage.getItem('tut_seen_' + me.id); } catch(e){}
     if(!seen) location.hash = '#howto'; }
 }
@@ -2509,42 +2509,30 @@ const MC_PLACE = { 'الشمال':'عند شاطئ خليج الفقمات', 'أ
   'أراضي العاصفة':'عند شاطئ خليج السفن الغارقة', 'دورن':'عند شاطئ بحر الصيف', 'منطقة المرعى':'عند الضفة الشرقية للنهر الهامس',
   'أراضي الغرب':'عند شاطئ بحر الغروب', 'جزر الحديد':'في ويك القديمة', 'أراضي التاج':'عند الضفة الجنوبية للنهر الأسود' };
 let MC_REMINDED = false, MY_REGION = null;
-function lastFriday(d){ const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() - 5 + 7) % 7)); return x; }
-async function merchantState(){
-  const now = new Date(), fri = lastFriday(now), wk = isoDay(fri);
-  const { data: v } = await sb.from('merchant_visits').select('*').order('id', { ascending:false }).limit(1);
-  const last = (v||[])[0];
-  const active = last && new Date(last.starts_at) <= now && new Date(last.ends_at) > now ? last : null;
-  const launched = !!(last && last.week === wk);
-  const due = !active && !launched && (now.getDay() === 5 || now.getDay() === 6);
-  const next = new Date(fri); next.setDate(next.getDate() + 7);
-  return { active, due, next };
+let SCHED = null;
+async function loadSched(){ const { data } = await sb.rpc('events_schedule'); SCHED = data || null; return SCHED; }
+async function runAutoEvents(){ if(!me) return; await sb.rpc('auto_events'); updateUnread(); loadWatch(); loadSale(); }
+function dayName(d){ return new Date(d).toLocaleDateString('ar', { weekday:'long', day:'numeric', month:'long' }); }
+function nextBlock(label, when, ms, btn){
+  return `<div class="tt"><b>${label}</b><span>ينطلق تلقائياً ${dayName(when)}، أو أطلقه الآن مبكراً</span></div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${countdownHtml(ms)}${btn}</div>`;
 }
 async function renderMerchant(){
   const box = $('mcCard'); if(!box || !me || !me.is_admin) return;
-  const { active, due, next } = await merchantState();
+  const { data: v } = await sb.rpc('active_merchant'); await loadSched();
   const seal = `<span class="trseal">${icon('ship')}</span>`;
-  if(active) box.innerHTML = `${seal}<div class="tt"><b>التاجر اللايسيني <span class="live" style="display:inline-block;font-family:var(--fb)">في الميناء</span></b><span>يغادر خلال</span></div>${countdownHtml(new Date(active.ends_at) - new Date())}`;
-  else if(due) box.innerHTML = `${seal}<div class="tt"><b>وصل التاجر اللايسيني</b><span>أطلقه ليعرض بضاعته على كل اللاعبين لمدة يومين</span></div><button class="btn" onclick="launchMerchant()">أطلق التاجر</button>`;
-  else box.innerHTML = `${seal}<div class="tt"><b>التاجر اللايسيني</b><span>يصل يوم الجمعة ${next.toLocaleDateString('ar', { day:'numeric', month:'long' })}</span></div><div><div style="font-size:12px;color:#e7d5f3;margin-bottom:4px;text-align:center">باقي على وصوله</div>${countdownHtml(next - new Date())}</div>`;
+  if(v) box.innerHTML = `${seal}<div class="tt"><b>التاجر اللايسيني <span class="live" style="display:inline-block;font-family:var(--fb)">في الميناء</span></b><span>يغادر خلال</span></div>${countdownHtml(new Date(v.ends_at) - new Date())}`;
+  else if(SCHED) box.innerHTML = seal + nextBlock('التاجر اللايسيني', SCHED.merchant.starts, new Date(SCHED.merchant.starts) - new Date(), `<button class="btn small" onclick="launchMerchant()">أطلقه الآن</button>`);
 }
 async function launchMerchant(){
-  const ok = await uiModal({ title:'إطلاق التاجر اللايسيني', iconName:'ship',
-    text:'ستصل كل لاعب رسالة خاصة من التاجر فيها بضاعته وأسعارها، ويستطيع الشراء منها مدة يومين.',
+  const ok = await uiModal({ title:'إطلاق التاجر مبكراً', iconName:'ship',
+    text:'ستصل كل لاعب رسالة خاصة من التاجر فيها بضاعته وأسعارها، ويستطيع الشراء منها مدة يومين. ولن يأتي التاجر تلقائياً في موعده القادم لأنك أطلقته بدلاً منه.',
     buttons:[{ label:'إلغاء', value:false, kind:'ghost' }, { label:'أطلق التاجر', value:true }] });
   if(!ok) return;
   const { error } = await sb.rpc('launch_merchant');
   if(error){ uiAlert(cleanErr(error), 'تعذر الإطلاق'); return; }
   uiAlert('رست سفينة التاجر، ووصلت رسالته إلى كل اللاعبين.', 'تم', 'ship');
   renderMerchant();
-}
-async function merchantReminder(){
-  if(MC_REMINDED || !me || !me.is_admin) return; MC_REMINDED = true;
-  const { due } = await merchantState(); if(!due) return;
-  const go = await uiModal({ title:'تذكير: وصل التاجر اللايسيني', iconName:'ship',
-    text:'اليوم موعد وصول التاجر. هل تطلقه الآن ليعرض بضاعته على كل اللاعبين؟',
-    buttons:[{ label:'لاحقاً', value:false, kind:'ghost' }, { label:'أطلق التاجر', value:true }] });
-  if(go) launchMerchant();
 }
 async function merchantLetters(msgs){
   if(MY_REGION === null){ const { data: f } = await sb.from('families').select('region').eq('code', me.family_code).maybeSingle(); MY_REGION = (f && f.region) || ''; }
@@ -2625,23 +2613,21 @@ async function donateWatch(){
 }
 async function renderWatch(){
   const box = $('wcCard'); if(!box || !me || !me.is_admin) return;
-  await loadWatch();
-  const c = WATCH && WATCH.call, now = new Date(), m0 = isoDay(new Date(now.getFullYear(), now.getMonth(), 1));
-  const thisMonth = c && c.month === m0, open = c && c.status === 'open' && new Date(c.ends_at) > now;
+  await Promise.all([loadWatch(), loadSched()]);
+  const c = WATCH && WATCH.call, now = new Date(), open = c && c.status === 'open' && new Date(c.ends_at) > now;
   const seal = `<span class="trseal">${icon('tower')}</span>`;
-  const next = new Date(now.getFullYear(), now.getMonth() + 1, 1);
   if(open){
     const pct = Math.min(100, Math.round(c.total / Math.max(1, c.goal) * 100));
     box.innerHTML = `${seal}<div class="tt"><b>نداء حرس الليل <span class="live" style="display:inline-block;font-family:var(--fb)">مفتوح</span></b><span>عطايا الممالك ${c.total.toLocaleString('ar')} من ${c.goal.toLocaleString('ar')} (${pct}%)</span></div><div><div style="font-size:12px;color:#cfe3f3;margin-bottom:4px;text-align:center">ينتهي خلال</div>${countdownHtml(new Date(c.ends_at) - now)}</div>`;
-  } else if(!thisMonth){
-    box.innerHTML = `${seal}<div class="tt"><b>نداء حرس الليل</b><span>لم تطلق نداء هذا الشهر. يستمر ثلاثة أيام، ويرسل اللاعبون فيه جنودهم ومواردهم إلى الجدار</span></div><button class="btn" onclick="launchWatch()">أطلق النداء</button>`;
-  } else {
-    box.innerHTML = `${seal}<div class="tt"><b>نداء حرس الليل · ${c.status === 'won' ? 'صمد الجدار' : 'سقط الجدار'}</b><span>${c.status === 'won' ? 'صديق حرس الليل: ' + esc(WATCH.friend_name || '—') : (WINTER ? 'الشتاء يزحف جنوباً حتى ' + new Date(WINTER).toLocaleDateString('ar', { day:'numeric', month:'long' }) : 'انتهى الشتاء')} · النداء القادم من ${next.toLocaleDateString('ar', { day:'numeric', month:'long' })}</span></div><div><div style="font-size:12px;color:#cfe3f3;margin-bottom:4px;text-align:center">باقي على النداء القادم</div>${countdownHtml(next - now)}</div>`;
+  } else if(SCHED){
+    const last = c ? (c.status === 'won' ? 'صمد الجدار في النداء الأخير · صديق حرس الليل: ' + esc(WATCH.friend_name || '—') : WINTER ? 'سقط الجدار · الشتاء يزحف حتى ' + new Date(WINTER).toLocaleDateString('ar', { day:'numeric', month:'long' }) : 'سقط الجدار في النداء الأخير') : '';
+    box.innerHTML = seal + nextBlock('نداء حرس الليل · كل شهرين لسبعة أيام', SCHED.watch.starts, new Date(SCHED.watch.starts) - now, `<button class="btn small" onclick="launchWatch()">أطلقه الآن</button>`)
+      + (last ? `<div class="meta" style="flex-basis:100%;color:#cfe3f3">${last}</div>` : '');
   }
 }
 async function launchWatch(){
-  const ok = await uiModal({ title:'إطلاق نداء حرس الليل', iconName:'tower',
-    text:'ستصل كل لاعب رسالة من القائد الأعلى لحرس الليل. يستمر النداء ثلاثة أيام. إن بلغت العطايا الهدف كوفئ المتبرعون، وإن لم تبلغ سقط الجدار وزحف الشتاء على الجميع أسبوعاً.',
+  const ok = await uiModal({ title:'إطلاق نداء حرس الليل مبكراً', iconName:'tower',
+    text:'ستصل كل لاعب رسالة من القائد الأعلى لحرس الليل. يستمر النداء سبعة أيام. إن بلغت العطايا الهدف كوفئ المتبرعون، وإن لم تبلغ سقط الجدار وزحف الشتاء على الجميع أسبوعاً. ولن ينطلق النداء تلقائياً في موعده القادم لأنك أطلقته بدلاً منه.',
     buttons:[{ label:'إلغاء', value:false, kind:'ghost' }, { label:'أطلق النداء', value:true }] });
   if(!ok) return;
   const { error } = await sb.rpc('launch_watch_call');
@@ -2649,56 +2635,35 @@ async function launchWatch(){
   uiAlert('وصل نداء حرس الليل إلى كل اللاعبين.', 'تم', 'tower');
   renderWatch();
 }
-async function watchReminder(){
-  if(WC_REMINDED || !me || !me.is_admin) return; WC_REMINDED = true;
-  await loadWatch(); const c = WATCH && WATCH.call, now = new Date();
-  if(c && c.month === isoDay(new Date(now.getFullYear(), now.getMonth(), 1))) return;
-  if(now.getDate() < 5) return;   // يُذكَّر بعد أيام الخزانة الأولى
-  const go = await uiModal({ title:'تذكير: نداء حرس الليل', iconName:'tower', text:'لم تطلق نداء حرس الليل هذا الشهر. هل تطلقه الآن؟',
-    buttons:[{ label:'لاحقاً', value:false, kind:'ghost' }, { label:'أطلق النداء', value:true }] });
-  if(go) launchWatch();
-}
 
 // ===== الخزانة الملكية =====
 const TR_ICON = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l3 2.5L12 5l5 6.5L20 9l-1.5 8h-13z"/><path d="M5.5 20h13"/><circle cx="12" cy="13" r="1.4"/></svg>';
-const SALE_SLOTS = [{ day:1, pct:15, days:3, word:'ثلاثة أيام' }, { day:15, pct:20, days:2, word:'يومين' }];
-let SALE = null, TR_REMINDED = false;
+let SALE = null;
 async function loadSale(){ if(!me){ SALE = null; return; } const { data } = await sb.rpc('active_sale'); SALE = (data && data[0]) || null; }
 function salePrice(stars){ let c = SALE ? Math.ceil(stars * (100 - SALE.percent) / 100) : stars; if(WINTER) c = Math.ceil(c * 1.10); return c; }
 function isoDay(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
-function nextSlot(){
-  const now = new Date(), y = now.getFullYear(), m = now.getMonth(), c = [];
-  for(const mm of [m, m+1]) for(const s of SALE_SLOTS){ const start = new Date(y, mm, s.day), end = new Date(y, mm, s.day + s.days); c.push({ ...s, start, end, slot: isoDay(start) }); }
-  return c.filter(x => x.end > now).sort((a, b) => a.start - b.start)[0];
-}
 function countdownHtml(ms){
   ms = Math.max(0, ms); const d = Math.floor(ms/864e5), h = Math.floor(ms/36e5)%24, mi = Math.floor(ms/6e4)%60;
   const p = n => String(n).padStart(2,'0');
   return `<div class="cd"><span>${p(d)}<small>يوم</small></span><span>${p(h)}<small>ساعة</small></span><span>${p(mi)}<small>دقيقة</small></span></div>`;
 }
-function saleMessage(s){ return `إلى سادة الممالك السبع وسيداتها،\n\nتعلن الخزانة الملكية تخفيض أسعار الجنود في السوق بنسبة ${s.pct}%، ابتداءً من اليوم ولمدة ${s.word}. ويعود العمل بالأسعار المعتادة بانتهاء هذه المدة.\n\nالخزانة الملكية`; }
-async function treasuryState(){
-  await loadSale(); const s = nextSlot(); const now = new Date();
-  const { data: done } = await sb.from('market_sales').select('id').eq('slot', s.slot).limit(1);
-  return { s, due: now >= s.start && now < s.end && !(done||[]).length, launched: !!(done||[]).length };
-}
+function saleWord(days){ return days === 2 ? 'يومين' : 'ثلاثة أيام'; }
+function saleMessage(s){ return `إلى سادة الممالك السبع وسيداتها،\n\nتعلن الخزانة الملكية تخفيض أسعار الجنود في السوق بنسبة ${s.pct}%، ابتداءً من اليوم ولمدة ${saleWord(s.days)}. ويعود العمل بالأسعار المعتادة بانتهاء هذه المدة.\n\nالخزانة الملكية`; }
 async function renderTreasury(){
   const box = $('trCard'); if(!box || !me || !me.is_admin) return;
-  const { s, due } = await treasuryState();
-  const seal = `<span class="trseal">${TR_ICON}</span>`;
+  await Promise.all([loadSale(), loadSched()]);
+  const seal = `<span class="trseal">${TR_ICON}</span>`, s = SCHED && SCHED.sale;
   if(SALE){
     box.innerHTML = `${seal}<div class="tt"><b>الخزانة الملكية · تخفيض ${SALE.percent}% <span class="live" style="display:inline-block;font-family:var(--fb)">جارٍ الآن</span></b><span>ينتهي خلال</span></div>${countdownHtml(new Date(SALE.ends_at) - new Date())}`;
-  } else if(due){
-    box.innerHTML = `${seal}<div class="tt"><b>حان موعد تخفيض ${s.pct}%</b><span>لمدة ${s.word} · أطلقه الآن ليصل إلى السوق وإلى كل اللاعبين</span></div><button class="btn" onclick="launchSale()">أطلق التخفيض</button>`;
-  } else {
-    box.innerHTML = `${seal}<div class="tt"><b>الخزانة الملكية</b><span>التخفيض القادم ${s.pct}% لمدة ${s.word} · ${s.start.toLocaleDateString('ar', { day:'numeric', month:'long' })}</span></div><div><div style="font-size:12px;color:#e3c9a0;margin-bottom:4px;text-align:center">باقي على إطلاق التخفيض</div>${countdownHtml(s.start - new Date())}</div>`;
+  } else if(s){
+    box.innerHTML = seal + nextBlock(`الخزانة الملكية · تخفيض ${s.pct}% لمدة ${saleWord(s.days)}`, s.starts, new Date(s.starts) - new Date(),
+      WINTER ? '<span class="meta">لا تخفيضات أثناء الشتاء</span>' : `<button class="btn small" onclick="launchSale()">أطلقه الآن</button>`);
   }
 }
 async function launchSale(){
-  const { s, due } = await treasuryState();
-  if(!due){ renderTreasury(); return; }
-  const ok = await uiModal({ title:'تخفيض ' + s.pct + '% لمدة ' + s.word, sub:'من الخزانة الملكية في كينجزلاندينج', iconName:'coin',
-    html:`<div style="text-align:right"><div class="meta" style="margin-bottom:8px">هذه الرسالة ستصل إلى كل اللاعبين، وتستطيع تعديلها:</div>
+  await loadSched(); const s = SCHED && SCHED.sale; if(!s) return;
+  const ok = await uiModal({ title:'تخفيض ' + s.pct + '% لمدة ' + saleWord(s.days), sub:'إطلاق مبكر من الخزانة الملكية في كينجزلاندينج', iconName:'coin',
+    html:`<div style="text-align:right"><div class="meta" style="margin-bottom:8px">هذه الرسالة ستصل إلى كل اللاعبين، وتستطيع تعديلها. ولن ينطلق هذا التخفيض تلقائياً في موعده لأنك أطلقته مبكراً.</div>
       <textarea id="trMsg" style="width:100%;min-height:170px;line-height:1.9">${esc(saleMessage(s))}</textarea></div>`,
     buttons:[{ label:'إلغاء', value:false, kind:'ghost' }, { label:'أطلق التخفيض وأرسل الرسالة', value:true }] });
   if(!ok) return;
@@ -2706,14 +2671,6 @@ async function launchSale(){
   if(error){ uiAlert(cleanErr(error), 'تعذر الإطلاق'); return; }
   uiAlert('بدأ التخفيض في السوق، ووصلت رسالة الخزانة إلى كل اللاعبين.', 'تم', 'coin');
   renderTreasury();
-}
-async function treasuryReminder(){
-  if(TR_REMINDED || !me || !me.is_admin) return; TR_REMINDED = true;
-  const { s, due } = await treasuryState(); if(!due) return;
-  const go = await uiModal({ title:'تذكير من الخزانة الملكية', iconName:'coin',
-    text:`حان موعد تخفيض ${s.pct}% في السوق لمدة ${s.word}. هل تطلقه الآن وترسل رسالة الخزانة إلى كل اللاعبين؟`,
-    buttons:[{ label:'لاحقاً', value:false, kind:'ghost' }, { label:'أطلق التخفيض', value:true }] });
-  if(go) launchSale();
 }
 setInterval(() => { if(me && me.is_admin && location.hash === '#admin'){ renderTreasury(); renderMerchant(); renderWatch(); } }, 60000);
 
