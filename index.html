@@ -264,6 +264,11 @@
   .rchips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
   .rchip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:12.5px;color:var(--text);white-space:nowrap}
   .rchip .ic{width:15px;height:15px;color:var(--royal)}
+  .rimg{display:block;object-fit:contain;flex:none}
+  .rchip .rimg{width:20px;height:20px}
+  .resbar .rimg{width:46px;height:46px}
+  .mgoods .rimg{width:28px;height:28px}
+  .mshop .mrow .rimg{width:36px;height:36px}
   .rchip.short{border-color:rgba(217,119,107,.6);color:#f0a59b}
   .resbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px}
   .resbar div{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
@@ -1232,7 +1237,7 @@ async function toggleMePanel(e){
     <div class="mbd">
       ${me.is_admin ? '' : `<div class="tiles"><div class="tile gold"><b>${formatCoins(me.treasury_stars)}</b><span>الخزينة</span></div>
         <div class="tile"><b>${pw.atk.toLocaleString('ar')} / ${pw.def.toLocaleString('ar')}</b><span>هجوم / دفاع</span></div></div>
-        <div class="rchips" style="margin:2px 0 10px">${RES.map(r => `<span class="rchip">${icon(r.k)}${Number(MYRES[r.k]||0).toLocaleString('ar')} ${r.n}</span>`).join('')}</div>`}
+        <div class="rchips" style="margin:2px 0 10px">${RES.map(r => `<span class="rchip">${resImg(r.k)}${Number(MYRES[r.k]||0).toLocaleString('ar')} ${r.n}</span>`).join('')}</div>`}
       ${me.is_admin ? `<a class="lnk" href="#admin">${maesterMark()} لوحة المايستر</a>` : `<a class="lnk" href="#me">${icon('shield')} ملفي الكامل</a>`}
       <a class="lnk" href="#changepw">${icon('key')} تغيير كلمة المرور</a>
       <button class="lnk out" onclick="logout()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg> خروج</button>
@@ -2376,8 +2381,9 @@ document.querySelectorAll('input[type=password]').forEach(inp => {
 // ===== الموارد =====
 const RES = [{ k:'wood', n:'الخشب' }, { k:'iron', n:'الحديد' }, { k:'grain', n:'الحبوب' }, { k:'horses', n:'الخيول' }];
 let MYRES = { wood:0, iron:0, grain:0, horses:0 };
+function resImg(k){ return `<img class="rimg" src="resources/${k}.webp?v=1" alt="">`; }
 async function loadRes(){ if(!me || me.is_admin) return; const { data } = await sb.rpc('my_resources'); if(data) MYRES = data; }
-function resChips(o, short){ return RES.filter(r => (o[r.k]||0) > 0).map(r => `<span class="rchip ${short && short[r.k] ? 'short' : ''}">${icon(r.k)}${Number(o[r.k]).toLocaleString('ar')} ${r.n}</span>`).join(''); }
+function resChips(o, short){ return RES.filter(r => (o[r.k]||0) > 0).map(r => `<span class="rchip ${short && short[r.k] ? 'short' : ''}">${resImg(r.k)}${Number(o[r.k]).toLocaleString('ar')} ${r.n}</span>`).join(''); }
 function resWords(o){ return RES.filter(r => (o[r.k]||0) > 0).map(r => Number(o[r.k]).toLocaleString('ar') + ' من ' + r.n).join('، '); }
 function unitNeeds(u, q){ return { wood:Math.ceil((u.need_wood||0)*q - 1e-9), iron:Math.ceil((u.need_iron||0)*q - 1e-9), grain:Math.ceil((u.need_grain||0)*q - 1e-9), horses:Math.ceil((u.need_horses||0)*q - 1e-9) }; }
 function needsLine(u){
@@ -2385,7 +2391,7 @@ function needsLine(u){
   const n = [1,2,5,10].find(n => RES.every(r => Math.abs(Number(u['need_' + r.k]||0)*n - Math.round(Number(u['need_' + r.k]||0)*n)) < 1e-9)) || 10;
   return `<div class="uneed"><span>${n === 1 ? 'لكل جندي' : 'لكل ' + n + ' جنود'}</span><span class="rchips">${resChips(unitNeeds(u, n))}</span></div>`;
 }
-function resBarHtml(){ return `<div class="resbar">${RES.map(r => `<div>${icon(r.k)}<p style="margin:0"><b>${Number(MYRES[r.k]||0).toLocaleString('ar')}</b><span>${r.n}</span></p></div>`).join('')}</div>`; }
+function resBarHtml(){ return `<div class="resbar">${RES.map(r => `<div>${resImg(r.k)}<p style="margin:0"><b>${Number(MYRES[r.k]||0).toLocaleString('ar')}</b><span>${r.n}</span></p></div>`).join('')}</div>`; }
 
 // ===== التاجر اللايسيني =====
 const MC_PRICES = { wood:14, grain:14, iron:28, horses:147 };
@@ -2439,10 +2445,10 @@ async function merchantLetters(msgs){
   const latest = msgs.length ? msgs[msgs.length - 1].id : null;
   return msgs.slice().reverse().map(m => {
     const live = av && m.id === latest;
-    const goods = MC_ORDER.map(k => { const r = RES.find(x => x.k === k); return `<li>${icon(k)}<span>${r.n}: <b>${formatCoins(MC_PRICES[k])}</b></span></li>`; }).join('');
+    const goods = MC_ORDER.map(k => { const r = RES.find(x => x.k === k); return `<li>${resImg(k)}<span>${r.n}: <b>${formatCoins(MC_PRICES[k])}</b></span></li>`; }).join('');
     const shop = live ? `<div class="mshop"><div class="left">بضاعتك من هذه الزيارة · يغادر خلال ${fmtLeft(new Date(av.ends_at) - new Date())}</div>${MC_ORDER.map(k => {
         const r = RES.find(x => x.k === k), left = MC_MAX[k] - (av.bought[k]||0);
-        return `<div class="mrow">${icon(k)}<b>${r.n}</b><span class="sp left">اشتريت ${(av.bought[k]||0).toLocaleString('ar')} من ${MC_MAX[k].toLocaleString('ar')}</span>${left > 0
+        return `<div class="mrow">${resImg(k)}<b>${r.n}</b><span class="sp left">اشتريت ${(av.bought[k]||0).toLocaleString('ar')} من ${MC_MAX[k].toLocaleString('ar')}</span>${left > 0
           ? `<select id="mq-${k}">${Array.from({ length:left }, (_, i) => `<option value="${i+1}">${(i+1).toLocaleString('ar')}</option>`).join('')}</select><button class="btn small" onclick="buyMerchant('${k}')">اشترِ</button>`
           : '<span class="left">اكتمل نصيبك</span>'}</div>`; }).join('')}</div>`
       : '<div class="mshop"><div class="gone">غادر التاجر بسفينته، ويعود يوم الجمعة.</div></div>';
