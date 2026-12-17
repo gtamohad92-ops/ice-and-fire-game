@@ -555,6 +555,12 @@
   .decree{position:relative;margin:0 0 18px;border-radius:16px;overflow:hidden;border:1px solid rgba(243,215,152,.4);background:linear-gradient(180deg,#f1e4c4,#e2cfa2);color:#2a1d0e}
   .decree .dh{display:flex;align-items:center;gap:14px;padding:16px 20px;color:#f6ead0;background:linear-gradient(135deg,#6e1d1d,#2e0c0c)}
   .decree .dh b{display:block;font-family:'Rakkas',serif;font-weight:400;font-size:26px;line-height:1.3} .decree .dh small{color:#e3c9a0;font-size:12.5px}
+  .dcover{position:relative;aspect-ratio:3/1.15;background:linear-gradient(180deg,rgba(10,6,6,0) 30%,rgba(10,6,6,.85)),var(--cimg) center/100% auto no-repeat,var(--grad);display:flex;align-items:flex-end}
+  .dcover::after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#8a6a34,#f3d798,#8a6a34)}
+  .dct{display:flex;align-items:center;gap:14px;padding:16px 22px;color:#fff}
+  .dct img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+  .dct small{display:block;font-family:var(--fh);font-size:12.5px;color:#f3d798;letter-spacing:.3px} .dct b{display:block;font-family:'Rakkas',serif;font-weight:400;font-size:30px;line-height:1.25;text-shadow:0 2px 12px rgba(0,0,0,.7)} .dct span{font-size:13px;color:#eadbbd}
+  .decree .wax img{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
   .decree .db{padding:20px 24px 16px;font-size:15.5px;line-height:2.05;white-space:pre-line;font-family:var(--fb)}
   .decree .order{margin:0 24px 16px;padding:10px 14px;border-radius:10px;background:rgba(110,29,29,.12);border:1px dashed rgba(110,29,29,.45);font-family:var(--fh);font-size:14px;color:#5e1414}
   .decree .df{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 24px 18px;font-size:12.5px;color:#6b5636}
@@ -2739,9 +2745,12 @@ function decreeLetter(m){
   const raw = m.body || '', nl = raw.indexOf('\n'), id = raw.startsWith('§decree:') ? Number(raw.slice(8, nl)) : null;
   const d = DECREES.find(x => x.id === id), body = nl > 0 && id ? raw.slice(nl + 1) : raw;
   const oi = body.indexOf('\n§order:'), text = oi >= 0 ? body.slice(0, oi) : body, order = oi >= 0 ? body.slice(oi + 8) : '';
-  return `<article class="decree"><div class="dh"><span class="rseal">${icon('crown')}</span><div><b>مرسوم ملكي</b><small>${d ? 'من ' + esc(d.king_name) + ' · ' : ''}من العرش الحديدي في كينجزلاندينج</small></div></div>
+  const fc = d && d.king_family, kt = d && d.king_gender === 'f' ? 'ملكة الممالك السبع' : 'ملك الممالك السبع';
+  const head = fc ? `<div class="dcover" style="--grad:${gradFor(fc)};--cimg:url(backgrounds/${fc}.webp)"><div class="dct"><img src="sigils/${fc}.webp" alt="" onerror="this.remove()"><div><small>مرسوم ملكي</small><b>${esc(d.king_name)}</b><span>${kt} · ${esc(d.king_family_name || '')}</span></div></div></div>`
+    : `<div class="dh"><span class="rseal">${icon('crown')}</span><div><b>مرسوم ملكي</b><small>${d ? 'من ' + esc(d.king_name) + ' · ' : ''}من العرش الحديدي في كينجزلاندينج</small></div></div>`;
+  return `<article class="decree" ${fc ? `style="--kgrad:${gradFor(fc)}"` : ''}>${head}
     <div class="db">${esc(text)}</div>${order ? `<div class="order">${esc(order)}</div>` : ''}
-    <div class="df"><span>${new Date(m.created_at).toLocaleDateString('ar', { day:'numeric', month:'long', year:'numeric' })}${d && d.status === 'cancelled' ? ' · ألغاه المايستر الأكبر' : ''}</span><span class="wax">${icon('crown')}</span></div></article>`;
+    <div class="df"><span>${new Date(m.created_at).toLocaleDateString('ar', { day:'numeric', month:'long', year:'numeric' })}${d && d.status === 'cancelled' ? ' · ألغاه المايستر الأكبر' : ''}</span><span class="wax" ${fc ? `style="background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),transparent 45%),var(--kgrad)"` : ''}>${fc ? `<img src="sigils/${fc}.webp" alt="" onerror="this.remove()">` : icon('crown')}</span></div></article>`;
 }
 async function renderCourt(){
   const [{ data: ct }, { data: dc }, { data: all }, { data: reads }] = await Promise.all([sb.rpc('my_court'), sb.rpc('decrees_for_me'),

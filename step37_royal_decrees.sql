@@ -160,9 +160,10 @@ begin
            (select approve from decree_votes v where v.decree_id = d.id and v.user_id = auth.uid()) as my_vote,
            (select count(*) from decree_votes v where v.decree_id = d.id and v.approve) as yes,
            (select count(*) from decree_votes v where v.decree_id = d.id and not v.approve) as no,
-           d.king_id = auth.uid() as mine
+           d.king_id = auth.uid() as mine, kp.family_code as king_family, kf.name_ar as king_family_name, kp.gender as king_gender
     from royal_decrees d left join families f on f.code = d.family_code
-    where d.created_at > now() - interval '30 days'
+    left join profiles kp on kp.id = d.king_id left join families kf on kf.code = kp.family_code
+    where d.created_at > now() - interval '120 days'
       and (d.status in ('active','done') or (d.status = 'pending' and (council or d.king_id = auth.uid())) or d.king_id = auth.uid())
   ) x), '[]'::json);
 end $$;
