@@ -612,6 +612,30 @@
   .cg{position:relative;width:min(880px,100%);max-height:92vh;overflow:auto;border-radius:22px;color:var(--text);border:1px solid rgba(232,196,126,.35);
     background:radial-gradient(120% 70% at 50% 0%,rgba(232,196,126,.14),transparent 60%),linear-gradient(180deg,#1d1812,#120f0b 60%,#0d0b08);box-shadow:0 40px 100px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06);animation:cgPop .35s cubic-bezier(.2,.9,.3,1.15)}
   @keyframes cgPop{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+  .gseal svg{width:20px;height:20px}
+  .cgtabs{display:flex;justify-content:center;gap:8px;padding:22px 60px 0}
+  .cgtabs button{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid rgba(232,196,126,.25);background:rgba(0,0,0,.25);color:#cbbd9f;font-family:var(--fh);font-size:14px;cursor:pointer}
+  .cgtabs button img{width:22px;height:22px} .cgtabs .ti svg{width:20px;height:20px;display:block}
+  .cgtabs button.on{background:linear-gradient(180deg,rgba(232,196,126,.25),rgba(232,196,126,.08));border-color:#e8c47e;color:#fff}
+  .cg .top{padding-top:14px!important}
+  .tnow{display:grid;grid-template-columns:340px 1fr;gap:24px;align-items:center;margin:8px 26px 0}
+  .dialw .dial{width:100%;height:auto;display:block}
+  .nowtxt small{display:block;color:#b99a62;font-family:var(--fh);font-size:13px} .nowtxt b{display:block;font-family:'Rakkas',serif;font-weight:400;font-size:38px;color:#f6ead0;line-height:1.4}
+  .nowtxt > span{display:block;font-family:var(--fh);font-size:20px;color:#e8c47e} .nowtxt .dd{margin-top:10px;color:#cbbd9f;font-size:14px}
+  .nowtxt .leg{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;font-size:12px;color:#a99c83} .nowtxt .leg i{display:inline-block;width:18px;height:8px;border-radius:4px;margin-inline-end:6px;vertical-align:middle}
+  .hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 26px}
+  .hcard{padding:16px;border-radius:16px;background:linear-gradient(180deg,rgba(37,48,74,.55),rgba(14,18,28,.6));border:1px solid rgba(255,255,255,.07)}
+  .hcard.now{border-color:#e8c47e;box-shadow:0 0 0 1px rgba(232,196,126,.4),0 10px 30px rgba(232,196,126,.12)}
+  .hcard .hh{display:flex;align-items:center;justify-content:space-between;gap:8px} .hcard b{font-family:var(--fh);font-size:16px;color:#f6ead0}
+  .hcard .nowb{font-size:11px;font-family:var(--fh);color:#1a1208;background:#e8c47e;border-radius:999px;padding:1px 9px}
+  .hcard .hm{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0} .hcard .hm span{font-size:11.5px;color:#e8c47e;background:rgba(232,196,126,.1);border-radius:999px;padding:2px 9px}
+  .hcard .hm span+span{color:#cfe3f3;background:rgba(143,180,220,.12)}
+  .hcard p{margin:0;font-size:12.5px;line-height:1.85;color:#b6aa92}
+  .moons{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 26px}
+  .mn{text-align:center;padding:10px 4px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)} .mn svg{width:28px;height:28px} .mn b{display:block;margin-top:4px;font-family:var(--fh);font-weight:500;font-size:11.5px;color:#cbbd9f}
+  .mn.now{border-color:#e8c47e;background:rgba(232,196,126,.1)} .mn.now b{color:#fff}
+  @media (max-width:720px){ .cgtabs{padding:18px 52px 0;flex-wrap:wrap} .cgtabs button{font-size:12.5px;padding:7px 12px} .tnow{grid-template-columns:1fr;margin:8px 14px 0;text-align:center} .dialw{max-width:300px;margin:0 auto} .nowtxt .leg{justify-content:center}
+    .hgrid{grid-template-columns:1fr;margin:0 14px} .moons{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 14px} }
   .cg .x{position:absolute;top:14px;left:14px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(232,196,126,.35);background:rgba(0,0,0,.35);color:#e8c47e;font-size:20px;cursor:pointer;z-index:2}
   .cg .x:hover{background:rgba(232,196,126,.15)}
   .cg .top{text-align:center;padding:34px 24px 10px}
@@ -771,7 +795,7 @@
   <div class="tk-view"><div class="tk-track" id="tkTrack"></div></div>
 </div>
 <header>
-  <div class="hdrside"><div class="hdrme" id="hdrMe"></div><a class="howbtn" href="#howto"><span class="hb-seal" id="howSeal"></span><span>كيف تلعب</span></a><span class="wclock" id="wClock" tabindex="0"></span><button class="howbtn coinbtn" type="button" onclick="coinGuide()" aria-label="دليل العملات"><span class="hb-seal"><img src="coins/dragon.webp" alt=""></span><span>العملات</span></button></div>
+  <div class="hdrside"><div class="hdrme" id="hdrMe"></div><a class="howbtn" href="#howto"><span class="hb-seal" id="howSeal"></span><span>كيف تلعب</span></a><span class="wclock" id="wClock" tabindex="0"></span><button class="howbtn coinbtn" type="button" onclick="coinGuide()" aria-label="دليل الممالك"><span class="hb-seal gseal"></span><span>دليل الممالك</span></button></div>
   <a class="brand" href="#articles"><h1 class="wordmark">عالم الجليد والنار</h1></a>
 </header>
 
@@ -1854,9 +1878,57 @@ function renderClock(){
   el.setAttribute('aria-label', `${w.name ? w.name + '، ' : ''}الساعة ${w.tm} ${w.part}، اليوم ${ordinal(w.d)} من القمر ${ordinal(w.mo)} من العام`);
 }
 renderClock(); setInterval(renderClock, 20000);
-function coinGuide(open = true){
+document.querySelectorAll('.gseal').forEach(e => e.innerHTML = guideIcon());
+let CG_TAB = 'coins';
+function guideIcon(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="#e8c47e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6"/><path d="M6 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2"/><circle cx="12.5" cy="11" r="3.6"/><path d="M12.5 7.4V5.6M12.5 16.4v-1.8M8.9 11H7.1M17.9 11h-1.8"/><path d="M12.5 11l1.6-1.2"/></svg>'; }
+const WH_INFO = [
+  { h:19, n:'ساعة الوطواط', t:'7:00 – 8:00 مساءً', d:'بداية الليل', l:'تغيب الشمس، وتخرج الوطاويط من الأبراج القديمة. ساعة تُغلق فيها البوابات وتُوقد المشاعل.' },
+  { h:21, n:'ساعة ثعبان الماء', t:'9:00 – 10:00 مساءً', d:'بداية اسوداد الليل', l:'يشتد الظلام حتى لا يُرى الطريق. لا يسير فيها إلا الحرس والجواسيس.' },
+  { h:0, n:'ساعة الأشباح', t:'12:00 – 1:00 بعد منتصف الليل', d:'منتصف الليل', l:'أحلك ساعات الليل. يقول العامة إن الموتى يمشون فيها، فلا يبرح أحد بيته.' },
+  { h:2, n:'ساعة البومة', t:'2:00 – 3:00 فجراً', d:'بعد منتصف الليل', l:'لا يسهر فيها إلا المايسترات بين كتبهم، والحرس على الأسوار، والبوم الصائد.' },
+  { h:4, n:'ساعة الذئب', t:'4:00 – 5:00 فجراً', d:'أواخر الليل', l:'أبرد ساعات الليل وأطولها على الحرس. يُقال إنها الساعة التي يغير فيها الأعداء.' },
+  { h:5, n:'ساعة العندليب', t:'5:00 – 6:00 فجراً', d:'بدايات الفجر', l:'يشق أول الضوء الأفق ويغني العندليب. ساعة العشاق، وساعة الوداع.' }];
+function timeGuideHtml(){
+  const w = westerosTime(), cx = 160, cy = 160, R = 128;
+  const pt = (hr, r) => { const a = (hr / 24) * 2 * Math.PI - Math.PI / 2; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+  const arc = (h1, h2, r) => { const [x1, y1] = pt(h1, r), [x2, y2] = pt(h2, r); const big = ((h2 - h1 + 24) % 24) > 12 ? 1 : 0; return `M${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 ${big} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`; };
+  const nowH = w.h + (Number(w.tm.split(':')[1]) / 60);
+  const ticks = Array.from({ length: 24 }, (_, i) => { const [a, b] = pt(i, R + 8), [c, d] = pt(i, R + (i % 6 ? 13 : 18)); return `<line x1="${a.toFixed(1)}" y1="${b.toFixed(1)}" x2="${c.toFixed(1)}" y2="${d.toFixed(1)}" stroke="#b99a62" stroke-opacity="${i % 6 ? .4 : .9}" stroke-width="${i % 6 ? 1 : 2}"/>`; }).join('');
+  const nums = [0, 6, 12, 18].map(i => { const [x, y] = pt(i, i % 12 ? R + 52 : R + 34); return `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle" fill="#cbbd9f" font-size="12" font-family="Alexandria">${['12 ليلاً','6 صباحاً','12 ظهراً','6 مساءً'][i / 6]}</text>`; }).join('');
+  const segs = WH_INFO.map(x => { const on = w.h === x.h; const [lx, ly] = pt(x.h + .5, x.h === 5 ? R - 50 : R - 30); return `<path d="${arc(x.h + .04, x.h + .96, R)}" stroke="${on ? '#ffe7a8' : '#e8c47e'}" stroke-width="${on ? 20 : 16}" fill="none" stroke-linecap="butt" ${on ? 'filter="url(#glw)"' : ''}/>
+    <text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" fill="${on ? '#fff' : '#e8c47e'}" font-size="11" font-family="Alexandria" font-weight="600">${x.n.replace('ساعة ', '')}</text>`; }).join('');
+  const [nx, ny] = pt(nowH, R - 4);
+  const dial = `<svg viewBox="-60 -24 440 368" class="dial" role="img" aria-label="قرص ساعات اليوم">
+    <defs><radialGradient id="dsky" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1c2232"/><stop offset="1" stop-color="#0b0e15"/></radialGradient>
+      <filter id="glw" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <circle cx="${cx}" cy="${cy}" r="${R + 22}" fill="url(#dsky)" stroke="rgba(232,196,126,.35)"/>
+    <path d="${arc(6, 18, R)}" stroke="#6b5a3a" stroke-opacity=".55" stroke-width="16" fill="none"/>
+    <path d="${arc(18, 6, R)}" stroke="#25304a" stroke-width="16" fill="none"/>
+    ${segs}${ticks}${nums}
+    <line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="5" fill="#ffe7a8" filter="url(#glw)"/>
+    <circle cx="${cx}" cy="${cy}" r="46" fill="#120f0b" stroke="rgba(232,196,126,.5)"/>
+    <g transform="translate(${cx - 14} ${cy - 30}) scale(1.15)">${w.night ? '<path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z" fill="#e8c47e"/>' : '<circle cx="12" cy="12" r="5" fill="#e8c47e"/>'}</g>
+    <text x="${cx}" y="${cy + 22}" text-anchor="middle" fill="#fff" font-size="17" font-family="Alexandria" font-weight="700">${w.tm}</text></svg>`;
+  const cards = WH_INFO.map(x => `<div class="hcard ${w.h === x.h ? 'now' : ''}"><div class="hh"><b>${x.n}</b>${w.h === x.h ? '<span class="nowb">الآن</span>' : ''}</div>
+      <div class="hm"><span>${x.t}</span><span>${x.d}</span></div><p>${x.l}</p></div>`).join('');
+  const moons = Array.from({ length: 12 }, (_, i) => { const dx = ((i - 5.5) * 3.1).toFixed(1); return `<div class="mn ${i + 1 === w.mo ? 'now' : ''}"><svg viewBox="0 0 24 24"><defs><clipPath id="mc${i}"><circle cx="12" cy="12" r="9"/></clipPath></defs><circle cx="12" cy="12" r="9" fill="#e8c47e"/><circle cx="${12 + Number(dx)}" cy="12" r="9" fill="#1e2636" clip-path="url(#mc${i})"/><circle cx="12" cy="12" r="9" fill="none" stroke="rgba(232,196,126,.45)"/></svg><b>القمر ${ordinal(i + 1)}</b></div>`; }).join('');
+  return `<div class="top"><small>من سجلات القلعة في البلدة القديمة</small><h2 id="cgTitle">ساعات الممالك السبع وأقمارها</h2>
+      <p>لا يعدّ أهل وستروس ساعات الليل بالأرقام وحدها، بل يسمّون بعضها بما يسكن الظلام فيها. والشهر عندهم قمر، والعام اثنا عشر قمراً.</p><div class="orn">✦</div></div>
+    <div class="tnow"><div class="dialw">${dial}</div>
+      <div class="nowtxt"><small>الآن في الممالك السبع</small><b>${w.name || w.tm + ' ' + w.part}</b>${w.name ? `<span>${w.tm}</span>` : ''}
+        <div class="dd">اليوم ${ordinal(w.d)} من القمر ${ordinal(w.mo)} من العام</div>
+        <div class="leg"><span><i style="background:#e8c47e"></i>ساعة لها اسم</span><span><i style="background:#25304a"></i>الليل</span><span><i style="background:#6b5a3a"></i>النهار</span></div></div></div>
+    <h3>الساعات المسمّاة</h3><div class="hgrid">${cards}</div>
+    <h3>أقمار العام</h3><div class="moons">${moons}</div>
+    <div class="foot"><span class="hseal">${maesterMark()}</span><div>«الليل مظلم ومليء بالأهوال.» تتبع الساعة والتاريخ في أعلى الموقع توقيت الممالك السبع، وتتبدّل الأسماء مع ساعات الليل.<br><b style="color:#e8c47e;font-family:var(--fh)">— المايستر الأكبر</b></div></div>`;
+}
+function coinGuide(open = true, tab){
   const w = $('cgWrap');
   if(!open){ w.classList.add('hidden'); document.body.style.overflow = ''; return; }
+  if(tab) CG_TAB = tab;
+  const tabs = `<div class="cgtabs" role="tablist"><button role="tab" class="${CG_TAB === 'coins' ? 'on' : ''}" onclick="coinGuide(true,'coins')"><img src="coins/dragon.webp" alt="">العملات</button><button role="tab" class="${CG_TAB === 'time' ? 'on' : ''}" onclick="coinGuide(true,'time')"><span class="ti">${guideIcon()}</span>الساعات والأقمار</button></div>`;
+  if(CG_TAB === 'time'){ $('cgBox').innerHTML = `<button class="x" type="button" onclick="coinGuide(false)" aria-label="إغلاق">×</button>` + tabs + timeGuideHtml(); w.classList.remove('hidden'); document.body.style.overflow = 'hidden'; return; }
   const C = [
     { k:'dragon', n:'التنين الذهبي', m:'ذهب', mt:'linear-gradient(180deg,#f6dc8c,#c79a3c)', halo:'#e8b84a', v:'1,470 نجمة', d:'أثمن عملات الممالك السبع، يُسك في كينجزلاندينج وعليه التنين ذو الرؤوس الثلاثة. به تُشترى الفرسان وآلات الحصار والحرس الشخصي.' },
     { k:'moon', n:'القمر الفضي', m:'فضة', mt:'linear-gradient(180deg,#f1f4f8,#a9b4c2)', halo:'#cfd8e6', v:'49 نجمة', d:'عملة التجار والقادة. قمر واحد يساوي سبعة أيائل، وبه يُدفع ثمن المشاة والرماة.' },
@@ -1866,7 +1938,7 @@ function coinGuide(open = true){
   const cell = (a, b) => { if(a === b) return '<td class="one">—</td>'; const r = V[a] / V[b]; return `<td>${r >= 1 ? Number(r).toLocaleString('ar') : '1/' + Number(V[b] / V[a]).toLocaleString('ar')}</td>`; };
   const units = (typeof UNITS !== 'undefined' && UNITS.length) ? UNITS : null;
   const ex = units ? [units[0], units.find(u => u.code === 'knights') || units[Math.floor(units.length/2)], units[units.length - 1]].filter(Boolean) : [];
-  $('cgBox').innerHTML = `<button class="x" type="button" onclick="coinGuide(false)" aria-label="إغلاق">×</button>
+  $('cgBox').innerHTML = `<button class="x" type="button" onclick="coinGuide(false)" aria-label="إغلاق">×</button>${tabs}
     <div class="top"><small>من خزائن كينجزلاندينج</small><h2 id="cgTitle">عملات الممالك السبع</h2>
       <p>تُحفظ ثروتك في أربع عملات، من النحاس إلى الذهب. كل عملة تساوي عدداً ثابتاً مما تحتها، والخزينة تحوّلها تلقائياً إلى الأكبر.</p><div class="orn">✦</div></div>
     <div class="coins">${C.map(c => `<div class="cc" style="--halo:${c.halo};--mt:${c.mt}">${img(c.k)}<div><span class="metal">${c.m}</span></div><h4>${c.n}</h4><div class="v">= ${c.v}</div><div class="d">${c.d}</div></div>`).join('')}</div>
