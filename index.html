@@ -548,6 +548,25 @@
   .infrow .av img{width:28px;height:28px;object-fit:contain} .onl .av img{width:18px;height:18px;object-fit:contain}
   .mkadm{font-size:12px;color:var(--muted);text-align:center;background:var(--field);border-radius:10px;padding:8px}
   @media (max-width:720px){ .astats{grid-template-columns:repeat(2,minmax(0,1fr))} .infrow{grid-template-columns:auto 1fr 90px} .infrow .btn{grid-column:1/-1} }
+  .topic.royal{border-color:#c0453a;background:rgba(192,69,58,.08)}
+  .rban{display:flex;align-items:center;gap:14px;padding:14px 18px;margin:6px 0 16px;border-radius:14px;color:#f6ead0;border:1px solid rgba(243,215,152,.45);background:linear-gradient(135deg,#5e1c20,#2a1316)}
+  .rban b{display:block;font-family:var(--fh);font-size:16px} .rban span{font-size:13px;color:#e3c9a0}
+  .rseal{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#3a1212,#160606);border:1px solid #f3d798;color:#f3d798} .rseal .ic{width:22px;height:22px}
+  .decree{position:relative;margin:0 0 18px;border-radius:16px;overflow:hidden;border:1px solid rgba(243,215,152,.4);background:linear-gradient(180deg,#f1e4c4,#e2cfa2);color:#2a1d0e}
+  .decree .dh{display:flex;align-items:center;gap:14px;padding:16px 20px;color:#f6ead0;background:linear-gradient(135deg,#6e1d1d,#2e0c0c)}
+  .decree .dh b{display:block;font-family:'Rakkas',serif;font-weight:400;font-size:26px;line-height:1.3} .decree .dh small{color:#e3c9a0;font-size:12.5px}
+  .decree .db{padding:20px 24px 16px;font-size:15.5px;line-height:2.05;white-space:pre-line;font-family:var(--fb)}
+  .decree .order{margin:0 24px 16px;padding:10px 14px;border-radius:10px;background:rgba(110,29,29,.12);border:1px dashed rgba(110,29,29,.45);font-family:var(--fh);font-size:14px;color:#5e1414}
+  .decree .df{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 24px 18px;font-size:12.5px;color:#6b5636}
+  .decree .wax{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#d44a3a,#8c1c18 60%,#5a0e0c);color:#f3d798;box-shadow:0 3px 8px rgba(0,0,0,.35)} .decree .wax .ic{width:24px;height:24px}
+  .dcard{padding:16px 18px;margin:0 0 14px;border-radius:14px;border:1px solid rgba(232,196,126,.35);background:linear-gradient(180deg,rgba(110,29,29,.22),rgba(20,10,10,.3))}
+  .dcard h4{margin:0 0 6px;font-family:var(--fh);font-size:15px;color:#f3d798} .dcard p{margin:6px 0;white-space:pre-line;line-height:1.9;font-size:14px}
+  .dcard .meta2{font-size:12.5px;color:var(--muted)} .dcard .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .dform{display:grid;gap:10px} .dform .kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .dform .kinds button{padding:10px 6px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--text);font:inherit;font-size:13px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+  .dform .kinds button.on{border-color:#f3d798;background:rgba(243,215,152,.12);color:#fff} .dform .kinds button small{color:var(--muted);font-size:11px}
+  .dform label{margin:0} .dform textarea{min-height:120px}
+  @media (max-width:640px){ .dform .kinds{grid-template-columns:repeat(2,minmax(0,1fr))} }
   .cns{display:inline-flex;align-items:center;gap:.45em;flex-wrap:wrap;vertical-align:middle;direction:rtl}
   .cn{display:inline-flex;align-items:center;gap:.18em;white-space:nowrap}
   .cn img{width:1.25em;height:1.25em;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
@@ -954,6 +973,8 @@
   <button type="button" class="catsel" id="wCatBtn" onclick="pickCategory()"><span id="wCatName">اختر الفئة</span><span class="meta">تغيير</span></button>
   <div class="topic hidden" id="wTopic"><b>موضوع الأسبوع:</b> <span id="wTopicTitle"></span>
     <label><input type="checkbox" id="wTopicCheck"> مقالي عن موضوع الأسبوع</label></div>
+  <div class="topic royal hidden" id="wRoyal"><b>موضوع الملك:</b> <span id="wRoyalTitle"></span>
+    <label><input type="checkbox" id="wRoyalCheck"> مقالي عن موضوع الملك</label></div>
   <label for="wTitle">العنوان</label>
   <input id="wTitle" maxlength="120">
   <label>المقال</label>
@@ -1029,6 +1050,7 @@
   <div id="castleResult"></div>
   <input id="castleSearch" oninput="renderCastles()" style="margin-top:14px" aria-label="بحث في القلاع">
   <div class="hint" style="margin-top:4px">ابحث باسم القلعة أو العائلة أو المنطقة</div>
+  <div id="decreeBanner"></div>
   <div id="castlesList"></div>
 </section>
 
@@ -1138,7 +1160,8 @@
     <div class="trcard" id="trCard"></div>
     <div class="trcard mcard" id="mcCard"></div>
     <div class="trcard wcard" id="wcCard"></div>
-    <div class="trcard thcard" id="thCard"></div></div>
+    <div class="trcard thcard" id="thCard"></div>
+    <div id="dcAdmin" style="margin-top:18px"></div></div>
    <div class="apane" data-p="best">
   <h3>أفضل مقال للأسبوع</h3>
   <div class="sub">اختر من المقالات المنشورة، وستصل رسالة منك إلى كل اللاعبين</div>
@@ -1264,6 +1287,7 @@ async function route(){
   if(r === 'me')       loadMe();
   if(r === 'admin')    loadAdmin();
   if(r === 'write'){ initWrite(); }
+  if(r === 'write')    sb.rpc('active_decree').then(({ data: d }) => { const on = d && d.kind === 'topic'; $('wRoyal').classList.toggle('hidden', !on); $('wRoyalCheck').checked = false; if(on) $('wRoyalTitle').textContent = d.topic; });
   if(r === 'write')    loadTopic().then(t => { $('wTopic').classList.toggle('hidden', !t); $('wTopicCheck').checked = false; if(t) $('wTopicTitle').textContent = t.title; });
   if(r === 'maester')  loadMaesterSetup();
   if(r === 'inbox')    loadInbox();
@@ -1796,6 +1820,7 @@ async function submitArticle(){
   const before = me.treasury_stars;
   const row = { title, body, author_id: me.id, category: wCat };
   if(TOPIC && $('wTopicCheck').checked) row.topic_id = TOPIC.id;
+  if(!$('wRoyal').classList.contains('hidden') && $('wRoyalCheck').checked) row.royal_topic = true;
   const { error } = await sb.from('articles').insert(row);
   $('wBtn').disabled = false;
   if(error){ m.textContent = cleanErr(error); m.className='msg err'; return; }
@@ -1979,7 +2004,7 @@ async function loadAdmin(){
   document.querySelectorAll('#admNav .aic').forEach(e => { if(!e.innerHTML) e.innerHTML = icon(e.dataset.ic); });
   let p0 = 'overview'; try { p0 = sessionStorage.getItem('admPane') || 'overview'; } catch(e){}
   admPane(p0); renderNext();
-  loadRegions(); loadBroadcasts(); loadBoard(); showCurTopic(); loadNewsAdmin(); renderOverview(); loadInfluence(); renderTreasury(); renderMerchant(); renderWatch(); renderThreats();
+  loadRegions(); loadBroadcasts(); loadBoard(); showCurTopic(); loadNewsAdmin(); renderOverview(); loadInfluence(); renderDecreesAdmin(); renderTreasury(); renderMerchant(); renderWatch(); renderThreats();
   const box = $('adminList');
   box.innerHTML = '<div class="empty">...</div>';
   await sigilColors();
@@ -2231,6 +2256,7 @@ async function loadCastles(){
   if(error){ $('castlesList').innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
   CASTLES = data || [];
   renderCastles();
+  sb.rpc('active_decree').then(({ data: d }) => { $('decreeBanner').innerHTML = d && d.kind === 'truce' ? `<div class="rban"><span class="rseal">${icon('crown')}</span><div><b>هدنة الملك على قلاع ${esc(d.region)}</b><span>بمرسوم من ${esc(d.king_name)} · تنتهي خلال ${fmtLeft(new Date(d.ends_at) - new Date())}</span></div></div>` : ''; });
 }
 function renderCastles(){
   const q = $('castleSearch').value.trim();
@@ -2589,7 +2615,8 @@ async function updateUnread(){
     sb.from('battle_reads').select('battle_id', { count:'exact', head:true }).eq('user_id', me.id)
   ]);
   const [{ data: sp }, { data: th }] = await Promise.all([sb.rpc('my_spy_reports'), sb.rpc('my_threat_letters')]);
-  const sU = (sp||[]).filter(x => !x.seen).length + (th||[]).filter(x => !x.seen).length;
+  const { data: dcu } = await sb.rpc('decrees_for_me');
+  const sU = (sp||[]).filter(x => !x.seen).length + (th||[]).filter(x => !x.seen).length + (dcu||[]).filter(d => d.status === 'pending' && !d.mine && d.my_vote == null).length;
   const b = Math.max(0, (total||0) - (read||0));
   const c = (threads||[]).reduce((n,t) => n + (t.unread||0), 0);
   const w = Math.max(0, (bTotal||0) - (bRead||0));
@@ -2612,6 +2639,7 @@ function inboxTab(t){
   if(t === 'new'){ $('newMsg').textContent=''; }
 }
 function avatar(kind, code){
+  if(kind === 'king') return `<div class="av" style="--grad:linear-gradient(135deg,#7a1c1c,#2a0a0a);color:#f3d798">${icon('crown')}</div>`;
   if(kind === 'maester') return `<div class="av" style="--grad:linear-gradient(135deg,#3a3122,#16120b)">${maesterMark()}</div>`;
   if(kind === 'watch') return `<div class="av" style="--grad:linear-gradient(135deg,#1c2733,#06090d);color:#cfe3f3">${icon('tower')}</div>`;
   if(kind === 'merchant') return `<div class="av" style="--grad:linear-gradient(135deg,#3b2350,#170c22);color:#d9b8f0">${icon('ship')}</div>`;
@@ -2636,6 +2664,11 @@ async function loadChats(){
       const list = (bc||[]).filter(m => (m.sender || 'maester') === k);
       if(list.length) items.push({ kind:k, name:n, last:list[0].title, at:list[0].created_at, unread:list.filter(m => !readSet.has(m.id)).length });
     }); }
+  { const [{ data: dc }, { data: ct }] = await Promise.all([sb.rpc('decrees_for_me'), sb.rpc('my_court')]); COURT = ct; DECREES = dc || [];
+    const readSet = new Set((br||[]).map(x => x.message_id)), list = (bc||[]).filter(m => m.sender === 'king');
+    const pend = DECREES.filter(d => d.status === 'pending' && !d.mine && d.my_vote == null).length;
+    if(list.length || pend || (ct && ct.king) || DECREES.length)
+      items.push({ kind:'king', name:'البلاط الملكي', last: pend ? 'مرسوم ينتظر تصويتك' : list.length ? 'مرسوم ملكي' : (ct && ct.king ? 'لك أن تصدر مرسوماً' : ''), at: list[0] ? list[0].created_at : (DECREES[0] || {}).created_at, unread: list.filter(m => !readSet.has(m.id)).length + pend }); }
   const { data: thl } = await sb.rpc('my_threat_letters');
   if((bt||[]).length || (thl||[]).length){
     const readSet = new Set((rd||[]).map(x => x.battle_id)), b0 = (bt||[])[0], t0 = (thl||[])[0];
@@ -2694,6 +2727,97 @@ async function reportMsg(id){
   const { error } = await sb.rpc('report_message', { p_msg: id });
   uiAlert(error ? cleanErr(error) : 'وصل بلاغك إلى المايستر الأكبر. شكراً لك.', error ? 'تعذر الإبلاغ' : 'تم الإبلاغ');
 }
+let COURT = null, DECREES = [], DK = 'speech';
+const DKINDS = { speech:['خطاب','نص فقط'], truce:['هدنة الملك','لا هجوم على قلاع منطقة'], gift:['عطية الملك','من خزينتك للاعبين'], topic:['موضوع الملك','موضوع للمقالات'] };
+function decreeOrder(d){
+  if(d.kind === 'truce') return `هدنة الملك: لا هجوم على قلاع ${esc(d.region)} مدة يوم كامل.`;
+  if(d.kind === 'gift') return `عطية الملك: ${formatCoins(d.per_player_stars)} لكل ${d.family ? 'فرد من ' + esc(d.family) : 'لاعب في الممالك السبع'}.`;
+  if(d.kind === 'topic') return `موضوع الملك: «${esc(d.topic)}». من كتب فيه خلال يوم نال رضا الملك.`;
+  return '';
+}
+function decreeLetter(m){
+  const raw = m.body || '', nl = raw.indexOf('\n'), id = raw.startsWith('§decree:') ? Number(raw.slice(8, nl)) : null;
+  const d = DECREES.find(x => x.id === id), body = nl > 0 && id ? raw.slice(nl + 1) : raw;
+  const oi = body.indexOf('\n§order:'), text = oi >= 0 ? body.slice(0, oi) : body, order = oi >= 0 ? body.slice(oi + 8) : '';
+  return `<article class="decree"><div class="dh"><span class="rseal">${icon('crown')}</span><div><b>مرسوم ملكي</b><small>${d ? 'من ' + esc(d.king_name) + ' · ' : ''}من العرش الحديدي في كينجزلاندينج</small></div></div>
+    <div class="db">${esc(text)}</div>${order ? `<div class="order">${esc(order)}</div>` : ''}
+    <div class="df"><span>${new Date(m.created_at).toLocaleDateString('ar', { day:'numeric', month:'long', year:'numeric' })}${d && d.status === 'cancelled' ? ' · ألغاه المايستر الأكبر' : ''}</span><span class="wax">${icon('crown')}</span></div></article>`;
+}
+async function renderCourt(){
+  const [{ data: ct }, { data: dc }, { data: all }, { data: reads }] = await Promise.all([sb.rpc('my_court'), sb.rpc('decrees_for_me'),
+    sb.from('messages').select('*').eq('sender', 'king').order('created_at', { ascending:false }).limit(50), sb.from('message_reads').select('message_id').eq('user_id', me.id)]);
+  COURT = ct; DECREES = dc || [];
+  let html = '';
+  if(ct && ct.king){
+    html += ct.can_decree ? `<div class="dcard"><h4>${icon('crown')} لك أن تصدر مرسوماً</h4><div class="dform">
+        <div class="kinds">${Object.entries(DKINDS).map(([k, [n, h]]) => `<button type="button" class="${DK === k ? 'on' : ''}" onclick="DK='${k}';renderCourt()"><b>${n}</b><small>${h}</small></button>`).join('')}</div>
+        ${DK === 'truce' ? `<label>المنطقة<select id="dRegion">${Object.keys(THREAT_CODE).map(r => `<option>${r}</option>`).join('')}</select></label>` : ''}
+        ${DK === 'gift' ? `<div class="two" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>لكل لاعب (أيائل)<input id="dAmt" type="number" min="1" max="70" value="5" oninput="giftCost()"></label><label>إلى<select id="dFam" onchange="giftCost()"><option value="">كل اللاعبين</option></select></label></div><div class="hint" id="dCost" style="margin:0"></div>` : ''}
+        ${DK === 'topic' ? `<label>عنوان الموضوع<input id="dTopic" maxlength="120"></label>` : ''}
+        <label>نص المرسوم<textarea id="dBody" maxlength="1000" placeholder="بأمر الملك..."></textarea></label>
+        <div class="hint" style="margin:0">يُعرض المرسوم على المجلس الصغير 12 ساعة. إن رفضته أغلبيتهم سقط، وإلا نفذ ووصل إلى كل اللاعبين. مرسوم واحد في الأسبوع.</div>
+        <button class="btn" onclick="sendDecree()">أرسل المرسوم إلى المجلس</button></div></div>`
+      : `<div class="dcard"><h4>${icon('crown')} أنت الملك</h4><p class="meta2">${DECREES.some(d => d.mine && d.status === 'pending') ? 'مرسومك عند المجلس الصغير الآن.' : 'مرسومك القادم متاح ' + new Date(ct.next_at).toLocaleString('ar', { weekday:'long', hour:'numeric', minute:'2-digit' })}</p></div>`;
+  }
+  DECREES.filter(d => d.status === 'pending' || (d.mine && ['rejected','cancelled'].includes(d.status))).forEach(d => {
+    const left = new Date(d.votes_until) - new Date();
+    html += `<div class="dcard"><h4>${d.status === 'pending' ? 'مرسوم ينتظر المجلس الصغير' : d.status === 'rejected' ? 'سقط المرسوم' : 'أُلغي المرسوم'}</h4>
+      <div class="meta2">من ${esc(d.king_name)}${d.status === 'pending' ? ` · يُحسم خلال ${fmtLeft(left)} · موافقة ${d.yes} · رفض ${d.no} من ${d.council_size}` : d.note ? ' · ' + esc(d.note) : ''}</div>
+      <p>${esc(d.body)}</p>${decreeOrder(d) ? `<div class="meta2">${decreeOrder(d)}</div>` : ''}
+      ${d.status === 'pending' && !d.mine && COURT && COURT.council ? `<div class="acts"><button class="btn small ${d.my_vote === true ? '' : 'ghost'}" onclick="voteDecree(${d.id},true)">أوافق</button><button class="btn small ${d.my_vote === false ? 'red' : 'ghost'}" onclick="voteDecree(${d.id},false)">أرفض</button>${d.my_vote != null ? `<span class="meta2" style="align-self:center">صوّتّ ${d.my_vote ? 'بالموافقة' : 'بالرفض'}، ويمكنك التغيير</span>` : ''}</div>` : ''}</div>`;
+  });
+  html += (all||[]).map(decreeLetter).join('');
+  $('thMsgs').innerHTML = html || '<div class="empty">لا مراسيم بعد</div>';
+  if(DK === 'gift' && $('dFam')){ const { data: fl } = await sb.from('families').select('code,name_ar').order('name_ar'); $('dFam').innerHTML += (fl||[]).map(f => `<option value="${f.code}">${esc(f.name_ar)}</option>`).join(''); giftCost(); }
+  const readSet = new Set((reads||[]).map(r => r.message_id)), un = (all||[]).filter(m => !readSet.has(m.id)).map(m => ({ message_id: m.id, user_id: me.id }));
+  if(un.length) await sb.from('message_reads').insert(un);
+  updateUnread();
+}
+function giftCost(){
+  const a = Math.max(0, parseInt(($('dAmt')||{}).value || 0, 10) || 0), all = !$('dFam') || !$('dFam').value;
+  $('dCost').innerHTML = all && COURT ? `التكلفة من خزينتك: ${coinsHtml(a * 7 * (COURT.players || 0))} · خزينتك ${coinsHtml(COURT.treasury)}` : 'تُحسب التكلفة بعدد أفراد العائلة عند نفاذ المرسوم.';
+}
+async function sendDecree(){
+  const body = ($('dBody').value || '').trim();
+  const args = { p_kind: DK, p_body: body, p_region: $('dRegion') ? $('dRegion').value : null, p_family: $('dFam') && $('dFam').value ? $('dFam').value : null,
+    p_per_player_stag: $('dAmt') ? parseInt($('dAmt').value, 10) || 0 : null, p_topic: $('dTopic') ? $('dTopic').value : null };
+  if(!(await uiConfirm('سيُعرض المرسوم على المجلس الصغير، ولا يمكنك إصدار غيره هذا الأسبوع.', 'إرسال المرسوم؟', 'أرسل'))) return;
+  const { error } = await sb.rpc('propose_decree', args);
+  if(error){ uiAlert(cleanErr(error), 'تعذر الإرسال'); return; }
+  uiAlert('وصل مرسومك إلى المجلس الصغير.', 'تم', 'crown'); renderCourt();
+}
+async function voteDecree(id, ok){
+  const { error } = await sb.rpc('vote_decree', { p_id: id, p_approve: ok });
+  if(error){ uiAlert(cleanErr(error), 'تعذر التصويت'); return; }
+  renderCourt();
+}
+let COURT_ALERTED = false;
+async function courtAlert(){
+  if(COURT_ALERTED || !me || me.is_admin) return; COURT_ALERTED = true;
+  const [{ data: ct }, { data: dc }] = await Promise.all([sb.rpc('my_court'), sb.rpc('decrees_for_me')]);
+  const pend = (dc||[]).find(d => d.status === 'pending' && !d.mine && d.my_vote == null);
+  let txt = null;
+  if(pend && ct && ct.council) txt = 'مرسوم من ' + pend.king_name + ' ينتظر تصويتك في المجلس الصغير.';
+  else if(ct && ct.can_decree){ let seen = false; try { seen = localStorage.getItem('kingtip_' + me.id) === new Date().toDateString(); localStorage.setItem('kingtip_' + me.id, new Date().toDateString()); } catch(e){} if(!seen) txt = 'أنت ملك الممالك السبع، ولك أن تصدر مرسوماً هذا الأسبوع.'; }
+  if(!txt) return;
+  const go = await uiModal({ title:'البلاط الملكي', iconName:'crown', text: txt, buttons:[{ label:'لاحقاً', value:false, kind:'ghost' }, { label:'افتح البلاط', value:true }] });
+  if(go){ location.hash = '#inbox'; setTimeout(() => openSpecial('king'), 80); }
+}
+async function renderDecreesAdmin(){
+  const box = $('dcAdmin'); if(!box) return;
+  const { data, error } = await sb.rpc('decrees_admin');
+  if(error){ box.innerHTML = `<div class="hint">${esc(error.message)}</div>`; return; }
+  const st = { pending:'عند المجلس', active:'نافذ الآن', done:'انتهى', rejected:'سقط', cancelled:'ملغى' };
+  box.innerHTML = `<div class="rban" style="margin-top:0"><span class="rseal">${icon('crown')}</span><div><b>المراسيم الملكية</b><span>يصدرها صاحب لقب الملك مرة في الأسبوع، ويُعرض كل مرسوم على المجلس الصغير. لك أن تلغي أي مرسوم.</span></div></div>`
+    + ((data||[]).length ? data.map(d => `<div class="dcard"><h4>${DKINDS[d.kind][0]} · ${st[d.status]}</h4><div class="meta2">${esc(d.king_name)} · ${fmtDate(d.created_at)}${d.note ? ' · ' + esc(d.note) : ''}</div><p>${esc(d.body)}</p>
+      ${['pending','active'].includes(d.status) ? `<div class="acts"><button class="btn small red" onclick="cancelDecree(${d.id})">إلغاء المرسوم</button></div>` : ''}</div>`).join('') : '<div class="hint">لا مراسيم بعد</div>');
+}
+async function cancelDecree(id){
+  if(!(await uiConfirm('إلغاء هذا المرسوم؟ إن كان نافذاً توقف أثره فوراً.', 'إلغاء المرسوم', 'ألغِ', true))) return;
+  const { error } = await sb.rpc('cancel_decree', { p_id: id });
+  if(error){ uiAlert(cleanErr(error), 'تعذر الإلغاء'); return; }
+  renderDecreesAdmin();
+}
 async function openSpecial(kind){
   threadWith = null; inboxTab('thread'); $('thReply').classList.add('hidden'); $('thMsgs').style.maxHeight = 'none';
   if(kind === 'maester' || kind === 'treasury' || kind === 'merchant' || kind === 'watch'){
@@ -2713,6 +2837,9 @@ async function openSpecial(kind){
     const readSet = new Set((reads||[]).map(r => r.message_id));
     const un = (msgs||[]).filter(m => !readSet.has(m.id)).map(m => ({ message_id: m.id, user_id: me.id }));
     if(un.length) await sb.from('message_reads').insert(un);
+  } else if(kind === 'king'){
+    $('thHead').innerHTML = avatar('king') + '<b>البلاط الملكي</b>';
+    await renderCourt();
   } else if(kind === 'spies'){
     $('thHead').innerHTML = avatar('spies') + '<b>رئيس جواسيسك</b>';
     const { data: sp } = await sb.rpc('my_spy_reports');
@@ -2975,7 +3102,7 @@ let SCHED = null;
 let SCHED_ERR = '';
 async function loadSched(){ const { data, error } = await sb.rpc('events_schedule'); SCHED = data || null; SCHED_ERR = error ? (error.message || String(error)) : ''; return SCHED; }
 function schedErrHtml(seal, title){ return `${seal}<div class="tt"><b>${title}</b><span>تعذر تحميل المواعيد: ${esc(SCHED_ERR || 'لا رد من قاعدة البيانات')}</span></div>`; }
-async function runAutoEvents(){ if(!me) return; await sb.rpc('auto_events'); updateUnread(); loadWatch(); loadSale(); setTimeout(threatAlert, 1200); }
+async function runAutoEvents(){ if(!me) return; await sb.rpc('auto_events'); updateUnread(); loadWatch(); loadSale(); setTimeout(threatAlert, 1200); setTimeout(courtAlert, 2600); }
 function dayName(d){ return new Date(d).toLocaleDateString('ar', { weekday:'long', day:'numeric', month:'long' }); }
 function nextBlock(label, when, ms, btn){
   return `<div class="tt"><b>${label}</b><span>ينطلق تلقائياً ${dayName(when)}، أو أطلقه الآن مبكراً</span></div>
