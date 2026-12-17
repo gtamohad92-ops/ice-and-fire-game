@@ -464,6 +464,14 @@
   .bubble.gift{background:linear-gradient(135deg,rgba(232,196,126,.16),rgba(232,196,126,.05));border:1px solid rgba(232,196,126,.35)}
   .gfb b{display:block;font-family:var(--fh);margin-bottom:6px} .gfb .gfl{display:flex;gap:10px;flex-wrap:wrap} .gfb .gfl span{display:inline-flex;align-items:center;gap:4px} .gfb .rimg{width:26px;height:26px}
   .gfrow{display:grid;grid-template-columns:auto 1fr 90px;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)} .gfrow .rimg{width:34px;height:34px} .gfrow small{color:var(--muted);display:block}
+  .astats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+  .astats .tile b{font-size:24px} .astats .tile.on b{color:#7fd99a} .astats .tile.on b::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#7fd99a;margin-inline-end:8px;box-shadow:0 0 8px #7fd99a;vertical-align:middle}
+  .onl{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 14px} .onl span{display:inline-flex;align-items:center;gap:6px;background:var(--field);border-radius:999px;padding:4px 12px 4px 6px;font-size:13px} 
+  .infrow{display:grid;grid-template-columns:auto 1fr 120px auto;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)} .infrow input{margin:0}
+  .infrow .av,.onl .av{display:grid;place-items:center;flex:none;border-radius:50%;background:var(--grad);overflow:hidden} .infrow .av{width:36px;height:36px} .onl .av{width:24px;height:24px}
+  .infrow .av img{width:28px;height:28px;object-fit:contain} .onl .av img{width:18px;height:18px;object-fit:contain}
+  .mkadm{font-size:12px;color:var(--muted);text-align:center;background:var(--field);border-radius:10px;padding:8px}
+  @media (max-width:720px){ .astats{grid-template-columns:repeat(2,minmax(0,1fr))} .infrow{grid-template-columns:auto 1fr 90px} .infrow .btn{grid-column:1/-1} }
   .cns{display:inline-flex;align-items:center;gap:.45em;flex-wrap:wrap;vertical-align:middle;direction:rtl}
   .cn{display:inline-flex;align-items:center;gap:.18em;white-space:nowrap}
   .cn img{width:1.25em;height:1.25em;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
@@ -650,7 +658,7 @@
   <a href="#articles" data-r="articles">المقالات</a>
   <a href="#board" data-r="board" class="auth-only">ترتيب الكتّاب</a>
   <a href="#write" data-r="write" class="auth-only">اكتب مقالاً</a>
-  <a href="#market" data-r="market" class="player-only hidden">السوق</a>
+  <a href="#market" data-r="market" class="auth-only hidden">السوق</a>
   <a href="#war" data-r="war" class="player-only hidden">المعارك</a>
   <a href="#castles" data-r="castles" class="auth-only">القلاع</a>
   <a href="#inbox" data-r="inbox" class="player-only hidden">الرسائل <span id="unread" class="badge pending hidden"></span></a>
@@ -964,6 +972,7 @@
 <!-- لوحة المشرف -->
 <section id="v-admin" class="card hidden">
   <div class="ahero"><div class="ahero-txt"><span class="hseal" id="admCrest"></span><h2>لوحة المايستر</h2><p class="hlead">من هنا تُدار الممالك السبع</p></div></div>
+  <div id="admStats"></div>
   <div class="trcard" id="trCard"></div>
   <div class="trcard mcard" id="mcCard"></div>
   <div class="trcard wcard" id="wcCard"></div>
@@ -996,6 +1005,11 @@
   <input id="newTopic" maxlength="200">
   <button class="btn full" onclick="setTopic()">نشر موضوع الأسبوع</button>
   <div class="msg" id="topicMsg"></div>
+
+  <h3>التحكم بالنفوذ</h3>
+  <div class="sub">النفوذ يحدد ألقاب البلاط الملكي. اكتب القيمة الجديدة ثم «حفظ»</div>
+  <input id="infSearch" aria-label="بحث عن لاعب" placeholder="بحث باسم اللاعب" oninput="renderInfluence()" style="margin-top:12px">
+  <div id="infList" class="alist"></div>
 
   <h3>ترتيب الكتّاب</h3>
   <div class="hint">حسب النفوذ (يراه المايستر فقط)</div>
@@ -1105,7 +1119,7 @@ function updateNav(){
   document.querySelectorAll('.guest-only').forEach(e => e.classList.toggle('hidden', !!me));
   document.querySelectorAll('.admin-only').forEach(e => e.classList.toggle('hidden', !(me && me.is_admin)));
   document.querySelectorAll('.player-only').forEach(e => e.classList.toggle('hidden', !(me && !me.is_admin)));
-  updateUnread(); updateAlertCount(); claimDaily(); renderHeaderMe(); updateRepCount(); loadNews(); loadWatch(); runAutoEvents();
+  updateUnread(); updateAlertCount(); claimDaily(); renderHeaderMe(); updateRepCount(); loadNews(); loadWatch(); runAutoEvents(); if(me && !me.is_admin) sb.rpc('touch_seen');
   if(me && !me.is_admin){ let seen = true; try { seen = !!localStorage.getItem('tut_seen_' + me.id); } catch(e){}
     if(!seen) location.hash = '#howto'; }
 }
@@ -1669,7 +1683,7 @@ async function loadMe(){
 // ===== لوحة المايستر =====
 async function loadAdmin(){
   $('admCrest').innerHTML = maesterMark();
-  loadRegions(); loadBroadcasts(); loadBoard(); showCurTopic(); loadNewsAdmin(); renderTreasury(); renderMerchant(); renderWatch(); renderThreats();
+  loadRegions(); loadBroadcasts(); loadBoard(); showCurTopic(); loadNewsAdmin(); renderOverview(); loadInfluence(); renderTreasury(); renderMerchant(); renderWatch(); renderThreats();
   const box = $('adminList');
   box.innerHTML = '<div class="empty">...</div>';
   await sigilColors();
@@ -1680,6 +1694,46 @@ async function loadAdmin(){
   renderAdminList();
 }
 let ADM_ARTS = [];
+async function renderOverview(){
+  const box = $('admStats'); if(!box) return;
+  const { data: o, error } = await sb.rpc('admin_overview');
+  if(error){ box.innerHTML = `<div class="hint">تعذر تحميل الإحصاءات: ${esc(error.message)}</div>`; return; }
+  await sigilColors();
+  const n = x => Number(x||0).toLocaleString('ar');
+  box.innerHTML = `<div class="astats">
+      <div class="tile"><b>${n(o.players)}</b><span>لاعب مسجّل</span></div>
+      <div class="tile on"><b>${n(o.online)}</b><span>متصل الآن</span></div>
+      <div class="tile"><b>${n(o.today)}</b><span>دخلوا اليوم</span></div>
+      <div class="tile"><b>${n(o.new_today)}</b><span>سجّلوا اليوم</span></div>
+      <div class="tile"><b>${n(o.articles)}</b><span>مقال منشور</span></div>
+      <div class="tile"><b>${n(o.held)} / ${n(o.castles)}</b><span>قلعة لها سيد</span></div>
+      <div class="tile"><b>${n(o.banned)}</b><span>حساب موقوف</span></div>
+      <div class="tile" style="display:flex;align-items:center;justify-content:center"><a class="btn small" href="#market">افتح السوق</a></div>
+    </div>
+    ${(o.online_list||[]).length ? `<div class="onl">${o.online_list.map(p => `<span>${avatar('player', p.family)}${esc(p.name)}</span>`).join('')}</div>` : '<div class="hint" style="margin-top:-4px">لا أحد متصل الآن</div>'}`;
+}
+let INF = [];
+async function loadInfluence(){
+  const { data, error } = await sb.rpc('admin_influence_list');
+  if(error){ $('infList').innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
+  INF = data || []; await sigilColors(); renderInfluence();
+}
+function renderInfluence(){
+  const q = ($('infSearch').value || '').trim();
+  const list = INF.filter(p => !q || p.username.includes(q));
+  $('infList').innerHTML = list.slice(0, 60).map((p, i) => `<div class="infrow">${avatar('player', p.family_code)}
+      <div><b>${esc(p.username)}</b>${p.banned ? ' <span class="meta">· موقوف</span>' : ''}<div class="meta">المرتبة ${(INF.indexOf(p) + 1).toLocaleString('ar')}</div></div>
+      <input type="number" min="0" id="inf-${p.id}" value="${p.influence}" aria-label="نفوذ ${esc(p.username)}">
+      <button class="btn small" onclick="saveInfluence('${p.id}')">حفظ</button></div>`).join('') || '<div class="empty">لا لاعبين</div>';
+}
+async function saveInfluence(id){
+  const v = parseInt($('inf-' + id).value, 10);
+  if(isNaN(v) || v < 0){ uiAlert('اكتب رقماً صحيحاً من صفر فأكثر.', 'قيمة غير صحيحة'); return; }
+  const { error } = await sb.rpc('admin_set_influence', { p_id: id, p_value: v });
+  if(error){ uiAlert(cleanErr(error), 'تعذر الحفظ'); return; }
+  await loadInfluence(); loadBoard();
+  uiAlert('حُفظ النفوذ الجديد، وتتغير الألقاب بحسبه.', 'تم', 'crown');
+}
 function renderAdminList(){
   const q = ($('admSearch').value || '').trim();
   const list = ADM_ARTS.filter(a => !q || a.title.includes(q) || (a.profiles?.username || '').includes(q));
@@ -1775,23 +1829,28 @@ function unitArt(code, fam, nameHtml, ownHtml){
   return `<div class="uart" style="--grad:${gradFor(fam)}">${img}${ownHtml || ''}${nameHtml || ''}</div>`;
 }
 async function loadMarket(){
-  await Promise.all([loadUnits(), refreshMe(), sigilColors(), loadSale(), loadRes(), loadWatch()]);
-  $('resBar').innerHTML = resBarHtml();
+  const adm = me && me.is_admin;
+  await Promise.all([loadUnits(), refreshMe(), sigilColors(), loadSale(), adm ? null : loadRes(), loadWatch()]);
+  document.querySelector('#v-market .mktr').classList.toggle('hidden', !!adm);
+  $('resBar').innerHTML = adm ? '<div class="hint">هذا ما يراه اللاعبون في السوق. تحت كل وحدة: كم يملك منها اللاعبون جميعاً.</div>' : resBarHtml();
   $('saleBanner').innerHTML = (WINTER ? `<div class="trcard wcard"><span class="trseal">${icon('tower')}</span><div class="tt"><b>الشتاء يزحف جنوباً</b><span>سقط الجدار، فارتفعت أسعار السوق 10% ونقصت مكافأة الدخول</span></div><div><div style="font-size:12px;color:#cfe3f3;margin-bottom:4px;text-align:center">ينتهي الشتاء خلال</div>${countdownHtml(new Date(WINTER) - new Date())}</div></div>` : '') + (SALE ? `<div class="trcard"><span class="trseal">${TR_ICON}</span>
     <div class="tt"><b>تخفيض الخزانة الملكية ${SALE.percent}%</b><span>على كل الجنود في السوق، بأمر من كينجزلاندينج</span></div>
     <div><div style="font-size:12px;color:#e3c9a0;margin-bottom:4px;text-align:center">ينتهي خلال</div>${countdownHtml(new Date(SALE.ends_at) - new Date())}</div></div>` : '');
-  const { data: army } = await sb.from('armies').select('*').eq('user_id', me.id);
-  const have = Object.fromEntries((army||[]).map(a => [a.unit, a.quantity]));
-  $('mkTreasury').innerHTML = coinsHtml(me.treasury_stars);
+  let have = {}, stats = {};
+  if(adm){ const { data: st } = await sb.rpc('admin_market_stats'); stats = Object.fromEntries((st||[]).map(x => [x.unit, x])); }
+  else { const { data: army } = await sb.from('armies').select('*').eq('user_id', me.id); have = Object.fromEntries((army||[]).map(a => [a.unit, a.quantity]));
+    $('mkTreasury').innerHTML = coinsHtml(me.treasury_stars); }
+  const fam = adm ? 'house_baratheon' : me.family_code;
   $('marketList').className = 'ugrid';
   $('marketList').innerHTML = UNITS.map(u => `
     <div class="ucard">
-      ${unitArt(u.code, me.family_code, `<span class="un">${esc(u.name_ar)}</span>` + (SALE ? `<span class="ubadge">−${SALE.percent}%</span>` : ''), have[u.code] ? `<span class="uown" style="${SALE ? 'left:auto;right:10px' : ''}">تملك ${(have[u.code]).toLocaleString('ar')}</span>` : '')}
+      ${unitArt(u.code, fam, `<span class="un">${esc(u.name_ar)}</span>` + (SALE ? `<span class="ubadge">−${SALE.percent}%</span>` : ''), have[u.code] ? `<span class="uown" style="${SALE ? 'left:auto;right:10px' : ''}">تملك ${(have[u.code]).toLocaleString('ar')}</span>` : '')}
       <div class="ubody">
         ${UNIT_ROLE[u.code] ? `<div class="urole">${UNIT_ROLE[u.code]}</div>` : `<div class="ustats"><span><b>${u.attack.toLocaleString('ar')}</b>هجوم</span><span><b>${u.defense.toLocaleString('ar')}</b>دفاع</span></div>`}
         <div class="uprice"><span>السعر${u.max_per_player ? ' · الحد ' + u.max_per_player : ''}</span><span>${SALE || WINTER ? `<s>${coinsHtml(u.price_stars)}</s>` : ''}<b>${coinsHtml(salePrice(u.price_stars))}</b></span></div>
         ${needsLine(u)}
-        <div class="ubuy"><input type="number" min="1" value="1" id="q-${u.code}" aria-label="الكمية"><button class="btn" onclick="buy('${u.code}')">شراء</button></div>
+        ${adm ? `<div class="mkadm">عند اللاعبين: <b>${Number(stats[u.code]?.total || 0).toLocaleString('ar')}</b> · يملكها <b>${Number(stats[u.code]?.owners || 0).toLocaleString('ar')}</b> لاعب</div>`
+          : `<div class="ubuy"><input type="number" min="1" value="1" id="q-${u.code}" aria-label="الكمية"><button class="btn" onclick="buy('${u.code}')">شراء</button></div>`}
       </div>
     </div>`).join('');
 }
@@ -2800,7 +2859,8 @@ async function launchSale(){
   uiAlert('بدأ التخفيض في السوق، ووصلت رسالة الخزانة إلى كل اللاعبين.', 'تم', 'coin');
   renderTreasury();
 }
-setInterval(() => { if(me && me.is_admin && location.hash === '#admin'){ renderTreasury(); renderMerchant(); renderWatch(); renderThreats(); } }, 60000);
+setInterval(() => { if(me && me.is_admin && location.hash === '#admin'){ renderOverview(); renderTreasury(); renderMerchant(); renderWatch(); renderThreats(); } }, 60000);
+setInterval(() => { if(me && !me.is_admin) sb.rpc('touch_seen'); }, 120000);
 
 // ===== نافذة التعليم =====
 const TUT = [
