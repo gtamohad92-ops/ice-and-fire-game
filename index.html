@@ -596,6 +596,16 @@
   @media (max-width:640px){.mpage{margin:-20px -20px 20px}.mlb{padding:16px}}
   .hdrside{display:flex;align-items:center;gap:10px}
   .howbtn{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 16px 0 6px;border-radius:40px;text-decoration:none;font-family:var(--fh);font-weight:600;font-size:14px;color:#f0dcae;background:linear-gradient(180deg,rgba(232,196,126,.12),rgba(232,196,126,.04));border:1px solid rgba(232,196,126,.42);transition:border-color .2s,background .2s}
+  .wclock{position:relative;display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 6px 0 14px;border-radius:40px;margin-inline-start:8px;color:#f0dcae;
+    background:linear-gradient(180deg,rgba(232,196,126,.12),rgba(232,196,126,.04));border:1px solid rgba(232,196,126,.42);font-family:var(--fh);cursor:default;white-space:nowrap}
+  .wclock .wi{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#2a2216,#0e0b07);border:1px solid rgba(232,196,126,.55);flex:none}
+  .wclock .wi svg{width:18px;height:18px}
+  .wclock .wt{display:flex;flex-direction:column;line-height:1.25;text-align:right}
+  .wclock .wt b{font-weight:600;font-size:13.5px;color:#fff} .wclock .wt b em{font-style:normal;color:#e8c47e} .wclock .wt small{font-size:11px;color:#c9b48a}
+  .wclock .tip{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);padding:8px 14px;border-radius:10px;background:#16120c;border:1px solid rgba(232,196,126,.4);color:#f0dcae;font-size:12.5px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;z-index:60;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+  .wclock:hover .tip,.wclock:focus .tip{opacity:1}
+  @media (max-width:900px){ .wclock .wt small{display:none} }
+  @media (max-width:560px){ .wclock{padding:0 4px;margin-inline-start:0} .wclock .wt{display:none} }
   .coinbtn{cursor:pointer;font:inherit;font-family:var(--fh);font-weight:600;font-size:14px;margin-inline-start:8px} .coinbtn .hb-seal img{width:24px;height:24px;object-fit:contain}
   #cgWrap{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(4,6,10,.72);backdrop-filter:blur(6px);animation:cgIn .25s ease}
   #cgWrap.hidden{display:none} @keyframes cgIn{from{opacity:0}to{opacity:1}}
@@ -761,7 +771,7 @@
   <div class="tk-view"><div class="tk-track" id="tkTrack"></div></div>
 </div>
 <header>
-  <div class="hdrside"><div class="hdrme" id="hdrMe"></div><a class="howbtn" href="#howto"><span class="hb-seal" id="howSeal"></span><span>كيف تلعب</span></a><button class="howbtn coinbtn" type="button" onclick="coinGuide()" aria-label="دليل العملات"><span class="hb-seal"><img src="coins/dragon.webp" alt=""></span><span>العملات</span></button></div>
+  <div class="hdrside"><div class="hdrme" id="hdrMe"></div><a class="howbtn" href="#howto"><span class="hb-seal" id="howSeal"></span><span>كيف تلعب</span></a><span class="wclock" id="wClock" tabindex="0"></span><button class="howbtn coinbtn" type="button" onclick="coinGuide()" aria-label="دليل العملات"><span class="hb-seal"><img src="coins/dragon.webp" alt=""></span><span>العملات</span></button></div>
   <a class="brand" href="#articles"><h1 class="wordmark">عالم الجليد والنار</h1></a>
 </header>
 
@@ -1816,6 +1826,34 @@ async function loadMe(){
 }
 
 // ===== لوحة المايستر =====
+// ===== ساعة الممالك السبع =====
+const WH_NAMES = { 19:'ساعة الوطواط', 21:'ساعة ثعبان الماء', 0:'ساعة الأشباح', 2:'ساعة البومة', 4:'ساعة الذئب', 5:'ساعة العندليب' };
+const ORD = ['','الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
+function ordinal(n){
+  if(n <= 10) return ORD[n];
+  if(n === 11) return 'الحادي عشر'; if(n < 20) return ORD[n - 10] + ' عشر';
+  if(n === 20) return 'العشرون'; if(n === 30) return 'الثلاثون';
+  const u = n % 10, t = n < 30 ? 'العشرون' : 'الثلاثون';
+  return (u === 1 ? 'الحادي' : ORD[u]) + ' و' + t;
+}
+function westerosTime(){
+  const now = new Date(), f = o => Number(new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone:'Asia/Muscat' }, o)).format(now));
+  const h = f({ hour:'2-digit', hourCycle:'h23' }), m = f({ minute:'2-digit' }), d = f({ day:'numeric' }), mo = f({ month:'numeric' });
+  const name = WH_NAMES[h] || null;
+  const part = h < 5 ? 'ليلاً' : h < 12 ? 'صباحاً' : h < 15 ? 'ظهراً' : h < 18 ? 'عصراً' : 'مساءً';
+  const h12 = (h % 12) || 12, tm = `${h12}:${String(m).padStart(2,'0')}`;
+  return { h, tm, name, part, d, mo, night: h >= 18 || h < 6 };
+}
+function renderClock(){
+  const el = $('wClock'); if(!el) return;
+  const w = westerosTime();
+  const sun = '<svg viewBox="0 0 24 24" fill="none" stroke="#e8c47e" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg>';
+  const moon = '<svg viewBox="0 0 24 24" fill="#e8c47e"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>';
+  el.innerHTML = `<span class="wi">${w.night ? moon : sun}</span><span class="wt"><b>${w.name ? `<em>${w.name}</em> · ${w.tm}` : `${w.tm} ${w.part}`}</b><small>${w.d.toLocaleString('ar')} من القمر ${ordinal(w.mo)}</small></span>
+    <span class="tip">${w.name ? w.name + ' · ' : ''}اليوم ${ordinal(w.d)} من القمر ${ordinal(w.mo)} من العام</span>`;
+  el.setAttribute('aria-label', `${w.name ? w.name + '، ' : ''}الساعة ${w.tm} ${w.part}، اليوم ${ordinal(w.d)} من القمر ${ordinal(w.mo)} من العام`);
+}
+renderClock(); setInterval(renderClock, 20000);
 function coinGuide(open = true){
   const w = $('cgWrap');
   if(!open){ w.classList.add('hidden'); document.body.style.overflow = ''; return; }
