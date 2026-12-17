@@ -1896,7 +1896,7 @@ function ordinal(n){
   return (u === 1 ? 'الحادي' : ORD[u]) + ' و' + t;
 }
 function westerosTime(){
-  const now = new Date(), f = o => Number(new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone:'Asia/Muscat' }, o)).format(now));
+  const now = new Date(), f = o => Number(new Intl.DateTimeFormat('en-GB', o).format(now));
   const h = f({ hour:'2-digit', hourCycle:'h23' }), m = f({ minute:'2-digit' }), d = f({ day:'numeric' }), mo = f({ month:'numeric' });
   const name = WH_NAMES[h] || null;
   const part = h < 5 ? 'ليلاً' : h < 12 ? 'صباحاً' : h < 15 ? 'ظهراً' : h < 18 ? 'عصراً' : 'مساءً';
@@ -1957,7 +1957,7 @@ function timeGuideHtml(){
         <div class="leg"><span><i style="background:#e8c47e"></i>ساعة لها اسم</span><span><i style="background:#25304a"></i>الليل</span><span><i style="background:#6b5a3a"></i>النهار</span></div></div></div>
     <h3>الساعات المسمّاة</h3><div class="hgrid">${cards}</div>
     <h3>أقمار العام</h3><div class="moons">${moons}</div>
-    <div class="foot"><span class="hseal">${maesterMark()}</span><div>«الليل مظلم ومليء بالأهوال.» تتبع الساعة والتاريخ في أعلى الموقع توقيت الممالك السبع، وتتبدّل الأسماء مع ساعات الليل.<br><b style="color:#e8c47e;font-family:var(--fh)">— المايستر الأكبر</b></div></div>`;
+    <div class="foot"><span class="hseal">${maesterMark()}</span><div>«الليل مظلم ومليء بالأهوال.» تتبع الساعة والتاريخ في أعلى الموقع توقيتك أنت حيث كنت، وتتبدّل الأسماء مع ساعات ليلك.<br><b style="color:#e8c47e;font-family:var(--fh)">— المايستر الأكبر</b></div></div>`;
 }
 function coinGuide(open = true, tab){
   const w = $('cgWrap');
