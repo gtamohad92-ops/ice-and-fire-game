@@ -464,6 +464,21 @@
   .bubble.gift{background:linear-gradient(135deg,rgba(232,196,126,.16),rgba(232,196,126,.05));border:1px solid rgba(232,196,126,.35)}
   .gfb b{display:block;font-family:var(--fh);margin-bottom:6px} .gfb .gfl{display:flex;gap:10px;flex-wrap:wrap} .gfb .gfl span{display:inline-flex;align-items:center;gap:4px} .gfb .rimg{width:26px;height:26px}
   .gfrow{display:grid;grid-template-columns:auto 1fr 90px;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)} .gfrow .rimg{width:34px;height:34px} .gfrow small{color:var(--muted);display:block}
+  #v-admin.card{width:min(1200px,96vw);padding:0;overflow:hidden}
+  .adm{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:680px}
+  .admside{background:linear-gradient(180deg,#1b1711,#100e0b);border-left:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:14px}
+  .admhero{aspect-ratio:3/2;border-radius:12px;border:1px solid rgba(232,196,126,.3);background:url(art/maester_admin.webp?v=1) center/100% 100% no-repeat}
+  .admtitle{display:flex;align-items:center;gap:10px} .admtitle .hseal{width:42px;height:42px;flex:none} .admtitle .hseal svg{width:26px;height:26px}
+  .admtitle h2{margin:0;padding:0;border:0;font-family:'Rakkas',serif;font-weight:400;font-size:26px;color:#f6ead0} .admtitle p{margin:2px 0 0;color:var(--muted);font-size:12px}
+  .admnav{display:flex;flex-direction:column;gap:3px}
+  .admnav button{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border:0;border-radius:10px;background:none;color:var(--text);font:inherit;font-size:14px;cursor:pointer;text-align:right}
+  .admnav button:hover{background:rgba(255,255,255,.05)} .admnav button.on{background:rgba(232,196,126,.15);color:#f6ead0;box-shadow:inset -3px 0 0 #e8c47e}
+  .admnav .aic svg{width:18px;height:18px;display:block} .admnav .aic{color:#e8c47e;flex:none}
+  .admlinks{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid var(--line);padding-top:12px} .admlinks a{font-size:12px;color:var(--muted);background:var(--field);padding:5px 10px;border-radius:999px;text-decoration:none} .admlinks a:hover{color:var(--text)}
+  .admmain{padding:26px 30px} .apane{display:none} .apane.on{display:block} .apane > h3:first-child{margin-top:0}
+  .nexts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} .nexts div{background:var(--field);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer} .nexts b{font-family:var(--fh);font-size:14px} .nexts span{font-size:12px;color:var(--muted)} .nexts .live{font-size:11px}
+  .adm > *{min-width:0}
+  @media (max-width:860px){ .adm{grid-template-columns:minmax(0,1fr)} .admside{border-left:0;border-bottom:1px solid var(--line)} .admhero{display:none} .admnav{flex-direction:row;overflow-x:auto;padding-bottom:4px} .admnav button{width:auto;white-space:nowrap;flex:none} .admlinks{margin-top:0} .admmain{padding:20px 16px} .nexts{grid-template-columns:1fr} }
   .astats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
   .astats .tile b{font-size:24px} .astats .tile.on b{color:#7fd99a} .astats .tile.on b::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#7fd99a;margin-inline-end:8px;box-shadow:0 0 8px #7fd99a;vertical-align:middle}
   .onl{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 14px} .onl span{display:inline-flex;align-items:center;gap:6px;background:var(--field);border-radius:999px;padding:4px 12px 4px 6px;font-size:13px} 
@@ -971,18 +986,34 @@
 
 <!-- لوحة المشرف -->
 <section id="v-admin" class="card hidden">
-  <div class="ahero"><div class="ahero-txt"><span class="hseal" id="admCrest"></span><h2>لوحة المايستر</h2><p class="hlead">من هنا تُدار الممالك السبع</p></div></div>
-  <div id="admStats"></div>
-  <div class="trcard" id="trCard"></div>
-  <div class="trcard mcard" id="mcCard"></div>
-  <div class="trcard wcard" id="wcCard"></div>
-  <div class="trcard thcard" id="thCard"></div>
-
+ <div class="adm">
+  <aside class="admside">
+    <div class="admhero" role="img" aria-label="المايستر الأكبر في مكتبه"></div>
+    <div class="admtitle"><span class="hseal" id="admCrest"></span><div><h2>لوحة المايستر</h2><p>من هنا تُدار الممالك السبع</p></div></div>
+    <div class="admnav" id="admNav" role="navigation" aria-label="أقسام لوحة المايستر">
+      <button data-p="overview" onclick="admPane('overview')"><i class="aic" data-ic="eye"></i><span>نظرة عامة</span></button>
+      <button data-p="events" onclick="admPane('events')"><i class="aic" data-ic="coin"></i><span>الأحداث والمواعيد</span></button>
+      <button data-p="best" onclick="admPane('best')"><i class="aic" data-ic="trophy"></i><span>أفضل مقال</span></button>
+      <button data-p="broadcast" onclick="admPane('broadcast')"><i class="aic" data-ic="mail"></i><span>رسالة جماعية</span></button>
+      <button data-p="news" onclick="admPane('news')"><i class="aic" data-ic="map"></i><span>المغدفة وموضوع الأسبوع</span></button>
+      <button data-p="influence" onclick="admPane('influence')"><i class="aic" data-ic="crown"></i><span>النفوذ والترتيب</span></button>
+      <button data-p="world" onclick="admPane('world')"><i class="aic" data-ic="castle"></i><span>قلاع وعائلات</span></button>
+    </div>
+    <div class="admlinks"><a href="#players">اللاعبون</a><a href="#moderation">الرقابة</a><a href="#alerts">التنبيهات</a><a href="#market">السوق</a></div>
+  </aside>
+  <div class="admmain">
+   <div class="apane" data-p="overview"><h3 class="aph">نظرة عامة</h3><div id="admStats"></div><div id="admNext"></div></div>
+   <div class="apane" data-p="events"><h3 class="aph">الأحداث والمواعيد</h3>
+    <div class="trcard" id="trCard"></div>
+    <div class="trcard mcard" id="mcCard"></div>
+    <div class="trcard wcard" id="wcCard"></div>
+    <div class="trcard thcard" id="thCard"></div></div>
+   <div class="apane" data-p="best">
   <h3>أفضل مقال للأسبوع</h3>
   <div class="sub">اختر من المقالات المنشورة، وستصل رسالة منك إلى كل اللاعبين</div>
   <input id="admSearch" aria-label="بحث في عناوين المقالات" placeholder="بحث بالعنوان أو الكاتب" oninput="renderAdminList()" style="margin-top:12px">
-  <div id="adminList" class="alist"></div>
-
+  <div id="adminList" class="alist"></div></div>
+   <div class="apane" data-p="broadcast">
   <h3>رسالة جماعية إلى كل اللاعبين</h3>
   <label>العنوان</label>
   <input id="bcTitle" maxlength="150">
@@ -990,8 +1021,8 @@
   <textarea id="bcBody" style="min-height:140px"></textarea>
   <button class="btn full" onclick="sendBroadcast()">إرسال إلى صناديق اللاعبين</button>
   <div class="msg" id="bcMsg"></div>
-  <div id="bcList"></div>
-
+  <div id="bcList"></div></div>
+   <div class="apane" data-p="news">
   <h3>المغدفة (شريط الأخبار)</h3>
   <label>خبر جديد</label>
   <input id="newsBody" maxlength="200">
@@ -1004,8 +1035,8 @@
   <label>موضوع جديد (يبدأ الآن ويستمر 7 أيام)</label>
   <input id="newTopic" maxlength="200">
   <button class="btn full" onclick="setTopic()">نشر موضوع الأسبوع</button>
-  <div class="msg" id="topicMsg"></div>
-
+  <div class="msg" id="topicMsg"></div></div>
+   <div class="apane" data-p="influence">
   <h3>التحكم بالنفوذ</h3>
   <div class="sub">النفوذ يحدد ألقاب البلاط الملكي. اكتب القيمة الجديدة ثم «حفظ»</div>
   <input id="infSearch" aria-label="بحث عن لاعب" placeholder="بحث باسم اللاعب" oninput="renderInfluence()" style="margin-top:12px">
@@ -1013,8 +1044,8 @@
 
   <h3>ترتيب الكتّاب</h3>
   <div class="hint">حسب النفوذ (يراه المايستر فقط)</div>
-  <div id="board"></div>
-
+  <div id="board"></div></div>
+   <div class="apane" data-p="world">
   <h3>إضافة قلعة جديدة</h3>
   <label>اسم القلعة</label>
   <input id="ncName">
@@ -1031,7 +1062,9 @@
   <label>المنطقة</label>
   <select id="nfRegion"></select>
   <button class="btn full" onclick="addFamily()">إضافة العائلة</button>
-  <div class="msg" id="nfMsg"></div>
+  <div class="msg" id="nfMsg"></div></div>
+  </div>
+ </div>
 </section>
 
 <script>
@@ -1681,8 +1714,30 @@ async function loadMe(){
 }
 
 // ===== لوحة المايستر =====
+let ADM_PANE = 'overview';
+function admPane(p){
+  ADM_PANE = p; try { sessionStorage.setItem('admPane', p); } catch(e){}
+  document.querySelectorAll('#admNav button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
+  document.querySelectorAll('#v-admin .apane').forEach(d => d.classList.toggle('on', d.dataset.p === p));
+}
+async function renderNext(){
+  const box = $('admNext'); if(!box) return;
+  await Promise.all([loadSched(), loadSale()]);
+  const { data: th } = await sb.rpc('threats_admin');
+  const d = x => new Date(x).toLocaleDateString('ar', { weekday:'long', day:'numeric', month:'long' });
+  const t0 = (th||[]).filter(r => r.held).sort((a, b) => new Date(a.strikes_at || a.next_at) - new Date(b.strikes_at || b.next_at))[0];
+  const items = [];
+  if(SALE) items.push(['الخزانة الملكية', `تخفيض ${SALE.percent}% <span class="live" style="display:inline-block">جارٍ</span>`]);
+  else if(SCHED && SCHED.sale) items.push(['الخزانة الملكية', `تخفيض ${SCHED.sale.pct}% · ${d(SCHED.sale.starts)}`]);
+  if(SCHED) items.push(['التاجر اللايسيني', d(SCHED.merchant.starts)], ['نداء حرس الليل', WATCH && WATCH.call && WATCH.call.status === 'open' ? 'مفتوح الآن' : d(SCHED.watch.starts)]);
+  if(t0) items.push(['التهديد القادم', `${esc(t0.region)} · ${t0.strikes_at ? 'الغارة خلال ' + fmtLeft(new Date(t0.strikes_at) - new Date()) : d(t0.next_at)}`]);
+  box.innerHTML = items.length ? `<h3>القادم</h3><div class="nexts">${items.map(([a, b]) => `<div onclick="admPane('events')"><b>${a}</b><span>${b}</span></div>`).join('')}</div>` : '';
+}
 async function loadAdmin(){
   $('admCrest').innerHTML = maesterMark();
+  document.querySelectorAll('#admNav .aic').forEach(e => { if(!e.innerHTML) e.innerHTML = icon(e.dataset.ic); });
+  let p0 = 'overview'; try { p0 = sessionStorage.getItem('admPane') || 'overview'; } catch(e){}
+  admPane(p0); renderNext();
   loadRegions(); loadBroadcasts(); loadBoard(); showCurTopic(); loadNewsAdmin(); renderOverview(); loadInfluence(); renderTreasury(); renderMerchant(); renderWatch(); renderThreats();
   const box = $('adminList');
   box.innerHTML = '<div class="empty">...</div>';
@@ -2859,7 +2914,7 @@ async function launchSale(){
   uiAlert('بدأ التخفيض في السوق، ووصلت رسالة الخزانة إلى كل اللاعبين.', 'تم', 'coin');
   renderTreasury();
 }
-setInterval(() => { if(me && me.is_admin && location.hash === '#admin'){ renderOverview(); renderTreasury(); renderMerchant(); renderWatch(); renderThreats(); } }, 60000);
+setInterval(() => { if(me && me.is_admin && location.hash === '#admin'){ renderOverview(); renderNext(); renderTreasury(); renderMerchant(); renderWatch(); renderThreats(); } }, 60000);
 setInterval(() => { if(me && !me.is_admin) sb.rpc('touch_seen'); }, 120000);
 
 // ===== نافذة التعليم =====
