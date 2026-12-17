@@ -596,6 +596,40 @@
   @media (max-width:640px){.mpage{margin:-20px -20px 20px}.mlb{padding:16px}}
   .hdrside{display:flex;align-items:center;gap:10px}
   .howbtn{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 16px 0 6px;border-radius:40px;text-decoration:none;font-family:var(--fh);font-weight:600;font-size:14px;color:#f0dcae;background:linear-gradient(180deg,rgba(232,196,126,.12),rgba(232,196,126,.04));border:1px solid rgba(232,196,126,.42);transition:border-color .2s,background .2s}
+  .coinbtn{cursor:pointer;font:inherit;font-family:var(--fh);font-weight:600;font-size:14px;margin-inline-start:8px} .coinbtn .hb-seal img{width:24px;height:24px;object-fit:contain}
+  #cgWrap{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(4,6,10,.72);backdrop-filter:blur(6px);animation:cgIn .25s ease}
+  #cgWrap.hidden{display:none} @keyframes cgIn{from{opacity:0}to{opacity:1}}
+  .cg{position:relative;width:min(880px,100%);max-height:92vh;overflow:auto;border-radius:22px;color:var(--text);border:1px solid rgba(232,196,126,.35);
+    background:radial-gradient(120% 70% at 50% 0%,rgba(232,196,126,.14),transparent 60%),linear-gradient(180deg,#1d1812,#120f0b 60%,#0d0b08);box-shadow:0 40px 100px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06);animation:cgPop .35s cubic-bezier(.2,.9,.3,1.15)}
+  @keyframes cgPop{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+  .cg .x{position:absolute;top:14px;left:14px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(232,196,126,.35);background:rgba(0,0,0,.35);color:#e8c47e;font-size:20px;cursor:pointer;z-index:2}
+  .cg .x:hover{background:rgba(232,196,126,.15)}
+  .cg .top{text-align:center;padding:34px 24px 10px}
+  .cg .top small{display:block;font-family:var(--fh);font-size:13px;color:#b99a62;letter-spacing:.3px}
+  .cg .top h2{margin:6px 0 6px;padding:0;border:0;font-family:'Rakkas',serif;font-weight:400;font-size:clamp(32px,5vw,46px);color:#f6ead0;text-shadow:0 4px 24px rgba(232,196,126,.25)}
+  .cg .top p{margin:0 auto;max-width:560px;color:#cbbd9f;line-height:1.9;font-size:14px}
+  .cg .orn{display:flex;align-items:center;gap:12px;justify-content:center;margin:14px auto 0;width:min(340px,80%);color:#b99a62} .cg .orn::before,.cg .orn::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,#b99a62,transparent)}
+  .cg .coins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:22px 26px}
+  .cg .cc{position:relative;text-align:center;padding:20px 12px 18px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.01));border:1px solid rgba(255,255,255,.07);overflow:hidden}
+  .cg .cc::before{content:'';position:absolute;inset:-40% -20% auto;height:70%;background:radial-gradient(circle,var(--halo),transparent 65%);opacity:.5;pointer-events:none}
+  .cg .cc img{position:relative;width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6));transition:transform .35s} .cg .cc:hover img{transform:rotate(-8deg) scale(1.06)}
+  .cg .cc .metal{display:inline-block;margin-top:10px;font-family:var(--fh);font-size:11px;padding:2px 10px;border-radius:999px;color:#1a1208;background:var(--mt)}
+  .cg .cc h4{margin:8px 0 2px;font-family:var(--fh);font-size:18px;color:#f6ead0}
+  .cg .cc .v{font-family:var(--fh);font-size:13px;color:#e8c47e} .cg .cc .d{margin-top:8px;font-size:12.5px;line-height:1.8;color:#b6aa92}
+  .cg .ladder{margin:0 26px;padding:18px;border-radius:16px;background:rgba(0,0,0,.28);border:1px solid rgba(232,196,126,.18);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 14px;font-family:var(--fh)}
+  .cg .ladder span{display:inline-flex;align-items:center;gap:6px;font-size:16px;color:#f6ead0} .cg .ladder img{width:30px;height:30px;object-fit:contain} .cg .ladder i{font-style:normal;color:#b99a62;font-size:18px}
+  .cg h3{margin:26px 26px 10px;padding:0;border:0;font-family:var(--fh);font-size:16px;color:#e8c47e;display:flex;align-items:center;gap:10px} .cg h3::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(232,196,126,.35),transparent)}
+  .cg table{width:calc(100% - 52px);margin:0 26px;border-collapse:separate;border-spacing:0;font-size:14px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.07)}
+  .cg th,.cg td{padding:11px 10px;text-align:center} .cg thead th{background:rgba(232,196,126,.1);color:#e8c47e;font-family:var(--fh);font-weight:600;font-size:13px}
+  .cg tbody tr:nth-child(odd){background:rgba(255,255,255,.025)} .cg tbody th{text-align:right;font-family:var(--fh);color:#f6ead0;font-weight:600} .cg tbody th img{width:22px;height:22px;vertical-align:middle;margin-inline-end:8px}
+  .cg td{color:#d8ccb4;font-variant-numeric:tabular-nums} .cg td.one{color:#5a5040}
+  .cg .ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 26px}
+  .cg .ex div{padding:14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);text-align:center} .cg .ex small{display:block;color:#a99c83;font-size:12px;margin-bottom:6px} .cg .ex .cns{justify-content:center;font-size:15px}
+  .cg .foot{margin:24px 26px 28px;padding:16px 18px;border-radius:14px;background:linear-gradient(135deg,rgba(232,196,126,.1),rgba(232,196,126,.02));border:1px solid rgba(232,196,126,.2);color:#cbbd9f;font-size:13.5px;line-height:1.9;display:flex;gap:12px;align-items:flex-start}
+  .cg .foot .hseal{flex:none;width:40px;height:40px}
+  @media (max-width:720px){ .cg .coins{grid-template-columns:repeat(2,minmax(0,1fr));padding:18px 14px;gap:10px} .cg .cc img{width:72px;height:72px} .cg .ladder,.cg table,.cg .ex,.cg .foot{margin-left:14px;margin-right:14px} .cg table{width:calc(100% - 28px);font-size:12px} .cg th,.cg td{padding:8px 4px} .cg .ex{grid-template-columns:1fr} .cg h3{margin:22px 14px 10px} .cg .ladder span{font-size:14px} }
+  @media (max-width:400px){ .brand .wordmark{font-size:20px!important} }
+  @media (max-width:560px){ .coinbtn span:last-child{display:none} .coinbtn{margin-inline-start:0} .hdrside{gap:6px;min-width:0} header{gap:8px} .brand .wordmark{font-size:24px} .hb-seal{width:30px;height:30px} .howbtn{height:40px} .mechip .nm{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} }
   .howbtn:hover,.howbtn.on{border-color:#e8c47e;background:linear-gradient(180deg,rgba(232,196,126,.2),rgba(232,196,126,.08));color:#fff}
   .hb-seal{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#2a2216,#0e0b07);border:1px solid rgba(232,196,126,.55)}
   .hb-seal svg.mm{width:26px!important;height:26px!important}
@@ -727,7 +761,7 @@
   <div class="tk-view"><div class="tk-track" id="tkTrack"></div></div>
 </div>
 <header>
-  <div class="hdrside"><div class="hdrme" id="hdrMe"></div><a class="howbtn" href="#howto"><span class="hb-seal" id="howSeal"></span><span>كيف تلعب</span></a></div>
+  <div class="hdrside"><div class="hdrme" id="hdrMe"></div><a class="howbtn" href="#howto"><span class="hb-seal" id="howSeal"></span><span>كيف تلعب</span></a><button class="howbtn coinbtn" type="button" onclick="coinGuide()" aria-label="دليل العملات"><span class="hb-seal"><img src="coins/dragon.webp" alt=""></span><span>العملات</span></button></div>
   <a class="brand" href="#articles"><h1 class="wordmark">عالم الجليد والنار</h1></a>
 </header>
 
@@ -949,6 +983,7 @@
 </section>
 
 <div id="toast" class="toast hidden"></div>
+<div id="cgWrap" class="hidden" role="dialog" aria-modal="true" aria-labelledby="cgTitle" onclick="if(event.target===this)coinGuide(false)"><div class="cg" id="cgBox"></div></div>
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="mbox"><div class="mhead" id="mHead"><div class="crest" id="mCrest"></div><div class="msub" id="mPre"></div><h3 id="mTitle"></h3><div class="msub" id="mSubT"></div></div>
   <div class="mbody" id="mBody"></div><div class="mact" id="mAct"></div></div>
@@ -1781,6 +1816,35 @@ async function loadMe(){
 }
 
 // ===== لوحة المايستر =====
+function coinGuide(open = true){
+  const w = $('cgWrap');
+  if(!open){ w.classList.add('hidden'); document.body.style.overflow = ''; return; }
+  const C = [
+    { k:'dragon', n:'التنين الذهبي', m:'ذهب', mt:'linear-gradient(180deg,#f6dc8c,#c79a3c)', halo:'#e8b84a', v:'1,470 نجمة', d:'أثمن عملات الممالك السبع، يُسك في كينجزلاندينج وعليه التنين ذو الرؤوس الثلاثة. به تُشترى الفرسان وآلات الحصار والحرس الشخصي.' },
+    { k:'moon', n:'القمر الفضي', m:'فضة', mt:'linear-gradient(180deg,#f1f4f8,#a9b4c2)', halo:'#cfd8e6', v:'49 نجمة', d:'عملة التجار والقادة. قمر واحد يساوي سبعة أيائل، وبه يُدفع ثمن المشاة والرماة.' },
+    { k:'stag', n:'الأيل الفضي', m:'فضة', mt:'linear-gradient(180deg,#d9dee6,#8d97a6)', halo:'#9fb0c4', v:'7 نجوم', d:'عملة الحياة اليومية في الأسواق والحانات. سبعة منه تساوي قمراً فضياً.' },
+    { k:'star', n:'النجمة النحاسية', m:'نحاس', mt:'linear-gradient(180deg,#f0b17a,#a85b2c)', halo:'#d0773c', v:'1 نجمة', d:'أصغر عملة في الممالك، عليها النجمة السباعية. بها يُحسب كل شيء، ومنها يبدأ كل ثراء.' }];
+  const V = { dragon:1470, moon:49, stag:7, star:1 }, img = k => `<img src="coins/${k}.webp" alt="">`;
+  const cell = (a, b) => { if(a === b) return '<td class="one">—</td>'; const r = V[a] / V[b]; return `<td>${r >= 1 ? Number(r).toLocaleString('ar') : '1/' + Number(V[b] / V[a]).toLocaleString('ar')}</td>`; };
+  const units = (typeof UNITS !== 'undefined' && UNITS.length) ? UNITS : null;
+  const ex = units ? [units[0], units.find(u => u.code === 'knights') || units[Math.floor(units.length/2)], units[units.length - 1]].filter(Boolean) : [];
+  $('cgBox').innerHTML = `<button class="x" type="button" onclick="coinGuide(false)" aria-label="إغلاق">×</button>
+    <div class="top"><small>من خزائن كينجزلاندينج</small><h2 id="cgTitle">عملات الممالك السبع</h2>
+      <p>تُحفظ ثروتك في أربع عملات، من النحاس إلى الذهب. كل عملة تساوي عدداً ثابتاً مما تحتها، والخزينة تحوّلها تلقائياً إلى الأكبر.</p><div class="orn">✦</div></div>
+    <div class="coins">${C.map(c => `<div class="cc" style="--halo:${c.halo};--mt:${c.mt}">${img(c.k)}<div><span class="metal">${c.m}</span></div><h4>${c.n}</h4><div class="v">= ${c.v}</div><div class="d">${c.d}</div></div>`).join('')}</div>
+    <div class="ladder"><span>${img('dragon')}1 تنين</span><i>=</i><span>${img('moon')}30 قمراً</span><i>=</i><span>${img('stag')}210 أيائل</span><i>=</i><span>${img('star')}1,470 نجمة</span></div>
+    <h3>جدول التحويل</h3>
+    <table><thead><tr><th style="text-align:right">العملة الواحدة تساوي</th>${C.map(c => `<th>${img(c.k).replace('<img','<img style="width:20px;height:20px;vertical-align:middle;margin-inline-end:4px"')}${c.n.split(' ')[0].replace('ال','')}</th>`).join('')}</tr></thead>
+      <tbody>${C.map(a => `<tr><th>${img(a.k)}${a.n}</th>${C.map(b => cell(a.k, b.k)).join('')}</tr>`).join('')}</tbody></table>
+    ${ex.length ? `<h3>أمثلة من السوق</h3><div class="ex">${ex.map(u => `<div><small>${esc(u.name_ar)}</small>${coinsHtml(u.price_stars)}</div>`).join('')}</div>` : ''}
+    <h3>كيف تُقرأ الخزينة</h3>
+    <div class="ex" style="grid-template-columns:1fr"><div style="text-align:right;line-height:2"><small style="text-align:right">مثال</small>${coinsHtml(2*1470 + 5*49 + 3*7 + 4)}
+      <p style="color:#b6aa92;font-size:13px;margin:6px 0 0">تنينان، وخمسة أقمار، وثلاثة أيائل، وأربع نجوم. تُقرأ من اليمين إلى اليسار، من الأثمن إلى الأصغر، ولا تظهر العملة التي عددها صفر.</p></div></div>
+    <div class="foot"><span class="hseal">${maesterMark()}</span><div>«الذهب لا يصنع ملكاً، لكنه يشتري السيوف التي تصنعه.» احفظ خزينتك، فالحرب في الممالك السبع لا تنتهي.<br><b style="color:#e8c47e;font-family:var(--fh)">— المايستر الأكبر</b></div></div>`;
+  w.classList.remove('hidden'); document.body.style.overflow = 'hidden';
+  if(!units && !coinGuide.tried){ coinGuide.tried = true; loadUnits().then(() => { if(!w.classList.contains('hidden') && UNITS.length) coinGuide(); }).catch(() => {}); }
+}
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('cgWrap').classList.contains('hidden')) coinGuide(false); });
 let ADM_PANE = 'overview';
 function admPane(p){
   ADM_PANE = p; try { sessionStorage.setItem('admPane', p); } catch(e){}
