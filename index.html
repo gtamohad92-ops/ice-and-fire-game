@@ -461,6 +461,9 @@
   .mlh.mimg.mcimg b{color:#e3c8f5}
   .repimg{position:relative;aspect-ratio:3/2;margin:-1px -1px 0;background:center/100% 100% no-repeat;border-bottom:1px solid var(--line)}
   .repimg span{position:absolute;bottom:12px;right:16px;font-family:'Rakkas',serif;font-size:20px;color:#f6ead0;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+  .bubble.gift{background:linear-gradient(135deg,rgba(232,196,126,.16),rgba(232,196,126,.05));border:1px solid rgba(232,196,126,.35)}
+  .gfb b{display:block;font-family:var(--fh);margin-bottom:6px} .gfb .gfl{display:flex;gap:10px;flex-wrap:wrap} .gfb .gfl span{display:inline-flex;align-items:center;gap:4px} .gfb .rimg{width:26px;height:26px}
+  .gfrow{display:grid;grid-template-columns:auto 1fr 90px;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)} .gfrow .rimg{width:34px;height:34px} .gfrow small{color:var(--muted);display:block}
   .cns{display:inline-flex;align-items:center;gap:.45em;flex-wrap:wrap;vertical-align:middle;direction:rtl}
   .cn{display:inline-flex;align-items:center;gap:.18em;white-space:nowrap}
   .cn img{width:1.25em;height:1.25em;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
@@ -952,7 +955,7 @@
     <div class="thread" id="thMsgs"></div>
     <div id="thReply">
       <textarea id="thBody" style="min-height:80px" maxlength="2000"></textarea>
-      <button class="btn full" onclick="sendReply()">إرسال</button>
+      <div style="display:flex;gap:8px"><button class="btn full" onclick="sendReply()">إرسال</button><button class="btn ghost" style="white-space:nowrap" onclick="giftDialog()">إرسال موارد</button></div>
       <div class="msg" id="thMsg"></div>
     </div>
   </div>
@@ -2084,7 +2087,7 @@ async function loadAllThreads(){
   $('modThreads').innerHTML = (data||[]).length ? data.map(t => `
     <div class="conv" onclick="viewThread('${t.a}','${t.b}', this.dataset.n)" data-n="${esc(t.a_name)} و ${esc(t.b_name)}">
       <div class="av">${icon('mail')}</div>
-      <div><div class="t">${esc(t.a_name)} · ${esc(t.b_name)}</div><div class="l">${esc((t.last_body||'').slice(0,80))}</div></div>
+      <div><div class="t">${esc(t.a_name)} · ${esc(t.b_name)}</div><div class="l">${esc(dmPreview(t.last_body||'').slice(0,80))}</div></div>
       <div class="r">${fmtDate(t.last_at)}<br><span class="meta">${t.messages} رسالة</span></div></div>`).join('')
     : '<div class="empty">لا توجد محادثات بعد</div>';
 }
@@ -2273,7 +2276,7 @@ async function loadChats(){
   }
   const ids = (threads||[]).map(t => t.other_id);
   const fams = ids.length ? Object.fromEntries(((await sb.from('profiles').select('id,family_code').in('id', ids)).data||[]).map(p => [p.id, p.family_code])) : {};
-  (threads||[]).forEach(t => items.push({ kind:'player', id:t.other_id, code:fams[t.other_id], name:t.other_name, last:t.last_body, at:t.last_at, unread:t.unread }));
+  (threads||[]).forEach(t => items.push({ kind:'player', id:t.other_id, code:fams[t.other_id], name:t.other_name, last:dmPreview(t.last_body), at:t.last_at, unread:t.unread }));
   items.sort((a,b) => new Date(b.at||0) - new Date(a.at||0));
   $('ibChats').innerHTML = items.length ? items.map(it => `
     <div class="conv ${it.unread?'unread':''}" onclick="${it.kind==='player' ? `openThread('${it.id}')` : `openSpecial('${it.kind}')`}">
@@ -2307,7 +2310,7 @@ async function openThread(other){
     sb.rpc('my_threads'), sb.from('profiles').select('family_code').eq('id', other).maybeSingle()]);
   const t = (threads||[]).find(x => x.other_id === other);
   $('thHead').innerHTML = avatar('player', pr?.family_code) + `<b>${esc(t ? t.other_name : '')}</b>`;
-  $('thMsgs').innerHTML = (msgs||[]).map(m => `<div class="bubble ${m.from_id===me.id?'me':'them'}">${esc(m.body)}<small>${new Date(m.created_at).toLocaleString('ar')}${m.from_id!==me.id ? ` · <a href="#" style="color:var(--muted)" onclick="reportMsg(${m.id});return false">إبلاغ</a>` : ''}</small></div>`).join('');
+  $('thMsgs').innerHTML = (msgs||[]).map(m => `<div class="bubble ${m.from_id===me.id?'me':'them'}${giftOf(m.body) ? ' gift' : ''}">${giftOf(m.body) ? giftBubble(giftOf(m.body), m.from_id===me.id) : esc(m.body)}<small>${new Date(m.created_at).toLocaleString('ar')}${m.from_id!==me.id ? ` · <a href="#" style="color:var(--muted)" onclick="reportMsg(${m.id});return false">إبلاغ</a>` : ''}</small></div>`).join('');
   $('thMsgs').scrollTop = 1e9; $('thMsg').textContent = '';
   await sb.rpc('mark_thread_read', { p_other: other }); updateUnread();
 }
@@ -2373,7 +2376,7 @@ function reportData(b, fams){
   const myLoss = iAtt ? b.attacker_losses : b.defender_losses, theirLoss = iAtt ? b.defender_losses : b.attacker_losses;
   const myPow = Number((iAtt ? b.attack_power : b.defense_power) || 0), theirPow = Number((iAtt ? b.defense_power : b.attack_power) || 0);
   const lord = me.gender === 'f' ? 'سيدتي' : 'سيدي';
-  const loot = [b.loot_stars ? coinsHtml(b.loot_stars) : '', b.loot_res ? resWords(b.loot_res) : ''].filter(Boolean).join('، و');
+  const loot = [b.loot_stars ? formatCoins(b.loot_stars) : '', b.loot_res ? resWords(b.loot_res) : ''].filter(Boolean).join('، و');
   let text;
   if(iAtt && won) text = `${lord}، نفّذنا أمرك وزحفنا على ${enemy}${castle ? ' في ' + castle : ''}. كسرنا صفوفهم وعدنا منتصرين${castle ? '، وصارت ' + castle + ' لنا' : ''}${loot ? '، وغنمنا ' + loot : ''}.`;
   else if(iAtt) text = `${lord}، زحفنا على ${enemy}${castle ? ' في ' + castle : ''}، لكن دفاعهم كان أصلب مما قدّرنا، فانسحبنا بعد أن أثخنّا فيهم.`;
@@ -2526,6 +2529,27 @@ let MYRES = { wood:0, iron:0, grain:0, horses:0 };
 function resImg(k){ return `<img class="rimg" src="resources/${k}.webp?v=1" alt="">`; }
 async function loadRes(){ if(!me || me.is_admin) return; const { data } = await sb.rpc('my_resources'); if(data) MYRES = data; }
 function resChips(o, short){ return RES.filter(r => (o[r.k]||0) > 0).map(r => `<span class="rchip ${short && short[r.k] ? 'short' : ''}">${resImg(r.k)}${Number(o[r.k]).toLocaleString('ar')} ${r.n}</span>`).join(''); }
+function giftOf(b){ if(!b || !b.startsWith('§gift:')) return null; try { return JSON.parse(b.slice(6)); } catch(e){ return null; } }
+function dmPreview(b){ const g = giftOf(b); return g ? 'موارد: ' + resWords(g) : (b || ''); }
+function giftBubble(g, mine){
+  return `<div class="gfb"><b>${mine ? 'أرسلتَ موارد' : 'وصلتك موارد'}</b><div class="gfl">${RES.filter(r => g[r.k] > 0).map(r => `<span>${resImg(r.k)}${Number(g[r.k]).toLocaleString('ar')} ${r.n}</span>`).join('')}</div></div>`;
+}
+async function giftDialog(){
+  if(!threadWith) return;
+  const { data: st, error } = await sb.rpc('gift_state', { p_to: threadWith });
+  if(error){ uiAlert(cleanErr(error), 'تعذر الفتح'); return; }
+  if(!st.open){ uiAlert('ترسل الموارد فقط لمن بينك وبينه محادثة مقبولة.', 'لا يمكن الإرسال'); return; }
+  const rows = RES.map(r => { const mx = Math.max(0, Math.min(st.have[r.k], st.left[r.k]));
+    return `<div class="gfrow">${resImg(r.k)}<div><b>${r.n}</b><small>تملك ${Number(st.have[r.k]).toLocaleString('ar')} · باقي اليوم ${Number(Math.max(0, st.left[r.k])).toLocaleString('ar')} من ${st.caps[r.k]}</small></div>
+      <input id="gf_${r.k}" type="number" min="0" max="${mx}" value="0" ${mx ? '' : 'disabled'}></div>`; }).join('');
+  const ok = await uiModal({ title:'إرسال موارد', iconName:'wood', html:`<div style="text-align:right">${rows}<div class="hint" style="margin-top:10px">لكل نوع حد يومي للإرسال وللاستقبال.</div></div>`,
+    buttons:[{ label:'إلغاء', value:false, kind:'ghost' }, { label:'أرسل', value:true }] });
+  if(!ok) return;
+  const v = k => Math.max(0, parseInt(($('gf_' + k) || {}).value || 0, 10) || 0);
+  const { error: e2 } = await sb.rpc('send_resources', { p_to: threadWith, p_wood: v('wood'), p_iron: v('iron'), p_grain: v('grain'), p_horses: v('horses') });
+  if(e2){ uiAlert(cleanErr(e2), 'تعذر الإرسال'); return; }
+  await loadRes(); openThread(threadWith);
+}
 function resWords(o){ return RES.filter(r => (o[r.k]||0) > 0).map(r => Number(o[r.k]).toLocaleString('ar') + ' من ' + r.n).join('، '); }
 function unitNeeds(u, q){ return { wood:Math.ceil((u.need_wood||0)*q - 1e-9), iron:Math.ceil((u.need_iron||0)*q - 1e-9), grain:Math.ceil((u.need_grain||0)*q - 1e-9), horses:Math.ceil((u.need_horses||0)*q - 1e-9) }; }
 function needsLine(u){
