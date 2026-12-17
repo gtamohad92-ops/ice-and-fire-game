@@ -90,6 +90,24 @@
   .mhead::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent)}
   .mhead h3{margin:0;border:none;padding:0;color:#fff;font-size:20px;text-shadow:0 2px 8px rgba(0,0,0,.35)}
   .mbox{max-height:92vh;display:flex;flex-direction:column} .mbody{overflow-y:auto}
+  .mbox.wide{width:min(660px,100%)}
+  .mhead.cover{aspect-ratio:3/2;flex:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:18px 20px;background:linear-gradient(180deg,rgba(6,9,14,0) 40%,rgba(6,9,14,.88) 100%),var(--cimg) center/100% 100% no-repeat,var(--grad)}
+  .mhead.cover .crest{display:none} .mhead.cover h3{font-size:26px}
+  .pcrd{display:grid;gap:10px} .pcrd .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .pcrd .stats div{background:var(--field);border-radius:12px;padding:12px 8px;text-align:center} .pcrd .stats b{display:block;font-family:var(--fh);font-size:17px;color:var(--text)} .pcrd .stats span{font-size:12px;color:var(--muted)}
+  .pcrd .tchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+  .msec{background:var(--field);border-radius:14px;padding:14px;display:grid;gap:10px} .msec > b{font-family:var(--fh);font-size:14px;color:#e8c47e;display:flex;align-items:center;gap:6px} .msec > b .ic{width:16px;height:16px}
+  .msec .two{display:grid;grid-template-columns:1fr 1fr;gap:10px} .msec label{margin:0;font-size:13px;color:var(--muted)} .msec input[type=number]{margin-top:4px}
+  .ugrid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .ucell{display:grid;grid-template-columns:44px 1fr;gap:4px 8px;align-items:center;background:var(--panel);border-radius:10px;padding:6px} .ucell img,.ucell .ph{width:44px;height:30px;object-fit:cover;border-radius:6px;grid-row:1/3;background:var(--grad)} .ucell span{font-size:12px;color:var(--text);line-height:1.3} .ucell input{margin:0;padding:4px 8px;font-size:14px}
+  .swrow{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--text)} .swrow input{width:auto;accent-color:var(--red);transform:scale(1.3)}
+  .plc{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--field);margin:10px 0}
+  .plc .ph{display:flex;align-items:center;gap:12px;padding:10px 14px;color:#fff;background:linear-gradient(90deg,rgba(6,9,14,.05),rgba(6,9,14,.55)),var(--grad)}
+  .plc .ph img{width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))} .plc .ph .nm{font-family:var(--fh);font-weight:700;font-size:16px;text-shadow:0 1px 6px rgba(0,0,0,.5)} .plc .ph .fm{font-size:12px;opacity:.85}
+  .plc .ph .rk{margin-inline-start:auto;font-family:var(--fh);font-weight:800;font-size:20px;opacity:.95;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .plc .pb{padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted)}
+  .plc.click{cursor:pointer;transition:transform .12s} .plc.click:hover{transform:translateY(-1px);border-color:rgba(232,196,126,.4)}
+  .plc .tchip{background:rgba(0,0,0,.35);border-color:rgba(255,255,255,.25);color:#fff}
   .mbody{padding:20px 24px 6px;text-align:center;line-height:1.9;color:var(--text);white-space:pre-line}
   .mbody code{direction:ltr;display:inline-block;font-family:ui-monospace,Menlo,monospace;background:var(--field);padding:6px 12px;border-radius:8px;margin-top:6px;user-select:all}
   .mact{display:flex;gap:10px;padding:16px 24px 22px}
@@ -888,7 +906,7 @@
 
 <div id="toast" class="toast hidden"></div>
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-  <div class="mbox"><div class="mhead" id="mHead"><div class="crest" id="mCrest"></div><div class="msub" id="mPre"></div><h3 id="mTitle"></h3><div class="msub" id="mSub"></div></div>
+  <div class="mbox"><div class="mhead" id="mHead"><div class="crest" id="mCrest"></div><div class="msub" id="mPre"></div><h3 id="mTitle"></h3><div class="msub" id="mSubT"></div></div>
   <div class="mbody" id="mBody"></div><div class="mact" id="mAct"></div></div>
 </div>
 
@@ -1353,14 +1371,19 @@ function gradFor(code){
 
 // ===== النوافذ المنبثقة (بدل التنبيهات العادية) =====
 let modalResolve = null;
-function uiModal({ title, html, text, buttons, iconName, pre, sub, big }){
+function uiModal({ title, html, text, buttons, iconName, pre, sub, big, cover, wide, fam }){
   if(!SIG_COLORS) sigilColors().then(() => { if(!$('modal').classList.contains('hidden') && me && !me.is_admin) $('mHead').style.setProperty('--grad', gradFor(me.family_code)); });
   const head = $('mHead');
   head.style.setProperty('--grad', me && !me.is_admin ? gradFor(me.family_code) : 'linear-gradient(135deg,#8a6d2c,#2a2010)');
   $('mCrest').innerHTML = iconName ? icon(iconName) : (me && me.family_code ? `<img src="sigils/${me.family_code}.webp" alt="">` : maesterMark());
   $('mTitle').textContent = title || '';
-  $('mPre').textContent = pre || ''; $('mSub').textContent = sub || '';
-  head.classList.toggle('big', !!big);
+  $('mPre').textContent = pre || ''; $('mSubT').textContent = sub || '';
+  head.classList.toggle('big', !!big && !cover);
+  head.classList.toggle('cover', !!cover);
+  head.style.setProperty('--cimg', cover ? `url(backgrounds/${cover}.webp)` : 'none');
+  if(cover || fam) head.style.setProperty('--grad', gradFor(cover || fam));
+  if(fam) $('mCrest').innerHTML = `<img src="sigils/${fam}.webp" alt="">`;
+  $('modal').querySelector('.mbox').classList.toggle('wide', !!wide);
   if(html != null) $('mBody').innerHTML = html; else $('mBody').textContent = text || '';
   $('mBody').classList.toggle('hidden', html == null && !text);
   $('mAct').innerHTML = (buttons || [{ label:'حسناً', value:true }]).map((b,i) =>
@@ -2241,34 +2264,37 @@ function renderPlayers(){
   const q = $('playerSearch').value.trim().toLowerCase();
   const list = allPlayers.filter(p => !q || [p.username, p.family, p.region, p.login_code].some(v => (v||'').toLowerCase().includes(q)));
   $('playersCount').textContent = 'عدد اللاعبين: ' + allPlayers.length + (q ? ' · نتائج البحث: ' + list.length : '');
-  $('playersList').innerHTML = list.length ? list.map(p => `
-    <div class="item" id="pl-${p.id}">
-      <div class="row" style="border:none;padding:0">
-        <span class="who">${medal(FAM_BY_NAME[p.family])}<span><b style="color:var(--text);font-family:var(--fh);font-weight:600">${esc(p.username)}</b> <span class="meta">· ${p.gender==='f'?'أنثى':'ذكر'} · ${esc(p.family||'')} · ${esc(p.region||'')}</span></span></span>
-        <span class="actions" style="margin:0">${p.banned ? '<span class="badge" style="color:var(--red);border-color:rgba(236,124,104,.45)">موقوف</span>' : ''}<button class="btn small" onclick="managePlayer('${p.id}')">إدارة</button><button class="btn small ghost" onclick="resetPassword('${p.id}')">كلمة مرور مؤقتة</button>
-        <button class="btn small red" onclick="deletePlayer('${p.id}')">حذف</button></span>
-      </div>
-      <div class="meta"><span dir="ltr">${esc(p.login_code||'')}</span> · ${p.articles} مقال · النفوذ ${Number(p.influence).toLocaleString('ar')} · الخزينة: ${coinsHtml(p.treasury_stars)} · انضم ${fmtDate(p.created_at)}</div>
-    </div>`).join('') : '<div class="empty">لا يوجد لاعبون</div>';
+  $('playersList').innerHTML = list.length ? list.map(p => { const fc = FAM_BY_NAME[p.family]; return `
+    <div class="plc" id="pl-${p.id}" style="--grad:${gradFor(fc)}">
+      <div class="ph">${fc ? `<img src="sigils/${fc}.webp" alt="" loading="lazy" onerror="this.remove()">` : ''}<div><div class="nm">${esc(p.username)}</div><div class="fm">${esc(p.family||'')} · ${esc(p.region||'')} · ${p.gender==='f'?'أنثى':'ذكر'}</div></div>
+        ${p.banned ? '<span class="tchip" style="margin-inline-start:auto;background:rgba(160,30,20,.6)">موقوف</span>' : ''}</div>
+      <div class="pb"><span><span dir="ltr">${esc(p.login_code||'')}</span> · ${p.articles} مقال · النفوذ ${Number(p.influence).toLocaleString('ar')} · ${coinsHtml(p.treasury_stars)} · انضم ${fmtDate(p.created_at)}</span>
+        <span class="actions" style="margin:0"><button class="btn small" onclick="managePlayer('${p.id}')">إدارة</button><button class="btn small ghost" onclick="resetPassword('${p.id}')">كلمة مرور مؤقتة</button><button class="btn small red" onclick="deletePlayer('${p.id}')">حذف</button></span></div>
+    </div>`; }).join('') : '<div class="empty">لا يوجد لاعبون</div>';
 }
 async function managePlayer(id){
   const p = allPlayers.find(x => x.id === id);
   await loadUnits();
   const { data: army } = await sb.from('armies').select('unit,quantity').eq('user_id', id);
   const have = Object.fromEntries((army||[]).map(a => [a.unit, a.quantity]));
-  const field = 'width:100%;padding:8px 10px;background:var(--field);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:15px';
-  const ok = await uiModal({ title: p.username, sub: (p.family||'') + (p.banned ? ' · موقوف' : ''), iconName:'crown',
-    html:`<div style="text-align:right;display:grid;gap:10px">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-        <label style="margin:0">إضافة أو خصم من الخزينة (أيائل)<input id="mgT" type="number" value="0" style="${field}"></label>
-        <label style="margin:0">إضافة أو خصم من النفوذ<input id="mgI" type="number" value="0" style="${field}"></label>
-      </div>
-      <div class="hint" style="margin:0">الخزينة الآن: ${coinsHtml(p.treasury_stars)} · النفوذ الآن: ${Number(p.influence||0).toLocaleString('ar')} · اكتب رقماً سالباً للخصم</div>
-      <b style="font-family:var(--fh);font-size:14px;margin-top:4px">الجيش</b>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${UNITS.map(u => `<label style="margin:0;font-size:13px">${esc(u.name_ar)}<input data-u="${u.code}" class="mgU" type="number" min="0" value="${have[u.code]||0}" style="${field}"></label>`).join('')}</div>
-      <label style="display:flex;align-items:center;gap:8px;margin:6px 0 0;color:var(--text)"><input id="mgB" type="checkbox" ${p.banned?'checked':''} style="width:auto;accent-color:var(--red)"> إيقاف الحساب (يُمنع من الدخول)</label>
+  const fc = FAM_BY_NAME[p.family];
+  const ok = await uiModal({ title: p.username, sub: [p.family, p.region, p.banned ? 'موقوف' : ''].filter(Boolean).join(' · '), fam: fc, wide: true,
+    html:`<div class="pcrd" style="text-align:right">
+      <div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+        <div><b>${coinsHtml(p.treasury_stars)}</b><span>الخزينة</span></div>
+        <div><b>${Number(p.influence||0).toLocaleString('ar')}</b><span>النفوذ</span></div>
+        <div><b>${Number(p.articles||0).toLocaleString('ar')}</b><span>مقالات</span></div>
+        <div><b style="font-size:13px">${fmtDate(p.created_at)}</b><span>انضم</span></div></div>
+      <div class="msec"><b>${icon('coin')}الخزينة والنفوذ</b>
+        <div class="two"><label>إضافة أو خصم من الخزينة (أيائل)<input id="mgT" type="number" value="0"></label>
+          <label>إضافة أو خصم من النفوذ<input id="mgI" type="number" value="0"></label></div>
+        <div class="hint" style="margin:0">اكتب رقماً سالباً للخصم، مثل −10</div></div>
+      <div class="msec"><b>${icon('swords')}الجيش</b>
+        <div class="ugrid3">${UNITS.map(u => `<label class="ucell" style="--grad:${gradFor(fc)}">${UNIT_ART[u.code] && fc ? `<img src="units/${u.code}/${fc}.webp?v=5" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'ph'}))">` : '<i class="ph"></i>'}<span>${esc(u.name_ar)}</span><input data-u="${u.code}" class="mgU" type="number" min="0" value="${have[u.code]||0}"></label>`).join('')}</div></div>
+      <div class="msec"><b>${icon('key')}الحساب</b>
+        <label class="swrow"><span>إيقاف الحساب: يُمنع من الدخول وتُسحب قلعته</span><input id="mgB" type="checkbox" ${p.banned?'checked':''}></label></div>
     </div>`,
-    buttons:[{ label:'إلغاء', value:false, kind:'ghost' }, { label:'حفظ', value:true }] });
+    buttons:[{ label:'إلغاء', value:false, kind:'ghost' }, { label:'حفظ التغييرات', value:true }] });
   if(!ok) return;
   const armyJ = {}; document.querySelectorAll('.mgU').forEach(i => armyJ[i.dataset.u] = Math.max(0, parseInt(i.value||'0',10)));
   const { data, error } = await sb.rpc('admin_update_player', { p_id: id, p_treasury_delta: Math.round((parseFloat($('mgT').value)||0) * 7),
@@ -2607,17 +2633,36 @@ async function setTopic(){
   if(error){ m.textContent = cleanErr(error); m.className='msg err'; return; }
   $('newTopic').value=''; m.textContent='نُشر موضوع الأسبوع'; m.className='msg ok'; showCurTopic();
 }
+async function playerCard(id){
+  const [{ data: p }] = await Promise.all([sb.rpc('public_profile', { p_id: id }), loadTitles(), sigilColors()]);
+  if(!p){ uiAlert('لم يُعثر على هذا اللاعب.', 'بطاقة اللاعب'); return; }
+  const hs = honorList(id);
+  uiModal({ title: p.name, sub: [p.family, p.region].filter(Boolean).join(' · '), cover: p.family_code,
+    html:`<div class="pcrd">
+      ${hs.length ? `<div class="tchips">${hs.map(t => `<span class="tchip ${t[0]==='court'?'royal':''}">${icon(TITLE_ICON[t[0]])}${esc(t[1])}</span>`).join('')}</div>` : ''}
+      <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div><b>${p.castle ? esc(p.castle) : '—'}</b><span>${p.castle ? (p.gender === 'f' ? 'سيدة القلعة' : 'سيد القلعة') : 'بلا قلعة'}</span></div>
+        <div><b>${Number(p.articles||0).toLocaleString('ar')}</b><span>مقال منشور</span></div></div>
+    </div>`,
+    buttons: me && !me.is_admin && me.id !== id ? [{ label:'إغلاق', value:false, kind:'ghost' }, { label:'مراسلة', value:'msg' }] : [{ label:'إغلاق', value:false }] }).then(v => {
+      if(v === 'msg') messageAuthor(id, p.name);
+    });
+}
 async function loadBoard(target='board'){
   await loadFamilyMap();
   const { data, error } = await sb.rpc('writers_leaderboard');
   if(error){ $(target).innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
   const top = (data||[]).slice(0,3);
   const podium = target === 'publicBoard' && top.length === 3 && top[2].rank === 3 ? `<div class="podium">${[top[1],top[0],top[2]].map(r => `
-    <div class="pod ${r.rank===1?'p1':''}">${FAM_BY_NAME[r.family] ? `<img src="sigils/${FAM_BY_NAME[r.family]}.webp" alt="" onerror="this.remove()">` : ''}
+    <div class="pod ${r.rank===1?'p1':''}" style="cursor:pointer" onclick="playerCard('${r.id}')">${FAM_BY_NAME[r.family] ? `<img src="sigils/${FAM_BY_NAME[r.family]}.webp" alt="" onerror="this.remove()">` : ''}
       <div class="n">${r.rank}</div><div class="nm">${esc(r.username)}</div>${TITLES&&TITLES[r.id]&&TITLES[r.id].court ? `<div class="t">${esc(TITLES[r.id].court)}</div>` : ''}</div>`).join('')}</div>` : '';
-  $(target).innerHTML = podium + ((data||[]).length ? data.map(r => `
-    <div class="row"><span><b style="color:var(--gold)">${r.rank}.</b> ${sigilByName(r.family)}${nameWithTitle(r.id, r.username)} <span class="meta">· ${esc(r.family||'')}${r.login_code ? ' · '+esc(r.login_code) : ''}</span></span>
-    ${r.influence != null ? `<span class="meta">النفوذ ${Number(r.influence).toLocaleString('ar')}</span>` : ''}</div>`).join('') : '<div class="empty">لا يوجد لاعبون بعد</div>');
+  await sigilColors();
+  $(target).innerHTML = podium + ((data||[]).length ? data.map(r => { const fc = FAM_BY_NAME[r.family], t = honorList(r.id)[0]; return `
+    <div class="plc click" style="--grad:${gradFor(fc)}" onclick="playerCard('${r.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')playerCard('${r.id}')">
+      <div class="ph">${fc ? `<img src="sigils/${fc}.webp" alt="" loading="lazy" onerror="this.remove()">` : ''}<div><div class="nm">${esc(r.username)}</div><div class="fm">${esc(r.family||'')}</div></div>
+        ${t ? `<span class="tchip ${t[0]==='court'?'royal':''}">${icon(TITLE_ICON[t[0]])}${esc(t[1])}</span>` : ''}<span class="rk">${r.rank}</span></div>
+      ${r.influence != null || r.login_code ? `<div class="pb"><span>${r.login_code ? `<span dir="ltr">${esc(r.login_code)}</span>` : ''}</span>${r.influence != null ? `<span>النفوذ ${Number(r.influence).toLocaleString('ar')}</span>` : ''}</div>` : ''}
+    </div>`; }).join('') : '<div class="empty">لا يوجد لاعبون بعد</div>');
 }
 
 // ===== منع النسخ =====
