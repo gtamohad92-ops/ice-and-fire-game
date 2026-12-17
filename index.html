@@ -2711,22 +2711,28 @@ const THREATS = {
   'أراضي الغرب':   { who:'المحاربون غير النظاميين', via:'عبروا الغابة الهامسة', at:'جنوب نهر الجلمود' },
   'جزر الحديد':    { who:'الحديديون المتمردون', via:'عبروا رأس الكراكن', at:'شمال رأس الفقمات' }
 };
+const THREAT_CODE = { 'الشمال':'north', 'أراضي الثالوث':'riverlands', 'وادي آرن':'vale', 'أراضي التاج':'crownlands', 'أراضي العاصفة':'stormlands', 'دورن':'dorne', 'منطقة المرعى':'reach', 'أراضي الغرب':'westerlands', 'جزر الحديد':'ironislands' };
+function threatArt(t){
+  const c = THREAT_CODE[t.region]; if(!c) return '';
+  const f = me.family_code, src = t.kind === 'warn' ? (f ? `${c}_warn/${f}` : '') : t.repelled ? (f ? `${c}_win/${f}` : '') : `${c}_lose`;
+  return src ? `<div class="repimg" style="background-image:url(art/threats/${src}.webp?v=1)"></div>` : '';
+}
 function threatOf(r){ return THREATS[r] || { who:'الغزاة', via:'عبروا الحدود', at:'قرب أراضينا' }; }
 function threatTitle(t){ const th = threatOf(t.region); return t.kind === 'warn' ? 'إنذار: ' + th.who + ' يقتربون' : t.repelled ? 'صددنا ' + th.who : 'أغار ' + th.who + ' على ' + t.castle_name; }
 function threatLetter(t){
   const th = threatOf(t.region), lord = me.gender === 'f' ? 'سيدتي' : 'سيدي', when = new Date(t.created_at).toLocaleString('ar');
   if(t.kind === 'warn'){
     const left = new Date(t.created_at).getTime() + 864e5 - Date.now();
-    return `<div class="thl warn"><div class="top"><b>${esc(threatTitle(t))}</b><small>${left > 0 ? 'يصلون خلال ' + fmtLeft(left) : 'وصلوا'} · ${when}</small></div>
+    return `<div class="thl warn">${threatArt(t)}<div class="top"><b>${esc(threatTitle(t))}</b><small>${left > 0 ? 'يصلون خلال ' + fmtLeft(left) : 'وصلوا'} · ${when}</small></div>
       <div class="tx">${lord}، عاد كشّافونا بخبر سيئ: ${esc(th.who)} ${esc(th.via)}، ويتجمعون ${esc(th.at)}. ويُتوقع أن يغيروا على ${esc(t.castle_name)} خلال يوم.
 
 إن كان دفاعنا قوياً صددناهم، وإلا نهبوا من مخازننا. قوِّ جيشك قبل وصولهم.<span class="sig">— قائد جيشك</span></div></div>`;
   }
   const nums = `<div class="nums"><div><b>${Number(t.defense).toLocaleString('ar')}</b><span>دفاع ${esc(t.castle_name)}</span></div><div><b>${Number(t.strength).toLocaleString('ar')}</b><span>قوة ${esc(th.who)}</span></div></div>`;
-  if(t.repelled) return `<div class="thl ok"><div class="top"><b>${esc(threatTitle(t))}</b><small>${when}</small></div>
+  if(t.repelled) return `<div class="thl ok">${threatArt(t)}<div class="top"><b>${esc(threatTitle(t))}</b><small>${when}</small></div>
     <div class="tx">${lord}، أغار ${esc(th.who)} على ${esc(t.castle_name)}، فصددناهم عن أسوارها. ثبت جنودنا، ولم نخسر شيئاً من مخازننا.<span class="sig">— قائد جيشك</span></div>${nums}</div>`;
   const l = t.loss || {}, lost = RES.filter(r => l[r.k] > 0).map(r => Number(l[r.k]).toLocaleString('ar') + ' ' + r.n).join('، ');
-  return `<div class="thl"><div class="top"><b>${esc(threatTitle(t))}</b><small>${when}</small></div>
+  return `<div class="thl">${threatArt(t)}<div class="top"><b>${esc(threatTitle(t))}</b><small>${when}</small></div>
     <div class="tx">${lord}، أغار ${esc(th.who)} على ${esc(t.castle_name)}، وكانوا أكثر مما يحتمل دفاعنا. ${lost ? 'نهبوا من مخازننا: ' + lost + '.' : 'لم يجدوا في مخازننا ما ينهبونه.'}<span class="sig">— قائد جيشك</span></div>${nums}</div>`;
 }
 let TH_ALERTED = false;
