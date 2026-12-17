@@ -8,6 +8,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=Rakkas&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
+  /* أشرطة التمرير */
+  @supports not selector(::-webkit-scrollbar){ *{scrollbar-width:thin;scrollbar-color:#a8854a rgba(255,255,255,.04)} }
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:rgba(255,255,255,.03);border-radius:999px}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#e8c47e,#8a6a34);border-radius:999px;border:2px solid transparent;background-clip:padding-box;min-height:40px}
+  ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#f3d798,#a8854a);background-clip:padding-box;border:2px solid transparent}
+  ::-webkit-scrollbar-thumb:horizontal{background:linear-gradient(90deg,#e8c47e,#8a6a34);background-clip:padding-box}
+  ::-webkit-scrollbar-button{display:none;width:0;height:0}
+  ::-webkit-scrollbar-corner{background:transparent}
+
   :root{--bg:#1b2430;--bg2:#16202b;--panel:#232e3b;--field:#1a2430;--border:#344352;--line:#2c3947;
     --gold:#8ec5e8;--gold2:#dcebf5;--royal:#e8c47e;--text:#e7edf2;--muted:#94a4b2;--green:#8fd0a8;--red:#ec7c68;
     --fh:'Alexandria','IBM Plex Sans Arabic',system-ui,sans-serif;--fb:'IBM Plex Sans Arabic',system-ui,sans-serif}
