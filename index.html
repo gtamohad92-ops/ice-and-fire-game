@@ -461,6 +461,9 @@
   .mlh.mimg.mcimg b{color:#e3c8f5}
   .repimg{position:relative;aspect-ratio:3/2;margin:-1px -1px 0;background:center/100% 100% no-repeat;border-bottom:1px solid var(--line)}
   .repimg span{position:absolute;bottom:12px;right:16px;font-family:'Rakkas',serif;font-size:20px;color:#f6ead0;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+  .cns{display:inline-flex;align-items:center;gap:.45em;flex-wrap:wrap;vertical-align:middle;direction:rtl}
+  .cn{display:inline-flex;align-items:center;gap:.18em;white-space:nowrap}
+  .cn img{width:1.25em;height:1.25em;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
   .clv{display:inline-block;font-family:var(--fh);font-size:12px;padding:1px 9px;border-radius:999px;border:1px solid currentColor;margin-inline-start:4px}
   .clv.l1{color:#ec7c68} .clv.l2{color:#d9b77a} .clv.l3{color:#8ec5e8} .clv.l4{color:#9fd88c} .clv.l5{color:#e8c47e;background:rgba(232,196,126,.12)}
   .thcard{background:radial-gradient(90% 160% at 95% 0%,rgba(236,124,104,.18),rgba(236,124,104,0) 60%),linear-gradient(135deg,#3a1a14,#140806)!important;border-color:rgba(236,124,104,.35)!important;display:block!important}
@@ -1042,6 +1045,13 @@ function formatCoins(stars){
   if(a) parts.push(a+' أيل');       if(s) parts.push(s+' نجم');
   return parts.join(' و ') || '0';
 }
+const COINS = [['dragon',1470,'تنين ذهبي'],['moon',49,'قمر فضي'],['stag',7,'أيل فضي'],['star',1,'نجمة نحاسية']];
+function coinsHtml(stars){
+  stars = Math.max(0, Number(stars)||0); const out = [];
+  for(const [k, v, n] of COINS){ const q = Math.floor(stars / v); stars -= q * v;
+    if(q) out.push(`<span class="cn" title="${q.toLocaleString('ar')} ${n}"><b>${q.toLocaleString('ar')}</b><img src="coins/${k}.webp" alt="${n}"></span>`); }
+  return `<span class="cns">${out.join('') || `<span class="cn" title="لا شيء"><b>٠</b><img src="coins/star.webp" alt="نجمة نحاسية"></span>`}</span>`;
+}
 function countWords(t){ t = t.trim(); return t ? t.split(/\s+/).length : 0; }
 function fmtDate(d){ return new Date(d).toLocaleDateString('ar', {year:'numeric', month:'long', day:'numeric'}); }
 function cleanErr(e){ return (e && e.message || '').replace(/^.*?:\s*/, '') || 'حدث خطأ'; }
@@ -1348,7 +1358,7 @@ async function toggleMePanel(e){
       <b>${esc(me.username)}</b>${me.is_admin ? `<div class="msub">حافظ المعرفة في القلعة</div>${MH_RULE}` : `<div class="fm">${esc(fam ? fam.name_ar + ' · ' + fam.region : '')}</div>`}
       ${chips ? `<div class="chips">${chips}</div>` : ''}</div>`) + `
     <div class="mbd">
-      ${me.is_admin ? '' : `<div class="tiles"><div class="tile gold"><b>${formatCoins(me.treasury_stars)}</b><span>الخزينة</span></div>
+      ${me.is_admin ? '' : `<div class="tiles"><div class="tile gold"><b>${coinsHtml(me.treasury_stars)}</b><span>الخزينة</span></div>
         <div class="tile"><b>${pw.atk.toLocaleString('ar')} / ${pw.def.toLocaleString('ar')}</b><span>هجوم / دفاع</span></div></div>
         <div class="rchips" style="margin:2px 0 10px">${RES.map(r => `<span class="rchip">${resImg(r.k)}${Number(MYRES[r.k]||0).toLocaleString('ar')} ${r.n}</span>`).join('')}</div>`}
       ${me.is_admin ? `<a class="lnk" href="#admin">${maesterMark()} لوحة المايستر</a>` : `<a class="lnk" href="#me">${icon('shield')} ملفي الكامل</a>`}
@@ -1448,7 +1458,7 @@ function renderStatus(){
   if(!me || me.is_admin){ band.classList.add('hidden'); return; }
   band.innerHTML = `${sigil(me.family_code, 'md')}
     <div class="who">${nameWithTitle(me.id, me.username)}</div>
-    <div class="gold">${formatCoins(me.treasury_stars)}<small>خزينتك</small></div>`;
+    <div class="gold">${coinsHtml(me.treasury_stars)}<small>خزينتك</small></div>`;
   band.classList.remove('hidden');
 }
 let ACAT = '';
@@ -1635,7 +1645,7 @@ async function loadMe(){
   $('pCastlesCard').classList.toggle('hidden', !!me.is_admin);
   if(!me.is_admin){
     loadMyCastles();
-    $('pTreasury').textContent = formatCoins(me.treasury_stars);
+    $('pTreasury').innerHTML = coinsHtml(me.treasury_stars);
     const { data: army } = await sb.from('armies').select('*').eq('user_id', me.id);
     const pw = armyPower(army);
     $('pPower').textContent = pw.atk.toLocaleString('ar') + ' / ' + pw.def.toLocaleString('ar');
@@ -1769,14 +1779,14 @@ async function loadMarket(){
     <div><div style="font-size:12px;color:#e3c9a0;margin-bottom:4px;text-align:center">ينتهي خلال</div>${countdownHtml(new Date(SALE.ends_at) - new Date())}</div></div>` : '');
   const { data: army } = await sb.from('armies').select('*').eq('user_id', me.id);
   const have = Object.fromEntries((army||[]).map(a => [a.unit, a.quantity]));
-  $('mkTreasury').textContent = formatCoins(me.treasury_stars);
+  $('mkTreasury').innerHTML = coinsHtml(me.treasury_stars);
   $('marketList').className = 'ugrid';
   $('marketList').innerHTML = UNITS.map(u => `
     <div class="ucard">
       ${unitArt(u.code, me.family_code, `<span class="un">${esc(u.name_ar)}</span>` + (SALE ? `<span class="ubadge">−${SALE.percent}%</span>` : ''), have[u.code] ? `<span class="uown" style="${SALE ? 'left:auto;right:10px' : ''}">تملك ${(have[u.code]).toLocaleString('ar')}</span>` : '')}
       <div class="ubody">
         ${UNIT_ROLE[u.code] ? `<div class="urole">${UNIT_ROLE[u.code]}</div>` : `<div class="ustats"><span><b>${u.attack.toLocaleString('ar')}</b>هجوم</span><span><b>${u.defense.toLocaleString('ar')}</b>دفاع</span></div>`}
-        <div class="uprice"><span>السعر${u.max_per_player ? ' · الحد ' + u.max_per_player : ''}</span><span>${SALE || WINTER ? `<s>${formatCoins(u.price_stars)}</s>` : ''}<b>${formatCoins(salePrice(u.price_stars))}</b></span></div>
+        <div class="uprice"><span>السعر${u.max_per_player ? ' · الحد ' + u.max_per_player : ''}</span><span>${SALE || WINTER ? `<s>${coinsHtml(u.price_stars)}</s>` : ''}<b>${coinsHtml(salePrice(u.price_stars))}</b></span></div>
         ${needsLine(u)}
         <div class="ubuy"><input type="number" min="1" value="1" id="q-${u.code}" aria-label="الكمية"><button class="btn" onclick="buy('${u.code}')">شراء</button></div>
       </div>
@@ -1847,7 +1857,7 @@ async function loadBattleLog(){
     const iWon = iAttacked ? b.attacker_won : !b.attacker_won;
     const other = iAttacked ? b.defender_name : b.attacker_name;
     return `<div class="item"><div>${iWon ? icon('trophy') : icon('skull')} ${iAttacked ? 'هاجمتَ' : 'هاجمك'} <b style="color:var(--gold2)">${esc(other)}</b> و${iWon ? 'انتصرت' : 'خسرت'}
-      ${b.loot_stars ? ' · ' + (iWon ? 'غنمت ' : 'خسرت من خزينتك ') + formatCoins(b.loot_stars) : ''}</div>
+      ${b.loot_stars ? ' · ' + (iWon ? 'غنمت ' : 'خسرت من خزينتك ') + coinsHtml(b.loot_stars) : ''}</div>
       <div class="meta">خسائرك: ${lossesText(iAttacked ? b.attacker_losses : b.defender_losses)} · ${new Date(b.created_at).toLocaleString('ar')}</div></div>`;
   }).join('') : '<div class="empty">لا معارك بعد</div>';
 }
@@ -2025,10 +2035,10 @@ async function claimDaily(){
     uiModal({ big:true, pre: first ? 'أهلاً بك في الممالك السبع' : 'مرحباً بعودتك', title: me.username, sub: fam ? fam.name_ar : '',
       html:`<div style="font-family:var(--fh);font-size:14px;color:var(--muted)">${first ? 'هدية الانضمام' : 'مكافأة الدخول · اليوم ' + data.streak + ' من 7'}</div>
         <div style="display:${first?'none':'flex'};justify-content:center;gap:6px;margin:10px 0 4px">${[1,2,3,4,5,6,7].map(d => `<span style="width:26px;height:6px;border-radius:6px;background:${d<=data.streak?'var(--royal)':'var(--line)'}"></span>`).join('')}</div>
-        <div style="font-family:var(--fh);font-weight:700;font-size:28px;color:var(--royal);margin:8px 0 2px">${formatCoins(data.reward)}</div>
+        <div style="font-family:var(--fh);font-weight:700;font-size:28px;color:var(--royal);margin:8px 0 2px">${coinsHtml(data.reward)}</div>
         ${data.res ? `<div class="rchips" style="justify-content:center;margin:6px 0 8px">${resChips(data.res)}</div>` : ''}
         ${data.winter ? `<div style="color:#cfe3f3;font-size:13px;margin-bottom:6px">سقط الجدار، فنقصت مكافأتك إلى النصف حتى ينتهي الشتاء</div>` : ''}
-        ${data.castle_share ? `<div style="color:var(--muted)">ونصيبك من دخل قلاع عائلتك: <b style="color:var(--royal)">${formatCoins(data.castle_share)}</b></div>` : ''}`,
+        ${data.castle_share ? `<div style="color:var(--muted)">ونصيبك من دخل قلاع عائلتك: <b style="color:var(--royal)">${coinsHtml(data.castle_share)}</b></div>` : ''}`,
       buttons:[{ label:'إلى الخزينة', value:true }] });
   }
 }
@@ -2121,7 +2131,7 @@ function renderPlayers(){
         <span class="actions" style="margin:0">${p.banned ? '<span class="badge" style="color:var(--red);border-color:rgba(236,124,104,.45)">موقوف</span>' : ''}<button class="btn small" onclick="managePlayer('${p.id}')">إدارة</button><button class="btn small ghost" onclick="resetPassword('${p.id}')">كلمة مرور مؤقتة</button>
         <button class="btn small red" onclick="deletePlayer('${p.id}')">حذف</button></span>
       </div>
-      <div class="meta"><span dir="ltr">${esc(p.login_code||'')}</span> · ${p.articles} مقال · النفوذ ${Number(p.influence).toLocaleString('ar')} · الخزينة: ${formatCoins(p.treasury_stars)} · انضم ${fmtDate(p.created_at)}</div>
+      <div class="meta"><span dir="ltr">${esc(p.login_code||'')}</span> · ${p.articles} مقال · النفوذ ${Number(p.influence).toLocaleString('ar')} · الخزينة: ${coinsHtml(p.treasury_stars)} · انضم ${fmtDate(p.created_at)}</div>
     </div>`).join('') : '<div class="empty">لا يوجد لاعبون</div>';
 }
 async function managePlayer(id){
@@ -2136,7 +2146,7 @@ async function managePlayer(id){
         <label style="margin:0">إضافة أو خصم من الخزينة (أيائل)<input id="mgT" type="number" value="0" style="${field}"></label>
         <label style="margin:0">إضافة أو خصم من النفوذ<input id="mgI" type="number" value="0" style="${field}"></label>
       </div>
-      <div class="hint" style="margin:0">الخزينة الآن: ${formatCoins(p.treasury_stars)} · النفوذ الآن: ${Number(p.influence||0).toLocaleString('ar')} · اكتب رقماً سالباً للخصم</div>
+      <div class="hint" style="margin:0">الخزينة الآن: ${coinsHtml(p.treasury_stars)} · النفوذ الآن: ${Number(p.influence||0).toLocaleString('ar')} · اكتب رقماً سالباً للخصم</div>
       <b style="font-family:var(--fh);font-size:14px;margin-top:4px">الجيش</b>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${UNITS.map(u => `<label style="margin:0;font-size:13px">${esc(u.name_ar)}<input data-u="${u.code}" class="mgU" type="number" min="0" value="${have[u.code]||0}" style="${field}"></label>`).join('')}</div>
       <label style="display:flex;align-items:center;gap:8px;margin:6px 0 0;color:var(--text)"><input id="mgB" type="checkbox" ${p.banned?'checked':''} style="width:auto;accent-color:var(--red)"> إيقاف الحساب (يُمنع من الدخول)</label>
@@ -2363,7 +2373,7 @@ function reportData(b, fams){
   const myLoss = iAtt ? b.attacker_losses : b.defender_losses, theirLoss = iAtt ? b.defender_losses : b.attacker_losses;
   const myPow = Number((iAtt ? b.attack_power : b.defense_power) || 0), theirPow = Number((iAtt ? b.defense_power : b.attack_power) || 0);
   const lord = me.gender === 'f' ? 'سيدتي' : 'سيدي';
-  const loot = [b.loot_stars ? formatCoins(b.loot_stars) : '', b.loot_res ? resWords(b.loot_res) : ''].filter(Boolean).join('، و');
+  const loot = [b.loot_stars ? coinsHtml(b.loot_stars) : '', b.loot_res ? resWords(b.loot_res) : ''].filter(Boolean).join('، و');
   let text;
   if(iAtt && won) text = `${lord}، نفّذنا أمرك وزحفنا على ${enemy}${castle ? ' في ' + castle : ''}. كسرنا صفوفهم وعدنا منتصرين${castle ? '، وصارت ' + castle + ' لنا' : ''}${loot ? '، وغنمنا ' + loot : ''}.`;
   else if(iAtt) text = `${lord}، زحفنا على ${enemy}${castle ? ' في ' + castle : ''}، لكن دفاعهم كان أصلب مما قدّرنا، فانسحبنا بعد أن أثخنّا فيهم.`;
@@ -2568,7 +2578,7 @@ async function merchantLetters(msgs){
   const latest = msgs.length ? msgs[msgs.length - 1].id : null;
   return msgs.slice().reverse().map(m => {
     const live = av && m.id === latest;
-    const goods = MC_ORDER.map(k => { const r = RES.find(x => x.k === k); return `<li>${resImg(k)}<span>${r.n}: <b>${formatCoins(MC_PRICES[k])}</b></span></li>`; }).join('');
+    const goods = MC_ORDER.map(k => { const r = RES.find(x => x.k === k); return `<li>${resImg(k)}<span>${r.n}: <b>${coinsHtml(MC_PRICES[k])}</b></span></li>`; }).join('');
     const shop = live ? `<div class="mshop"><div class="left">بضاعتك من هذه الزيارة · يغادر خلال ${fmtLeft(new Date(av.ends_at) - new Date())}</div>${MC_ORDER.map(k => {
         const r = RES.find(x => x.k === k), left = MC_MAX[k] - (av.bought[k]||0);
         return `<div class="mrow">${resImg(k)}<b>${r.n}</b><span class="sp left">اشتريت ${(av.bought[k]||0).toLocaleString('ar')} من ${MC_MAX[k].toLocaleString('ar')}</span>${left > 0
