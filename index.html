@@ -229,7 +229,36 @@
   .fam img{width:40px;height:40px;object-fit:contain}
   .fam:hover{background:rgba(255,255,255,.04)} .fam.on{border-color:var(--gold);background:rgba(142,197,232,.12)}
   .fam:disabled{opacity:.35;cursor:not-allowed}
-  .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 8px;align-items:end}
+  .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:26px 6px 26px;align-items:start}
+  .bnr{position:relative;cursor:pointer;padding-top:14px;transition:transform .2s} .bnr:hover{transform:translateY(-3px)}
+  .bnr .rod{position:absolute;top:6px;left:-8px;right:-8px;height:8px;border-radius:6px;background:linear-gradient(180deg,#f3d798,#8a6a34);box-shadow:0 3px 8px rgba(0,0,0,.45)}
+  .bnr .rod::before,.bnr .rod::after{content:'';position:absolute;top:-3px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3cf,#b08a48 60%,#6b5020)} .bnr .rod::before{left:-6px} .bnr .rod::after{right:-6px}
+  .bnr .cloth{position:relative;margin:0 4px;padding:20px 12px 46px;text-align:center;color:#fff;
+    background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(0,0,0,0) 30%,rgba(0,0,0,.35)),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 7px),var(--grad);
+    clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 30px),0 100%);box-shadow:inset 0 0 0 2px rgba(232,196,126,.35);min-height:250px}
+  .bnr .cloth::before{content:'';position:absolute;inset:8px 8px 36px;border:1px solid rgba(255,255,255,.18);pointer-events:none}
+  .bnr .rk{font-family:'Rakkas',serif;font-size:34px;line-height:1;color:#f6ead0;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+  .bnr img{width:70px;height:70px;object-fit:contain;margin:10px auto 8px;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.55))}
+  .bnr .nm{font-family:var(--fh);font-weight:700;font-size:16px;line-height:1.4;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+  .bnr .tt{display:inline-block;margin-top:6px;font-family:var(--fh);font-size:12px;color:#2a1d08;background:linear-gradient(180deg,#f3d798,#c9a35c);padding:3px 10px;border-radius:999px}
+  .bnr .fm{font-size:12px;opacity:.8;margin-top:6px}
+  .bnr.p1{margin-top:-18px} .bnr.p1 .cloth{min-height:290px;box-shadow:inset 0 0 0 2px rgba(243,215,152,.75),0 0 0 1px rgba(243,215,152,.3)} .bnr.p1 .rk{font-size:44px;color:#f3d798}
+  .bnr.p1 img{width:86px;height:86px} .bnr .crown{position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:34px;height:34px;color:#f3d798;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))} .bnr .crown svg{width:34px;height:34px}
+  .roll{display:grid;gap:6px;margin-top:6px}
+  .wrow{position:relative;display:grid;grid-template-columns:46px 44px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;cursor:pointer;overflow:hidden;
+    background:linear-gradient(270deg,color-mix(in srgb,var(--c1) 22%,transparent),transparent 55%),var(--field);border:1px solid var(--line);transition:border-color .15s,transform .15s}
+  .wrow::before{content:'';position:absolute;top:0;bottom:0;right:0;width:4px;background:var(--grad)}
+  .wrow:hover{border-color:rgba(232,196,126,.45);transform:translateX(-2px)}
+  .wrow .no{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--fh);font-weight:700;font-size:15px;color:var(--muted);border:1px solid var(--line);background:rgba(0,0,0,.2)}
+  .wrow.t10 .no{color:#f3d798;border-color:rgba(232,196,126,.55);background:radial-gradient(circle at 35% 30%,rgba(243,215,152,.25),rgba(0,0,0,.25))}
+  .wrow img.sg{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+  .wrow .who b{font-family:var(--fh);font-weight:700;font-size:15px;color:var(--text)} .wrow .who small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+  .wrow .end{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+  .wrow.me{border-color:rgba(232,196,126,.6)} .wrow .you{font-size:11px;color:#2a1d08;background:#e8c47e;border-radius:999px;padding:1px 8px;margin-inline-start:6px;font-family:var(--fh)}
+  @media (max-width:640px){ .podium{gap:8px;margin:22px 0} .bnr .cloth{min-height:200px;padding:16px 6px 40px} .bnr.p1 .cloth{min-height:230px} .bnr img{width:48px;height:48px} .bnr.p1 img{width:60px;height:60px} .bnr .nm{font-size:13px} .bnr .tt{font-size:10px;padding:2px 6px} .bnr .rk{font-size:26px} .bnr.p1 .rk{font-size:34px}
+    .wrow{grid-template-columns:34px 34px minmax(0,1fr);gap:8px;padding:9px 10px} .wrow .no{width:30px;height:30px;font-size:13px} .wrow img.sg{width:32px;height:32px} .wrow .end{grid-column:3} }
+  .wrow .who small{display:block!important}
+  @media (max-width:640px){ .bnr .rod{left:-2px;right:-2px} }
   .pod{text-align:center;padding:16px 10px;border-radius:16px;background:var(--field);border:1px solid var(--line)}
   .pod.p1{padding-top:26px;transform:translateY(-12px);border-color:rgba(232,196,126,.5);background:linear-gradient(180deg,rgba(232,196,126,.14),var(--field))}
   .pod img{width:54px;height:54px;object-fit:contain} .pod .n{font-family:var(--fh);font-weight:700;font-size:22px;color:var(--royal)}
@@ -2659,20 +2688,30 @@ async function playerCard(id){
     });
 }
 async function loadBoard(target='board'){
-  await loadFamilyMap();
+  await Promise.all([loadFamilyMap(), sigilColors(), loadTitles()]);
   const { data, error } = await sb.rpc('writers_leaderboard');
   if(error){ $(target).innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
-  const top = (data||[]).slice(0,3);
-  const podium = target === 'publicBoard' && top.length === 3 && top[2].rank === 3 ? `<div class="podium">${[top[1],top[0],top[2]].map(r => `
-    <div class="pod ${r.rank===1?'p1':''}" style="cursor:pointer" onclick="playerCard('${r.id}')">${FAM_BY_NAME[r.family] ? `<img src="sigils/${FAM_BY_NAME[r.family]}.webp" alt="" onerror="this.remove()">` : ''}
-      <div class="n">${r.rank}</div><div class="nm">${esc(r.username)}</div>${TITLES&&TITLES[r.id]&&TITLES[r.id].court ? `<div class="t">${esc(TITLES[r.id].court)}</div>` : ''}</div>`).join('')}</div>` : '';
-  await sigilColors();
-  $(target).innerHTML = podium + ((data||[]).length ? data.map(r => { const fc = FAM_BY_NAME[r.family], t = honorList(r.id)[0]; return `
-    <div class="plc click" style="--grad:${gradFor(fc)}" onclick="playerCard('${r.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')playerCard('${r.id}')">
-      <div class="ph">${fc ? `<img src="sigils/${fc}.webp" alt="" loading="lazy" onerror="this.remove()">` : ''}<div><div class="nm">${esc(r.username)}</div><div class="fm">${esc(r.family||'')}</div></div>
-        ${t ? `<span class="tchip ${t[0]==='court'?'royal':''}">${icon(TITLE_ICON[t[0]])}${esc(t[1])}</span>` : ''}<span class="rk">${r.rank}</span></div>
-      ${r.influence != null || r.login_code ? `<div class="pb"><span>${r.login_code ? `<span dir="ltr">${esc(r.login_code)}</span>` : ''}</span>${r.influence != null ? `<span>النفوذ ${Number(r.influence).toLocaleString('ar')}</span>` : ''}</div>` : ''}
-    </div>`; }).join('') : '<div class="empty">لا يوجد لاعبون بعد</div>');
+  const rows = data || [];
+  if(!rows.length){ $(target).innerHTML = '<div class="empty">لا يوجد لاعبون بعد</div>'; return; }
+  const famOf = r => FAM_BY_NAME[r.family];
+  const c1 = fc => (fc && SIG_COLORS && SIG_COLORS[fc] ? SIG_COLORS[fc][0] : '#2f4a5e');
+  const pub = target === 'publicBoard';
+  const top = rows.slice(0, 3), hasPod = pub && top.length === 3;
+  const podium = hasPod ? `<div class="podium">${[top[1], top[0], top[2]].map(r => { const fc = famOf(r), t = honorList(r.id)[0]; return `
+    <div class="bnr ${r.rank === 1 ? 'p1' : ''}" style="--grad:${gradFor(fc)}" onclick="playerCard('${r.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')playerCard('${r.id}')">
+      ${r.rank === 1 ? `<span class="crown">${icon('crown')}</span>` : ''}<span class="rod"></span>
+      <div class="cloth"><div class="rk">${r.rank.toLocaleString('ar')}</div>
+        ${fc ? `<img src="sigils/${fc}.webp" alt="" onerror="this.remove()">` : ''}
+        <div class="nm">${esc(r.username)}</div>${t ? `<span class="tt">${esc(t[1])}</span>` : ''}<div class="fm">${esc(r.family||'')}</div></div>
+    </div>`; }).join('')}</div>` : '';
+  const list = hasPod ? rows.slice(3) : rows;
+  $(target).innerHTML = podium + `<div class="roll">${list.map(r => { const fc = famOf(r), t = honorList(r.id)[0], mine = me && me.id === r.id; return `
+    <div class="wrow ${r.rank <= 10 ? 't10' : ''} ${mine ? 'me' : ''}" style="--grad:${gradFor(fc)};--c1:${c1(fc)}" onclick="playerCard('${r.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')playerCard('${r.id}')">
+      <span class="no">${r.rank.toLocaleString('ar')}</span>
+      ${fc ? `<img class="sg" src="sigils/${fc}.webp" alt="" loading="lazy" onerror="this.remove()">` : '<span></span>'}
+      <div class="who"><b>${esc(r.username)}</b>${mine ? '<span class="you">أنت</span>' : ''}<small>${esc(r.family||'')}${r.login_code ? ` · <span dir="ltr">${esc(r.login_code)}</span>` : ''}</small></div>
+      <div class="end">${t ? `<span class="tchip ${t[0]==='court'?'royal':''}">${icon(TITLE_ICON[t[0]])}${esc(t[1])}</span>` : ''}${r.influence != null ? `<span>النفوذ ${Number(r.influence).toLocaleString('ar')}</span>` : ''}</div>
+    </div>`; }).join('')}</div>`;
 }
 
 // ===== منع النسخ =====
