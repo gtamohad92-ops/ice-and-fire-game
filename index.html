@@ -459,6 +459,12 @@
   .fcl-h{font-family:var(--fh);font-size:13px;color:#e8c47e;margin:2px 0 6px}
   .fcl-r{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid rgba(255,255,255,.05);font-size:13px} .fcl-r:first-of-type{border-top:0}
   .fcl-r .ic{width:15px;height:15px;color:#e8c47e;flex:none} .fcl-r b{font-family:var(--fh);color:var(--text)} .fcl-r span{margin-inline-start:auto;color:var(--muted);font-size:12px}
+  .infbig{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:2px 0 10px;padding:10px;border-radius:12px;background:linear-gradient(180deg,rgba(232,196,126,.14),rgba(232,196,126,.04));border:1px solid rgba(232,196,126,.4)}
+  .infbig span{font-family:var(--fh);color:#e8c47e;font-size:13px} .infbig b{font-family:var(--fh);font-size:26px;color:#fff} .infbig small{font-size:11px;color:var(--muted)}
+  .crownbox{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;border:1px solid rgba(232,196,126,.45);background:linear-gradient(180deg,rgba(232,196,126,.12),rgba(232,196,126,.03));margin:6px 0 4px}
+  .cb-ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#2a2216,#0e0b07);border:1px solid rgba(232,196,126,.6);color:#e8c47e;flex:none} .cb-ic .ic{width:22px;height:22px}
+  .cb-t{flex:1;min-width:0} .cb-t b{display:block;font-family:var(--fh);color:#f3e6c8;font-size:15px} .cb-t span{font-size:12.5px;color:var(--muted);line-height:1.8}
+  @media (max-width:560px){ .crownbox{flex-wrap:wrap} .crownbox .btn{width:100%} }
   .bcl .mletter{max-width:520px;margin-inline:auto}
   .bcl summary{display:flex;align-items:center;gap:10px;padding:12px 0;cursor:pointer;list-style:none} .bcl summary::-webkit-details-marker{display:none}
   .bcl summary::before{content:"◂";color:#e8c47e;font-size:12px;transition:transform .15s} .bcl[open] summary::before{transform:rotate(-90deg)}
@@ -1453,6 +1459,7 @@
   <button class="btn full" onclick="setTopic()">نشر موضوع الأسبوع</button>
   <div class="msg" id="topicMsg"></div></div>
    <div class="apane" data-p="influence">
+  <div id="crownBox"></div>
   <h3>التحكم بالنفوذ</h3>
   <div class="sub">النفوذ يحدد ألقاب البلاط الملكي. اكتب القيمة الجديدة ثم «حفظ»</div>
   <input id="infSearch" aria-label="بحث عن لاعب" placeholder="بحث باسم اللاعب" oninput="renderInfluence()" style="margin-top:12px">
@@ -2568,11 +2575,25 @@ async function renderOverview(){
     ${(o.online_list||[]).length ? `<div class="onl">${o.online_list.map(p => { const m = Math.max(0, Math.round((Date.now() - new Date(p.seen)) / 6e4));
       return `<span role="button" tabindex="0" style="cursor:pointer" onclick="playerCard('${p.id}')" title="افتح بطاقته">${avatar('player', p.family)}${esc(p.name)}<small style="color:var(--muted);font-size:11px;margin-inline-start:6px">${m < 1 ? 'الآن' : 'قبل ' + m + ' د'}</small></span>`; }).join('')}</div>` : '<div class="hint" style="margin-top:-4px">لا أحد متصل الآن</div>'}`;
 }
+async function renderCrown(){
+  const { data: c } = await sb.rpc('court_info'); if(!c) return;
+  const k = c.king ? INF.find(x => x.id === c.king) : null;
+  $('crownBox').innerHTML = `<div class="crownbox"><div class="cb-ic">${icon('crown')}</div><div class="cb-t"><b>${c.king ? 'الملك الحالي: ' + esc(k ? k.username : '—') : 'العرش شاغر'}</b>
+    <span>تُوزَّع ألقاب البلاط مرة في اليوم عند منتصف الليل بتوقيت مسقط. آخر توزيع: ${c.crowned_at ? new Date(c.crowned_at).toLocaleString('ar', { weekday:'long', hour:'numeric', minute:'2-digit' }) : '—'}.<br>
+    أقل نفوذ للعرش: ${Number(c.king_min).toLocaleString('ar')} · أعلى نفوذ الآن: ${Number(c.top_influence || 0).toLocaleString('ar')}</span></div>
+    <button class="btn small" onclick="crownNow()">وزّع الألقاب الآن</button></div>`;
+}
+async function crownNow(){
+  if(!(await uiConfirm('إعادة توزيع ألقاب البلاط الآن حسب النفوذ الحالي؟', 'توزيع الألقاب', 'وزّع'))) return;
+  const { error } = await sb.rpc('admin_crown_now');
+  if(error){ uiAlert(cleanErr(error), 'تعذر التوزيع'); return; }
+  TITLES = null; await loadTitles(); loadInfluence(); toast('وُزّعت ألقاب البلاط');
+}
 let INF = [];
 async function loadInfluence(){
   const { data, error } = await sb.rpc('admin_influence_list');
   if(error){ $('infList').innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
-  INF = data || []; await sigilColors(); renderInfluence();
+  INF = data || []; await sigilColors(); renderInfluence(); renderCrown();
 }
 function renderInfluence(){
   const q = ($('infSearch').value || '').trim();
@@ -3618,6 +3639,7 @@ async function playerCard(id){
   uiModal({ title: p.name, sub: [p.family, p.region].filter(Boolean).join(' · '), cover: p.family_code,
     html:`<div class="pcrd">
       ${hs.length ? `<div class="tchips">${hs.map(t => titleChip(t)).join('')}</div>` : ''}
+      ${p.influence != null ? `<div class="infbig"><span>النفوذ</span><b>${Number(p.influence).toLocaleString('ar')}</b><small>يراه المايستر فقط</small></div>` : ''}
       <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">
         <div><b>${p.castle ? esc(p.castle) : '—'}</b><span>${p.castle ? (p.gender === 'f' ? 'سيدة القلعة' : 'سيد القلعة') : 'بلا قلعة'}</span></div>
         <div><b>${Number((p.family_castles||[]).length).toLocaleString('ar')}</b><span>قلاع العائلة</span></div>
