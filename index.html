@@ -1621,7 +1621,7 @@ async function createMaester(){
 }
 
 let busy = false;
-const SITE_URL = 'https://gtamohad92-ops.github.io/ice-and-fire-game/';
+const SITE_URL = location.origin + location.pathname.replace(/index\.html$/, '');
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 let LAST_EMAIL = '';
 async function doSignup(){
