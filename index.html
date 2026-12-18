@@ -604,6 +604,20 @@
   .aorn i{width:9px;height:9px;transform:rotate(45deg);border:1.5px solid var(--royal)}
   .aact{justify-content:center}
   .card.article .msg{text-align:center}
+  .acomm{max-width:680px;margin:26px auto 0;padding:0 34px}
+  .acomm-h{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px} .acomm-h h3{margin:0;border:0;padding:0;font-size:20px}
+  .cmt{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+  .cmt.maester .cmt-b{background:linear-gradient(180deg,rgba(232,196,126,.1),rgba(232,196,126,.03));border:1px solid rgba(232,196,126,.28);border-radius:12px;padding:10px 12px}
+  .cmt-av .medal svg{width:22px!important;height:22px!important;color:#2a1c05}
+  .cmt-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:14px} .cmt-top .pname{font-family:var(--fh);font-weight:600;color:#f0dcae}
+  .cmt-top time{margin-inline-start:auto;font-size:12px;color:var(--muted)}
+  .cmt-tx{margin-top:6px;font-size:15.5px;line-height:1.9;color:#dfe6ec;white-space:pre-wrap;word-wrap:break-word}
+  .cmt-ad{display:flex;gap:8px;margin-top:8px} .cmt-ad button{height:28px;padding:0 12px;border-radius:14px;border:1px solid var(--border);background:var(--field);color:var(--muted);font-family:var(--fh);font-size:12px;cursor:pointer}
+  .cmt-ad button:hover{color:var(--text);border-color:var(--gold)} .cmt-ad .del:hover{color:var(--red);border-color:var(--red)}
+  .cmt-empty{padding:16px 0;color:var(--muted);font-size:14px;text-align:center} .cmt-empty a{color:var(--gold)}
+  .cmt-form{margin-top:14px} .cmt-form textarea{min-height:90px;margin:0}
+  .cmt-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+  @media (max-width:560px){ .acomm{padding:0 16px} }
   @media (max-width:640px){.aback{margin:18px 20px 0}.ahead{padding:20px}.abody{padding:0 20px;font-size:17px}}
   .protected{position:relative;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   .protected .wm{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.07;font-family:var(--fh);font-size:22px;line-height:90px;color:var(--gold2);word-spacing:40px;transform:rotate(-18deg) scale(1.3);white-space:normal}
@@ -1167,6 +1181,11 @@
   <div class="aorn" aria-hidden="true"><span></span><i></i><span></span></div>
   <div class="actions aact" id="aActions"></div>
   <div class="msg" id="aMsg"></div>
+  <div class="acomm hidden" id="aComm">
+    <div class="acomm-h"><h3>الردود</h3><span class="badge" id="aCommN">0</span></div>
+    <div id="aCommList"></div>
+    <div id="aCommForm"></div>
+  </div>
 </section>
 
 <!-- كتابة مقال -->
@@ -2019,7 +2038,7 @@ async function loadArticles(){
   const box = $('articlesList');
   box.innerHTML = '<div class="empty">...</div>';
   let q = sb.from('articles')
-    .select('id,author_id,title,body,view_count,approved_at,best_award,topic_id,category,profiles!articles_author_id_fkey(username,family_code),likes(count)')
+    .select('id,author_id,title,body,view_count,approved_at,best_award,topic_id,category,profiles!articles_author_id_fkey(username,family_code),likes(count),article_comments(count)')
     .eq('status','approved');
   if(ACAT) q = q.eq('category', ACAT);
   const { data, error } = await q.order('approved_at', { ascending:false }).limit(60);
@@ -2035,7 +2054,7 @@ async function loadArticles(){
       <div class="ac-body">
         <div class="ex">${esc((a.body||'').slice(0,200))}</div>
         <div class="ac-foot">${medal(fc, 30)}<span class="by">${nameWithTitle(a.author_id, a.profiles?.username)}</span>
-          <span class="ac-st">${icon('heart')} ${a.likes?.[0]?.count || 0}</span><span class="ac-st">${icon('eye')} ${a.view_count || 0}</span></div>
+          <span class="ac-st">${icon('heart')} ${a.likes?.[0]?.count || 0}</span><span class="ac-st">${icon('eye')} ${a.view_count || 0}</span><span class="ac-st">${icon('mail')} ${a.article_comments?.[0]?.count || 0}</span></div>
         <div class="ac-meta"><span>${fmtDate(a.approved_at)}</span><span>${mins.toLocaleString('ar')} ${mins === 1 ? 'دقيقة' : mins === 2 ? 'دقيقتان' : mins <= 10 ? 'دقائق' : 'دقيقة'} قراءة</span></div>
       </div>
     </article>`; }).join('') + '</div>';
@@ -2067,6 +2086,7 @@ async function loadArticle(id){
   $('aWm').textContent = mark.repeat(Math.ceil(a.body.length / 25) + 20);
 
   if(me && !me.is_admin && me.id !== a.author_id && a.status === 'approved') trackView(a.id);
+  CUR_ART = a.id; $('aComm').classList.toggle('hidden', a.status !== 'approved'); if(a.status === 'approved') loadComments(a.id);
   if(a.status === 'approved'){
     const own = me && me.id === a.author_id;
     const liked = myLikes.has(a.id);
@@ -2077,6 +2097,42 @@ async function loadArticle(id){
   }
 }
 
+let CUR_ART = null;
+async function loadComments(id){
+  const { data, error } = await sb.rpc('article_comments_list', { p_article: id });
+  if(id !== CUR_ART) return;
+  const list = error ? [] : (data || []);
+  $('aCommN').textContent = list.length.toLocaleString('ar');
+  $('aCommList').innerHTML = list.length ? list.map(c => `<div class="cmt ${c.is_admin ? 'maester' : ''}" id="cmt-${c.id}">
+      <div class="cmt-av">${c.is_admin ? `<span class="medal" style="--sz:38px;--grad:linear-gradient(135deg,#e8c47e,#5a4318)">${maesterMark()}</span>` : medal(c.family_code, 38)}</div>
+      <div class="cmt-b"><div class="cmt-top">${c.is_admin ? '<span class="pname">المايستر الأكبر</span>' : nameWithTitle(c.author_id, c.name)}<time>${fmtDate(c.created_at)}${c.edited_at ? ' · معدّل' : ''}</time></div>
+        <div class="cmt-tx">${esc(c.body)}</div>
+        ${me && me.is_admin ? `<div class="cmt-ad"><button type="button" onclick="editComment(${c.id})">تعديل</button><button type="button" class="del" onclick="deleteComment(${c.id})">حذف</button></div>` : ''}</div></div>`).join('')
+    : '<div class="cmt-empty">لا ردود بعد. كن أول من يرد.</div>';
+  $('aCommForm').innerHTML = me ? `<div class="cmt-form"><textarea id="cmtBody" maxlength="1000" placeholder="اكتب ردّك…"></textarea><div class="cmt-row"><span class="meta" id="cmtMsg"></span><button class="btn" onclick="sendComment()">إرسال الرد</button></div></div>`
+    : '<div class="cmt-empty"><a href="#login">سجّل الدخول</a> لترد على المقال.</div>';
+}
+async function sendComment(){
+  const body = ($('cmtBody').value || '').trim(); if(!body || !CUR_ART) return;
+  const { error } = await sb.rpc('add_comment', { p_article: CUR_ART, p_body: body });
+  if(error){ $('cmtMsg').textContent = cleanErr(error); $('cmtMsg').style.color = 'var(--red)'; return; }
+  await loadComments(CUR_ART); const l = $('aCommList').lastElementChild; if(l) l.scrollIntoView({ behavior:'smooth', block:'center' });
+}
+async function editComment(id){
+  const cur = $('cmt-' + id)?.querySelector('.cmt-tx')?.textContent || '';
+  const ok = await uiModal({ title:'تعديل الرد', iconName:'pen', html:`<textarea id="cmtEdit" maxlength="1000" style="min-height:120px;text-align:right">${esc(cur)}</textarea>`,
+    buttons:[{ label:'إلغاء', value:false, kind:'ghost' }, { label:'حفظ', value:true }] });
+  if(!ok) return;
+  const { error } = await sb.rpc('admin_edit_comment', { p_id: id, p_body: $('cmtEdit').value });
+  if(error){ uiAlert(cleanErr(error), 'تعذر الحفظ'); return; }
+  loadComments(CUR_ART);
+}
+async function deleteComment(id){
+  if(!(await uiConfirm('حذف هذا الرد نهائياً؟', 'حذف الرد', 'احذف', true))) return;
+  const { error } = await sb.rpc('admin_delete_comment', { p_id: id });
+  if(error){ uiAlert(cleanErr(error), 'تعذر الحذف'); return; }
+  loadComments(CUR_ART);
+}
 let viewTimer = null;
 async function trackView(id){
   clearTimeout(viewTimer);
