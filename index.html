@@ -269,18 +269,22 @@
   .fpov{position:fixed;inset:0;z-index:90;background:rgba(4,6,10,.72);backdrop-filter:blur(4px);display:grid;place-items:center;padding:18px}
   .fpbox{width:min(760px,100%);max-height:min(86vh,820px);display:flex;flex-direction:column;border-radius:18px;border:1px solid rgba(232,196,126,.4);background:linear-gradient(180deg,#1c2531,#121922);box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
   .fphd{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid rgba(232,196,126,.2)}
-  .fphd small{font-size:12.5px;color:var(--muted)} .fphd h3{margin:2px 0 0;font-family:var(--fh);font-size:22px;color:#f0dcae}
+  .fphd small{font-size:12.5px;color:var(--muted)} .fphd h3{border:0;padding:0;margin:2px 0 0;font-family:var(--fh);font-size:22px;color:#f0dcae}
   .fpx{width:38px;height:38px;border-radius:50%;border:1px solid rgba(232,196,126,.4);background:none;color:#e8c47e;font-size:16px;cursor:pointer}
-  .fpgrid{overflow-y:auto;padding:18px 22px 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-  .fcard{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.12);color:#fff;cursor:pointer;text-align:center;overflow:hidden;
-    background:linear-gradient(180deg,rgba(6,9,14,.0),rgba(6,9,14,.6)),var(--grad);transition:transform .15s,border-color .15s,box-shadow .15s}
-  .fcard img{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
-  .fcard b{font-family:var(--fh);font-weight:800;font-size:15.5px;text-shadow:0 1px 6px rgba(0,0,0,.7)}
-  .fcard span{font-size:11.5px;opacity:.88;text-shadow:0 1px 4px rgba(0,0,0,.7)}
-  .fcard:hover,.fcard:focus-visible{transform:translateY(-2px);border-color:#e8c47e;box-shadow:0 10px 24px rgba(0,0,0,.45);outline:none}
-  .fcard.on{border-color:#e8c47e;box-shadow:0 0 0 2px #e8c47e inset}
-  .fcard:disabled{opacity:.4;cursor:not-allowed;transform:none} .fcard .full{position:absolute;top:8px;inset-inline-start:8px;font-size:11px;padding:2px 8px;border-radius:20px;background:rgba(0,0,0,.6)}
-  @media (max-width:560px){ .rggrid{grid-template-columns:repeat(2,minmax(0,1fr))} .fpgrid{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px} .fcard img{width:60px;height:60px} .sug{padding:4px 12px 14px} }
+  .fpgrid{flex:1 1 auto;min-height:0;overflow-y:auto;padding:20px 22px 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));grid-auto-rows:max-content;gap:14px}
+  .fcard{position:relative;display:flex;flex-direction:column;padding:0;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:#121a24;color:#fff;cursor:pointer;text-align:center;overflow:hidden;font:inherit;
+    box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .15s,border-color .15s,box-shadow .15s}
+  .fcard .fc-top{position:relative;display:grid;place-items:center;height:132px;background:radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.22),transparent 62%),linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.45)),var(--grad)}
+  .fcard .fc-top::after{content:"";position:absolute;inset:auto 18% 0;height:1px;background:linear-gradient(90deg,transparent,rgba(232,196,126,.8),transparent)}
+  .fcard img{width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.55));transition:transform .2s}
+  .fcard .fc-txt{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 10px 14px}
+  .fcard .fc-txt b{font-family:var(--fh);font-weight:800;font-size:15.5px;color:#f3e6c8;line-height:1.35}
+  .fcard .fc-txt span{font-size:12px;color:#c9b48a;line-height:1.4}
+  .fcard:hover,.fcard:focus-visible{transform:translateY(-3px);border-color:#e8c47e;box-shadow:0 14px 30px rgba(0,0,0,.5);outline:none}
+  .fcard:hover img{transform:scale(1.06)}
+  .fcard.on{border-color:#e8c47e;box-shadow:0 0 0 2px #e8c47e,0 14px 30px rgba(0,0,0,.5)}
+  .fcard:disabled{opacity:.45;cursor:not-allowed;transform:none} .fcard .full{position:absolute;top:8px;inset-inline-start:8px;z-index:1;font-style:normal;font-size:11px;padding:2px 9px;border-radius:20px;background:rgba(0,0,0,.65);color:#fff}
+  @media (max-width:560px){ .rggrid{grid-template-columns:repeat(2,minmax(0,1fr))} .fpgrid{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px;gap:10px} .fcard .fc-top{height:104px} .fcard img{width:70px;height:70px} .sug{padding:4px 12px 14px} }
   .famlist{margin-top:10px;max-height:360px;overflow-y:auto;border:1px solid var(--border);border-radius:12px;background:var(--field);padding:4px}
   .famrow{display:flex;align-items:center;gap:12px;width:100%;padding:9px 12px;border:1px solid transparent;border-radius:10px;background:none;color:var(--text);font-family:var(--fb);font-size:16px;cursor:pointer;text-align:right}
   .famrow img{width:38px;height:38px;object-fit:contain;flex:none}
@@ -1583,8 +1587,8 @@ function renderFamGrid(){
   box.innerHTML = families.filter(f => f.region === r).map(f => {
     const full = f.members >= 30, castle = HOME_CASTLE[f.code];
     return `<button type="button" class="fcard ${f.code===cur?'on':''}" style="--grad:${gradFor(f.code)}" ${full?'disabled':''} onclick="pickFamily('${f.code}')">
-      ${full ? '<em class="full">ممتلئة</em>' : ''}<img src="sigils/${f.code}.webp" alt="" onerror="this.style.visibility='hidden'">
-      <b>${esc(f.name_ar)}</b>${castle ? `<span>سادة ${esc(castle)}</span>` : ''}</button>`;
+      ${full ? '<em class="full">ممتلئة</em>' : ''}<span class="fc-top"><img src="sigils/${f.code}.webp" alt="" onerror="this.style.visibility='hidden'"></span>
+      <span class="fc-txt"><b>${esc(f.name_ar)}</b><span>${castle ? 'سادة ' + esc(castle) : esc(f.region)}</span></span></button>`;
   }).join('');
 }
 function pickFamily(code){ $('family').value = code; closeFamPick(); renderChosen(); previewSignup(); }
