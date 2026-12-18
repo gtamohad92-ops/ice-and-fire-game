@@ -3788,7 +3788,7 @@ function loadHowto(){
 // ===== شريط الأخبار =====
 async function loadNews(){
   if(!me){ $('ticker').classList.add('hidden'); return; }
-  const { data } = await sb.from('news').select('body,kind').order('created_at', { ascending:false }).limit(15);
+  const { data } = await sb.from('news').select('body,kind').gte('created_at', new Date(Date.now() - 48*36e5).toISOString()).order('created_at', { ascending:false }).limit(12);
   if(!data || !data.length){ $('ticker').classList.add('hidden'); return; }
   const items = data.map(n => `<span class="tk-item ${n.kind==='maester'?'maester':''}">${esc(n.body)}</span>`).join('');
   $('tkTrack').innerHTML = items + items;   // نسختان لحركة متصلة
