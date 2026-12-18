@@ -220,6 +220,48 @@
   .acard a.title:hover{color:var(--gold)}
   .acard .ex{-webkit-user-select:none;user-select:none;color:var(--muted);font-size:15px;margin:4px 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .acard .by{font-size:14px;color:var(--text)}
+  .sug{border:1px solid rgba(232,196,126,.18);border-radius:14px;padding:6px 16px 18px;margin-top:16px;background:rgba(10,14,20,.25)}
+  .sugh{font-family:var(--fh);font-weight:700;font-size:13px;color:#e8c47e;margin:10px 0 2px;display:flex;align-items:center;gap:10px}
+  .sugh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(232,196,126,.35),transparent)}
+  [dir=rtl] .sugh::after,.sugh::after{background:linear-gradient(270deg,rgba(232,196,126,.35),transparent)}
+  #v-login .gender{margin-top:12px}
+  #v-login .gender label{margin:0;height:56px;border-radius:10px;font-family:var(--fh);font-weight:600;font-size:17px;color:#d9cfbb;gap:10px;transition:border-color .15s,background .15s}
+  #v-login .gender input{position:absolute;opacity:0;pointer-events:none}
+  #v-login .gender .gi{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:18px;border:1px solid rgba(232,196,126,.4);color:#e8c47e;background:radial-gradient(circle,#2a2216,#0e0b07)}
+  #v-login .gender label:has(input:checked){border-color:#e8c47e;background:linear-gradient(180deg,rgba(232,196,126,.16),rgba(232,196,126,.04));color:#fff}
+  #v-login .gender label:has(input:focus-visible){box-shadow:0 0 0 3px rgba(232,196,126,.3)}
+  .lblh{font-family:var(--fb);font-size:12.5px;color:var(--muted);font-weight:400}
+  .rgnote{font-size:13px;color:var(--muted);margin:10px 0 10px}
+  .rggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .rgb{position:relative;height:58px;padding:6px 8px;border-radius:10px;border:1px solid var(--border);background:var(--field);color:#e6dcc6;font-family:var(--fh);font-weight:600;font-size:13.5px;line-height:1.35;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:border-color .15s,background .15s}
+  .rgb small{font-family:var(--fb);font-weight:400;font-size:11px;color:var(--muted)}
+  .rgb:hover{border-color:rgba(232,196,126,.55)} .rgb.on{border-color:#e8c47e;background:linear-gradient(180deg,rgba(232,196,126,.16),rgba(232,196,126,.04));color:#fff}
+  .famchosen{margin-top:14px;border-radius:14px;overflow:hidden;border:1px solid rgba(232,196,126,.45);background:var(--field)}
+  .famchosen .fch{position:relative;display:flex;align-items:center;gap:14px;padding:16px;color:#fff;background:linear-gradient(90deg,rgba(6,9,14,.05),rgba(6,9,14,.6)),var(--grad)}
+  .famchosen .fch img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.55));flex:none}
+  .famchosen .fch b{display:block;font-family:var(--fh);font-weight:800;font-size:19px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+  .famchosen .fch span{font-size:12.5px;opacity:.9}
+  .famchosen .fch button{margin-inline-start:auto;height:34px;padding:0 14px;border-radius:30px;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.35);color:#fff;font-family:var(--fh);font-size:13px;cursor:pointer;flex:none}
+  .famchosen .fch button:hover{background:rgba(0,0,0,.55)}
+  .famchosen .fcn{padding:14px 16px;text-align:center;border-top:1px solid rgba(232,196,126,.2)}
+  .famchosen .fcn small{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+  .famchosen .fcn strong{font-family:var(--fh);font-weight:800;font-size:22px;color:#f3e1b4;letter-spacing:.2px}
+  .famchosen .fcn .err{font-size:13.5px;color:var(--red)} .famchosen .fcn .wait{font-size:13px;color:var(--muted)}
+  .fpov{position:fixed;inset:0;z-index:90;background:rgba(4,6,10,.72);backdrop-filter:blur(4px);display:grid;place-items:center;padding:18px}
+  .fpbox{width:min(760px,100%);max-height:min(86vh,820px);display:flex;flex-direction:column;border-radius:18px;border:1px solid rgba(232,196,126,.4);background:linear-gradient(180deg,#1c2531,#121922);box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+  .fphd{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid rgba(232,196,126,.2)}
+  .fphd small{font-size:12.5px;color:var(--muted)} .fphd h3{margin:2px 0 0;font-family:var(--fh);font-size:22px;color:#f0dcae}
+  .fpx{width:38px;height:38px;border-radius:50%;border:1px solid rgba(232,196,126,.4);background:none;color:#e8c47e;font-size:16px;cursor:pointer}
+  .fpgrid{overflow-y:auto;padding:18px 22px 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .fcard{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.12);color:#fff;cursor:pointer;text-align:center;overflow:hidden;
+    background:linear-gradient(180deg,rgba(6,9,14,.0),rgba(6,9,14,.6)),var(--grad);transition:transform .15s,border-color .15s,box-shadow .15s}
+  .fcard img{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+  .fcard b{font-family:var(--fh);font-weight:800;font-size:15.5px;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+  .fcard span{font-size:11.5px;opacity:.88;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+  .fcard:hover,.fcard:focus-visible{transform:translateY(-2px);border-color:#e8c47e;box-shadow:0 10px 24px rgba(0,0,0,.45);outline:none}
+  .fcard.on{border-color:#e8c47e;box-shadow:0 0 0 2px #e8c47e inset}
+  .fcard:disabled{opacity:.4;cursor:not-allowed;transform:none} .fcard .full{position:absolute;top:8px;inset-inline-start:8px;font-size:11px;padding:2px 8px;border-radius:20px;background:rgba(0,0,0,.6)}
+  @media (max-width:560px){ .rggrid{grid-template-columns:repeat(2,minmax(0,1fr))} .fpgrid{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px} .fcard img{width:60px;height:60px} .sug{padding:4px 12px 14px} }
   .famlist{margin-top:10px;max-height:360px;overflow-y:auto;border:1px solid var(--border);border-radius:12px;background:var(--field);padding:4px}
   .famrow{display:flex;align-items:center;gap:12px;width:100%;padding:9px 12px;border:1px solid transparent;border-radius:10px;background:none;color:var(--text);font-family:var(--fb);font-size:16px;cursor:pointer;text-align:right}
   .famrow img{width:38px;height:38px;object-fit:contain;flex:none}
@@ -420,6 +462,7 @@
   .preview b{color:var(--gold2)} .preview code,.code{direction:ltr;font-family:ui-monospace,Menlo,monospace;color:var(--gold2)}
   .code{font-size:26px;margin:10px 0 6px;padding:12px;border:1px solid var(--gold);border-radius:4px;background:var(--field);user-select:all}
   .rules{list-style:none;padding:0;margin:8px 0 0;font-size:14px;color:var(--muted);display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}
+  #signupBox .rules{font-size:12.5px;gap:4px 8px} #signupBox .rules li{white-space:nowrap;unicode-bidi:plaintext;text-align:right}
   .rules li::before{content:"○ "} .rules li.ok{color:var(--green)} .rules li.ok::before{content:"✓ "}
   /* حماية المقال من النسخ */
   .card.article{padding:0 0 30px;overflow:hidden}
@@ -869,18 +912,23 @@
   </div>
 
   <div id="signupBox" class="hidden">
-    <label>الجنس</label>
-    <div class="gender">
-      <label><input type="radio" name="gender" value="m"> ذكر</label>
-      <label><input type="radio" name="gender" value="f"> أنثى</label>
+    <div class="sug"><div class="sugh">من أنت؟</div>
+    <div class="gender" role="radiogroup" aria-label="سيد أو سيدة">
+      <label><input type="radio" name="gender" value="m" onchange="previewSignup()"><span class="gi"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#e8c47e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5H20v5.5L9.5 19.5l-5-5z"/><path d="M7 13l4 4M4.5 17.5 3 21l3.5-1.5M5 15l4 4"/></svg></span><span>سيد</span></label>
+      <label><input type="radio" name="gender" value="f" onchange="previewSignup()"><span class="gi"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#e8c47e" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 8l4.2 4 4.3-7 4.3 7 4.2-4-1.8 10H5.3z"/><path d="M5.3 20.5h13.4"/></svg></span><span>سيدة</span></label>
     </div>
-    <label>اسمك الأول (كلمة واحدة)</label>
-    <input id="firstName" maxlength="15" autocomplete="off" oninput="previewSignup()">
-    <label>اختر منطقتك ثم عائلتك</label>
-    <select id="family" class="hidden" onchange="previewSignup()"><option value="">— اختر عائلتك —</option></select>
-    <select id="regionSel" onchange="renderFamGrid()" aria-label="المنطقة"><option value="">اختر المنطقة</option></select>
-    <div class="famlist hidden" id="famGrid" role="listbox" aria-label="العائلات"></div>
-    <div id="preview" class="preview hidden"></div>
+    <label for="firstName">اسمك الأول <span class="lblh">(كلمة واحدة باللغة العربية)</span></label>
+    <input id="firstName" maxlength="15" autocomplete="off" dir="rtl" placeholder="مثال: زيد" oninput="previewSignup()">
+    </div>
+    <div class="sug"><div class="sugh">عائلتك</div>
+    <select id="family" class="hidden"><option value="">—</option></select>
+    <input type="hidden" id="regionSel" value="">
+    <div class="rgnote">اختر منطقتك في الممالك السبع، ثم عائلتك منها</div>
+    <div class="rggrid" id="rgGrid" role="list"></div>
+    <div id="famChosen" class="famchosen hidden"></div>
+    <div id="preview" class="hidden"></div>
+    </div>
+    <div class="sug"><div class="sugh">حسابك</div>
     <label for="suEmail">البريد الإلكتروني</label>
     <input id="suEmail" type="email" dir="ltr" autocomplete="email" inputmode="email">
     <div class="hint" style="margin:4px 0 0">ستصلك عليه رسالة لتأكيد حسابك، وبه تدخل في كل مرة.</div>
@@ -895,6 +943,7 @@
     </ul>
     <label>تأكيد كلمة المرور</label>
     <input id="pass2" type="password" dir="ltr" autocomplete="new-password">
+    </div>
     <button class="btn full" onclick="doSignup()">تسجيل</button>
   </div>
   <div id="doneBox" class="hidden" style="text-align:center">
@@ -912,6 +961,10 @@
 
   <div class="msg" id="msg"></div>
 </section>
+<div class="fpov hidden" id="famPick" role="dialog" aria-modal="true" aria-labelledby="fpTitle" onclick="if(event.target===this)closeFamPick()">
+  <div class="fpbox"><div class="fphd"><div><small>اختر عائلتك من</small><h3 id="fpTitle"></h3></div><button type="button" class="fpx" onclick="closeFamPick()" aria-label="إغلاق">✕</button></div>
+  <div class="fpgrid" id="famGrid"></div></div>
+</div>
 
 <!-- إنشاء حساب المايستر الأكبر (مرة واحدة فقط) -->
 <section id="v-maester" class="card narrow hidden">
@@ -1353,8 +1406,7 @@ let families = [], RECOVERY = false;
 function resetAuthForms(){
   ['loginCode','loginPass','firstName','suEmail','pass1','pass2'].forEach(id => { const e = $(id); if(e){ e.value = ''; if(e.type === 'text' && id.startsWith('pass')) e.type = 'password'; } });
   document.querySelectorAll('input[name=gender]').forEach(r => r.checked = false);
-  $('family').value = ''; $('regionSel').value = ''; $('famGrid').innerHTML = ''; $('famGrid').classList.add('hidden');
-  $('preview').classList.add('hidden'); $('preview').innerHTML = '';
+  $('family').value = ''; $('regionSel').value = ''; $('famGrid').innerHTML = ''; renderChosen(); renderRegions();
   document.querySelectorAll('#rules li').forEach(li => li.classList.remove('ok'));
   $('doneName').innerHTML = ''; $('doneCode').textContent = '';
   setMsg('');
@@ -1379,9 +1431,7 @@ async function loadFamilies(){
   if(error) return setMsg('تعذر تحميل العائلات','err');
   families = data;
   HOME_CASTLE = Object.fromEntries((cs||[]).map(c => [c.home_family, c.name_ar]));
-  const rs = $('regionSel'), curR = rs.value;
-  rs.innerHTML = '<option value="">اختر المنطقة</option>' + [...new Set(data.map(f => f.region))].map(r => `<option>${esc(r)}</option>`).join('');
-  rs.value = curR;
+  renderRegions();
   const sel = $('family'), cur = sel.value;
   const regions = [...new Set(data.map(f => f.region))];
   sel.innerHTML = '<option value="">— اختر عائلتك —</option>' + regions.map(r =>
@@ -1390,32 +1440,55 @@ async function loadFamilies(){
   sel.value = cur;
   renderFamGrid();
 }
+function renderRegions(){
+  const r = $('regionSel').value, regs = [...new Set(families.map(f => f.region))];
+  $('rgGrid').innerHTML = regs.map(g => `<button type="button" class="rgb ${g===r?'on':''}" onclick="openFamPick('${esc(g)}')">${esc(g)}<small>${families.filter(f => f.region===g).length} عائلة</small></button>`).join('');
+}
+function openFamPick(region){
+  $('regionSel').value = region; renderRegions();
+  $('fpTitle').textContent = region; renderFamGrid();
+  $('famPick').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+  setTimeout(() => { const f = $('famGrid').querySelector('.fcard.on,.fcard:not(:disabled)'); if(f) f.focus(); }, 30);
+}
+function closeFamPick(){ $('famPick').classList.add('hidden'); document.body.style.overflow = ''; }
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('famPick').classList.contains('hidden')) closeFamPick(); });
 function renderFamGrid(){
   const r = $('regionSel').value, cur = $('family').value, box = $('famGrid');
-  box.classList.toggle('hidden', !r);
   if(!r){ box.innerHTML = ''; return; }
   box.innerHTML = families.filter(f => f.region === r).map(f => {
     const full = f.members >= 30, castle = HOME_CASTLE[f.code];
-    return `<button type="button" role="option" class="famrow ${f.code===cur?'on':''}" ${full?'disabled':''} onclick="pickFamily('${f.code}')" aria-selected="${f.code===cur}">
-      <img src="sigils/${f.code}.webp" alt="" onerror="this.style.visibility='hidden'">
-      <span><b>${esc(f.name_ar)}</b>${castle ? ' — سادة ' + esc(castle) : ''}</span>
-      ${full ? '<small>ممتلئة</small>' : ''}</button>`;
+    return `<button type="button" class="fcard ${f.code===cur?'on':''}" style="--grad:${gradFor(f.code)}" ${full?'disabled':''} onclick="pickFamily('${f.code}')">
+      ${full ? '<em class="full">ممتلئة</em>' : ''}<img src="sigils/${f.code}.webp" alt="" onerror="this.style.visibility='hidden'">
+      <b>${esc(f.name_ar)}</b>${castle ? `<span>سادة ${esc(castle)}</span>` : ''}</button>`;
   }).join('');
 }
-function pickFamily(code){ $('family').value = code; renderFamGrid(); previewSignup(); }
+function pickFamily(code){ $('family').value = code; closeFamPick(); renderChosen(); previewSignup(); }
+function renderChosen(nameHtml){
+  const code = $('family').value, box = $('famChosen');
+  const f = families.find(x => x.code === code);
+  if(!f){ box.classList.add('hidden'); box.innerHTML = ''; return; }
+  const castle = HOME_CASTLE[code];
+  box.classList.remove('hidden');
+  box.style.setProperty('--grad', gradFor(code));
+  box.innerHTML = `<div class="fch"><img src="sigils/${code}.webp" alt="" onerror="this.style.visibility='hidden'"><div><b>${esc(f.name_ar)}</b><span>${esc(f.region)}${castle ? ' · سادة ' + esc(castle) : ''}</span></div>
+    <button type="button" onclick="openFamPick('${esc(f.region)}')">تغيير</button></div>
+    <div class="fcn">${nameHtml || '<span class="wait">اكتب اسمك الأول ليظهر اسمك الكامل</span>'}</div>`;
+}
 
-const FIRST_RE = /^[ء-يa-zA-Z]{2,15}$/;
+const FIRST_RE = /^[ء-ي]{2,15}$/;
 let previewTimer;
 function previewSignup(){
   clearTimeout(previewTimer);
-  const first = $('firstName').value.trim(), fam = $('family').value, box = $('preview');
-  if(!first || !fam){ box.classList.add('hidden'); return; }
+  const first = $('firstName').value.trim(), fam = $('family').value;
+  if(!fam) return;
+  if(!first){ renderChosen(); return; }
+  if(!FIRST_RE.test(first)){ renderChosen('<span class="err">الاسم الأول كلمة واحدة بالعربية، من حرفين إلى 15 حرفاً</span>'); return; }
   previewTimer = setTimeout(async () => {
     const { data } = await sb.rpc('check_signup', { p_first: first, p_family: fam });
-    box.classList.remove('hidden');
-    box.innerHTML = data && data.ok
-      ? `${sigil(fam, 'md')}اسمك في اللعبة: <b>${esc(data.name)}</b>`
-      : `<span style="color:var(--red)">${esc(data ? data.error : 'خطأ')}</span>`;
+    const f = (document.querySelector('input[name=gender]:checked')||{}).value === 'f';
+    renderChosen(data && data.ok
+      ? `<small>اسمك في الممالك السبع</small><strong>${f ? 'السيدة' : 'السيد'} ${esc(data.name)}</strong>`
+      : `<span class="err">${esc(data ? data.error : 'خطأ')}</span>`);
   }, 350);
 }
 
@@ -1455,8 +1528,8 @@ async function doSignup(){
   if(busy) return;
   const first = $('firstName').value.trim(), fam = $('family').value, email = $('suEmail').value.trim().toLowerCase();
   const p1 = $('pass1').value, p2 = $('pass2').value;
-  if(!document.querySelector('input[name=gender]:checked')) return setMsg('اختر الجنس','err');
-  if(!FIRST_RE.test(first)) return setMsg('الاسم الأول كلمة واحدة من 2 إلى 15 حرفاً، بدون أرقام أو رموز','err');
+  if(!document.querySelector('input[name=gender]:checked')) return setMsg('اختر: سيد أو سيدة','err');
+  if(!FIRST_RE.test(first)) return setMsg('الاسم الأول كلمة واحدة بالعربية، من حرفين إلى 15 حرفاً','err');
   if(!fam) return setMsg('اختر عائلتك','err');
   const gender = (document.querySelector('input[name=gender]:checked')||{}).value;
   if(!EMAIL_RE.test(email)) return setMsg('اكتب بريداً إلكترونياً صحيحاً','err');
