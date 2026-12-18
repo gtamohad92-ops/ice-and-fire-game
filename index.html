@@ -635,6 +635,7 @@
   .wclock:hover .tip,.wclock:focus .tip{opacity:1}
   @media (max-width:900px){ .wclock .wt small{display:none} }
   @media (max-width:560px){ .wclock{padding:0 4px;margin-inline-start:0} .wclock .wt{display:none} }
+  .forgot{font-size:13px;color:var(--muted)} .forgot:hover{color:var(--text)}
   .coinbtn{cursor:pointer;font:inherit;font-family:var(--fh);font-weight:600;font-size:14px;margin-inline-start:8px} .coinbtn .hb-seal img{width:24px;height:24px;object-fit:contain}
   #cgWrap{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(4,6,10,.72);backdrop-filter:blur(6px);animation:cgIn .25s ease}
   #cgWrap.hidden{display:none} @keyframes cgIn{from{opacity:0}to{opacity:1}}
@@ -852,11 +853,12 @@
   </div>
 
   <div id="loginBox">
-    <label>رمزية الدخول</label>
-    <input id="loginCode" dir="ltr" autocomplete="username">
-    <label>كلمة المرور</label>
+    <label for="loginCode">البريد الإلكتروني</label>
+    <input id="loginCode" type="email" dir="ltr" autocomplete="email" inputmode="email">
+    <label for="loginPass">كلمة المرور</label>
     <input id="loginPass" type="password" dir="ltr" autocomplete="current-password">
     <button class="btn full" onclick="doLogin()">دخول</button>
+    <div style="text-align:center;margin-top:12px"><a href="#" class="forgot" onclick="forgotPassword();return false">نسيت كلمة المرور؟</a></div>
   </div>
 
   <div id="signupBox" class="hidden">
@@ -872,6 +874,9 @@
     <select id="regionSel" onchange="renderFamGrid()" aria-label="المنطقة"><option value="">اختر المنطقة</option></select>
     <div class="famlist hidden" id="famGrid" role="listbox" aria-label="العائلات"></div>
     <div id="preview" class="preview hidden"></div>
+    <label for="suEmail">البريد الإلكتروني</label>
+    <input id="suEmail" type="email" dir="ltr" autocomplete="email" inputmode="email">
+    <div class="hint" style="margin:4px 0 0">ستصلك عليه رسالة لتأكيد حسابك، وبه تدخل في كل مرة.</div>
     <label>كلمة المرور</label>
     <input id="pass1" type="password" dir="ltr" autocomplete="new-password" oninput="checkPass()">
     <ul class="rules" id="rules">
@@ -885,16 +890,18 @@
     <input id="pass2" type="password" dir="ltr" autocomplete="new-password">
     <button class="btn full" onclick="doSignup()">تسجيل</button>
   </div>
+  <div id="doneBox" class="hidden" style="text-align:center">
+    <h2 style="font-size:24px">مرحباً بك في الممالك السبع</h2>
+    <div class="sub" id="doneName"></div>
+    <div class="hint" style="margin-top:18px;line-height:2" id="doneHint">أرسلنا رسالة تأكيد إلى بريدك</div>
+    <div class="code" id="doneCode" dir="ltr" style="font-size:16px"></div>
+    <div class="hint" style="line-height:2">افتح الرسالة واضغط «تأكيد الحساب»، ثم ادخل ببريدك وكلمة المرور.<br>إن لم تجدها، فابحث في «الرسائل غير المرغوب فيها».</div>
+    <button class="btn full" id="doneBtn" onclick="showTab('login')">إلى صفحة الدخول</button>
+    <button class="btn ghost full" style="margin-top:8px" onclick="resendConfirm()">إعادة إرسال رسالة التأكيد</button>
+  </div>
+
  </div>
  <div class="lgart" aria-hidden="true"><div class="lgcap"><span>«المصباح موقد، والباب مفتوح. ادخل.»</span><em>المايستر الأكبر</em></div></div>
-
-  <div id="doneBox" class="hidden" style="text-align:center">
-    <h2>مرحباً بك في الممالك السبع</h2>
-    <div class="sub" id="doneName"></div>
-    <div class="hint" style="margin-top:18px">رمزية دخولك — احفظها، ستحتاجها في كل مرة تدخل فيها</div>
-    <div class="code" id="doneCode"></div>
-    <button class="btn full" onclick="location.hash='#articles'">ابدأ اللعب</button>
-  </div>
 
   <div class="msg" id="msg"></div>
 </section>
@@ -1282,7 +1289,7 @@ async function route(){
 
   if(me && me.must_change_password && r !== 'changepw'){ location.hash = '#changepw'; return; }
   if(r === 'changepw' && !me){ location.hash = '#login'; return; }
-  if(r === 'changepw') $('cpSub').textContent = me.must_change_password
+  if(r === 'changepw') $('cpSub').textContent = RECOVERY ? 'اختر كلمة مرور جديدة لحسابك' : me.must_change_password
     ? 'دخلت بكلمة مرور مؤقتة. أنشئ كلمة مرور جديدة خاصة بك لتكمل' : 'اختر كلمة مرور جديدة خاصة بك';
   document.querySelectorAll('section.card').forEach(s => s.classList.add('hidden'));
   if(r !== 'articles'){ $('statusBand').classList.add('hidden'); $('guestHero').classList.add('hidden'); }
@@ -1335,9 +1342,9 @@ async function refreshMe(){
 
 // ===== الدخول والتسجيل =====
 const DOMAIN = '@players.ice-and-fire-game.app';
-let families = [];
+let families = [], RECOVERY = false;
 function resetAuthForms(){
-  ['loginCode','loginPass','firstName','pass1','pass2'].forEach(id => { const e = $(id); if(e){ e.value = ''; if(e.type === 'text' && id.startsWith('pass')) e.type = 'password'; } });
+  ['loginCode','loginPass','firstName','suEmail','pass1','pass2'].forEach(id => { const e = $(id); if(e){ e.value = ''; if(e.type === 'text' && id.startsWith('pass')) e.type = 'password'; } });
   document.querySelectorAll('input[name=gender]').forEach(r => r.checked = false);
   $('family').value = ''; $('regionSel').value = ''; $('famGrid').innerHTML = ''; $('famGrid').classList.add('hidden');
   $('preview').classList.add('hidden'); $('preview').innerHTML = '';
@@ -1352,10 +1359,12 @@ function showTab(t){
   $('loginBox').classList.toggle('hidden', t!=='login');
   $('signupBox').classList.toggle('hidden', t!=='signup');
   $('doneBox').classList.add('hidden');
+  document.querySelector('#v-login .tabs').classList.remove('hidden');
   setMsg('');
   if(t==='signup') loadFamilies();
+  if(t==='login' && LAST_EMAIL) $('loginCode').value = LAST_EMAIL;
 }
-function setMsg(t, type){ const m=$('msg'); m.textContent=t; m.className='msg '+(type||''); }
+function setMsg(t, type, html){ const m=$('msg'); if(html) m.innerHTML=t; else m.textContent=t; m.className='msg '+(type||''); }
 
 let HOME_CASTLE = {};
 async function loadFamilies(){
@@ -1398,7 +1407,7 @@ function previewSignup(){
     const { data } = await sb.rpc('check_signup', { p_first: first, p_family: fam });
     box.classList.remove('hidden');
     box.innerHTML = data && data.ok
-      ? `${sigil(fam, 'md')}اسمك في اللعبة: <b>${esc(data.name)}</b><br>رمزية دخولك: <code>${esc(data.login_code)}</code>`
+      ? `${sigil(fam, 'md')}اسمك في اللعبة: <b>${esc(data.name)}</b>`
       : `<span style="color:var(--red)">${esc(data ? data.error : 'خطأ')}</span>`;
   }, 350);
 }
@@ -1414,7 +1423,7 @@ function checkPass(inputId='pass1', listId='rules'){
 async function loadMaesterSetup(){
   const { data: exists } = await sb.rpc('maester_exists');
   $('mForm').classList.toggle('hidden', !!exists);
-  if(exists){ $('mSub').textContent = 'حساب المايستر الأكبر موجود. ادخل من صفحة الدخول برمزية grand_maester'; }
+  if(exists){ $('mSub').textContent = 'حساب المايستر الأكبر موجود. ادخل من صفحة الدخول ببريدك'; }
 }
 async function createMaester(){
   const p1 = $('mPass1').value, p2 = $('mPass2').value, m = $('mMsg');
@@ -1432,41 +1441,63 @@ async function createMaester(){
 }
 
 let busy = false;
+const SITE_URL = 'https://gtamohad92-ops.github.io/ice-and-fire-game/';
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+let LAST_EMAIL = '';
 async function doSignup(){
   if(busy) return;
-  const first = $('firstName').value.trim(), fam = $('family').value;
+  const first = $('firstName').value.trim(), fam = $('family').value, email = $('suEmail').value.trim().toLowerCase();
   const p1 = $('pass1').value, p2 = $('pass2').value;
   if(!document.querySelector('input[name=gender]:checked')) return setMsg('اختر الجنس','err');
   if(!FIRST_RE.test(first)) return setMsg('الاسم الأول كلمة واحدة من 2 إلى 15 حرفاً، بدون أرقام أو رموز','err');
   if(!fam) return setMsg('اختر عائلتك','err');
   const gender = (document.querySelector('input[name=gender]:checked')||{}).value;
-  if(!gender) return setMsg('اختر الجنس','err');
+  if(!EMAIL_RE.test(email)) return setMsg('اكتب بريداً إلكترونياً صحيحاً','err');
   if(!Object.values(passRules(p1)).every(Boolean)) return setMsg('كلمة المرور لا تحقق كل الشروط','err');
   if(p1 !== p2) return setMsg('كلمتا المرور غير متطابقتين','err');
 
   busy = true; setMsg('...');
   try{
-    for(let attempt = 0; attempt < 3; attempt++){
-      const { data: chk } = await sb.rpc('check_signup', { p_first: first, p_family: fam });
-      if(!chk || !chk.ok) return setMsg(chk ? chk.error : 'تعذر التسجيل','err');
-      const { data, error } = await sb.auth.signUp({ email: chk.login_code + DOMAIN, password: p1,
-        options: { data: { first_name: first, family_code: fam, gender } } });
-      if(!error){
-        if(!data.session) await sb.auth.signInWithPassword({ email: chk.login_code + DOMAIN, password: p1 });
-        await refreshMe(); updateNav();
-        $('signupBox').classList.add('hidden');
-        $('doneBox').classList.remove('hidden');
-        $('doneName').innerHTML = sigil(fam, 'lg') + '<br>' + esc(chk.name);
-        $('doneCode').textContent = chk.login_code;
-        $('pass1').value = ''; $('pass2').value = '';
-        return setMsg('');
-      }
+    const { data: chk } = await sb.rpc('check_signup', { p_first: first, p_family: fam });
+    if(!chk || !chk.ok) return setMsg(chk ? chk.error : 'تعذر التسجيل','err');
+    const { data, error } = await sb.auth.signUp({ email, password: p1,
+      options: { emailRedirectTo: SITE_URL, data: { first_name: first, family_code: fam, gender } } });
+    if(error){
+      if(/registered|exists/i.test(error.message)) return setMsg('هذا البريد مسجّل من قبل. ادخل به، أو اضغط «نسيت كلمة المرور»','err');
       if(/password/i.test(error.message)) return setMsg('كلمة المرور ضعيفة، اختر كلمة أقوى','err');
-      if(/rate|too many/i.test(error.message)) return setMsg('محاولات كثيرة، انتظر قليلاً ثم حاول','err');
-      // تعارض في الرقم مع لاعب سجّل في نفس اللحظة: نعيد المحاولة برقم جديد
+      if(/rate|too many|security purposes/i.test(error.message)) return setMsg('محاولات كثيرة، انتظر قليلاً ثم حاول','err');
+      if(/email/i.test(error.message)) return setMsg('تعذر استعمال هذا البريد، تأكد منه','err');
+      return setMsg('تعذر التسجيل: ' + cleanErr(error),'err');
     }
-    setMsg('تعذر التسجيل، حاول مرة أخرى','err');
+    if(data.user && Array.isArray(data.user.identities) && !data.user.identities.length) return setMsg('هذا البريد مسجّل من قبل. ادخل به، أو اضغط «نسيت كلمة المرور»','err');
+    LAST_EMAIL = email;
+    $('pass1').value = ''; $('pass2').value = '';
+    if(data.session){ await refreshMe(); updateNav(); location.hash = '#articles'; return setMsg(''); }
+    $('signupBox').classList.add('hidden'); $('loginBox').classList.add('hidden');
+    document.querySelector('#v-login .tabs').classList.add('hidden');
+    $('doneBox').classList.remove('hidden');
+    $('doneName').innerHTML = sigil(fam, 'lg') + '<br>' + esc(chk.name);
+    $('doneCode').textContent = email;
+    setMsg('');
   } finally { busy = false; }
+}
+async function resendConfirm(){
+  const email = LAST_EMAIL || ($('loginCode').value || '').trim().toLowerCase();
+  if(!EMAIL_RE.test(email)) return setMsg('اكتب بريدك في خانة الدخول أولاً','err');
+  const { error } = await sb.auth.resend({ type:'signup', email, options:{ emailRedirectTo: SITE_URL } });
+  if(error) return setMsg(/rate|security purposes/i.test(error.message) ? 'انتظر دقيقة ثم أعد المحاولة' : 'تعذر الإرسال: ' + cleanErr(error),'err');
+  setMsg('أُرسلت رسالة التأكيد مرة أخرى إلى ' + email,'ok');
+}
+async function forgotPassword(){
+  const ok = await uiModal({ title:'نسيت كلمة المرور', iconName:'key',
+    html:`<div style="text-align:right"><label for="fpEmail">اكتب بريدك، وسنرسل إليه رابطاً تختار منه كلمة مرور جديدة.</label><input id="fpEmail" type="email" dir="ltr" value="${esc(($('loginCode').value||'').trim())}"></div>`,
+    buttons:[{ label:'إلغاء', value:false, kind:'ghost' }, { label:'أرسل الرابط', value:true }] });
+  if(!ok) return;
+  const email = (($('fpEmail')||{}).value || '').trim().toLowerCase();
+  if(!EMAIL_RE.test(email)){ uiAlert('اكتب بريداً إلكترونياً صحيحاً.', 'تعذر الإرسال'); return; }
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: SITE_URL });
+  if(error){ uiAlert(/rate|security purposes/i.test(error.message) ? 'انتظر دقيقة ثم أعد المحاولة.' : cleanErr(error), 'تعذر الإرسال'); return; }
+  uiAlert('إن كان هذا البريد مسجّلاً، فستصله رسالة فيها رابط لاختيار كلمة مرور جديدة. ابحث أيضاً في «الرسائل غير المرغوب فيها».', 'أُرسل الرابط', 'key');
 }
 
 async function changePassword(){
@@ -1480,19 +1511,21 @@ async function changePassword(){
   $('cpPass1').value=''; $('cpPass2').value='';
   await refreshMe();
   m.textContent='تم تغيير كلمة المرور'; m.className='msg ok';
-  setTimeout(() => location.hash = '#me', 1200);
+  RECOVERY = false;
+  setTimeout(() => location.hash = me && me.is_admin ? '#admin' : '#me', 1200);
 }
 
 async function doLogin(){
   if(busy) return;
   const code = $('loginCode').value.trim().toLowerCase(), pass = $('loginPass').value;
-  if(code !== 'grand_maester' && !/^house_[a-z_]+_\d+$/.test(code)) return setMsg('اكتب رمزية الدخول بالشكل: house_stark_1','err');
+  if(!EMAIL_RE.test(code)) return setMsg('اكتب بريدك الإلكتروني','err');
   if(!pass) return setMsg('أدخل كلمة المرور','err');
   busy = true; setMsg('...');
   try{
-    const { error } = await sb.auth.signInWithPassword({ email: code + DOMAIN, password: pass });
+    const { error } = await sb.auth.signInWithPassword({ email: code, password: pass });
     if(error){
-      if(/invalid login/i.test(error.message)) return setMsg('رمزية الدخول أو كلمة المرور غير صحيحة','err');
+      if(/not confirmed/i.test(error.message)){ LAST_EMAIL = code; return setMsg('لم تؤكّد بريدك بعد. افتح رسالة التأكيد التي وصلتك، أو <a href="#" onclick="resendConfirm();return false">أعد إرسالها</a>','err', true); }
+      if(/invalid login/i.test(error.message)) return setMsg('البريد أو كلمة المرور غير صحيحة','err');
       if(/rate|too many/i.test(error.message)) return setMsg('محاولات كثيرة، انتظر قليلاً ثم حاول','err');
       return setMsg('خطأ: '+error.message,'err');
     }
@@ -1584,7 +1617,6 @@ async function toggleMePanel(e){
       ${me.is_admin ? `<a class="lnk" href="#admin">${maesterMark()} لوحة المايستر</a>` : `<a class="lnk" href="#me">${icon('shield')} ملفي الكامل</a>`}
       <a class="lnk" href="#changepw">${icon('key')} تغيير كلمة المرور</a>
       <button class="lnk out" onclick="logout()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg> خروج</button>
-      <div class="code">${esc(me.login_code || '')}</div>
     </div>`;
   p.classList.remove('hidden');
 }
@@ -1731,7 +1763,7 @@ async function loadArticle(id){
   st.innerHTML = `<span>${icon('eye')} ${Number(a.view_count||0).toLocaleString('ar')}</span><span>${icon('heart')} ${Number(likes).toLocaleString('ar')}</span>`;
   $('aAuthor').parentNode.appendChild(st);
   $('aBody').textContent = a.body;
-  const mark = (me ? me.username + ' · ' + me.login_code : 'عالم الجليد والنار') + ' ';
+  const mark = (me ? me.username : 'عالم الجليد والنار') + ' ';
   $('aWm').textContent = mark.repeat(Math.ceil(a.body.length / 25) + 20);
 
   if(me && !me.is_admin && me.id !== a.author_id && a.status === 'approved') trackView(a.id);
@@ -1861,7 +1893,7 @@ async function loadMe(){
   $('pName').textContent = me.username;
   $('pFamily').textContent = fam ? fam.name_ar + ' · ' + fam.region : '';
   $('pChips').innerHTML = honorList(me.id).map(([k,v]) => `<span class="chip ${k==='court'?'royal':''}">${icon(TITLE_ICON[k])}${esc(v)}</span>`).join('');
-  $('pCode').innerHTML = icon('key') + ' ' + esc(me.login_code || '');
+  $('pCode').innerHTML = '';
   $('pPlayerOnly').classList.toggle('hidden', !!me.is_admin);
   $('pCastlesCard').classList.toggle('hidden', !!me.is_admin);
   if(!me.is_admin){
@@ -2580,7 +2612,7 @@ async function resetPassword(id){
   const { data, error } = await sb.rpc('reset_player_password', { p_id: id });
   if(error){ uiAlert(cleanErr(error), 'تعذر التنفيذ'); return; }
   uiModal({ title:'كلمة مرور مؤقتة', iconName:'key',
-    html:`أرسل للاعب «${esc(p.username)}» رمزيته وكلمة المرور المؤقتة. سيُطلب منه تغييرها عند الدخول.<br><code>${esc(p.login_code)}</code> <code>${esc(data)}</code>` });
+    html:`أرسل للاعب «${esc(p.username)}» كلمة المرور المؤقتة. يدخل بها مع بريده، وسيُطلب منه تغييرها.<br><code>${esc(data)}</code>` });
 }
 async function deletePlayer(id){
   const p = allPlayers.find(x => x.id === id);
@@ -3380,7 +3412,16 @@ setInterval(loadNews, 120000);
 sigilColors();
 
 // ===== البداية =====
-(async () => { await refreshMe(); updateNav(); route(); })();
+(async () => {
+  const h = location.hash, cb = /access_token=|error_description=|type=(signup|recovery|email)/.test(h), recovery = /type=recovery/.test(h);
+  const err = (h.match(/error_description=([^&]+)/) || [])[1];
+  await refreshMe();
+  if(cb){ RECOVERY = recovery; history.replaceState(null, '', location.pathname + location.search + (recovery && me ? '#changepw' : me ? '#articles' : '#login')); }
+  updateNav(); route();
+  if(err) uiAlert('الرابط منتهي أو استُعمل من قبل. اطلب رسالة جديدة.', 'تعذر فتح الرابط');
+  else if(cb && !recovery && me) uiAlert('تأكّد بريدك، ومرحباً بك في الممالك السبع.', 'أهلاً بك', 'crown');
+})();
+if(sb.auth.onAuthStateChange) sb.auth.onAuthStateChange(ev => { if(ev === 'PASSWORD_RECOVERY'){ RECOVERY = true; refreshMe().then(() => { updateNav(); location.hash = '#changepw'; }); } });
 </script>
 </body>
 </html>
