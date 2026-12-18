@@ -651,6 +651,14 @@
   .cmt-tx{margin-top:6px;font-size:15.5px;line-height:1.9;color:#dfe6ec;white-space:pre-wrap;word-wrap:break-word}
   .cmt-ad{display:flex;gap:8px;margin-top:8px} .cmt-ad button{height:28px;padding:0 12px;border-radius:14px;border:1px solid var(--border);background:var(--field);color:var(--muted);font-family:var(--fh);font-size:12px;cursor:pointer}
   .cmt-ad button:hover{color:var(--text);border-color:var(--gold)} .cmt-ad .del:hover{color:var(--red);border-color:var(--red)}
+  .creplies{margin-inline-start:50px;border-inline-start:2px solid rgba(232,196,126,.2);padding-inline-start:12px}
+  .creplies:empty{display:none}
+  .cmt.sub{grid-template-columns:32px minmax(0,1fr);padding:10px 0;border-bottom:0}
+  .cmt.sub .cmt-tx{font-size:15px}
+  .cmt-to{font-size:12px;color:var(--muted);margin-top:2px} .cmt-to b{color:#e8c47e;font-family:var(--fh);font-weight:600}
+  .rform{margin-inline-start:50px} .cmt-form.sub{margin:6px 0 12px} .cmt-form.sub textarea{min-height:70px}
+  .cthread{border-bottom:1px solid rgba(255,255,255,.05)} .cthread > .cmt{border-bottom:0}
+  @media (max-width:560px){ .creplies,.rform{margin-inline-start:18px} }
   .cmt-empty{padding:16px 0;color:var(--muted);font-size:14px;text-align:center} .cmt-empty a{color:var(--gold)}
   .cmt-form{margin-top:14px} .cmt-form textarea{min-height:90px;margin:0}
   .cmt-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
@@ -2145,15 +2153,30 @@ async function loadComments(id){
   if(id !== CUR_ART) return;
   const list = error ? [] : (data || []);
   $('aCommN').textContent = list.length.toLocaleString('ar');
-  $('aCommList').innerHTML = list.length ? list.map(c => `<div class="cmt ${c.is_admin ? 'maester' : ''}" id="cmt-${c.id}">
-      <div class="cmt-av">${c.is_admin ? `<span class="medal" style="--sz:38px;--grad:linear-gradient(135deg,#e8c47e,#5a4318)">${maesterMark()}</span>` : medal(c.family_code, 38)}</div>
+  const one = c => `<div class="cmt ${c.is_admin ? 'maester' : ''} ${c.parent_id ? 'sub' : ''}" id="cmt-${c.id}">
+      <div class="cmt-av">${c.is_admin ? `<span class="medal" style="--sz:${c.parent_id ? 32 : 38}px;--grad:linear-gradient(135deg,#e8c47e,#5a4318)">${maesterMark()}</span>` : medal(c.family_code, c.parent_id ? 32 : 38)}</div>
       <div class="cmt-b"><div class="cmt-top">${c.is_admin ? '<span class="pname">المايستر الأكبر</span>' : nameWithTitle(c.author_id, c.name)}<time>${fmtDate(c.created_at)}${c.edited_at ? ' · معدّل' : ''}</time></div>
+        ${c.reply_to_name ? `<div class="cmt-to">ردًا على <b>${esc(c.reply_to_name)}</b></div>` : ''}
         <div class="cmt-tx">${esc(c.body)}</div>
-        ${me && me.is_admin ? `<div class="cmt-ad"><button type="button" onclick="editComment(${c.id})">تعديل</button><button type="button" class="del" onclick="deleteComment(${c.id})">حذف</button></div>` : ''}</div></div>`).join('')
+        <div class="cmt-ad">${me ? `<button type="button" onclick="replyTo(${c.id}, ${c.parent_id || c.id}, '${esc(c.is_admin ? 'المايستر الأكبر' : c.name).replace(/'/g, '')}')">ردّ</button>` : ''}${me && me.is_admin ? `<button type="button" onclick="editComment(${c.id})">تعديل</button><button type="button" class="del" onclick="deleteComment(${c.id})">حذف</button>` : ''}</div></div></div>`;
+  const tops = list.filter(c => !c.parent_id);
+  $('aCommList').innerHTML = list.length ? tops.map(t => `<div class="cthread">${one(t)}<div class="creplies">${list.filter(c => c.parent_id === t.id).map(one).join('')}</div><div class="rform" id="rf-${t.id}"></div></div>`).join('')
     : '<div class="cmt-empty">لا ردود بعد. كن أول من يرد.</div>';
   if(SCROLL_CMT){ const el = $('cmt-' + SCROLL_CMT); SCROLL_CMT = null; if(el){ setTimeout(() => { el.scrollIntoView({ behavior:'smooth', block:'center' }); el.classList.add('flash'); }, 200); } }
   $('aCommForm').innerHTML = me ? `<div class="cmt-form"><textarea id="cmtBody" maxlength="1000" placeholder="اكتب ردّك…"></textarea><div class="cmt-row"><span class="meta" id="cmtMsg"></span><button class="btn" onclick="sendComment()">إرسال الرد</button></div></div>`
     : '<div class="cmt-empty"><a href="#login">سجّل الدخول</a> لترد على المقال.</div>';
+}
+function replyTo(cid, top, name){
+  document.querySelectorAll('.rform').forEach(f => { if(f.id !== 'rf-' + top) f.innerHTML = ''; });
+  const f = $('rf-' + top); if(!f) return;
+  f.innerHTML = `<div class="cmt-form sub"><textarea id="rfBody" maxlength="1000" placeholder="ردّك على ${esc(name)}…"></textarea><div class="cmt-row"><span class="meta" id="rfMsg"></span><span style="display:flex;gap:8px"><button class="btn ghost small" onclick="this.closest('.rform').innerHTML=''">إلغاء</button><button class="btn small" onclick="sendReplyTo(${cid})">إرسال</button></span></div></div>`;
+  $('rfBody').focus();
+}
+async function sendReplyTo(cid){
+  const body = ($('rfBody').value || '').trim(); if(!body || !CUR_ART) return;
+  const { data, error } = await sb.rpc('add_comment', { p_article: CUR_ART, p_body: body, p_parent: cid });
+  if(error){ $('rfMsg').textContent = cleanErr(error); $('rfMsg').style.color = 'var(--red)'; return; }
+  SCROLL_CMT = data; await loadComments(CUR_ART);
 }
 async function sendComment(){
   const body = ($('cmtBody').value || '').trim(); if(!body || !CUR_ART) return;
@@ -3307,7 +3330,7 @@ async function loadChats(){
     if(list.length || pend || (ct && ct.king) || DECREES.length)
       items.push({ kind:'king', name:'البلاط الملكي', last: pend ? 'مرسوم ينتظر تصويتك' : list.length ? 'مرسوم ملكي' : (ct && ct.king ? 'لك أن تصدر مرسوماً' : ''), at: list[0] ? list[0].created_at : (DECREES[0] || {}).created_at, unread: list.filter(m => !readSet.has(m.id)).length + pend }); }
   { const { data: cn } = await sb.rpc('my_comment_notifs');
-    if((cn||[]).length){ const c0 = cn[0]; items.push({ kind:'replies', name:'الردود على مقالاتك', last: (c0.is_admin ? 'المايستر الأكبر' : c0.name) + ' ردّ على «' + c0.title + '»', at: c0.created_at, unread: cn.filter(x => !x.seen).length }); } }
+    if((cn||[]).length){ const c0 = cn[0]; items.push({ kind:'replies', name:'الردود', last: (c0.is_admin ? 'المايستر الأكبر' : c0.name) + (c0.kind === 'reply' ? ' ردّ على ردّك في «' : ' ردّ على «') + c0.title + '»', at: c0.created_at, unread: cn.filter(x => !x.seen).length }); } }
   const { data: thl } = await sb.rpc('my_threat_letters');
   if((bt||[]).length || (thl||[]).length){
     const readSet = new Set((rd||[]).map(x => x.battle_id)), b0 = (bt||[])[0], t0 = (thl||[])[0];
@@ -3491,12 +3514,12 @@ async function openMaester(){
 }
 let SCROLL_CMT = null;
 async function openReplies(){
-  $('thHead').innerHTML = avatar('replies') + '<b>الردود على مقالاتك</b>';
+  $('thHead').innerHTML = avatar('replies') + '<b>الردود</b>';
   const { data } = await sb.rpc('my_comment_notifs');
   await sigilColors();
   $('thMsgs').innerHTML = (data||[]).map(c => `<div class="rnot ${c.seen ? '' : 'new'}" role="button" tabindex="0" onclick="goComment(${c.article_id}, ${c.id})">
       <div class="rn-av">${c.is_admin ? `<span class="medal" style="--sz:40px;--grad:linear-gradient(135deg,#e8c47e,#5a4318)">${maesterMark()}</span>` : medal(c.family_code, 40)}</div>
-      <div class="rn-b"><div class="rn-t"><b>${esc(c.is_admin ? 'المايستر الأكبر' : c.name)}</b> ردّ على مقالك <span class="rn-a">«${esc(c.title)}»</span></div>
+      <div class="rn-b"><div class="rn-t"><b>${esc(c.is_admin ? 'المايستر الأكبر' : c.name)}</b> ${c.kind === 'reply' ? 'ردّ على ردّك في' : 'ردّ على مقالك'} <span class="rn-a">«${esc(c.title)}»</span></div>
         <div class="rn-x">${esc(c.body)}</div><time>${new Date(c.created_at).toLocaleString('ar', { day:'numeric', month:'long', hour:'numeric', minute:'2-digit' })}</time></div>
       ${c.seen ? '' : '<span class="rn-dot" aria-label="جديد"></span>'}</div>`).join('') || '<div class="empty">لا ردود بعد</div>';
   $('thMsgs').scrollTop = 0;
