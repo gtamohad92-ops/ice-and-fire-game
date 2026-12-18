@@ -418,6 +418,11 @@
   .mtseal svg{width:46px!important;height:46px!important} .mtbox h2{font-family:var(--fh);color:#f0dcae;font-size:30px;margin:0 0 10px} .mtbox p{color:#cfd6de;line-height:2;font-size:16px;white-space:pre-wrap}
   .mtlink{margin-top:26px;background:none;border:0;color:var(--muted);font-size:12.5px;text-decoration:underline;cursor:pointer}
   @media (max-width:560px){ .rrow{grid-template-columns:minmax(0,1fr) 90px} .rrow .btn{grid-column:1/-1} .resgrid{grid-template-columns:repeat(2,minmax(0,1fr))} .logr{grid-template-columns:minmax(0,1fr)} }
+  .arcard{border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0;background:rgba(0,0,0,.12)}
+  .arhd{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;font-size:14.5px;margin-bottom:10px} .arhd b{font-family:var(--fh);color:#f0dcae} .arhd span{margin-inline-start:auto;font-size:12px;color:var(--muted)}
+  .argrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start} .argrid.one{grid-template-columns:minmax(0,1fr);max-width:480px}
+  .arto{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin:0 0 8px} .arto img{width:22px;height:22px;object-fit:contain} .arto b{color:#f3e6c8;font-family:var(--fh)}
+  @media (max-width:820px){ .argrid{grid-template-columns:minmax(0,1fr)} }
   .amail{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;align-items:start}
   .amlist{display:flex;flex-direction:column;gap:6px;max-height:70vh;overflow-y:auto}
   .amrow{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--text);cursor:pointer;text-align:right;font:inherit}
@@ -1302,6 +1307,7 @@
       <button data-p="events" onclick="admPane('events')"><i class="aic" data-ic="coin"></i><span>الأحداث والمواعيد</span></button>
       <button data-p="best" onclick="admPane('best')"><i class="aic" data-ic="trophy"></i><span>أفضل مقال</span></button>
       <button data-p="mail" onclick="admPane('mail')"><i class="aic" data-ic="mail"></i><span>رسائل اللاعبين</span><em class="anb hidden" id="admMailN"></em></button>
+      <button data-p="reports" onclick="admPane('reports')"><i class="aic" data-ic="swords"></i><span>تقارير القادة</span></button>
       <button data-p="broadcast" onclick="admPane('broadcast')"><i class="aic" data-ic="mail"></i><span>رسالة جماعية</span></button>
       <button data-p="news" onclick="admPane('news')"><i class="aic" data-ic="map"></i><span>المغدفة وموضوع الأسبوع</span></button>
       <button data-p="influence" onclick="admPane('influence')"><i class="aic" data-ic="crown"></i><span>النفوذ والترتيب</span></button>
@@ -1328,6 +1334,10 @@
    <div class="apane" data-p="mail"><h3 class="aph">رسائل اللاعبين</h3>
     <div class="amail"><div class="amlist" id="amList"></div>
     <div class="amth" id="amTh"><div class="empty">اختر رسالة من القائمة</div></div></div></div>
+   <div class="apane" data-p="reports"><h3 class="aph">تقارير القادة</h3>
+    <div class="sub">رسائل الانتصار والهزيمة كما وصلت إلى اللاعبين، من أحدثها.</div>
+    <div class="mstabs" style="margin-top:12px"><button type="button" id="arTabB" class="on" onclick="AR_TAB='b';loadAdminReports()">المعارك</button><button type="button" id="arTabT" onclick="AR_TAB='t';loadAdminReports()">التهديدات</button></div>
+    <div id="arList"></div><button class="btn ghost full hidden" id="arMore" onclick="loadAdminReports(true)">عرض الأقدم</button></div>
    <div class="apane" data-p="broadcast">
   <h3>رسالة جماعية إلى كل اللاعبين</h3>
   <label>العنوان</label>
@@ -2317,6 +2327,28 @@ async function loadLog(more){
   if((data||[]).length) LOG_LAST = data[data.length - 1].id;
   $('logMore').classList.toggle('hidden', (data||[]).length < 100);
 }
+let AR_TAB = 'b', AR_LAST = null;
+function asPlayer(p, fn){ const real = me; me = Object.assign({}, real, { id: p.id, family_code: p.family, gender: p.gender, is_admin: false }); try { return fn(); } finally { me = real; } }
+function arTo(name, fam){ return `<div class="arto">${fam ? `<img src="sigils/${fam}.webp" alt="" onerror="this.remove()">` : ''}وصلت إلى <b>${esc(name)}</b></div>`; }
+async function loadAdminReports(more){
+  $('arTabB').classList.toggle('on', AR_TAB === 'b'); $('arTabT').classList.toggle('on', AR_TAB === 't');
+  if(!more){ AR_LAST = null; $('arList').innerHTML = '<div class="empty">...</div>'; }
+  await Promise.all([loadUnits(), loadFamilyMap(), sigilColors()]);
+  const { data, error } = await sb.rpc(AR_TAB === 'b' ? 'admin_battle_feed' : 'admin_threat_feed', { p_before: more ? AR_LAST : null });
+  if(error){ $('arList').innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
+  const rows = data || [];
+  const html = rows.map(r => {
+    if(AR_TAB === 't') return `<div class="arcard">${arTo(r.user_name, r.user_family)}${asPlayer({ id: r.user_id, family: r.user_family, gender: r.user_gender }, () => threatLetter(r))}</div>`;
+    const fams = { [r.attacker_id]: r.a_family }; if(r.defender_id) fams[r.defender_id] = r.d_family;
+    const att = asPlayer({ id: r.attacker_id, family: r.a_family, gender: r.a_gender }, () => renderReport(r, fams));
+    const def = r.defender_id ? asPlayer({ id: r.defender_id, family: r.d_family, gender: r.d_gender }, () => renderReport(r, fams)) : '';
+    return `<div class="arcard"><div class="arhd"><b>${esc(r.attacker_name)}</b> ضد <b>${esc(r.defender_name)}</b><span>${new Date(r.created_at).toLocaleString('ar')}</span></div>
+      <div class="argrid ${def ? '' : 'one'}"><div>${arTo(r.attacker_name, r.a_family)}${att}</div>${def ? `<div>${arTo(r.defender_name, r.d_family)}${def}</div>` : ''}</div></div>`;
+  }).join('');
+  if(more) $('arList').insertAdjacentHTML('beforeend', html); else $('arList').innerHTML = html || `<div class="empty">${AR_TAB === 'b' ? 'لم تقع معارك بعد' : 'لا نتائج تهديدات بعد'}</div>`;
+  if(rows.length) AR_LAST = rows[rows.length - 1].id;
+  $('arMore').classList.toggle('hidden', rows.length < 40);
+}
 let AM_PLAYER = null;
 async function loadAdminMail(){
   const [{ data, error }] = await Promise.all([sb.rpc('admin_mail_threads'), sigilColors()]);
@@ -2362,7 +2394,7 @@ async function loadAdmin(){
   document.querySelectorAll('#admNav .aic').forEach(e => { if(!e.innerHTML) e.innerHTML = icon(e.dataset.ic); });
   let p0 = 'overview'; try { p0 = sessionStorage.getItem('admPane') || 'overview'; } catch(e){}
   admPane(p0); renderNext();
-  loadRegions(); loadAdminMail(); loadSettings(); loadLog(); loadBroadcasts(); loadBoard(); showCurTopic(); loadNewsAdmin(); renderOverview(); loadInfluence(); renderDecreesAdmin(); renderTreasury(); renderMerchant(); renderWatch(); renderThreats();
+  loadRegions(); loadAdminMail(); loadSettings(); loadLog(); loadAdminReports(); loadBroadcasts(); loadBoard(); showCurTopic(); loadNewsAdmin(); renderOverview(); loadInfluence(); renderDecreesAdmin(); renderTreasury(); renderMerchant(); renderWatch(); renderThreats();
   const box = $('adminList');
   box.innerHTML = '<div class="empty">...</div>';
   await sigilColors();
