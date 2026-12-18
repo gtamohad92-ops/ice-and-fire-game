@@ -455,6 +455,10 @@
   .arto{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin:0 0 8px} .arto img{width:22px;height:22px;object-fit:contain} .arto b{color:#f3e6c8;font-family:var(--fh)}
   @media (max-width:820px){ .argrid{grid-template-columns:minmax(0,1fr)} }
   .bcl{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:8px 0;background:rgba(0,0,0,.12)}
+  .fcl{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;text-align:right}
+  .fcl-h{font-family:var(--fh);font-size:13px;color:#e8c47e;margin:2px 0 6px}
+  .fcl-r{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid rgba(255,255,255,.05);font-size:13px} .fcl-r:first-of-type{border-top:0}
+  .fcl-r .ic{width:15px;height:15px;color:#e8c47e;flex:none} .fcl-r b{font-family:var(--fh);color:var(--text)} .fcl-r span{margin-inline-start:auto;color:var(--muted);font-size:12px}
   .bcl .mletter{max-width:520px;margin-inline:auto}
   .bcl summary{display:flex;align-items:center;gap:10px;padding:12px 0;cursor:pointer;list-style:none} .bcl summary::-webkit-details-marker{display:none}
   .bcl summary::before{content:"◂";color:#e8c47e;font-size:12px;transition:transform .15s} .bcl[open] summary::before{transform:rotate(-90deg)}
@@ -3613,10 +3617,12 @@ async function playerCard(id){
   const hs = honorList(id);
   uiModal({ title: p.name, sub: [p.family, p.region].filter(Boolean).join(' · '), cover: p.family_code,
     html:`<div class="pcrd">
-      ${hs.length ? `<div class="tchips">${hs.map(t => `<span class="tchip ${t[0]==='court'?'royal':''}">${icon(TITLE_ICON[t[0]])}${esc(t[1])}</span>`).join('')}</div>` : ''}
-      <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      ${hs.length ? `<div class="tchips">${hs.map(t => titleChip(t)).join('')}</div>` : ''}
+      <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">
         <div><b>${p.castle ? esc(p.castle) : '—'}</b><span>${p.castle ? (p.gender === 'f' ? 'سيدة القلعة' : 'سيد القلعة') : 'بلا قلعة'}</span></div>
+        <div><b>${Number((p.family_castles||[]).length).toLocaleString('ar')}</b><span>قلاع العائلة</span></div>
         <div><b>${Number(p.articles||0).toLocaleString('ar')}</b><span>مقال منشور</span></div></div>
+      ${(p.family_castles||[]).length ? `<div class="fcl"><div class="fcl-h">قلاع ${esc(p.family || 'العائلة')}</div>${p.family_castles.map(c => `<div class="fcl-r">${icon('castle')}<b>${esc(c.name)}</b><span>${c.holder ? 'السيد: ' + esc(c.holder) : 'بلا سيد'}${c.home ? '' : ' · مُستولى عليها'}</span></div>`).join('')}</div>` : ''}
     </div>`,
     buttons: me && !me.is_admin && me.id !== id ? [{ label:'إغلاق', value:false, kind:'ghost' }, { label:'مراسلة', value:'msg' }] : [{ label:'إغلاق', value:false }] }).then(v => {
       if(v === 'msg') messageAuthor(id, p.name);
