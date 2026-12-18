@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>عالم الجليد والنار</title>
 <link rel="icon" href="favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="theme-color" content="#161c26">
+<meta name="description" content="اكتب في عالم أغنية الجليد والنار، واجمع الذهب، وابنِ جيشك، ونافس على قلاع الممالك السبع.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="عالم الجليد والنار">
+<meta property="og:title" content="عالم الجليد والنار"><meta property="og:description" content="اكتب في عالم أغنية الجليد والنار، واجمع الذهب، وابنِ جيشك، ونافس على قلاع الممالك السبع.">
+<meta property="og:url" content="https://westeros-world.pages.dev/"><meta property="og:image" content="https://westeros-world.pages.dev/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="عالم الجليد والنار">
+<meta name="twitter:description" content="اكتب في عالم أغنية الجليد والنار، واجمع الذهب، وابنِ جيشك، ونافس على قلاع الممالك السبع."><meta name="twitter:image" content="https://westeros-world.pages.dev/og.jpg">
 <script>if(/github\.io$/.test(location.hostname)) location.replace('https://westeros-world.pages.dev/' + location.hash);</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tsReady" async defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2082,18 +2089,24 @@ async function loadArticle(id){
   $('aWm').textContent = mark.repeat(Math.ceil(a.body.length / 25) + 20);
 
   if(me && !me.is_admin && me.id !== a.author_id && a.status === 'approved') trackView(a.id);
-  CUR_ART = a.id; $('aComm').classList.toggle('hidden', a.status !== 'approved'); if(a.status === 'approved') loadComments(a.id);
+  CUR_SHARE = { id: a.id, title: a.title, name: a.profiles?.username || '', fam }; CUR_ART = a.id; $('aComm').classList.toggle('hidden', a.status !== 'approved'); if(a.status === 'approved') loadComments(a.id);
   if(a.status === 'approved'){
     const own = me && me.id === a.author_id;
     const liked = myLikes.has(a.id);
     $('aActions').innerHTML = `<button class="btn ${liked?'':'ghost'}" id="likeBtn" ${(!me||own||liked)?'disabled':''}
       onclick="likeArticle(${a.id})">${icon('heart')} ${liked?'أعجبك':'إعجاب'}</button>` +
+      ` <button class="btn ghost xshare" onclick="shareX()" aria-label="انشر في X"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17.8 3H21l-7 8 8.2 10H16l-5-6.3L5.4 21H2.2l7.5-8.6L1.8 3h6.4l4.5 5.8L17.8 3zm-1.1 16.1h1.8L7.4 4.8H5.5l11.2 14.3z"/></svg> انشر في X</button>` +
       (me && !own && !me.is_admin ? ` <button class="btn ghost" onclick="messageAuthor('${a.author_id}', this.dataset.n)" data-n="${esc(a.profiles?.username||'')}">${icon('mail')} مراسلة الكاتب</button>` : '') +
       (!me ? '<div class="meta" style="width:100%;text-align:center">سجّل الدخول لتعجب بالمقال</div>' : '');
   }
 }
 
-let CUR_ART = null;
+let CUR_ART = null, CUR_SHARE = null;
+function shareX(){
+  if(!CUR_SHARE) return;
+  const t = `«${CUR_SHARE.title}»\nبقلم: ${CUR_SHARE.name}${CUR_SHARE.fam ? ' — ' + CUR_SHARE.fam : ''}\n\nاقرأه في #عالم_الجليد_والنار\n${SITE_URL}#article/${CUR_SHARE.id}`;
+  window.open('https://x.com/intent/tweet?text=' + encodeURIComponent(t), '_blank', 'noopener,width=600,height=520');
+}
 async function loadComments(id){
   const { data, error } = await sb.rpc('article_comments_list', { p_article: id });
   if(id !== CUR_ART) return;
