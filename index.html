@@ -3766,6 +3766,7 @@ async function launchSale(){
 }
 setInterval(() => { if(me && me.is_admin && location.hash === '#admin'){ renderOverview(); renderNext(); renderTreasury(); renderMerchant(); renderWatch(); renderThreats(); } }, 60000);
 setInterval(() => { if(me && !me.is_admin) sb.rpc('touch_seen'); }, 120000);
+setInterval(() => { if(me && me.is_admin && location.hash === '#admin' && ADM_PANE === 'overview' && !document.hidden) renderOverview(); }, 60000);
 
 // ===== نافذة التعليم =====
 const TUT = [
