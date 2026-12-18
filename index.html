@@ -459,6 +459,7 @@
   .fcl-h{font-family:var(--fh);font-size:13px;color:#e8c47e;margin:2px 0 6px}
   .fcl-r{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid rgba(255,255,255,.05);font-size:13px} .fcl-r:first-of-type{border-top:0}
   .fcl-r .ic{width:15px;height:15px;color:#e8c47e;flex:none} .fcl-r b{font-family:var(--fh);color:var(--text)} .fcl-r span{margin-inline-start:auto;color:var(--muted);font-size:12px}
+  .bnr .inf{margin-top:6px;font-family:var(--fh);font-size:12px;font-weight:700;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:2px 8px;display:inline-block}
   .infbig{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:2px 0 10px;padding:10px;border-radius:12px;background:linear-gradient(180deg,rgba(232,196,126,.14),rgba(232,196,126,.04));border:1px solid rgba(232,196,126,.4)}
   .infbig span{font-family:var(--fh);color:#e8c47e;font-size:13px} .infbig b{font-family:var(--fh);font-size:26px;color:#fff} .infbig small{font-size:11px;color:var(--muted)}
   .crownbox{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;border:1px solid rgba(232,196,126,.45);background:linear-gradient(180deg,rgba(232,196,126,.12),rgba(232,196,126,.03));margin:6px 0 4px}
@@ -3665,7 +3666,7 @@ async function loadBoard(target='board'){
       ${r.rank === 1 ? `<span class="crown">${icon('crown')}</span>` : ''}<span class="rod"></span>
       <div class="cloth"><div class="rk">${r.rank.toLocaleString('ar')}</div>
         ${fc ? `<img src="sigils/${fc}.webp" alt="" onerror="this.remove()">` : ''}
-        <div class="nm">${esc(r.username)}</div>${t ? `<span class="tt">${esc(t[1])}</span>` : ''}<div class="fm">${esc(r.family||'')}</div></div>
+        <div class="nm">${esc(r.username)}</div>${t ? `<span class="tt">${esc(t[1])}</span>` : ''}<div class="fm">${esc(r.family||'')}</div>${r.influence != null ? `<div class="inf">النفوذ ${Number(r.influence).toLocaleString('ar')}</div>` : ''}</div>
     </div>`; }).join('')}</div>` : '';
   const list = hasPod ? rows.slice(3) : rows;
   $(target).innerHTML = podium + `<div class="roll">${list.map(r => { const fc = famOf(r), t = honorList(r.id)[0], mine = me && me.id === r.id; return `
@@ -3673,7 +3674,7 @@ async function loadBoard(target='board'){
       <span class="no">${r.rank.toLocaleString('ar')}</span>
       ${fc ? `<img class="sg" src="sigils/${fc}.webp" alt="" loading="lazy" onerror="this.remove()">` : '<span></span>'}
       <div class="who"><b>${esc(r.username)}</b>${mine ? '<span class="you">أنت</span>' : ''}<small>${esc(r.family||'')}${r.login_code ? ` · <span dir="ltr">${esc(r.login_code)}</span>` : ''}</small></div>
-      <div class="end">${t ? `<span class="tchip ${t[0]==='court'?'royal':''}">${icon(TITLE_ICON[t[0]])}${esc(t[1])}</span>` : ''}${r.influence != null ? `<span>النفوذ ${Number(r.influence).toLocaleString('ar')}</span>` : ''}</div>
+      <div class="end">${t ? titleChip(t) : ''}${r.influence != null ? `<span>النفوذ ${Number(r.influence).toLocaleString('ar')}</span>` : ''}</div>
     </div>`; }).join('')}</div>`;
 }
 
