@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>عالم الجليد والنار</title>
 <link rel="icon" href="favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="theme-color" content="#161c26">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tsReady" async defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=Rakkas&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -406,6 +407,7 @@
   .resgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px} .rescell{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--text)}
   .rescell img{width:34px;height:34px;object-fit:contain} .rescell input{height:34px;margin:0;text-align:center}
   .mgTv{display:block;margin-top:4px;font-size:12px}
+  .tsbox{display:flex;justify-content:center;margin:14px 0 0;min-height:0} .tsbox:empty{display:none}
   .maint{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 35%,#1b2533,#05070b);backdrop-filter:blur(8px)}
   .mtbox{max-width:440px;text-align:center} .mtseal{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(232,196,126,.55);background:radial-gradient(circle,#2a2216,#0e0b07)}
   .mtseal svg{width:46px!important;height:46px!important} .mtbox h2{font-family:var(--fh);color:#f0dcae;font-size:30px;margin:0 0 10px} .mtbox p{color:#cfd6de;line-height:2;font-size:16px;white-space:pre-wrap}
@@ -1023,6 +1025,7 @@
     <button class="btn ghost full" style="margin-top:8px" onclick="resendConfirm()">إعادة إرسال رسالة التأكيد</button>
   </div>
 
+  <div class="tsbox" id="tsBox" aria-label="تحقق أمان"></div>
  </div>
  <div class="lgart" aria-hidden="true"><div class="lgcap"><span>«المصباح موقد، والباب مفتوح. ادخل.»</span><em>المايستر الأكبر</em></div></div>
 
@@ -1500,6 +1503,18 @@ async function refreshMe(){
   }
 }
 
+// ===== تحقق Turnstile («لست روبوتاً») =====
+const TS_SITE = '0x4AAAAAAG2X2eHiYkZqPjEw';
+let TS_ID = null;
+window.tsReady = () => {
+  if(!window.turnstile || !$('tsBox') || TS_ID !== null) return;
+  try { TS_ID = turnstile.render('#tsBox', { sitekey: TS_SITE, theme: 'dark', language: 'ar', size: 'flexible' }); } catch(e){}
+};
+function captcha(){ try { return (window.turnstile && TS_ID !== null) ? (turnstile.getResponse(TS_ID) || undefined) : undefined; } catch(e){ return undefined; } }
+function captchaReset(){ try { if(window.turnstile && TS_ID !== null) turnstile.reset(TS_ID); } catch(e){} }
+function captchaErr(e){ return e && /captcha/i.test(e.message || ''); }
+const CAPTCHA_MSG = 'لم يكتمل تحقق الأمان. انتظر لحظة حتى تظهر علامة ✓ في المربع، ثم حاول مرة أخرى';
+
 // ===== الدخول والتسجيل =====
 const DOMAIN = '@players.ice-and-fire-game.app';
 let families = [], RECOVERY = false;
@@ -1518,7 +1533,7 @@ function showTab(t){
   $('loginBox').classList.toggle('hidden', t!=='login');
   $('signupBox').classList.toggle('hidden', t!=='signup');
   $('doneBox').classList.add('hidden');
-  document.querySelector('#v-login .tabs').classList.remove('hidden');
+  document.querySelector('#v-login .tabs').classList.remove('hidden'); $('tsBox').classList.remove('hidden');
   setMsg('');
   if(t==='signup'){ if(!SITE.signups_open || SITE.maintenance){ $('signupBox').classList.add('hidden'); setMsg('التسجيل مغلق الآن بأمر المايستر الأكبر. عد لاحقاً.', 'err'); return; } loadFamilies(); }
   if(t==='login' && LAST_EMAIL) $('loginCode').value = LAST_EMAIL;
@@ -1641,8 +1656,10 @@ async function doSignup(){
     const { data: chk } = await sb.rpc('check_signup', { p_first: first, p_family: fam });
     if(!chk || !chk.ok) return setMsg(chk ? chk.error : 'تعذر التسجيل','err');
     const { data, error } = await sb.auth.signUp({ email, password: p1,
-      options: { emailRedirectTo: SITE_URL, data: { first_name: first, family_code: fam, gender } } });
+      options: { emailRedirectTo: SITE_URL, captchaToken: captcha(), data: { first_name: first, family_code: fam, gender } } });
+    captchaReset();
     if(error){
+      if(captchaErr(error)) return setMsg(CAPTCHA_MSG,'err');
       if(/database error|signups closed/i.test(error.message)){ await loadSite(); if(!SITE.signups_open || SITE.maintenance) return setMsg('التسجيل مغلق الآن بأمر المايستر الأكبر. عد لاحقاً.','err'); }
       if(/registered|exists/i.test(error.message)) return setMsg('هذا البريد مسجّل من قبل. ادخل به، أو اضغط «نسيت كلمة المرور»','err');
       if(/password/i.test(error.message)) return setMsg('كلمة المرور ضعيفة، اختر كلمة أقوى','err');
@@ -1656,7 +1673,7 @@ async function doSignup(){
     if(data.session){ await refreshMe(); updateNav(); location.hash = '#articles'; return setMsg(''); }
     $('signupBox').classList.add('hidden'); $('loginBox').classList.add('hidden');
     document.querySelector('#v-login .tabs').classList.add('hidden');
-    $('doneBox').classList.remove('hidden');
+    $('doneBox').classList.remove('hidden'); $('tsBox').classList.add('hidden');
     $('doneName').innerHTML = sigil(fam, 'lg') + '<br>' + esc(chk.name);
     $('doneCode').textContent = email;
     setMsg('');
@@ -1665,7 +1682,9 @@ async function doSignup(){
 async function resendConfirm(){
   const email = LAST_EMAIL || ($('loginCode').value || '').trim().toLowerCase();
   if(!EMAIL_RE.test(email)) return setMsg('اكتب بريدك في خانة الدخول أولاً','err');
-  const { error } = await sb.auth.resend({ type:'signup', email, options:{ emailRedirectTo: SITE_URL } });
+  const { error } = await sb.auth.resend({ type:'signup', email, options:{ emailRedirectTo: SITE_URL, captchaToken: captcha() } });
+  captchaReset();
+  if(captchaErr(error)) return setMsg(CAPTCHA_MSG,'err');
   if(error) return setMsg(/rate|security purposes/i.test(error.message) ? 'انتظر دقيقة ثم أعد المحاولة' : 'تعذر الإرسال: ' + cleanErr(error),'err');
   setMsg('أُرسلت رسالة التأكيد مرة أخرى إلى ' + email,'ok');
 }
@@ -1676,7 +1695,9 @@ async function forgotPassword(){
   if(!ok) return;
   const email = (($('fpEmail')||{}).value || '').trim().toLowerCase();
   if(!EMAIL_RE.test(email)){ uiAlert('اكتب بريداً إلكترونياً صحيحاً.', 'تعذر الإرسال'); return; }
-  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: SITE_URL });
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: SITE_URL, captchaToken: captcha() });
+  captchaReset();
+  if(captchaErr(error)){ uiAlert(CAPTCHA_MSG, 'تعذر الإرسال'); return; }
   if(error){ uiAlert(/rate|security purposes/i.test(error.message) ? 'انتظر دقيقة ثم أعد المحاولة.' : cleanErr(error), 'تعذر الإرسال'); return; }
   uiAlert('إن كان هذا البريد مسجّلاً، فستصله رسالة فيها رابط لاختيار كلمة مرور جديدة. ابحث أيضاً في «الرسائل غير المرغوب فيها».', 'أُرسل الرابط', 'key');
 }
@@ -1703,8 +1724,10 @@ async function doLogin(){
   if(!pass) return setMsg('أدخل كلمة المرور','err');
   busy = true; setMsg('...');
   try{
-    const { error } = await sb.auth.signInWithPassword({ email: code, password: pass });
+    const { error } = await sb.auth.signInWithPassword({ email: code, password: pass, options: { captchaToken: captcha() } });
+    captchaReset();
     if(error){
+      if(captchaErr(error)) return setMsg(CAPTCHA_MSG,'err');
       if(/not confirmed/i.test(error.message)){ LAST_EMAIL = code; return setMsg('لم تؤكّد بريدك بعد. افتح رسالة التأكيد التي وصلتك، أو <a href="#" onclick="resendConfirm();return false">أعد إرسالها</a>','err', true); }
       if(/invalid login/i.test(error.message)) return setMsg('البريد أو كلمة المرور غير صحيحة','err');
       if(/rate|too many/i.test(error.message)) return setMsg('محاولات كثيرة، انتظر قليلاً ثم حاول','err');
@@ -3758,6 +3781,7 @@ sigilColors();
   const h = location.hash, cb = /access_token=|error_description=|type=(signup|recovery|email)/.test(h), recovery = /type=recovery/.test(h);
   const err = (h.match(/error_description=([^&]+)/) || [])[1];
   await Promise.all([refreshMe(), loadSite()]);
+  if(window.turnstile) tsReady();
   if(cb){ RECOVERY = recovery; history.replaceState(null, '', location.pathname + location.search + (recovery && me ? '#changepw' : me ? '#articles' : '#login')); }
   updateNav(); route();
   if(err) uiAlert('الرابط منتهي أو استُعمل من قبل. اطلب رسالة جديدة.', 'تعذر فتح الرابط');
