@@ -551,6 +551,21 @@
   .aback::before{content:"→ "}
   .aback:hover{color:var(--gold)}
   .ahead{padding:26px 34px 26px;text-align:center;border-bottom:1px solid var(--line)}
+  .arthero{position:relative;overflow:hidden;margin:16px 22px 0;border-radius:18px;border:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);padding:34px 34px 26px;color:#fff;
+    background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.16),transparent 60%),linear-gradient(180deg,rgba(8,12,18,.35),rgba(8,12,18,.82)),var(--grad,linear-gradient(135deg,#2f4a5e,#1a2430));box-shadow:0 14px 40px rgba(0,0,0,.35)}
+  .arthero::after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(232,196,126,.85),transparent)}
+  .arthero > *:not(.ahwm){position:relative;z-index:1}
+  .ahwm{position:absolute;z-index:0;inset-inline-start:-40px;top:50%;transform:translateY(-50%) rotate(-12deg);width:300px;height:300px;opacity:.16;pointer-events:none}
+  .ahwm img,.ahwm svg{width:100%!important;height:100%!important;object-fit:contain;filter:grayscale(.2)}
+  .ahead.arthero .acat{color:#f3e6c8;background:rgba(0,0,0,.3);border-color:rgba(255,255,255,.25);backdrop-filter:blur(4px)}
+  .ahead.arthero .acat .ic{color:#e8c47e}
+  .arthero h2{color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.55);border:0;padding:0}
+  .arthero .aauthor{padding:8px 16px 8px 10px;border-radius:40px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14)}
+  .arthero .aauthor .dt{color:rgba(255,255,255,.72)}
+  .amet{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .amet span{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:rgba(255,255,255,.85);padding:4px 12px;border-radius:20px;background:rgba(0,0,0,.25)}
+  .amet .ic{width:15px;height:15px}
+  @media (max-width:560px){ .arthero{margin:12px 12px 0;padding:26px 16px 20px} .ahwm{width:200px;height:200px;inset-inline-start:-50px} }
   .ahead .acat{display:inline-flex;align-items:center;gap:7px;font-family:var(--fh);font-weight:600;font-size:14px;color:var(--gold);background:rgba(142,197,232,.1);border:1px solid rgba(142,197,232,.25);padding:4px 14px;border-radius:30px}
   .ahead h2{font-size:clamp(28px,4.4vw,40px);line-height:1.45;margin:16px auto 20px;max-width:22em}
   .aauthor{display:inline-flex;align-items:center;gap:12px;text-align:right}
@@ -1101,7 +1116,8 @@
 <!-- مقال واحد -->
 <section id="v-article" class="card article hidden">
   <a href="#articles" class="aback">رجوع إلى المقالات</a>
-  <div class="ahead">
+  <div class="ahead arthero" id="aHero">
+    <div class="ahwm" id="aHwm" aria-hidden="true"></div>
     <div id="aCat"></div>
     <h2 id="aTitle"></h2>
     <div class="aauthor" id="aAuthor"></div>
@@ -1984,6 +2000,8 @@ async function loadArticle(id){
   if(error || !a){ $('aTitle').textContent = 'المقال غير موجود'; return; }
   const fc = a.profiles?.family_code;
   $('v-article').style.setProperty('--fg', gradFor(fc).replace('135deg', '90deg'));
+  $('aHero').style.setProperty('--grad', gradFor(fc));
+  $('aHwm').innerHTML = fc ? `<img src="sigils/${fc}.webp" alt="" onerror="this.remove()">` : maesterMark();
   $('aTitle').textContent = a.title;
   const fam = Object.keys(FAM_BY_NAME).find(n => FAM_BY_NAME[n] === fc) || '';
   $('aCat').innerHTML = (CATS[a.category] ? `<span class="acat">${icon(CATS[a.category][1])} ${CATS[a.category][0]}</span>` : '') +
@@ -1991,8 +2009,9 @@ async function loadArticle(id){
     (a.status !== 'approved' ? ` <span class="badge ${a.status}">${STATUS[a.status]}</span>` : '');
   const likes = a.likes?.[0]?.count || 0;
   $('aAuthor').innerHTML = `${medal(fc, 52)}<div class="awho"><div class="nm">${nameWithTitle(a.author_id, a.profiles?.username)}</div><div class="dt">${fam ? esc(fam) + ' · ' : ''}${fmtDate(a.created_at)}</div></div>`;
-  const st = document.querySelector('#v-article .astats') || Object.assign(document.createElement('div'), { className:'astats' });
-  st.innerHTML = `<span>${icon('eye')} ${Number(a.view_count||0).toLocaleString('ar')}</span><span>${icon('heart')} ${Number(likes).toLocaleString('ar')}</span>`;
+  const st = document.querySelector('#v-article .amet') || Object.assign(document.createElement('div'), { className:'amet' });
+  const words = (a.body || '').trim().split(/\s+/).filter(Boolean).length, mins = Math.max(1, Math.round(words / 200));
+  st.innerHTML = `<span>${icon('book')} ${mins.toLocaleString('ar')} ${mins <= 2 ? (mins === 1 ? 'دقيقة' : 'دقيقتان') : mins <= 10 ? 'دقائق' : 'دقيقة'} قراءة</span><span>${icon('eye')} ${Number(a.view_count||0).toLocaleString('ar')}</span><span>${icon('heart')} ${Number(likes).toLocaleString('ar')}</span>`;
   $('aAuthor').parentNode.appendChild(st);
   $('aBody').textContent = a.body;
   const mark = (me ? me.username : 'عالم الجليد والنار') + ' ';
