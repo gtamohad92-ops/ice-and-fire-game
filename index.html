@@ -1505,15 +1505,25 @@ async function refreshMe(){
 
 // ===== تحقق Turnstile («لست روبوتاً») =====
 const TS_SITE = '0x4AAAAAAG2X2eHiYkZqPjEw';
-let TS_ID = null;
+let TS_ID = null, TS_RES = null;
 window.tsReady = () => {
   if(!window.turnstile || !$('tsBox') || TS_ID !== null) return;
-  try { TS_ID = turnstile.render('#tsBox', { sitekey: TS_SITE, theme: 'dark', language: 'ar', size: 'flexible', appearance: 'interaction-only' }); } catch(e){}
+  try { TS_ID = turnstile.render('#tsBox', { sitekey: TS_SITE, theme: 'dark', language: 'ar', size: 'flexible', appearance: 'interaction-only', execution: 'execute',
+    callback: t => { if(TS_RES) TS_RES(t); }, 'error-callback': () => { if(TS_RES) TS_RES(undefined); }, 'expired-callback': () => {} }); } catch(e){}
 };
-function captcha(){ try { return (window.turnstile && TS_ID !== null) ? (turnstile.getResponse(TS_ID) || undefined) : undefined; } catch(e){ return undefined; } }
-function captchaReset(){ try { if(window.turnstile && TS_ID !== null) turnstile.reset(TS_ID); } catch(e){} }
+// رمز جديد عند كل إرسال (الرمز يُستعمل مرة واحدة وينتهي بعد دقائق)
+function captcha(){
+  if(!window.turnstile || TS_ID === null) return Promise.resolve(undefined);
+  return new Promise(res => {
+    const done = v => { if(TS_RES){ TS_RES = null; res(v); } };
+    TS_RES = done;
+    try { turnstile.reset(TS_ID); turnstile.execute(TS_ID); } catch(e){ done(undefined); }
+    setTimeout(() => done(undefined), 30000);
+  });
+}
+function captchaReset(){}
 function captchaErr(e){ return e && /captcha/i.test(e.message || ''); }
-const CAPTCHA_MSG = 'لم يكتمل تحقق الأمان. انتظر لحظة حتى تظهر علامة ✓ في المربع، ثم حاول مرة أخرى';
+const CAPTCHA_MSG = 'لم يكتمل تحقق الأمان. انتظر لحظة ثم حاول مرة أخرى';
 
 // ===== الدخول والتسجيل =====
 const DOMAIN = '@players.ice-and-fire-game.app';
@@ -1656,7 +1666,7 @@ async function doSignup(){
     const { data: chk } = await sb.rpc('check_signup', { p_first: first, p_family: fam });
     if(!chk || !chk.ok) return setMsg(chk ? chk.error : 'تعذر التسجيل','err');
     const { data, error } = await sb.auth.signUp({ email, password: p1,
-      options: { emailRedirectTo: SITE_URL, captchaToken: captcha(), data: { first_name: first, family_code: fam, gender } } });
+      options: { emailRedirectTo: SITE_URL, captchaToken: await captcha(), data: { first_name: first, family_code: fam, gender } } });
     captchaReset();
     if(error){
       if(captchaErr(error)) return setMsg(CAPTCHA_MSG,'err');
@@ -1682,7 +1692,7 @@ async function doSignup(){
 async function resendConfirm(){
   const email = LAST_EMAIL || ($('loginCode').value || '').trim().toLowerCase();
   if(!EMAIL_RE.test(email)) return setMsg('اكتب بريدك في خانة الدخول أولاً','err');
-  const { error } = await sb.auth.resend({ type:'signup', email, options:{ emailRedirectTo: SITE_URL, captchaToken: captcha() } });
+  const { error } = await sb.auth.resend({ type:'signup', email, options:{ emailRedirectTo: SITE_URL, captchaToken: await captcha() } });
   captchaReset();
   if(captchaErr(error)) return setMsg(CAPTCHA_MSG,'err');
   if(error) return setMsg(/rate|security purposes/i.test(error.message) ? 'انتظر دقيقة ثم أعد المحاولة' : 'تعذر الإرسال: ' + cleanErr(error),'err');
@@ -1695,7 +1705,7 @@ async function forgotPassword(){
   if(!ok) return;
   const email = (($('fpEmail')||{}).value || '').trim().toLowerCase();
   if(!EMAIL_RE.test(email)){ uiAlert('اكتب بريداً إلكترونياً صحيحاً.', 'تعذر الإرسال'); return; }
-  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: SITE_URL, captchaToken: captcha() });
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: SITE_URL, captchaToken: await captcha() });
   captchaReset();
   if(captchaErr(error)){ uiAlert(CAPTCHA_MSG, 'تعذر الإرسال'); return; }
   if(error){ uiAlert(/rate|security purposes/i.test(error.message) ? 'انتظر دقيقة ثم أعد المحاولة.' : cleanErr(error), 'تعذر الإرسال'); return; }
@@ -1724,7 +1734,7 @@ async function doLogin(){
   if(!pass) return setMsg('أدخل كلمة المرور','err');
   busy = true; setMsg('...');
   try{
-    const { error } = await sb.auth.signInWithPassword({ email: code, password: pass, options: { captchaToken: captcha() } });
+    const { error } = await sb.auth.signInWithPassword({ email: code, password: pass, options: { captchaToken: await captcha() } });
     captchaReset();
     if(error){
       if(captchaErr(error)) return setMsg(CAPTCHA_MSG,'err');
