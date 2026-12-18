@@ -469,6 +469,13 @@
   .rn-prev img{width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.5))}
   .rn-prev small{display:block;font-size:12px;opacity:.85} .rn-prev b{display:block;font-family:var(--fh);font-weight:800;font-size:24px;line-height:1.4;text-shadow:0 2px 10px rgba(0,0,0,.5)} .rn-prev b.bad{opacity:.5}
   .rn-prev span{font-size:12px;opacity:.85}
+  .rnot{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:14px;margin:0 0 10px;background:var(--bg2);cursor:pointer;transition:border-color .15s}
+  .rnot:hover{border-color:rgba(232,196,126,.5)} .rnot.new{border-color:rgba(232,196,126,.45);background:linear-gradient(180deg,rgba(232,196,126,.08),rgba(232,196,126,.02)),var(--bg2)}
+  .rn-av .medal svg{width:24px!important;height:24px!important;color:#2a1c05}
+  .rn-t{font-size:14px;line-height:1.7} .rn-t b{font-family:var(--fh);color:#f0dcae} .rn-a{font-family:var(--fh);color:var(--text)}
+  .rn-x{margin-top:4px;font-size:14px;color:#c9d2db;line-height:1.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .rnot time{display:block;margin-top:4px;font-size:12px;color:var(--muted)} .rn-dot{width:9px;height:9px;border-radius:50%;background:#e8c47e;margin-top:6px;box-shadow:0 0 8px rgba(232,196,126,.7)}
+  .cmt.flash .cmt-b{animation:cflash 2.2s ease} @keyframes cflash{0%,30%{box-shadow:0 0 0 2px #e8c47e;border-radius:10px}100%{box-shadow:0 0 0 0 transparent}}
   .infbig{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:2px 0 10px;padding:10px;border-radius:12px;background:linear-gradient(180deg,rgba(232,196,126,.14),rgba(232,196,126,.04));border:1px solid rgba(232,196,126,.4)}
   .infbig span{font-family:var(--fh);color:#e8c47e;font-size:13px} .infbig b{font-family:var(--fh);font-size:26px;color:#fff} .infbig small{font-size:11px;color:var(--muted)}
   .crownbox{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;border:1px solid rgba(232,196,126,.45);background:linear-gradient(180deg,rgba(232,196,126,.12),rgba(232,196,126,.03));margin:6px 0 4px}
@@ -2144,6 +2151,7 @@ async function loadComments(id){
         <div class="cmt-tx">${esc(c.body)}</div>
         ${me && me.is_admin ? `<div class="cmt-ad"><button type="button" onclick="editComment(${c.id})">تعديل</button><button type="button" class="del" onclick="deleteComment(${c.id})">حذف</button></div>` : ''}</div></div>`).join('')
     : '<div class="cmt-empty">لا ردود بعد. كن أول من يرد.</div>';
+  if(SCROLL_CMT){ const el = $('cmt-' + SCROLL_CMT); SCROLL_CMT = null; if(el){ setTimeout(() => { el.scrollIntoView({ behavior:'smooth', block:'center' }); el.classList.add('flash'); }, 200); } }
   $('aCommForm').innerHTML = me ? `<div class="cmt-form"><textarea id="cmtBody" maxlength="1000" placeholder="اكتب ردّك…"></textarea><div class="cmt-row"><span class="meta" id="cmtMsg"></span><button class="btn" onclick="sendComment()">إرسال الرد</button></div></div>`
     : '<div class="cmt-empty"><a href="#login">سجّل الدخول</a> لترد على المقال.</div>';
 }
@@ -3238,8 +3246,8 @@ async function updateUnread(){
     sb.from('battle_reads').select('battle_id', { count:'exact', head:true }).eq('user_id', me.id)
   ]);
   const [{ data: sp }, { data: th }] = await Promise.all([sb.rpc('my_spy_reports'), sb.rpc('my_threat_letters')]);
-  const [{ data: dcu }, { data: mmu }] = await Promise.all([sb.rpc('decrees_for_me'), sb.rpc('maester_mail_unread')]);
-  const sU = (mmu||0) + (sp||[]).filter(x => !x.seen).length + (th||[]).filter(x => !x.seen).length + (dcu||[]).filter(d => d.status === 'pending' && !d.mine && d.my_vote == null).length;
+  const [{ data: dcu }, { data: mmu }, { data: cnu }] = await Promise.all([sb.rpc('decrees_for_me'), sb.rpc('maester_mail_unread'), sb.rpc('comment_notifs_unread')]);
+  const sU = (mmu||0) + (cnu||0) + (sp||[]).filter(x => !x.seen).length + (th||[]).filter(x => !x.seen).length + (dcu||[]).filter(d => d.status === 'pending' && !d.mine && d.my_vote == null).length;
   const b = Math.max(0, (total||0) - (read||0));
   const c = (threads||[]).reduce((n,t) => n + (t.unread||0), 0);
   const w = Math.max(0, (bTotal||0) - (bRead||0));
@@ -3269,6 +3277,7 @@ function avatar(kind, code){
   if(kind === 'treasury') return `<div class="av" style="--grad:linear-gradient(135deg,#5a1414,#2a0b0b);color:#e8c47e">${TR_ICON}</div>`;
   if(kind === 'spies') return `<div class="av" style="--grad:linear-gradient(135deg,#1c2a22,#0d1410);color:#b9dca9">${icon('spies')}</div>`;
   if(kind === 'army') return `<div class="av" style="--grad:${gradFor(me.family_code)}">${icon('swords')}</div>`;
+  if(kind === 'replies') return `<div class="av" style="--grad:linear-gradient(135deg,#3a3020,#14100a);color:#e8c47e">${icon('pen')}</div>`;
   return `<div class="av" style="--grad:${gradFor(code)}">${code ? `<img src="sigils/${code}.webp" alt="" onerror="this.remove()">` : ''}</div>`;
 }
 async function loadChats(){
@@ -3297,6 +3306,8 @@ async function loadChats(){
     const pend = DECREES.filter(d => d.status === 'pending' && !d.mine && d.my_vote == null).length;
     if(list.length || pend || (ct && ct.king) || DECREES.length)
       items.push({ kind:'king', name:'البلاط الملكي', last: pend ? 'مرسوم ينتظر تصويتك' : list.length ? 'مرسوم ملكي' : (ct && ct.king ? 'لك أن تصدر مرسوماً' : ''), at: list[0] ? list[0].created_at : (DECREES[0] || {}).created_at, unread: list.filter(m => !readSet.has(m.id)).length + pend }); }
+  { const { data: cn } = await sb.rpc('my_comment_notifs');
+    if((cn||[]).length){ const c0 = cn[0]; items.push({ kind:'replies', name:'الردود على مقالاتك', last: (c0.is_admin ? 'المايستر الأكبر' : c0.name) + ' ردّ على «' + c0.title + '»', at: c0.created_at, unread: cn.filter(x => !x.seen).length }); } }
   const { data: thl } = await sb.rpc('my_threat_letters');
   if((bt||[]).length || (thl||[]).length){
     const readSet = new Set((rd||[]).map(x => x.battle_id)), b0 = (bt||[])[0], t0 = (thl||[])[0];
@@ -3478,9 +3489,25 @@ async function openMaester(){
   }
   updateUnread();
 }
+let SCROLL_CMT = null;
+async function openReplies(){
+  $('thHead').innerHTML = avatar('replies') + '<b>الردود على مقالاتك</b>';
+  const { data } = await sb.rpc('my_comment_notifs');
+  await sigilColors();
+  $('thMsgs').innerHTML = (data||[]).map(c => `<div class="rnot ${c.seen ? '' : 'new'}" role="button" tabindex="0" onclick="goComment(${c.article_id}, ${c.id})">
+      <div class="rn-av">${c.is_admin ? `<span class="medal" style="--sz:40px;--grad:linear-gradient(135deg,#e8c47e,#5a4318)">${maesterMark()}</span>` : medal(c.family_code, 40)}</div>
+      <div class="rn-b"><div class="rn-t"><b>${esc(c.is_admin ? 'المايستر الأكبر' : c.name)}</b> ردّ على مقالك <span class="rn-a">«${esc(c.title)}»</span></div>
+        <div class="rn-x">${esc(c.body)}</div><time>${new Date(c.created_at).toLocaleString('ar', { day:'numeric', month:'long', hour:'numeric', minute:'2-digit' })}</time></div>
+      ${c.seen ? '' : '<span class="rn-dot" aria-label="جديد"></span>'}</div>`).join('') || '<div class="empty">لا ردود بعد</div>';
+  $('thMsgs').scrollTop = 0;
+  if((data||[]).some(c => !c.seen)) await sb.rpc('mark_comment_notifs_read');
+  updateUnread();
+}
+function goComment(aid, cid){ SCROLL_CMT = cid; location.hash = '#article/' + aid; }
 async function openSpecial(kind){
   threadWith = null; inboxTab('thread'); $('thReply').classList.add('hidden'); $('thMsgs').style.maxHeight = 'none'; $('giftBtn').classList.remove('hidden');
   if(kind === 'maester') return openMaester();
+  if(kind === 'replies') return openReplies();
   if(kind === 'maester' || kind === 'treasury' || kind === 'merchant' || kind === 'watch'){
     const tr = kind === 'treasury', mc = kind === 'merchant', wt = kind === 'watch';
     $('thHead').innerHTML = avatar(kind) + `<b>${wt ? 'حرس الليل' : mc ? 'التاجر اللايسيني' : tr ? 'الخزانة الملكية' : 'المايستر الأكبر'}</b>`;
