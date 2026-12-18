@@ -3402,8 +3402,15 @@ async function postNews(){
 }
 async function loadNewsAdmin(){
   const { data } = await sb.from('news').select('*').order('created_at', { ascending:false }).limit(15);
-  $('newsList').innerHTML = (data||[]).map(n => `<div class="row"><span>${esc(n.body)}</span>
-    <button class="btn small red" onclick="deleteNews(${n.id})">حذف</button></div>`).join('');
+  $('newsList').innerHTML = (data||[]).length ? `<h3 style="display:flex;align-items:center;justify-content:space-between;gap:10px">الأخبار في الشريط الآن<button class="btn small red" onclick="clearNews()">مسح الشريط كله</button></h3>`
+    + data.map(n => `<div class="row"><span>${esc(n.body)}</span>
+    <button class="btn small red" onclick="deleteNews(${n.id})">حذف</button></div>`).join('') : '<div class="hint">الشريط فارغ، ولا يظهر للاعبين حتى يُضاف خبر.</div>';
+}
+async function clearNews(){
+  if(!(await uiConfirm('حذف كل الأخبار من الشريط؟ يختفي الشريط حتى يأتي خبر جديد.', 'مسح الشريط', 'امسح', true))) return;
+  const { data } = await sb.from('news').select('id').limit(500);
+  await Promise.all((data||[]).map(n => sb.rpc('delete_news', { p_id: n.id })));
+  loadNews(); loadNewsAdmin(); toast('مُسح الشريط');
 }
 async function deleteNews(id){
   if(!(await uiConfirm('حذف هذا الخبر من الشريط؟'))) return;
