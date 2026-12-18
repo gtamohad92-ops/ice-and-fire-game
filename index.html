@@ -460,6 +460,15 @@
   .fcl-r{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid rgba(255,255,255,.05);font-size:13px} .fcl-r:first-of-type{border-top:0}
   .fcl-r .ic{width:15px;height:15px;color:#e8c47e;flex:none} .fcl-r b{font-family:var(--fh);color:var(--text)} .fcl-r span{margin-inline-start:auto;color:var(--muted);font-size:12px}
   .bnr .inf{margin-top:6px;font-family:var(--fh);font-size:12px;font-weight:700;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:2px 8px;display:inline-block}
+  .rnm{text-align:right;white-space:normal} .rnm label{margin:12px 0 6px}
+  .rn-tabs{display:flex;gap:6px;padding:4px;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid var(--line);margin-bottom:6px}
+  .rn-tabs button{flex:1;height:38px;border:0;border-radius:9px;background:none;color:var(--muted);font-family:var(--fh);font-weight:600;font-size:13.5px;cursor:pointer}
+  .rn-tabs button.on{background:linear-gradient(180deg,rgba(232,196,126,.2),rgba(232,196,126,.07));color:#fff;box-shadow:inset 0 0 0 1px rgba(232,196,126,.45)}
+  .rn-row{display:flex;align-items:center;gap:10px} .rn-row input{flex:1;margin:0} .rn-sur{font-family:var(--fh);font-weight:700;font-size:17px;color:#f0dcae;padding:0 6px;white-space:nowrap}
+  .rn-prev{display:flex;align-items:center;gap:14px;margin:16px 0 12px;padding:16px;border-radius:14px;color:#fff;background:linear-gradient(90deg,rgba(6,9,14,.05),rgba(6,9,14,.6)),var(--grad);border:1px solid rgba(255,255,255,.15)}
+  .rn-prev img{width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.5))}
+  .rn-prev small{display:block;font-size:12px;opacity:.85} .rn-prev b{display:block;font-family:var(--fh);font-weight:800;font-size:24px;line-height:1.4;text-shadow:0 2px 10px rgba(0,0,0,.5)} .rn-prev b.bad{opacity:.5}
+  .rn-prev span{font-size:12px;opacity:.85}
   .infbig{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:2px 0 10px;padding:10px;border-radius:12px;background:linear-gradient(180deg,rgba(232,196,126,.14),rgba(232,196,126,.04));border:1px solid rgba(232,196,126,.4)}
   .infbig span{font-family:var(--fh);color:#e8c47e;font-size:13px} .infbig b{font-family:var(--fh);font-size:26px;color:#fff} .infbig small{font-size:11px;color:var(--muted)}
   .crownbox{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;border:1px solid rgba(232,196,126,.45);background:linear-gradient(180deg,rgba(232,196,126,.12),rgba(232,196,126,.03));margin:6px 0 4px}
@@ -3087,7 +3096,7 @@ function renderPlayers(){
       <div class="ph">${fc ? `<img src="sigils/${fc}.webp" alt="" loading="lazy" onerror="this.remove()">` : ''}<div><div class="nm">${esc(p.username)}</div><div class="fm">${esc(p.family||'')} · ${esc(p.region||'')} · ${p.gender==='f'?'أنثى':'ذكر'}</div></div>
         ${p.banned ? '<span class="tchip" style="margin-inline-start:auto;background:rgba(160,30,20,.6)">موقوف</span>' : ''}</div>
       <div class="pb"><span><span dir="ltr">${esc(p.login_code||'')}</span> · ${p.articles} مقال · النفوذ ${Number(p.influence).toLocaleString('ar')} · ${coinsHtml(p.treasury_stars)} · انضم ${fmtDate(p.created_at)}</span>
-        <span class="actions" style="margin:0"><button class="btn small" onclick="managePlayer('${p.id}')">إدارة</button><button class="btn small ghost" onclick="resetPassword('${p.id}')">كلمة مرور مؤقتة</button><button class="btn small red" onclick="deletePlayer('${p.id}')">حذف</button></span></div>
+        <span class="actions" style="margin:0"><button class="btn small" onclick="managePlayer('${p.id}')">إدارة</button><button class="btn small ghost" onclick="renamePlayer('${p.id}')">تعديل الاسم</button><button class="btn small ghost" onclick="resetPassword('${p.id}')">كلمة مرور مؤقتة</button><button class="btn small red" onclick="deletePlayer('${p.id}')">حذف</button></span></div>
     </div>`; }).join('') : '<div class="empty">لا يوجد لاعبون</div>';
 }
 async function managePlayer(id){
@@ -3144,6 +3153,38 @@ async function managePlayer(id){
     msg = data;
   }
   uiAlert(msg, 'تم'); loadPlayers();
+}
+let RN = null;
+async function renamePlayer(id){
+  await Promise.all([loadFamilyMap(), sigilColors()]);
+  const [{ data: ex, error }, { data: pp }] = await Promise.all([sb.rpc('admin_player_extra', { p_id: id }), sb.rpc('public_profile', { p_id: id })]);
+  if(error || !pp){ uiAlert(error ? cleanErr(error) : 'اللاعب غير موجود', 'تعديل الاسم'); return; }
+  const famName = pp.family || '', sur = famName.replace(/^آل\s+/, '');
+  RN = { id, cur: pp.name, first: ex.first_name || '', sur, fam: ex.family_code, f: ex.gender === 'f', mode: 'first' };
+  const ok = await uiModal({ title: 'تعديل الاسم', sub: pp.name, fam: ex.family_code, wide: true, html: `<div class="rnm">
+      <div class="rn-tabs" role="tablist"><button type="button" class="on" id="rnT1" onclick="rnMode('first')">الاسم الأول + لقب العائلة</button><button type="button" id="rnT2" onclick="rnMode('custom')">اسم كامل مخصّص</button></div>
+      <div id="rnFirst"><label for="rnFn">الاسم الأول <span class="lblh">(كلمة واحدة بالعربية)</span></label>
+        <div class="rn-row"><input id="rnFn" maxlength="15" value="${esc(RN.first)}" oninput="rnPrev()" dir="rtl"><span class="rn-sur">${esc(sur)}</span></div></div>
+      <div id="rnCustom" class="hidden"><label for="rnCu">الاسم الكامل <span class="lblh">(بالعربية، من 3 إلى 30 حرفاً)</span></label>
+        <input id="rnCu" maxlength="30" value="${esc(pp.name)}" oninput="rnPrev()" dir="rtl"></div>
+      <div class="rn-prev" style="--grad:${gradFor(ex.family_code)}">${ex.family_code ? `<img src="sigils/${ex.family_code}.webp" alt="" onerror="this.remove()">` : ''}<div><small>الاسم الجديد</small><b id="rnOut"></b><span id="rnFrom">بدلاً من: ${esc(pp.name)}</span></div></div>
+      <label class="swrow"><span>أرسل له رسالة من المايستر بالاسم الجديد</span><input id="rnN" type="checkbox" checked></label>
+      <div class="hint" style="margin:6px 0 0">يتغيّر الاسم في كل مكان: المقالات والترتيب والرسائل وتقارير المعارك.</div>
+    </div>`, buttons:[{ label:'إلغاء', value:false, kind:'ghost' }, { label:'حفظ الاسم', value:true }] });
+  setTimeout(rnPrev, 0);
+  if(!ok) return;
+  const custom = RN.mode === 'custom' ? $('rnCu').value : null, first = RN.mode === 'first' ? $('rnFn').value : null;
+  const { data, error: e2 } = await sb.rpc('admin_rename_player', { p_id: id, p_first: first, p_custom: custom, p_notify: $('rnN').checked });
+  if(e2){ uiAlert(cleanErr(e2), 'تعذر تعديل الاسم'); return; }
+  toast(data); TITLES = null; if(typeof loadPlayers === 'function' && location.hash === '#players') loadPlayers();
+}
+function rnMode(m){ RN.mode = m; $('rnT1').classList.toggle('on', m === 'first'); $('rnT2').classList.toggle('on', m === 'custom'); $('rnFirst').classList.toggle('hidden', m !== 'first'); $('rnCustom').classList.toggle('hidden', m !== 'custom'); rnPrev(); }
+function rnPrev(){
+  if(!RN || !$('rnOut')) return;
+  const v = RN.mode === 'first' ? (($('rnFn').value || '').trim() + ' ' + RN.sur).trim() : ($('rnCu').value || '').trim().replace(/\s+/g, ' ');
+  const okv = RN.mode === 'first' ? /^[ء-ي]{2,15}$/.test(($('rnFn').value || '').trim()) : /^[ء-ي ]{3,30}$/.test(v);
+  $('rnOut').textContent = v || '—'; $('rnOut').classList.toggle('bad', !okv);
+  $('rnFrom').textContent = okv ? 'بدلاً من: ' + RN.cur : (RN.mode === 'first' ? 'الاسم الأول كلمة واحدة بالعربية، من حرفين إلى 15 حرفاً' : 'الاسم بالحروف العربية فقط، من 3 إلى 30 حرفاً');
 }
 async function resetPassword(id){
   const p = allPlayers.find(x => x.id === id);
@@ -3647,8 +3688,10 @@ async function playerCard(id){
         <div><b>${Number(p.articles||0).toLocaleString('ar')}</b><span>مقال منشور</span></div></div>
       ${(p.family_castles||[]).length ? `<div class="fcl"><div class="fcl-h">قلاع ${esc(p.family || 'العائلة')}</div>${p.family_castles.map(c => `<div class="fcl-r">${icon('castle')}<b>${esc(c.name)}</b><span>${c.holder ? 'السيد: ' + esc(c.holder) : 'بلا سيد'}${c.home ? '' : ' · مُستولى عليها'}</span></div>`).join('')}</div>` : ''}
     </div>`,
-    buttons: me && !me.is_admin && me.id !== id ? [{ label:'إغلاق', value:false, kind:'ghost' }, { label:'مراسلة', value:'msg' }] : [{ label:'إغلاق', value:false }] }).then(v => {
+    buttons: me && !me.is_admin && me.id !== id ? [{ label:'إغلاق', value:false, kind:'ghost' }, { label:'مراسلة', value:'msg' }]
+      : me && me.is_admin ? [{ label:'إغلاق', value:false, kind:'ghost' }, { label:'تعديل الاسم', value:'rename' }] : [{ label:'إغلاق', value:false }] }).then(v => {
       if(v === 'msg') messageAuthor(id, p.name);
+      if(v === 'rename') renamePlayer(id);
     });
 }
 async function loadBoard(target='board'){
