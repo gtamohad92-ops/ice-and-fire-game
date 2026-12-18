@@ -623,20 +623,27 @@
   .mlb .mtx{white-space:pre-line;line-height:2;font-size:16px;color:#e3e9ef}
   .mlb .mdt{margin-top:14px;color:var(--muted);font-size:12px;text-align:left}
   @media (max-width:640px){.mpage{margin:-20px -20px 20px}.mlb{padding:16px}}
-  .hdrside{display:flex;align-items:center;gap:10px}
-  .howbtn{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 16px 0 6px;border-radius:40px;text-decoration:none;font-family:var(--fh);font-weight:600;font-size:14px;color:#f0dcae;background:linear-gradient(180deg,rgba(232,196,126,.12),rgba(232,196,126,.04));border:1px solid rgba(232,196,126,.42);transition:border-color .2s,background .2s}
-  .wclock{position:relative;display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 6px 0 14px;border-radius:40px;margin-inline-start:8px;color:#f0dcae;
-    background:linear-gradient(180deg,rgba(232,196,126,.12),rgba(232,196,126,.04));border:1px solid rgba(232,196,126,.42);font-family:var(--fh);cursor:default;white-space:nowrap}
-  .wclock .wi{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#2a2216,#0e0b07);border:1px solid rgba(232,196,126,.55);flex:none}
+  .hdrside{display:flex;align-items:center;gap:12px}
+  .howbtn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 16px 0 6px;border-radius:40px;text-decoration:none;font-family:var(--fh);font-weight:600;font-size:14px;color:#f0dcae;background:linear-gradient(180deg,rgba(232,196,126,.12),rgba(232,196,126,.04));border:1px solid rgba(232,196,126,.42);transition:border-color .2s,background .2s}
+  .wclock{position:relative;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 16px 0 6px;border-radius:40px;color:#f0dcae;cursor:default;outline:none;
+    background:linear-gradient(180deg,rgba(232,196,126,.12),rgba(232,196,126,.04));border:1px solid rgba(232,196,126,.42)}
+  .wclock:focus-visible{border-color:#e8c47e}
+  .wclock .wi{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#2a2216,#0e0b07);border:1px solid rgba(232,196,126,.55);flex:none}
   .wclock .wi svg{width:18px;height:18px}
-  .wclock .wt{display:flex;flex-direction:column;line-height:1.25;text-align:right}
-  .wclock .wt b{font-weight:600;font-size:13.5px;color:#fff} .wclock .wt b em{font-style:normal;color:#e8c47e} .wclock .wt small{font-size:11px;color:#c9b48a}
+  .wclock .wtime{display:flex;flex-direction:column;align-items:center;line-height:1.1;min-width:42px}
+  .wclock .wtime b{direction:ltr;font-family:var(--fh);font-weight:700;font-size:17px;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.3px}
+  .wclock .wtime small{font-size:10.5px;color:#c9b48a;margin-top:2px}
+  .wclock .wsep{width:1px;height:26px;background:linear-gradient(180deg,transparent,rgba(232,196,126,.55),transparent)}
+  .wclock .wdate{display:flex;flex-direction:column;justify-content:center;line-height:1.25;text-align:right;white-space:nowrap}
+  .wclock .wdate b{font-weight:600;font-size:12.5px;color:#f3e6c8}
+  .wclock .wdate small{font-size:11.5px;color:#e8c47e;font-family:var(--fh);font-weight:600}
   .wclock .tip{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);padding:8px 14px;border-radius:10px;background:#16120c;border:1px solid rgba(232,196,126,.4);color:#f0dcae;font-size:12.5px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;z-index:60;box-shadow:0 10px 24px rgba(0,0,0,.5)}
   .wclock:hover .tip,.wclock:focus .tip{opacity:1}
-  @media (max-width:900px){ .wclock .wt small{display:none} }
-  @media (max-width:560px){ .wclock{padding:0 4px;margin-inline-start:0} .wclock .wt{display:none} }
+  .hdrside,.hdrside *{white-space:nowrap}
+  @media (max-width:900px){ .wclock .wsep,.wclock .wdate{display:none} .howbtn{padding:0 6px} .howbtn span:last-child{display:none} }
+  @media (max-width:560px){ .wclock{padding:0 4px;height:40px} .wclock .wtime{display:none} }
   .forgot{font-size:13px;color:var(--muted)} .forgot:hover{color:var(--text)}
-  .coinbtn{cursor:pointer;font:inherit;font-family:var(--fh);font-weight:600;font-size:14px;margin-inline-start:8px} .coinbtn .hb-seal img{width:24px;height:24px;object-fit:contain}
+  .coinbtn{cursor:pointer;font:inherit;font-family:var(--fh);font-weight:600;font-size:14px} .coinbtn .hb-seal img{width:24px;height:24px;object-fit:contain}
   #cgWrap{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(4,6,10,.72);backdrop-filter:blur(6px);animation:cgIn .25s ease}
   #cgWrap.hidden{display:none} @keyframes cgIn{from{opacity:0}to{opacity:1}}
   .cg{position:relative;width:min(880px,100%);max-height:92vh;overflow:auto;border-radius:22px;color:var(--text);border:1px solid rgba(232,196,126,.35);
@@ -695,7 +702,7 @@
   @media (max-width:400px){ .brand .wordmark{font-size:20px!important} }
   @media (max-width:560px){ .coinbtn span:last-child{display:none} .coinbtn{margin-inline-start:0} .hdrside{gap:6px;min-width:0} header{gap:8px} .brand .wordmark{font-size:24px} .hb-seal{width:30px;height:30px} .howbtn{height:40px} .mechip .nm{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} }
   .howbtn:hover,.howbtn.on{border-color:#e8c47e;background:linear-gradient(180deg,rgba(232,196,126,.2),rgba(232,196,126,.08));color:#fff}
-  .hb-seal{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#2a2216,#0e0b07);border:1px solid rgba(232,196,126,.55)}
+  .hb-seal{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#2a2216,#0e0b07);border:1px solid rgba(232,196,126,.55)}
   .hb-seal svg.mm{width:26px!important;height:26px!important}
   @media (max-width:560px){.howbtn{padding:0 6px}.howbtn span:last-child{display:none}}
   .mhd.mportrait{position:relative;aspect-ratio:3/2;padding:0!important;background:url(art/maester_portrait.webp?v=1) center/100% 100% no-repeat!important;display:block;text-align:right}
@@ -1941,7 +1948,10 @@ function renderClock(){
   document.body.classList.toggle('night', w.night);
   const sun = '<svg viewBox="0 0 24 24" fill="none" stroke="#e8c47e" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg>';
   const moon = '<svg viewBox="0 0 24 24" fill="#e8c47e"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>';
-  el.innerHTML = `<span class="wi">${w.night ? moon : sun}</span><span class="wt"><b>${w.name ? `<em>${w.name}</em> · ${w.tm}` : `${w.tm} ${w.part}`}</b><small>${w.d.toLocaleString('ar')} من القمر ${ordinal(w.mo)}</small></span>
+  el.innerHTML = `<span class="wi">${w.night ? moon : sun}</span>
+    <span class="wtime"><b>${w.tm}</b><small>${w.part}</small></span>
+    <span class="wsep" aria-hidden="true"></span>
+    <span class="wdate"><b>${w.d.toLocaleString('ar')} من القمر ${ordinal(w.mo)}</b>${w.name ? `<small>${w.name}</small>` : ''}</span>
     <span class="tip">${w.name ? w.name + ' · ' : ''}اليوم ${ordinal(w.d)} من القمر ${ordinal(w.mo)} من العام</span>`;
   el.setAttribute('aria-label', `${w.name ? w.name + '، ' : ''}الساعة ${w.tm} ${w.part}، اليوم ${ordinal(w.d)} من القمر ${ordinal(w.mo)} من العام`);
 }
