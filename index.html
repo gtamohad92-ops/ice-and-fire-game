@@ -1508,7 +1508,7 @@ const TS_SITE = '0x4AAAAAAG2X2eHiYkZqPjEw';
 let TS_ID = null;
 window.tsReady = () => {
   if(!window.turnstile || !$('tsBox') || TS_ID !== null) return;
-  try { TS_ID = turnstile.render('#tsBox', { sitekey: TS_SITE, theme: 'dark', language: 'ar', size: 'flexible' }); } catch(e){}
+  try { TS_ID = turnstile.render('#tsBox', { sitekey: TS_SITE, theme: 'dark', language: 'ar', size: 'flexible', appearance: 'interaction-only' }); } catch(e){}
 };
 function captcha(){ try { return (window.turnstile && TS_ID !== null) ? (turnstile.getResponse(TS_ID) || undefined) : undefined; } catch(e){ return undefined; } }
 function captchaReset(){ try { if(window.turnstile && TS_ID !== null) turnstile.reset(TS_ID); } catch(e){} }
