@@ -1480,9 +1480,7 @@
 <script>
 const SUPABASE_URL = 'https://tcuapzgefnybljgislrx.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_obdAeTTompNF83DDmX5VfQ_iBitlhA3';
-// الجلسة في الذاكرة فقط: إعادة تحميل الصفحة تُخرج اللاعب (للأمان)
-try { Object.keys(localStorage).filter(k => k.startsWith('sb-')).forEach(k => localStorage.removeItem(k)); } catch(e){}
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: true, detectSessionInUrl: true } });
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
 
 const UNIT_NAMES = {
   peasants:'الفلاحون المسلحون', spearmen:'حملة الرماح', archers:'الرماة بالأقواس',
