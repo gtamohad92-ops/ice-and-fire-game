@@ -2389,7 +2389,9 @@ async function renderOverview(){
       <div class="tile"><b>${n(o.banned)}</b><span>حساب موقوف</span></div>
       <div class="tile" style="display:flex;align-items:center;justify-content:center"><a class="btn small" href="#market">افتح السوق</a></div>
     </div>
-    ${(o.online_list||[]).length ? `<div class="onl">${o.online_list.map(p => `<span>${avatar('player', p.family)}${esc(p.name)}</span>`).join('')}</div>` : '<div class="hint" style="margin-top:-4px">لا أحد متصل الآن</div>'}`;
+    <h3 style="margin-top:6px">المتصلون الآن ${(o.online_list||[]).length ? `<span class="badge pending">${n(o.online_list.length)}</span>` : ''}</h3>
+    ${(o.online_list||[]).length ? `<div class="onl">${o.online_list.map(p => { const m = Math.max(0, Math.round((Date.now() - new Date(p.seen)) / 6e4));
+      return `<span role="button" tabindex="0" style="cursor:pointer" onclick="playerCard('${p.id}')" title="افتح بطاقته">${avatar('player', p.family)}${esc(p.name)}<small style="color:var(--muted);font-size:11px;margin-inline-start:6px">${m < 1 ? 'الآن' : 'قبل ' + m + ' د'}</small></span>`; }).join('')}</div>` : '<div class="hint" style="margin-top:-4px">لا أحد متصل الآن</div>'}`;
 }
 let INF = [];
 async function loadInfluence(){
