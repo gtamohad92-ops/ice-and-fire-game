@@ -232,6 +232,24 @@
   .hero{width:min(820px,94vw);margin:0 0 18px;padding:34px 30px;border-radius:20px;text-align:center;
     background:radial-gradient(120% 140% at 50% 0%,rgba(142,197,232,.20),rgba(142,197,232,0) 60%),var(--panel);border:1px solid var(--line)}
   .hero h2{font-size:32px;margin-bottom:8px} .hero p{color:var(--muted);max-width:34em;margin:0 auto 18px}
+  .artgrid{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:6px}
+  .acard2{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+  .acard2:hover{transform:translateY(-2px);border-color:rgba(232,196,126,.5);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+  .ac-hero{position:relative;overflow:hidden;min-height:150px;padding:16px 18px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;color:#fff;
+    background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.14),transparent 60%),linear-gradient(180deg,rgba(8,12,18,.25),rgba(8,12,18,.8)),var(--grad)}
+  .ac-hero::after{content:"";position:absolute;left:10%;right:10%;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(232,196,126,.8),transparent)}
+  .ac-wm{position:absolute;inset-inline-start:-26px;top:50%;width:170px;height:170px;transform:translateY(-50%) rotate(-12deg);opacity:.17;pointer-events:none}
+  .ac-wm img,.ac-wm svg{width:100%!important;height:100%!important;object-fit:contain}
+  .ac-tags{position:relative;display:flex;flex-wrap:wrap;gap:6px}
+  .ac-cat{display:inline-flex;align-items:center;gap:5px;font-family:var(--fh);font-weight:600;font-size:12px;color:#f3e6c8;padding:3px 11px;border-radius:20px;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.2)}
+  .ac-cat .ic{width:13px;height:13px;color:#e8c47e} .ac-cat.gold{border-color:rgba(232,196,126,.7);color:#ffe7b0}
+  .ac-title{position:relative;font-family:var(--fh);font-weight:700;font-size:20px;line-height:1.5;color:#fff;text-decoration:none;text-shadow:0 2px 12px rgba(0,0,0,.55);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .ac-body{padding:14px 18px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .ac-body .ex{-webkit-user-select:none;user-select:none;color:var(--muted);font-size:14.5px;line-height:1.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+  .ac-foot{display:flex;align-items:center;gap:8px;margin-top:auto} .ac-foot .by{font-size:14px;color:var(--text);flex:1;min-width:0}
+  .ac-st{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--muted)} .ac-st .ic{width:14px;height:14px}
+  .ac-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+  @media (max-width:720px){ .artgrid{grid-template-columns:minmax(0,1fr)} .ac-hero{min-height:130px} }
   .acard{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
   .acard:last-child{border-bottom:none}
   .acard .sig{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
@@ -1964,7 +1982,7 @@ function renderStatus(){
 let ACAT = '';
 function setACat(c){ ACAT = c; loadArticles(); }
 async function loadArticles(){
-  await loadTitles();
+  await Promise.all([loadTitles(), sigilColors()]);
   $('aCats').innerHTML = [['', 'الكل'], ...Object.entries(CATS).map(([k, c]) => [k, c[0]])]
     .map(([k, n]) => `<button class="${k === ACAT ? 'on' : ''}" onclick="setACat('${k}')">${n}</button>`).join('');
   $('statusBand').classList.add('hidden'); $('guestHero').classList.toggle('hidden', !!me);
@@ -1978,18 +1996,20 @@ async function loadArticles(){
   const { data, error } = await q.order('approved_at', { ascending:false }).limit(60);
   if(error) return box.innerHTML = `<div class="empty">تعذر تحميل المقالات: ${esc(error.message)}</div>`;
   if(!data.length) return box.innerHTML = `<div class="empty">${ACAT ? 'لا توجد مقالات في «' + catName(ACAT) + '» بعد' : 'لا توجد مقالات منشورة بعد. كن أول من يكتب!'}</div>`;
-  box.innerHTML = data.map(a => `
-    <article class="acard">
-      ${a.profiles?.family_code ? `<img class="sig" src="sigils/${a.profiles.family_code}.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '<div class="sig ph"></div>'}
-      <div>
-        <a class="title" href="#article/${a.id}">${esc(a.title)}</a>
-        ${catName(a.category) ? `<span class="badge cat">${catName(a.category)}</span>` : ''}
-        ${a.topic_id ? '<span class="badge">موضوع الأسبوع</span>' : ''} ${a.best_award ? `<span class="badge approved">${icon('trophy')} أفضل مقال</span>` : ''}
-        <div class="ex">${esc((a.body||'').slice(0,220))}</div>
-        <div class="stats"><span class="by">${nameWithTitle(a.author_id, a.profiles?.username)}</span>
-          <span>${icon('heart')} ${a.likes?.[0]?.count || 0}</span><span>${icon('eye')} ${a.view_count || 0}</span><span>${fmtDate(a.approved_at)}</span></div>
+  box.innerHTML = `<div class="artgrid">` + data.map(a => { const fc = a.profiles?.family_code, words = (a.body||'').trim().split(/\s+/).filter(Boolean).length, mins = Math.max(1, Math.round(words / 200));
+    return `<article class="acard2" onclick="if(!event.target.closest('a,button'))location.hash='#article/${a.id}'">
+      <div class="ac-hero" style="--grad:${gradFor(fc)}">
+        <div class="ac-wm" aria-hidden="true">${fc ? `<img src="sigils/${fc}.webp" alt="" loading="lazy" onerror="this.remove()">` : maesterMark()}</div>
+        <div class="ac-tags">${CATS[a.category] ? `<span class="ac-cat">${icon(CATS[a.category][1])} ${CATS[a.category][0]}</span>` : ''}${a.topic_id ? '<span class="ac-cat">موضوع الأسبوع</span>' : ''}${a.best_award ? `<span class="ac-cat gold">${icon('trophy')} أفضل مقال</span>` : ''}</div>
+        <a class="ac-title" href="#article/${a.id}">${esc(a.title)}</a>
       </div>
-    </article>`).join('');
+      <div class="ac-body">
+        <div class="ex">${esc((a.body||'').slice(0,200))}</div>
+        <div class="ac-foot">${medal(fc, 30)}<span class="by">${nameWithTitle(a.author_id, a.profiles?.username)}</span>
+          <span class="ac-st">${icon('heart')} ${a.likes?.[0]?.count || 0}</span><span class="ac-st">${icon('eye')} ${a.view_count || 0}</span></div>
+        <div class="ac-meta"><span>${fmtDate(a.approved_at)}</span><span>${mins.toLocaleString('ar')} ${mins === 1 ? 'دقيقة' : mins === 2 ? 'دقيقتان' : mins <= 10 ? 'دقائق' : 'دقيقة'} قراءة</span></div>
+      </div>
+    </article>`; }).join('') + '</div>';
 }
 
 async function loadArticle(id){
