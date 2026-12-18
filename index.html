@@ -189,6 +189,13 @@
   .tchip{display:inline-flex;align-items:center;gap:4px;font-family:var(--fh);font-weight:500;font-size:12px;line-height:1;padding:4px 8px;border-radius:20px;background:rgba(142,197,232,.1);color:#b9dcf2;vertical-align:2px;white-space:nowrap}
   .tchip.royal{background:rgba(232,196,126,.13);color:var(--royal)}
   .tchip .ic{width:12px;height:12px}
+  .tchip{gap:5px;font-weight:600;font-size:11.5px;letter-spacing:.2px;padding:4px 10px 4px 9px;border:1px solid rgba(142,197,232,.3);white-space:nowrap}
+  .tchip.royal{background:linear-gradient(180deg,rgba(232,196,126,.2),rgba(232,196,126,.07));border-color:rgba(232,196,126,.55);color:#f0d595}
+  .tchip.king{background:linear-gradient(135deg,#f7dc93,#c9973f 55%,#a5762a);border-color:#f7dc93;color:#2a1c05;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 2px 10px rgba(232,196,126,.35);text-shadow:0 1px 0 rgba(255,255,255,.35)}
+  .tchip.king .ic{color:#2a1c05}
+  .tchip.lord{background:linear-gradient(180deg,rgba(170,196,220,.18),rgba(170,196,220,.06));border-color:rgba(190,212,232,.5);color:#d6e6f3}
+  .tchip.seat{background:linear-gradient(180deg,rgba(205,140,90,.2),rgba(205,140,90,.07));border-color:rgba(214,152,104,.55);color:#f0c4a0}
+  .tchip.watch{background:linear-gradient(180deg,#1c232c,#0b0f14);border-color:rgba(255,255,255,.28);color:#e8edf2}
   .medal{--sz:48px;width:var(--sz);height:var(--sz);border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;
     background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.22),rgba(255,255,255,0) 60%),linear-gradient(180deg,rgba(8,12,18,.15),rgba(8,12,18,.5)),var(--grad,linear-gradient(135deg,#2f4a5e,#1a2430));
     box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28),0 4px 12px rgba(0,0,0,.35)}
@@ -1959,9 +1966,14 @@ function honorList(id){
   if(!h) return WATCH && WATCH.friend === id ? [['watch','صديق حرس الليل']] : [];
   return [['court',h.court],['lord',h.lord],['castle_title',h.castle_title],['watch', WATCH && WATCH.friend === id ? (TITLES[id].gender === 'f' ? 'صديقة حرس الليل' : 'صديق حرس الليل') : null]].filter(x => x[1]);
 }
+function titleChip(t){
+  const king = t[0] === 'court' && /^ملك/.test(t[1]);
+  const cls = king ? 'king' : t[0] === 'court' ? 'royal' : t[0] === 'lord' ? 'lord' : t[0] === 'castle_title' ? 'seat' : t[0] === 'watch' ? 'watch' : '';
+  return `<span class="tchip ${cls}">${icon(TITLE_ICON[t[0]] || 'crown')}<span>${esc(t[1])}</span></span>`;
+}
 function nameWithTitle(id, name){
   const t = honorList(id)[0];
-  return `<span class="pname">${esc(name)}</span>` + (t ? ` <span class="tchip ${t[0]==='court'?'royal':''}">${icon(TITLE_ICON[t[0]])}${esc(t[1])}</span>` : '');
+  return `<span class="pname">${esc(name)}</span>` + (t ? ` ${titleChip(t)}` : '');
 }
 
 let TOPIC = null;
