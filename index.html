@@ -862,12 +862,28 @@
   .cg .foot{margin:24px 26px 28px;padding:16px 18px;border-radius:14px;background:linear-gradient(135deg,rgba(232,196,126,.1),rgba(232,196,126,.02));border:1px solid rgba(232,196,126,.2);color:#cbbd9f;font-size:13.5px;line-height:1.9;display:flex;gap:12px;align-items:flex-start}
   .cg .foot .hseal{flex:none;width:40px;height:40px}
   @media (max-width:720px){ .cg .coins{grid-template-columns:repeat(2,minmax(0,1fr));padding:18px 14px;gap:10px} .cg .cc img{width:72px;height:72px} .cg .ladder,.cg table,.cg .ex,.cg .foot{margin-left:14px;margin-right:14px} .cg table{width:calc(100% - 28px);font-size:12px} .cg th,.cg td{padding:8px 4px} .cg .ex{grid-template-columns:1fr} .cg h3{margin:22px 14px 10px} .cg .ladder span{font-size:14px} }
-  @media (max-width:400px){ .brand .wordmark{font-size:20px!important} }
   @media (max-width:560px){ .coinbtn span:last-child{display:none} .coinbtn{margin-inline-start:0} .hdrside{gap:6px;min-width:0} header{gap:8px} .brand .wordmark{font-size:24px} .hb-seal{width:30px;height:30px} .howbtn{height:40px} .mechip .nm{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} }
   .howbtn:hover,.howbtn.on{border-color:#e8c47e;background:linear-gradient(180deg,rgba(232,196,126,.2),rgba(232,196,126,.08));color:#fff}
   .hb-seal{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#2a2216,#0e0b07);border:1px solid rgba(232,196,126,.55)}
   .hb-seal svg.mm{width:26px!important;height:26px!important}
   @media (max-width:560px){.howbtn{padding:0 6px}.howbtn span:last-child{display:none}}
+  /* ===== الجوال: هيدر من سطرين ===== */
+  @media (max-width:640px){
+    header{flex-wrap:wrap;justify-content:center;gap:10px;padding:14px 0 6px}
+    header .brand{order:-1;width:100%;display:flex;justify-content:center;text-decoration:none}
+    header .brand .wordmark{font-size:32px;margin:0}
+    .hdrside{width:100%;justify-content:space-between;gap:8px}
+    .hdrme{flex:1;min-width:0}
+    .mechip{max-width:100%;padding:4px 4px 4px 14px} .mechip .nm{max-width:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+    .hdrside .howbtn,.hdrside .wclock{flex:none}
+    .mepanel{position:fixed;top:auto;left:12px;right:12px;width:auto;max-height:calc(100vh - 150px);overflow-y:auto;margin-top:8px}
+    .wclock .tip{display:none}
+    .castle{grid-template-columns:minmax(0,1fr);gap:8px}
+    .castle .who{align-items:flex-start}
+    .castle > .cbtns,.castle > .btn{justify-content:stretch;width:100%}
+    .castle > .cbtns .btn{flex:1}
+  }
+  html,body{overflow-x:hidden}
   .mhd.mportrait{position:relative;aspect-ratio:3/2;padding:0!important;background:url(art/maester_portrait.webp?v=1) center/100% 100% no-repeat!important;display:block;text-align:right}
   .mhd.mportrait::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(12,14,19,.92) 0%,rgba(12,14,19,.4) 30%,rgba(12,14,19,0) 50%)}
   .mhd.mportrait .mpt-txt{position:absolute;z-index:1;bottom:12px;right:16px;left:16px}
@@ -1504,6 +1520,7 @@ async function route(){
   const v = $('v-'+r) || $('v-articles');
   v.classList.remove('hidden');
   document.querySelectorAll('nav a[data-r]').forEach(a => a.classList.toggle('active', a.dataset.r === r));
+  { const act = document.querySelector('nav a.active'), nv = act && act.closest('nav'); if(act && nv && nv.scrollWidth > nv.clientWidth){ const nr = nv.getBoundingClientRect(), ar = act.getBoundingClientRect(); nv.scrollBy({ left: (ar.left + ar.width / 2) - (nr.left + nr.width / 2), behavior: 'smooth' }); } }
 
   document.querySelectorAll('.howbtn').forEach(a => a.classList.toggle('on', r === 'howto'));
   if(r === 'howto') loadHowto();
