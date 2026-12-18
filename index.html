@@ -363,6 +363,36 @@
   .bubble{width:fit-content;max-width:80%;padding:9px 13px;border-radius:10px;margin:6px 0;line-height:1.8;white-space:pre-wrap;word-wrap:break-word}
   .bubble.me{background:#2f4a5e;margin-inline-start:auto} .bubble.them{background:#2a3542}
   .bubble small{display:block;color:var(--muted);font-size:12px}
+  .rgrp{border:1px solid var(--line);border-radius:14px;padding:4px 16px 12px;margin:14px 0;background:rgba(0,0,0,.12)}
+  .rgrp h4{font-family:var(--fh);color:#e8c47e;font-size:15px;margin:12px 0 6px}
+  .rrow{display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid rgba(255,255,255,.05)}
+  .rrow label{margin:0;color:var(--text);font-size:14px} .rrow input{height:38px;margin:0;text-align:center}
+  .utbl{border:1px solid var(--line);border-radius:14px;overflow-x:auto}
+  .utbl .uh,.utbl .ur{display:grid;grid-template-columns:minmax(150px,1.6fr) repeat(4,minmax(80px,1fr)) auto;gap:8px;align-items:center;padding:8px 12px;min-width:640px}
+  .utbl .uh{font-size:12px;color:var(--muted);background:rgba(0,0,0,.2)} .utbl .ur{border-top:1px solid rgba(255,255,255,.05)} .utbl .ur b{font-family:var(--fh);font-size:14px}
+  .utbl input{height:36px;margin:0;text-align:center;padding:0 6px}
+  .sitesw{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:14px 16px;border:1px solid var(--line);border-radius:14px;margin:14px 0 10px;background:rgba(0,0,0,.12)}
+  .sitesw b{display:block;font-family:var(--fh);font-size:15px;color:#f0dcae} .sitesw span{font-size:12.5px;color:var(--muted)}
+  .sitesw button[role=switch]{flex:none;display:flex;align-items:center;gap:10px;height:40px;padding:0 14px 0 6px;border-radius:30px;border:1px solid var(--border);background:var(--field);color:var(--muted);font-family:var(--fh);font-weight:600;cursor:pointer}
+  .sitesw button[role=switch] i{width:28px;height:28px;border-radius:50%;background:#55606c;transition:background .15s}
+  .sitesw button[aria-checked=true]{border-color:#e8c47e;color:#fff} .sitesw button[aria-checked=true] i{background:#e8c47e}
+  .sitesw button em{font-style:normal}
+  .logf{display:flex;flex-direction:column;gap:10px;margin:8px 0 12px} .logf input{margin:0}
+  .logk{display:flex;flex-wrap:wrap;gap:6px} .logk button{height:32px;padding:0 12px;border-radius:20px;border:1px solid var(--border);background:var(--field);color:var(--muted);font-family:var(--fh);font-size:13px;cursor:pointer}
+  .logk button.on{border-color:#e8c47e;color:#fff;background:rgba(232,196,126,.14)}
+  .logr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px;line-height:1.7}
+  .logr b{font-family:var(--fh);color:#f0dcae} .logr time{font-size:11.5px;color:var(--muted);white-space:nowrap}
+  .logr .lk{font-size:11px;padding:2px 10px;border-radius:20px;background:rgba(255,255,255,.07);color:#cbd5df;white-space:nowrap;min-width:64px;text-align:center}
+  .logr.k-battle .lk{background:rgba(192,57,43,.25);color:#f3b1a8} .logr.k-buy .lk{background:rgba(232,196,126,.18);color:#f0dcae} .logr.k-admin .lk{background:rgba(142,197,232,.18);color:#bfe1f5}
+  .logr.k-castle .lk{background:rgba(120,90,200,.25);color:#d6c8f7} .logr.k-join .lk{background:rgba(70,160,100,.22);color:#b9e5c6}
+  .resgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px} .rescell{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--text)}
+  .rescell img{width:34px;height:34px;object-fit:contain} .rescell input{height:34px;margin:0;text-align:center}
+  .mgTv{display:block;margin-top:4px;font-size:12px}
+  .maint{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 35%,#1b2533,#05070b);backdrop-filter:blur(8px)}
+  .mtbox{max-width:440px;text-align:center} .mtseal{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(232,196,126,.55);background:radial-gradient(circle,#2a2216,#0e0b07)}
+  .mtseal svg{width:46px!important;height:46px!important} .mtbox h2{font-family:var(--fh);color:#f0dcae;font-size:30px;margin:0 0 10px} .mtbox p{color:#cfd6de;line-height:2;font-size:16px;white-space:pre-wrap}
+  .mtlink{margin-top:26px;background:none;border:0;color:var(--muted);font-size:12.5px;text-decoration:underline;cursor:pointer}
+  @media (max-width:560px){ .rrow{grid-template-columns:minmax(0,1fr) 90px} .rrow .btn{grid-column:1/-1} .resgrid{grid-template-columns:repeat(2,minmax(0,1fr))} .logr{grid-template-columns:minmax(0,1fr)} }
   .amail{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;align-items:start}
   .amlist{display:flex;flex-direction:column;gap:6px;max-height:70vh;overflow-y:auto}
   .amrow{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--text);cursor:pointer;text-align:right;font:inherit}
@@ -1135,6 +1165,8 @@
 
 <div id="toast" class="toast hidden"></div>
 <div id="cgWrap" class="hidden" role="dialog" aria-modal="true" aria-labelledby="cgTitle" onclick="if(event.target===this)coinGuide(false)"><div class="cg" id="cgBox"></div></div>
+<div id="maint" class="maint hidden" role="alertdialog" aria-labelledby="maintT"><div class="mtbox"><div class="mtseal" id="maintSeal"></div>
+  <h2 id="maintT">الأبواب مغلقة</h2><p id="maintMsg"></p><button type="button" class="mtlink" onclick="maintLogin()">دخول المايستر الأكبر</button></div></div>
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="mbox"><div class="mhead" id="mHead"><div class="crest" id="mCrest"></div><div class="msub" id="mPre"></div><h3 id="mTitle"></h3><div class="msub" id="mSubT"></div></div>
   <div class="mbody" id="mBody"></div><div class="mact" id="mAct"></div></div>
@@ -1248,6 +1280,9 @@
       <button data-p="news" onclick="admPane('news')"><i class="aic" data-ic="map"></i><span>المغدفة وموضوع الأسبوع</span></button>
       <button data-p="influence" onclick="admPane('influence')"><i class="aic" data-ic="crown"></i><span>النفوذ والترتيب</span></button>
       <button data-p="world" onclick="admPane('world')"><i class="aic" data-ic="castle"></i><span>قلاع وعائلات</span></button>
+      <button data-p="rules" onclick="admPane('rules')"><i class="aic" data-ic="book"></i><span>قواعد اللعبة</span></button>
+      <button data-p="site" onclick="admPane('site')"><i class="aic" data-ic="tower"></i><span>التحكم بالموقع</span></button>
+      <button data-p="log" onclick="admPane('log')"><i class="aic" data-ic="pen"></i><span>سجل الأحداث</span></button>
     </div>
     <div class="admlinks"><a href="#players">اللاعبون</a><a href="#moderation">الرقابة</a><a href="#alerts">التنبيهات</a><a href="#market">السوق</a></div>
   </aside>
@@ -1299,6 +1334,16 @@
   <h3>ترتيب الكتّاب</h3>
   <div class="hint">حسب النفوذ (يراه المايستر فقط)</div>
   <div id="board"></div></div>
+   <div class="apane" data-p="rules"><h3 class="aph">قواعد اللعبة</h3>
+    <div class="sub">غيّر الرقم ثم اضغط «حفظ» بجانبه. يسري التغيير فوراً على كل اللاعبين.</div>
+    <div id="rulesBox"></div>
+    <h3>الجنود</h3><div class="sub">السعر بالنجوم. اترك «الحد» فارغاً إن لم يكن للوحدة حد.</div>
+    <div id="unitsBox"></div></div>
+   <div class="apane" data-p="site"><h3 class="aph">التحكم بالموقع</h3><div id="siteBox"></div></div>
+   <div class="apane" data-p="log"><h3 class="aph">سجل الأحداث</h3>
+    <div class="logf"><input id="logQ" placeholder="بحث باسم لاعب أو كلمة" oninput="clearTimeout(LOG_T);LOG_T=setTimeout(()=>loadLog(),350)" aria-label="بحث في السجل">
+    <div class="logk" id="logK"></div></div>
+    <div id="logList"></div><button class="btn ghost full hidden" id="logMore" onclick="loadLog(true)">عرض المزيد</button></div>
    <div class="apane" data-p="world">
   <h3>إضافة قلعة جديدة</h3>
   <label>اسم القلعة</label>
@@ -1403,7 +1448,19 @@ async function route(){
 }
 window.addEventListener('hashchange', route);
 
+let SITE = { maintenance:false, signups_open:true, battles_open:true, msg:'' };
+async function loadSite(){ try { const { data } = await sb.rpc('site_status'); if(data) SITE = data; } catch(e){} applySite(); }
+function applySite(){
+  const block = SITE.maintenance && !(me && me.is_admin) && !MAINT_PASS;
+  $('maint').classList.toggle('hidden', !block); $('maintMsg').textContent = SITE.msg || '';
+  document.body.style.overflow = block ? 'hidden' : '';
+  if(SITE.maintenance && me && !me.is_admin && !LOGGING_OUT){ MAINT_PASS = false; LOGGING_OUT = true; logout().finally(() => LOGGING_OUT = false); }
+}
+let MAINT_PASS = false, LOGGING_OUT = false;
+document.addEventListener('DOMContentLoaded', () => { const e = $('maintSeal'); if(e) e.innerHTML = maesterMark(); });
+function maintLogin(){ MAINT_PASS = true; applySite(); location.hash = '#login'; }
 function updateNav(){
+  applySite();
   if($('howSeal') && !$('howSeal').innerHTML) $('howSeal').innerHTML = maesterMark();
   document.querySelectorAll('.auth-only').forEach(e => e.classList.toggle('hidden', !me));
   document.querySelectorAll('.guest-only').forEach(e => e.classList.toggle('hidden', !!me));
@@ -1445,7 +1502,7 @@ function showTab(t){
   $('doneBox').classList.add('hidden');
   document.querySelector('#v-login .tabs').classList.remove('hidden');
   setMsg('');
-  if(t==='signup') loadFamilies();
+  if(t==='signup'){ if(!SITE.signups_open || SITE.maintenance){ $('signupBox').classList.add('hidden'); setMsg('التسجيل مغلق الآن بأمر المايستر الأكبر. عد لاحقاً.', 'err'); return; } loadFamilies(); }
   if(t==='login' && LAST_EMAIL) $('loginCode').value = LAST_EMAIL;
 }
 function setMsg(t, type, html){ const m=$('msg'); if(html) m.innerHTML=t; else m.textContent=t; m.className='msg '+(type||''); }
@@ -1568,6 +1625,7 @@ async function doSignup(){
     const { data, error } = await sb.auth.signUp({ email, password: p1,
       options: { emailRedirectTo: SITE_URL, data: { first_name: first, family_code: fam, gender } } });
     if(error){
+      if(/database error|signups closed/i.test(error.message)){ await loadSite(); if(!SITE.signups_open || SITE.maintenance) return setMsg('التسجيل مغلق الآن بأمر المايستر الأكبر. عد لاحقاً.','err'); }
       if(/registered|exists/i.test(error.message)) return setMsg('هذا البريد مسجّل من قبل. ادخل به، أو اضغط «نسيت كلمة المرور»','err');
       if(/password/i.test(error.message)) return setMsg('كلمة المرور ضعيفة، اختر كلمة أقوى','err');
       if(/rate|too many|security purposes/i.test(error.message)) return setMsg('محاولات كثيرة، انتظر قليلاً ثم حاول','err');
@@ -2137,6 +2195,70 @@ function admPane(p){
   document.querySelectorAll('#admNav button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
   document.querySelectorAll('#v-admin .apane').forEach(d => d.classList.toggle('on', d.dataset.p === p));
 }
+const SET_GROUPS = { economy:'الاقتصاد والمكافآت', articles:'المقالات والقراءة', war:'المعارك والتجسس', threats:'التهديدات', gifts:'الموارد والرسائل وحرس الليل' };
+let SETTINGS = [];
+async function loadSettings(){
+  const { data, error } = await sb.rpc('admin_settings');
+  if(error){ $('rulesBox').innerHTML = $('siteBox').innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
+  SETTINGS = data || []; renderRules(); renderSite();
+}
+function renderRules(){
+  $('rulesBox').innerHTML = Object.entries(SET_GROUPS).map(([g, t]) => `<div class="rgrp"><h4>${t}</h4>${SETTINGS.filter(x => x.grp === g).map(x => `
+    <div class="rrow"><label for="st-${x.key}">${esc(x.label)}</label><input id="st-${x.key}" type="number" value="${Number(x.value)}" min="${x.min_v ?? ''}" max="${x.max_v ?? ''}" dir="ltr">
+    <button class="btn small" onclick="saveSetting('${x.key}')">حفظ</button></div>`).join('')}</div>`).join('');
+  renderUnitsAdmin();
+}
+async function renderUnitsAdmin(){
+  const { data: us } = await sb.from('units').select('*').order('sort');
+  $('unitsBox').innerHTML = `<div class="utbl"><div class="uh"><span>الوحدة</span><span>السعر</span><span>الهجوم</span><span>الدفاع</span><span>الحد</span><span></span></div>` + (us||[]).map(u => `
+    <div class="ur"><b>${esc(u.name_ar)}</b><input id="u-p-${u.code}" type="number" value="${u.price_stars}" dir="ltr" aria-label="السعر"><input id="u-a-${u.code}" type="number" value="${u.attack}" dir="ltr" aria-label="الهجوم">
+    <input id="u-d-${u.code}" type="number" value="${u.defense}" dir="ltr" aria-label="الدفاع"><input id="u-m-${u.code}" type="number" value="${u.max_per_player ?? ''}" dir="ltr" aria-label="الحد">
+    <button class="btn small" onclick="saveUnit('${u.code}')">حفظ</button></div>`).join('') + '</div>';
+}
+async function saveSetting(k, txt){
+  const st = SETTINGS.find(x => x.key === k);
+  const args = txt !== undefined ? { p_key:k, p_value:null, p_txt:txt } : { p_key:k, p_value:Number($('st-' + k).value), p_txt:null };
+  const { error } = await sb.rpc('admin_set_setting', args);
+  if(error){ uiAlert(cleanErr(error), 'تعذر الحفظ'); return false; }
+  toast('حُفظ: ' + st.label); await loadSettings(); return true;
+}
+async function saveUnit(c){
+  const v = x => $(`u-${x}-${c}`).value, m = v('m');
+  const { error } = await sb.rpc('admin_set_unit', { p_code:c, p_price:Number(v('p')), p_attack:Number(v('a')), p_defense:Number(v('d')), p_max: m === '' ? null : Number(m) });
+  if(error){ uiAlert(cleanErr(error), 'تعذر الحفظ'); return; }
+  UNITS = []; toast('حُفظت الوحدة'); renderUnitsAdmin();
+}
+function renderSite(){
+  const g = k => SETTINGS.find(x => x.key === k) || {};
+  const sw = (k, on, off, d) => `<div class="sitesw ${Number(g(k).value) === 1 ? 'on' : ''}"><div><b>${esc(g(k).label)}</b><span>${d}</span></div>
+    <button type="button" role="switch" aria-checked="${Number(g(k).value) === 1}" onclick="toggleSite('${k}')"><i></i><em>${Number(g(k).value) === 1 ? on : off}</em></button></div>`;
+  $('siteBox').innerHTML = sw('maintenance', 'مغلق', 'مفتوح', 'يرى اللاعبون رسالة الصيانة فقط، وتدخل أنت كالعادة.')
+    + `<label for="st-maintenance_msg">رسالة الصيانة</label><textarea id="st-maintenance_msg" maxlength="2000" style="min-height:70px">${esc(g('maintenance_msg').txt||'')}</textarea>
+       <button class="btn small" onclick="saveSetting('maintenance_msg', $('st-maintenance_msg').value)">حفظ الرسالة</button>`
+    + sw('signups_open', 'مفتوح', 'مغلق', 'إن أغلقته، لا يستطيع أحد إنشاء حساب جديد.')
+    + sw('battles_open', 'مفتوحة', 'موقوفة', 'إن أوقفتها، لا يهاجم أحد لاعباً أو قلعة، ولا يرسل جواسيس.')
+    + `<div class="sitesw" style="display:block"><b>${esc(g('welcome_msg').label)}</b><span style="display:block;margin-bottom:8px">تصل باسمك إلى «المايستر الأكبر» في صندوق كل لاعب جديد لحظة تسجيله.</span>
+       <textarea id="st-welcome_msg" maxlength="2000" style="min-height:110px">${esc(g('welcome_msg').txt||'')}</textarea>
+       <button class="btn small" onclick="saveSetting('welcome_msg', $('st-welcome_msg').value)">حفظ رسالة الترحيب</button></div>`;
+}
+async function toggleSite(k){
+  const st = SETTINGS.find(x => x.key === k), nv = Number(st.value) === 1 ? 0 : 1;
+  if(k === 'maintenance' && nv === 1 && !(await uiConfirm('سيُغلق الموقع أمام كل اللاعبين حتى تفتحه.', 'إغلاق الموقع للصيانة؟', 'أغلق', true))) return;
+  const { error } = await sb.rpc('admin_set_setting', { p_key:k, p_value:nv, p_txt:null });
+  if(error){ uiAlert(cleanErr(error), 'تعذر الحفظ'); return; }
+  await loadSettings(); loadSite();
+}
+const LOG_KINDS = { '':'الكل', join:'التسجيل', article:'المقالات', buy:'الشراء', battle:'المعارك', castle:'القلاع', spy:'التجسس', gift:'الموارد', decree:'المراسيم', admin:'تعديلاتك' };
+let LOG_K = '', LOG_T, LOG_LAST = null;
+async function loadLog(more){
+  $('logK').innerHTML = Object.entries(LOG_KINDS).map(([k, n]) => `<button type="button" class="${k === LOG_K ? 'on' : ''}" onclick="LOG_K='${k}';loadLog()">${n}</button>`).join('');
+  const { data, error } = await sb.rpc('admin_activity', { p_kind: LOG_K || null, p_q: $('logQ').value.trim() || null, p_before: more ? LOG_LAST : null });
+  if(error){ $('logList').innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
+  const html = (data||[]).map(r => `<div class="logr k-${r.kind}"><span class="lk">${LOG_KINDS[r.kind] || r.kind}</span><div><b>${esc(r.user_name || '—')}</b> ${esc(r.body)}</div><time>${new Date(r.at).toLocaleString('ar', { day:'numeric', month:'short', hour:'numeric', minute:'2-digit' })}</time></div>`).join('');
+  if(more) $('logList').insertAdjacentHTML('beforeend', html); else $('logList').innerHTML = html || '<div class="empty">لا شيء في السجل</div>';
+  if((data||[]).length) LOG_LAST = data[data.length - 1].id;
+  $('logMore').classList.toggle('hidden', (data||[]).length < 100);
+}
 let AM_PLAYER = null;
 async function loadAdminMail(){
   const [{ data, error }] = await Promise.all([sb.rpc('admin_mail_threads'), sigilColors()]);
@@ -2182,7 +2304,7 @@ async function loadAdmin(){
   document.querySelectorAll('#admNav .aic').forEach(e => { if(!e.innerHTML) e.innerHTML = icon(e.dataset.ic); });
   let p0 = 'overview'; try { p0 = sessionStorage.getItem('admPane') || 'overview'; } catch(e){}
   admPane(p0); renderNext();
-  loadRegions(); loadAdminMail(); loadBroadcasts(); loadBoard(); showCurTopic(); loadNewsAdmin(); renderOverview(); loadInfluence(); renderDecreesAdmin(); renderTreasury(); renderMerchant(); renderWatch(); renderThreats();
+  loadRegions(); loadAdminMail(); loadSettings(); loadLog(); loadBroadcasts(); loadBoard(); showCurTopic(); loadNewsAdmin(); renderOverview(); loadInfluence(); renderDecreesAdmin(); renderTreasury(); renderMerchant(); renderWatch(); renderThreats();
   const box = $('adminList');
   box.innerHTML = '<div class="empty">...</div>';
   await sigilColors();
@@ -2713,33 +2835,58 @@ function renderPlayers(){
 }
 async function managePlayer(id){
   const p = allPlayers.find(x => x.id === id);
-  await loadUnits();
-  const { data: army } = await sb.from('armies').select('unit,quantity').eq('user_id', id);
+  await Promise.all([loadUnits(), loadFamilyMap(), sigilColors()]);
+  const [{ data: army }, { data: ex, error: exErr }, { data: cs }, { data: fams }] = await Promise.all([
+    sb.from('armies').select('unit,quantity').eq('user_id', id), sb.rpc('admin_player_extra', { p_id: id }),
+    sb.from('castles').select('id,name_ar,region,holder_id').order('region').order('name_ar'),
+    sb.from('families').select('code,name_ar,region').order('region').order('name_ar')]);
+  if(exErr){ uiAlert(cleanErr(exErr), 'تعذر فتح اللاعب'); return; }
   const have = Object.fromEntries((army||[]).map(a => [a.unit, a.quantity]));
-  const fc = FAM_BY_NAME[p.family];
+  const fc = ex.family_code, R = ex.res || {};
+  const regions = [...new Set((fams||[]).map(f => f.region))];
+  const resCell = (k, n) => `<label class="rescell"><img src="resources/${k}.webp" alt="" onerror="this.remove()"><span>${n}</span><input id="mgR-${k}" type="number" min="0" value="${R[k]||0}" dir="ltr"></label>`;
   const ok = await uiModal({ title: p.username, sub: [p.family, p.region, p.banned ? 'موقوف' : ''].filter(Boolean).join(' · '), fam: fc, wide: true,
     html:`<div class="pcrd" style="text-align:right">
       <div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr))">
-        <div><b>${coinsHtml(p.treasury_stars)}</b><span>الخزينة</span></div>
-        <div><b>${Number(p.influence||0).toLocaleString('ar')}</b><span>النفوذ</span></div>
+        <div><b>${coinsHtml(ex.treasury)}</b><span>الخزينة</span></div>
+        <div><b>${Number(ex.influence||0).toLocaleString('ar')}</b><span>النفوذ</span></div>
         <div><b>${Number(p.articles||0).toLocaleString('ar')}</b><span>مقالات</span></div>
         <div><b style="font-size:13px">${fmtDate(p.created_at)}</b><span>انضم</span></div></div>
+      <div class="msec"><b>${icon('user')}الهوية</b>
+        <div class="two"><label>الاسم الأول<input id="mgFn" value="${esc(ex.first_name||'')}" maxlength="15"></label>
+          <label>سيد أو سيدة<select id="mgG"><option value="m" ${ex.gender!=='f'?'selected':''}>سيد</option><option value="f" ${ex.gender==='f'?'selected':''}>سيدة</option></select></label></div>
+        <label>العائلة<select id="mgF">${regions.map(r => `<optgroup label="${esc(r)}">${fams.filter(f => f.region === r).map(f => `<option value="${f.code}" ${f.code===fc?'selected':''}>${esc(f.name_ar)}</option>`).join('')}</optgroup>`).join('')}</select></label>
+        <div class="hint" style="margin:4px 0 0">تغيير العائلة يسحب قلعته إن كان يحمي قلعة.</div></div>
       <div class="msec"><b>${icon('coin')}الخزينة والنفوذ</b>
-        <div class="two"><label>إضافة أو خصم من الخزينة (أيائل)<input id="mgT" type="number" value="0"></label>
-          <label>إضافة أو خصم من النفوذ<input id="mgI" type="number" value="0"></label></div>
-        <div class="hint" style="margin:0">اكتب رقماً سالباً للخصم، مثل −10</div></div>
+        <div class="two"><label>الخزينة (بالنجوم)<input id="mgT" type="number" min="0" value="${ex.treasury}" dir="ltr" oninput="$('mgTv').innerHTML=coinsHtml(Math.max(0,+this.value||0))"><span class="mgTv" id="mgTv">${coinsHtml(ex.treasury)}</span></label>
+          <label>النفوذ<input id="mgI" type="number" min="0" value="${ex.influence||0}" dir="ltr"></label></div>
+        <div class="hint" style="margin:0">1 تنين = 1470 نجمة · 1 قمر = 49 · 1 أيل = 7</div></div>
+      <div class="msec"><b>${icon('wood')}الموارد</b>
+        <div class="resgrid">${resCell('wood','الخشب')}${resCell('iron','الحديد')}${resCell('grain','الحبوب')}${resCell('horses','الخيول')}</div></div>
       <div class="msec"><b>${icon('swords')}الجيش</b>
         <div class="ugrid3">${UNITS.map(u => `<label class="ucell" style="--grad:${gradFor(fc)}">${UNIT_ART[u.code] && fc ? `<img src="units/${u.code}/${fc}.webp?v=5" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'ph'}))">` : '<i class="ph"></i>'}<span>${esc(u.name_ar)}</span><input data-u="${u.code}" class="mgU" type="number" min="0" value="${have[u.code]||0}"></label>`).join('')}</div></div>
+      <div class="msec"><b>${icon('castle')}القلعة</b>
+        <select id="mgC"><option value="0">— بلا قلعة —</option>${(cs||[]).map(c => `<option value="${c.id}" ${c.id===ex.castle?'selected':''}>${esc(c.name_ar)} · ${esc(c.region)}${c.holder_id && c.holder_id !== id ? ' (لها سيد)' : ''}</option>`).join('')}</select>
+        <div class="hint" style="margin:4px 0 0">إن اخترت قلعة لها سيد، صار هذا اللاعب سيدها وانتقلت إلى عائلته.</div></div>
       <div class="msec"><b>${icon('key')}الحساب</b>
         <label class="swrow"><span>إيقاف الحساب: يُمنع من الدخول وتُسحب قلعته</span><input id="mgB" type="checkbox" ${p.banned?'checked':''}></label></div>
     </div>`,
     buttons:[{ label:'إلغاء', value:false, kind:'ghost' }, { label:'حفظ التغييرات', value:true }] });
   if(!ok) return;
   const armyJ = {}; document.querySelectorAll('.mgU').forEach(i => armyJ[i.dataset.u] = Math.max(0, parseInt(i.value||'0',10)));
-  const { data, error } = await sb.rpc('admin_update_player', { p_id: id, p_treasury_delta: Math.round((parseFloat($('mgT').value)||0) * 7),
-    p_influence_delta: parseInt($('mgI').value||'0',10), p_army: armyJ, p_banned: $('mgB').checked });
+  const res = Object.fromEntries(['wood','iron','grain','horses'].map(k => [k, Math.max(0, parseInt($('mgR-' + k).value||'0', 10))]));
+  const payload = { first_name: $('mgFn').value.trim(), gender: $('mgG').value, family_code: $('mgF').value,
+    treasury: Math.max(0, parseInt($('mgT').value||'0', 10)), influence: Math.max(0, parseInt($('mgI').value||'0', 10)),
+    army: armyJ, res, castle: Number($('mgC').value) };
+  const { error } = await sb.rpc('admin_edit_player', { p_id: id, p: payload });
   if(error){ uiAlert(cleanErr(error), 'تعذر الحفظ'); return; }
-  uiAlert(data, 'تم'); loadPlayers();
+  let msg = 'حُفظت التغييرات';
+  if($('mgB').checked !== !!p.banned){
+    const { data, error: e2 } = await sb.rpc('admin_update_player', { p_id: id, p_treasury_delta: 0, p_influence_delta: 0, p_army: null, p_banned: $('mgB').checked });
+    if(e2){ uiAlert(cleanErr(e2), 'تعذر تغيير حالة الحساب'); return; }
+    msg = data;
+  }
+  uiAlert(msg, 'تم'); loadPlayers();
 }
 async function resetPassword(id){
   const p = allPlayers.find(x => x.id === id);
@@ -3590,7 +3737,7 @@ sigilColors();
 (async () => {
   const h = location.hash, cb = /access_token=|error_description=|type=(signup|recovery|email)/.test(h), recovery = /type=recovery/.test(h);
   const err = (h.match(/error_description=([^&]+)/) || [])[1];
-  await refreshMe();
+  await Promise.all([refreshMe(), loadSite()]);
   if(cb){ RECOVERY = recovery; history.replaceState(null, '', location.pathname + location.search + (recovery && me ? '#changepw' : me ? '#articles' : '#login')); }
   updateNav(); route();
   if(err) uiAlert('الرابط منتهي أو استُعمل من قبل. اطلب رسالة جديدة.', 'تعذر فتح الرابط');
