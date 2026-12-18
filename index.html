@@ -125,6 +125,23 @@
   .mbody{padding:20px 24px 6px;text-align:center;line-height:1.9;color:var(--text);white-space:pre-line}
   .mbody code{direction:ltr;display:inline-block;font-family:ui-monospace,Menlo,monospace;background:var(--field);padding:6px 12px;border-radius:8px;margin-top:6px;user-select:all}
   .mact{display:flex;gap:10px;padding:16px 24px 22px}
+  .mbox.plain{background:linear-gradient(180deg,#222d3a,#18212c);border-color:rgba(232,196,126,.22)}
+  .mbox.plain .mhead{background:none;padding:30px 26px 6px;color:var(--text)}
+  .mbox.plain .mhead::after{display:none}
+  .mbox.plain .mhead .crest{width:54px;height:54px;margin-bottom:14px;background:radial-gradient(circle,#2a2216,#0e0b07);border:1px solid rgba(232,196,126,.55);color:#e8c47e;box-shadow:0 0 0 6px rgba(232,196,126,.06)}
+  .mbox.plain .mhead .crest .ic{width:24px;height:24px} .mbox.plain .mhead .crest svg.mm{width:30px!important;height:30px!important}
+  .mbox.plain .mhead h3{color:#f3e6c8;text-shadow:none;font-size:21px} .mbox.plain .mhead.big h3{font-size:24px}
+  .mbox.plain .mhead .msub{text-shadow:none;color:var(--muted);opacity:1;margin-top:4px}
+  .mbox.plain .mbody{padding-top:12px;color:#d6dde5}
+  .catgrid > .catopt{flex:0 0 calc((100% - 24px) / 3)}
+  .catgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;text-align:center;white-space:normal;padding:6px 0 4px}
+  .catgrid .catopt{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 14px 18px;border-radius:16px;text-align:center;min-height:168px;justify-content:flex-start;transition:border-color .15s,transform .15s,background .15s}
+  .catgrid .catopt .ci{width:54px;height:54px;background:radial-gradient(circle,#2a2216,#0e0b07);border:1px solid rgba(232,196,126,.5);color:#e8c47e}
+  .catgrid .catopt .ci .ic{width:24px;height:24px}
+  .catgrid .catopt b{font-size:16px;color:#f3e6c8;margin-bottom:4px} .catgrid .catopt span.d{font-size:12.5px;line-height:1.7}
+  .catgrid .catopt:hover,.catgrid .catopt:focus-visible{border-color:#e8c47e;transform:translateY(-2px);background:rgba(232,196,126,.06)}
+  .catgrid .catopt.on{border-color:#e8c47e;background:rgba(232,196,126,.1);box-shadow:inset 0 0 0 1px #e8c47e}
+  @media (max-width:560px){ .catgrid > .catopt{flex-basis:calc((100% - 12px) / 2)} .catgrid .catopt{min-height:150px;padding:16px 10px} }
   .mact .btn{flex:1}
   .btn.danger{background:var(--red);border-color:var(--red);color:#1a0b08}
   @keyframes mfade{from{opacity:0}} @keyframes mpop{from{opacity:0;transform:translateY(12px) scale(.96)}}
@@ -1727,6 +1744,8 @@ function uiModal({ title, html, text, buttons, iconName, pre, sub, big, cover, w
   if(cover || fam) head.style.setProperty('--grad', gradFor(cover || fam));
   if(fam) $('mCrest').innerHTML = `<img src="sigils/${fam}.webp" alt="">`;
   $('modal').querySelector('.mbox').classList.toggle('wide', !!wide);
+  $('modal').querySelector('.mbox').classList.toggle('plain', !fam && !cover);
+  if(!fam && !cover) $('mCrest').innerHTML = iconName ? icon(iconName) : maesterMark();
   if(html != null) $('mBody').innerHTML = html; else $('mBody').textContent = text || '';
   $('mBody').classList.toggle('hidden', html == null && !text);
   $('mAct').innerHTML = (buttons || [{ label:'حسناً', value:true }]).map((b,i) =>
@@ -1969,8 +1988,8 @@ function initWrite(){
   if(!wCat) pickCategory();
 }
 async function pickCategory(){
-  const k = await uiModal({ title:'أين سيكون مقالك؟', iconName:'pen',
-    html:`<div class="catlist">${Object.entries(CATS).map(([k, c]) =>
+  const k = await uiModal({ title:'أين سيكون مقالك؟', sub:'اختر القسم الذي يناسب ما ستكتبه', iconName:'pen', wide:true,
+    html:`<div class="catgrid">${Object.entries(CATS).map(([k, c]) =>
       `<button type="button" class="catopt ${k===wCat?'on':''}" onclick="closeModal('${k}')"><span class="ci">${icon(c[1])}</span><span><b>${c[0]}</b><span class="d">${c[2]}</span></span></button>`).join('')}</div>`,
     buttons:[{ label:'إلغاء', value:false, kind:'ghost' }] });
   if(!k) return;
