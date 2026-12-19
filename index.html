@@ -3779,7 +3779,7 @@ async function openCouncil(){
         <span class="scp"><img src="sigils/${r.family_code}.webp" alt="" onerror="this.remove()"><span><b>${esc(r.name)}</b><small>${esc(r.family_name || '')}</small></span></span>
       </button>`
     : `<div class="scs empty ${big ? 'big' : ''}"><span class="scic">${icon(SC_IC[r.rank] || 'crown')}</span><span class="sct">${esc(r.title)}</span><span class="scv">مقعد شاغر</span></div>`;
-  uiModal({ title: 'المجلس المصغر', sub: 'مستشارو العرش الحديدي، ويُعاد تشكيل المجلس كل ليلة', iconName: 'crown', wide: true,
+  uiModal({ title: 'المجلس المصغر', sub: 'مقاعد المجلس لمن علا نفوذه في الممالك، ولا يبقى فيها إلا من حفظ مكانته', iconName: 'crown', wide: true,
     html: `<div class="scw">${hand ? seat(hand, true) : ''}<div class="scg">${rest.map(r => seat(r)).join('')}</div></div>`,
     buttons: [{ label: 'إغلاق', value: false }] });
 }
