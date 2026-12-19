@@ -482,6 +482,20 @@
   .narow:hover,.narow:focus-visible{border-color:rgba(232,196,126,.55);background:rgba(232,196,126,.05)}
   .nasg{flex:0 0 40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--grad)} .nasg img{width:28px;height:28px;object-fit:contain}
   .nat{min-width:0;flex:1} .nat b{display:block;font-family:var(--fh);font-size:15.5px;line-height:1.5} .nat small{display:block;color:var(--muted);font-size:12.5px;line-height:1.6}
+  .camps{display:grid;gap:10px;margin-top:14px} .crules p{white-space:pre-line}
+  .camp{border-radius:14px;border:1px solid var(--line);background:rgba(10,16,22,.55);overflow:hidden} .camp.on{border-color:rgba(232,196,126,.45)}
+  .chd{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--grad)}
+  .chd::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.1),rgba(0,0,0,.55))} .chd>*{position:relative;z-index:1}
+  .chd img{width:40px;height:40px;object-fit:contain} .chd>div{flex:1;min-width:0} .chd b{display:block;font-family:var(--fh);font-size:16px;color:#fff} .chd small{color:rgba(255,255,255,.82);font-size:12.5px}
+  .cst{display:inline-flex;align-items:center;gap:6px;font-family:var(--fh);font-size:12.5px;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.4);color:#f0dcae;white-space:nowrap} .cst .ic{width:13px;height:13px}
+  .cst.w{color:#b9f0c2} .cst.l{color:#f3b1a8} .cst.c{color:var(--muted)}
+  .cmem{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px 4px}
+  .cm{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 6px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;font-family:var(--fh)}
+  .cm img{width:20px;height:20px;object-fit:contain} .cm i{font-style:normal;font-size:11px;color:var(--muted)} .cm.invited{opacity:.7;border-style:dashed}
+  .cres{padding:4px 14px;font-size:13px;color:var(--muted)} .cact{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px 14px}
+  .cinv{padding:8px 14px 14px} .cinv input{margin:0} .cres2{display:flex;flex-direction:column;margin-top:6px}
+  .campb{display:inline-block;font-size:11.5px;padding:1px 9px;border-radius:10px;background:rgba(232,196,126,.15);border:1px solid rgba(232,196,126,.5);color:#f0dcae;font-family:var(--fh)}
+  .cnote{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:rgba(232,196,126,.08);border:1px solid rgba(232,196,126,.3);color:#f0dcae;font-size:14px}
   .pghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px} .pghead h2{margin:0} .pgsub{color:var(--muted);font-size:14px}
   .hsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
   .hscard{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(10,16,22,.55);display:flex;flex-direction:column}
@@ -1375,6 +1389,7 @@
 <section id="v-castles" class="card hidden">
   <div class="ctitle"><h2>القلاع</h2><button type="button" class="btn ghost small" onclick="castleRules()">قواعد القلاع</button></div>
   <div id="castleMine"></div>
+  <div id="campBox"></div>
   <div id="castleResult"></div>
   <input id="castleSearch" oninput="renderCastles()" style="margin-top:14px" aria-label="بحث في القلاع">
   <div class="hint" style="margin-top:4px">ابحث باسم القلعة أو العائلة أو المنطقة</div>
@@ -2049,6 +2064,7 @@ const ICONS = {
   swords:'<path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M9.5 6.5L13 3h3v3l-3.5 3.5M5 14l-2 2 3 3 2-2"/>',
   trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9.5 17h5"/>',
   skull:'<path d="M12 3a8 8 0 0 0-5 14.2V20h10v-2.8A8 8 0 0 0 12 3z"/><circle cx="9" cy="11" r="1.6"/><circle cx="15" cy="11" r="1.6"/><path d="M10 20v-2M14 20v-2"/>',
+  flag:'<path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/>',
   castle:'<path d="M4 21V8l2-1V4h2v2h2V4h4v2h2V4h2v3l2 1v13H4zM10 21v-5a2 2 0 0 1 4 0v5"/>',
   mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
   crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/>',
@@ -2912,14 +2928,16 @@ async function loadBattleLog(){
 let CASTLES = [];
 async function loadCastles(){
   await Promise.all([loadUnits(), loadTitles(true), sigilColors()]);
-  const [{ data, error }, { data: rules }] = await Promise.all([sb.rpc('castles_list'), me && !me.is_admin ? sb.rpc('castle_rules') : Promise.resolve({ data: null })]);
+  const pl = me && !me.is_admin, none = Promise.resolve({ data: null });
+  const [{ data, error }, { data: rules }, { data: crules }, { data: camps }] = await Promise.all([sb.rpc('castles_list'), pl ? sb.rpc('castle_rules') : none, sb.rpc('campaign_rules'), pl ? sb.rpc('my_campaigns') : none]);
+  CAMPR = crules || CAMPR; MYCAMPS = camps || [];
   if(error){ $('castlesList').innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
-  CASTLES = data || []; CRULES = rules;
+  CASTLES = data || []; CRULES = rules; renderCamps();
   $('castleMine').innerHTML = rules ? `<div class="cmine"><span>${icon('castle')} قلاع عائلتك: <b>${Number(rules.owned).toLocaleString('ar')}</b> من <b>${Number(rules.cap).toLocaleString('ar')}</b></span><span class="meta">الحد يزيد قلعةً لكل ${Number(rules.per).toLocaleString('ar')} أفراد في العائلة (أفراد عائلتك: ${Number(rules.members).toLocaleString('ar')})</span>${rules.away_until && new Date(rules.away_until) > new Date() ? `<span class="away">أنت غائب عن قلعتك حتى ${new Date(rules.away_until).toLocaleTimeString('ar', { hour:'numeric', minute:'2-digit' })}</span>` : ''}</div>` : '';
   renderCastles();
   sb.rpc('active_decree').then(({ data: d }) => { $('decreeBanner').innerHTML = d && d.kind === 'truce' ? `<div class="rban"><span class="rseal">${icon('crown')}</span><div><b>هدنة الملك على قلاع ${esc(d.region)}</b><span>بمرسوم من ${esc(d.king_name)} · تنتهي خلال ${fmtLeft(new Date(d.ends_at) - new Date())}</span></div></div>` : ''; });
 }
-let CRULES = null;
+let CRULES = null, CAMPR = null, MYCAMPS = [];
 function renderCastles(){
   const q = $('castleSearch').value.trim();
   const list = CASTLES.filter(c => !q || [c.name_ar, c.owner_name, c.region, c.holder_name].some(v => (v||'').includes(q)));
@@ -2937,13 +2955,13 @@ function renderCastles(){
       if(me && !me.is_admin){
         if(c.mine && c.holder_id !== me.id && !iHold) btn = `<button class="btn small ghost" onclick="claimCastle(${c.id})">تولّي السيادة</button>`;
         else if(c.holder_id === me.id) btn = `<button class="btn small ghost" onclick="releaseCastle()">التخلي عن السيادة</button>`;
-        else if(!c.mine && myCastles < (CRULES ? CRULES.cap : 2)) btn = `<button class="btn small" onclick="attackCastle(${c.id})">${icon('swords')} هجوم</button>`;
+        else if(!c.mine && myCastles < (CRULES ? CRULES.cap : 2)) btn = (underCamp(c.id) || myGathering() ? '' : `<button class="btn small ghost" onclick="declareCampaign(${c.id})">${icon('flag')} حملة</button>`) + `<button class="btn small" onclick="attackCastle(${c.id})">${icon('swords')} هجوم</button>`;
         else if(!c.mine) btn = `<button class="btn small ghost locked" onclick="whyNoAttack()" title="لماذا لا أستطيع الهجوم؟">${icon('key')} هجوم</button>`;
         if(!c.mine) btn = `<div class="cbtns"><button class="btn small ghost" onclick="spyCastle(${c.id})">${icon('spies')} أرسل جواسيس</button>${btn}</div>`;
       }
       const left = c.spied_until ? Math.max(1, Math.ceil((new Date(c.spied_until) - new Date()) / 36e5)) : 0;
       const lvl = c.level ? `<span class="clv l${c.level}">${CASTLE_LEVELS[c.level]}</span> ` : '';
-      const awayB = c.away_until && new Date(c.away_until) > new Date() ? ' <span class="awayb">سيدها غائب</span>' : '';
+      const awayB = (c.away_until && new Date(c.away_until) > new Date() ? ' <span class="awayb">سيدها غائب</span>' : '') + (underCamp(c.id) ? ' <span class="campb">تُحشد عليها حملة</span>' : '');
       const defTxt = awayB + lvl + (c.defense == null ? 'الدفاع <span class="unk">؟؟؟</span>'
         : 'الدفاع ' + Number(c.defense).toLocaleString('ar') + (left ? ` <span class="spied">(كشفها جواسيسك · ${left === 1 ? 'ساعة واحدة باقية' : 'باقي ' + left + ' ساعة'})</span>` : ''));
       return `<div class="castle ${c.mine?'mine':''}"><div class="who">${medal(c.owner_family)}<div>
@@ -2990,6 +3008,7 @@ function castleRules(){
     <div class="cr"><b>${icon('castle')} عدد قلاع العائلة</b><p>لكل عائلة حدّ من القلاع يزيد مع عدد أفرادها: قلعة لكل ${Number(r.per).toLocaleString('ar')} أفراد، بحد أدنى ${Number(r.min).toLocaleString('ar')} وأقصى ${Number(r.max).toLocaleString('ar')}.</p></div>
     <div class="cr"><b>${icon('crown')} سيد القلعة</b><p>يتولى سيادة القلعة فرد واحد من العائلة، ويضاف دفاع جيشه إلى دفاعها. ولكل لاعب قلعة واحدة يكون سيدها. والقلعة بلا سيد يحرسها حرس العائلة بدفاع ثابت.</p></div>
     <div class="cr"><b>${icon('swords')} خروج السيد للهجوم</b><p>إن هاجم سيد القلعة قلعة أخرى وانتصر، انتقل إلى القلعة الجديدة وصار سيدها، وبقيت قلعته الأولى لعائلته بلا سيد. وإن هُزم، عاد إلى قلعته، لكنها تبقى ${Number(r.hours).toLocaleString('ar')} ساعة بلا دفاع جيشه، يحرسها الحرس وحده، ويظهر عليها «سيدها غائب».</p></div>
+    <div class="cr"><b>${icon('flag')} الحملة المشتركة</b><p>${campRulesTxt()}</p></div>
     <div class="cr"><b>${icon('spies')} الجواسيس</b><p>دفاع القلاع مجهول لغير أهلها، ولا يُكشف إلا بإرسال الجواسيس، فيظهر لمن أرسلهم 24 ساعة.</p></div>
     <div class="cr"><b>${icon('shield')} عائلتك</b><p>لا يهاجم اللاعب قلاع عائلته، ويستطيع أي فرد منها أن يتولى سيادة قلعة بلا سيد.</p></div>
   </div>`, buttons:[{ label:'إغلاق', value:false }] });
@@ -3101,6 +3120,70 @@ async function loadFamilyBoard(){
       <div class="who"><b>${esc(f.name_ar)}</b>${mine === f.code ? '<span class="you">عائلتك</span>' : ''}<small>${esc(f.region||'')}</small></div>
       <div class="end fst"><span><b>${n(f.castles)}</b>قلاع</span><span><b>${n(f.members)}</b>أفراد</span><span><b>${n(f.power)}</b>قوة</span></div>
     </div>`).join('')}</div>`;
+}
+
+// ===== الحملة المشتركة =====
+const underCamp = id => !!(CAMPR && (CAMPR.castles || []).includes(id));
+const myGathering = () => MYCAMPS.some(c => c.status === 'gathering' && c.my_status === 'joined');
+function campRulesTxt(){
+  const r = CAMPR || { cost:98, move:14, hours:6, max:4, penalty:10, cooldown:3, min_days:3 };
+  return `يعلن القائد حملة على قلعة بثمن ${formatCoins(r.cost)} فوق تحريك جيشه، ويدعو حلفاء من أي عائلة إلا العائلة التي تملك القلعة، حتى ${arN(r.max)} جيوش. ولا يقود اللاعب أكثر من حملة كل ${arN(r.cooldown)} أيام، ولا يشارك فيها إلا من مضى على تسجيله ${arN(r.min_days)} أيام.
+تُحشد الحملة ${arN(r.hours)} ساعات، ويُبلَّغ سيد القلعة بها، ثم تزحف تلقائياً إن انضم إليها حليف واحد على الأقل. ويُحجز جيش كل مشارك فلا يهاجم حتى تنتهي.
+تُجمع قوة هجوم الجيوش، وينقص منها ${arN(r.penalty)}% عن كل حليف بعد الأول، لصعوبة تنسيق الجيوش. فإن انتصرت صارت القلعة لعائلة القائد وصار سيدها، وإن هُزمت خسر الجميع جنوداً ونفوذاً.`;
+}
+function campLeft(d){
+  const m = Math.max(0, Math.round((new Date(d) - Date.now()) / 6e4)), h = Math.floor(m / 60), mm = m % 60;
+  return h ? `${arN(h)} س ${arN(mm)} د` : `${arN(mm)} د`;
+}
+function renderCamps(){
+  const box = $('campBox'); if(!box) return;
+  if(!MYCAMPS.length){ box.innerHTML = ''; return; }
+  const max = CAMPR ? Number(CAMPR.max) : 4;
+  box.innerHTML = `<div class="camps">${MYCAMPS.map(c => {
+    const g = c.status === 'gathering', mem = c.members || [], active = mem.length;
+    const st = g ? `<span class="cst g">${icon('flag')} تزحف بعد ${campLeft(c.strikes_at)}</span>`
+      : c.status === 'won' ? '<span class="cst w">انتصرت الحملة</span>' : c.status === 'lost' ? '<span class="cst l">هُزمت الحملة</span>' : '<span class="cst c">تفرّقت الحملة</span>';
+    const mine = mem.find(m => me && m.id === me.id);
+    const loss = mine && mine.losses && Object.keys(mine.losses).length ? `<div class="cres">خسائرك: ${Object.entries(mine.losses).map(([u, n]) => `${arN(n)} ${esc(unitName(u))}`).join('، ')}</div>` : '';
+    return `<div class="camp ${g ? 'on' : ''}" style="--grad:${gradFor(c.owner_family)}">
+      <div class="chd"><img src="sigils/${c.owner_family}.webp" alt="" onerror="this.remove()"><div><b>حملة على ${esc(c.castle)}</b><small>${esc(c.owner_name||'')} · ${esc(c.region)} · بقيادة ${esc(c.leader_name)}</small></div>${st}</div>
+      <div class="cmem">${mem.map(m => `<span class="cm ${m.status}"><img src="sigils/${m.family}.webp" alt="" onerror="this.remove()">${esc(m.name)}<i>${m.leader ? 'القائد' : m.status === 'joined' ? 'انضم' : 'مدعو'}</i></span>`).join('')}</div>
+      ${!g && c.attack ? `<div class="cres">قوة الحملة ${arN(c.attack)} مقابل دفاع ${arN(c.defense)}</div>` : ''}${!g && c.note ? `<div class="cres">${esc(c.note)}</div>` : ''}${loss}
+      ${g && c.my_status === 'invited' ? `<div class="cact"><button class="btn small" onclick="respondCamp(${c.id},true)">انضم إلى الحملة</button><button class="btn small ghost" onclick="respondCamp(${c.id},false)">اعتذر</button><span class="meta">الانضمام يكلف ${formatCoins(CAMPR ? CAMPR.move : 14)} ويحجز جيشك حتى الزحف</span></div>` : ''}
+      ${g && c.leader && active < max ? `<div class="cinv"><input id="ci${c.id}" placeholder="ادعُ حليفاً: اكتب اسمه" oninput="campSearch(${c.id})" aria-label="دعوة حليف"><div class="cres2" id="cr${c.id}"></div></div>` : ''}
+    </div>`; }).join('')}</div>`;
+}
+function unitName(u){ const x = (typeof UNITS !== 'undefined' && UNITS) ? UNITS.find(v => v.code === u) : null; return x ? x.name_ar : u; }
+let CAMP_T = null;
+function campSearch(id){
+  clearTimeout(CAMP_T);
+  CAMP_T = setTimeout(async () => {
+    const q = $('ci' + id).value.trim(), out = $('cr' + id);
+    if(q.length < 2){ out.innerHTML = ''; return; }
+    const { data } = await sb.rpc('search_players', { p_q: q });
+    out.innerHTML = (data || []).slice(0, 6).map(p => `<button type="button" class="hm" onclick="inviteCamp(${id},'${p.id}')"><span class="hn"><b>${esc(p.username)}</b><small class="meta">${esc(p.family||'')}</small></span><span class="btn small ghost">ادعُ</span></button>`).join('') || '<div class="meta">لا نتائج</div>';
+  }, 300);
+}
+async function inviteCamp(id, uid){
+  const { error } = await sb.rpc('invite_to_campaign', { p_campaign: id, p_user: uid });
+  if(error){ uiAlert(cleanErr(error), 'تعذرت الدعوة'); return; }
+  loadCastles();
+}
+async function respondCamp(id, yes){
+  const { error } = await sb.rpc('respond_campaign', { p_campaign: id, p_accept: yes });
+  if(error){ uiAlert(cleanErr(error), 'تعذر ذلك'); return; }
+  loadCastles();
+}
+async function declareCampaign(id){
+  const c = CASTLES.find(x => x.id === id), r = CAMPR || { cost:98, move:14, hours:6, max:4 };
+  const ok = await uiModal({ title: 'حملة على ' + c.name_ar, iconName: 'flag', wide: true,
+    html: `<div class="crules"><p style="margin:0;line-height:1.9">${campRulesTxt()}</p><p class="cnote">إعلان الحملة يكلفك الآن ${formatCoins(Number(r.cost) + Number(r.move))}، ولا يُستردّ.</p></div>`,
+    buttons: [{ label: 'إلغاء', value: false, kind: 'ghost' }, { label: 'أعلن الحملة', value: true }] });
+  if(!ok) return;
+  const { error } = await sb.rpc('declare_campaign', { p_castle: id });
+  if(error){ uiAlert(cleanErr(error), 'تعذر إعلان الحملة'); return; }
+  await loadCastles();
+  uiAlert('أُعلنت الحملة على ' + c.name_ar + '. ادعُ حلفاءك من بطاقة الحملة أعلى الصفحة قبل أن ينتهي وقت الحشد.', 'الحملة المشتركة', 'flag');
 }
 
 // ===== المقالات الجديدة (المايستر الأكبر) =====
