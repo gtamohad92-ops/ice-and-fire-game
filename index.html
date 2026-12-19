@@ -636,6 +636,7 @@
   .atool .nabn{position:absolute;top:-6px;inset-inline-start:2px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;display:grid;place-items:center;background:#c0392b;color:#fff;font-size:11.5px;font-style:normal;font-family:var(--fh);box-shadow:0 0 0 2px #0e141b}
   .bestcd.due .atic{background:#e8c47e;color:#2a1d08}
   @media (max-width:1280px){ .atx{display:none} .atool{padding:0 7px} }
+  .pubrw{text-align:center;white-space:normal} .pubrw p{margin:0 0 12px;color:var(--muted)} .pubrw .gfl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center} .pubrw .gfl span{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-family:var(--fh)} .pubrw .rimg{width:24px;height:24px} .pubrw .gfl span.gfst{padding:0;border:0;background:none}
   .pghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px} .pghead h2{margin:0} .pgsub{color:var(--muted);font-size:14px}
   .hsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
   .hscard{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(10,16,22,.55);display:flex;flex-direction:column}
@@ -2528,6 +2529,7 @@ async function submitArticle(){
   if(countWords(body) < 20){ m.textContent='المقال قصير جداً'; m.className='msg err'; return; }
   $('wBtn').disabled = true; m.textContent='...'; m.className='msg';
   const before = me.treasury_stars;
+  await loadRes(); const resBefore = Object.assign({}, MYRES || {});
   const row = { title, body, author_id: me.id, category: wCat };
   if(TOPIC && $('wTopicCheck').checked) row.topic_id = TOPIC.id;
   if(!$('wRoyal').classList.contains('hidden') && $('wRoyalCheck').checked) row.royal_topic = true;
@@ -2535,10 +2537,13 @@ async function submitArticle(){
   $('wBtn').disabled = false;
   if(error){ m.textContent = cleanErr(error); m.className='msg err'; return; }
   $('wTitle').value=''; $('wPages').innerHTML=''; addPage(false);
-  await refreshMe();
+  await Promise.all([refreshMe(), loadRes()]);
   const gained = (me?.treasury_stars || 0) - before;
-  m.textContent = 'تم نشر المقال!' + (gained > 0 ? ' أُضيف إلى خزينتك: ' + formatCoins(gained) : '');
-  m.className='msg ok';
+  const got = RES.map(r => [r, Number((MYRES || {})[r.k] || 0) - Number(resBefore[r.k] || 0)]).filter(([, n]) => n > 0);
+  m.textContent = 'نُشر المقال.'; m.className = 'msg ok';
+  if(gained > 0 || got.length) uiModal({ title: 'نُشر مقالك', iconName: 'pen',
+    html: `<div class="pubrw"><p>أُضيف إلى خزائنك:</p><div class="gfl">${gained > 0 ? `<span class="gfst">${coinsHtml(gained)}</span>` : ''}${got.map(([r, n]) => `<span>${resImg(r.k)}${n.toLocaleString('ar')} ${r.n}</span>`).join('')}</div></div>`,
+    buttons: [{ label: 'حسناً', value: false }] });
 }
 
 // ===== حسابي =====
