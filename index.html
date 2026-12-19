@@ -1119,8 +1119,8 @@
   <a href="#market" data-r="market" class="auth-only hidden">السوق</a>
   <a href="#war" data-r="war" class="player-only hidden">المعارك</a>
   <a href="#castles" data-r="castles" class="auth-only">القلاع</a>
-  <a href="#houses" data-r="houses" class="auth-only">العائلات</a>
-  <a href="#lords" data-r="lords" class="auth-only">سادة القلاع</a>
+  <a href="#houses" data-r="houses" class="admin-only hidden">العائلات</a>
+  <a href="#lords" data-r="lords" class="admin-only hidden">سادة القلاع</a>
   <a href="#inbox" data-r="inbox" class="player-only hidden">الرسائل <span id="unread" class="badge pending hidden"></span></a>
   <a href="#admin" data-r="admin" class="admin-only hidden">لوحة المايستر</a>
   <a href="#players" data-r="players" class="admin-only hidden">اللاعبون</a>
@@ -1624,7 +1624,7 @@ async function route(){
   let id = null;
   if(r.startsWith('article/')){ id = r.split('/')[1]; r = 'article'; }
   if(['write','me','admin','inbox','alerts','players','market','war','castles','board','moderation','houses','lords'].includes(r) && !me){ location.hash = '#login'; return; }
-  if(['admin','alerts','players','moderation'].includes(r) && !me.is_admin){ location.hash = '#articles'; return; }
+  if(['admin','alerts','players','moderation','houses','lords'].includes(r) && !me.is_admin){ location.hash = '#articles'; return; }
   if(r === 'login' && me && $('doneBox').classList.contains('hidden')){ location.hash = '#articles'; return; }
   if(r === 'login' && !me) showTab($('tabSignup').classList.contains('active') ? 'signup' : 'login');
 
