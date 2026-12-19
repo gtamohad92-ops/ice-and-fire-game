@@ -476,6 +476,12 @@
   .rn-x{margin-top:4px;font-size:14px;color:#c9d2db;line-height:1.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .rnot time{display:block;margin-top:4px;font-size:12px;color:var(--muted)} .rn-dot{width:9px;height:9px;border-radius:50%;background:#e8c47e;margin-top:6px;box-shadow:0 0 8px rgba(232,196,126,.7)}
   .cmt.flash .cmt-b{animation:cflash 2.2s ease} @keyframes cflash{0%,30%{box-shadow:0 0 0 2px #e8c47e;border-radius:10px}100%{box-shadow:0 0 0 0 transparent}}
+  .ctitle{display:flex;align-items:center;justify-content:space-between;gap:10px} .ctitle h2{margin:0}
+  .cmine{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:14px 0 0;padding:12px 14px;border-radius:12px;border:1px solid rgba(232,196,126,.3);background:rgba(232,196,126,.06);font-size:14px}
+  .cmine .ic{width:15px;height:15px;color:#e8c47e;vertical-align:-2px} .cmine b{font-family:var(--fh);color:#f3e6c8} .cmine .away{color:#f3b1a8;font-size:13px}
+  .awayb{display:inline-block;font-size:11.5px;padding:1px 9px;border-radius:10px;background:rgba(192,57,43,.22);border:1px solid rgba(192,57,43,.5);color:#f3b1a8;font-family:var(--fh)}
+  .crules{text-align:right;white-space:normal} .cr{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)} .cr:last-child{border:0}
+  .cr b{display:flex;align-items:center;gap:8px;font-family:var(--fh);color:#f0dcae;font-size:15px} .cr b .ic{width:16px;height:16px;color:#e8c47e} .cr p{margin:6px 0 0;line-height:1.9;color:#d3dbe3;font-size:14.5px}
   .infbig{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:2px 0 10px;padding:10px;border-radius:12px;background:linear-gradient(180deg,rgba(232,196,126,.14),rgba(232,196,126,.04));border:1px solid rgba(232,196,126,.4)}
   .infbig span{font-family:var(--fh);color:#e8c47e;font-size:13px} .infbig b{font-family:var(--fh);font-size:26px;color:#fff} .infbig small{font-size:11px;color:var(--muted)}
   .crownbox{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;border:1px solid rgba(232,196,126,.45);background:linear-gradient(180deg,rgba(232,196,126,.12),rgba(232,196,126,.03));margin:6px 0 4px}
@@ -1327,7 +1333,8 @@
 
 <!-- القلاع -->
 <section id="v-castles" class="card hidden">
-  <h2>القلاع</h2>
+  <div class="ctitle"><h2>القلاع</h2><button type="button" class="btn ghost small" onclick="castleRules()">قواعد القلاع</button></div>
+  <div id="castleMine"></div>
   <div id="castleResult"></div>
   <input id="castleSearch" oninput="renderCastles()" style="margin-top:14px" aria-label="بحث في القلاع">
   <div class="hint" style="margin-top:4px">ابحث باسم القلعة أو العائلة أو المنطقة</div>
@@ -2849,12 +2856,14 @@ async function loadBattleLog(){
 let CASTLES = [];
 async function loadCastles(){
   await Promise.all([loadUnits(), loadTitles(true), sigilColors()]);
-  const { data, error } = await sb.rpc('castles_list');
+  const [{ data, error }, { data: rules }] = await Promise.all([sb.rpc('castles_list'), me && !me.is_admin ? sb.rpc('castle_rules') : Promise.resolve({ data: null })]);
   if(error){ $('castlesList').innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
-  CASTLES = data || [];
+  CASTLES = data || []; CRULES = rules;
+  $('castleMine').innerHTML = rules ? `<div class="cmine"><span>${icon('castle')} قلاع عائلتك: <b>${Number(rules.owned).toLocaleString('ar')}</b> من <b>${Number(rules.cap).toLocaleString('ar')}</b></span><span class="meta">الحد يزيد قلعةً لكل ${Number(rules.per).toLocaleString('ar')} أفراد في العائلة (أفراد عائلتك: ${Number(rules.members).toLocaleString('ar')})</span>${rules.away_until && new Date(rules.away_until) > new Date() ? `<span class="away">أنت غائب عن قلعتك حتى ${new Date(rules.away_until).toLocaleTimeString('ar', { hour:'numeric', minute:'2-digit' })}</span>` : ''}</div>` : '';
   renderCastles();
   sb.rpc('active_decree').then(({ data: d }) => { $('decreeBanner').innerHTML = d && d.kind === 'truce' ? `<div class="rban"><span class="rseal">${icon('crown')}</span><div><b>هدنة الملك على قلاع ${esc(d.region)}</b><span>بمرسوم من ${esc(d.king_name)} · تنتهي خلال ${fmtLeft(new Date(d.ends_at) - new Date())}</span></div></div>` : ''; });
 }
+let CRULES = null;
 function renderCastles(){
   const q = $('castleSearch').value.trim();
   const list = CASTLES.filter(c => !q || [c.name_ar, c.owner_name, c.region, c.holder_name].some(v => (v||'').includes(q)));
@@ -2872,13 +2881,14 @@ function renderCastles(){
       if(me && !me.is_admin){
         if(c.mine && c.holder_id !== me.id && !iHold) btn = `<button class="btn small ghost" onclick="claimCastle(${c.id})">تولّي السيادة</button>`;
         else if(c.holder_id === me.id) btn = `<button class="btn small ghost" onclick="releaseCastle()">التخلي عن السيادة</button>`;
-        else if(!c.mine && myCastles < 2 && !iHold) btn = `<button class="btn small" onclick="attackCastle(${c.id})">${icon('swords')} هجوم</button>`;
-        else if(!c.mine) btn = `<button class="btn small ghost locked" onclick="whyNoAttack(${iHold ? 1 : 2})" title="لماذا لا أستطيع الهجوم؟">${icon('key')} هجوم</button>`;
+        else if(!c.mine && myCastles < (CRULES ? CRULES.cap : 2)) btn = `<button class="btn small" onclick="attackCastle(${c.id})">${icon('swords')} هجوم</button>`;
+        else if(!c.mine) btn = `<button class="btn small ghost locked" onclick="whyNoAttack()" title="لماذا لا أستطيع الهجوم؟">${icon('key')} هجوم</button>`;
         if(!c.mine) btn = `<div class="cbtns"><button class="btn small ghost" onclick="spyCastle(${c.id})">${icon('spies')} أرسل جواسيس</button>${btn}</div>`;
       }
       const left = c.spied_until ? Math.max(1, Math.ceil((new Date(c.spied_until) - new Date()) / 36e5)) : 0;
       const lvl = c.level ? `<span class="clv l${c.level}">${CASTLE_LEVELS[c.level]}</span> ` : '';
-      const defTxt = lvl + (c.defense == null ? 'الدفاع <span class="unk">؟؟؟</span>'
+      const awayB = c.away_until && new Date(c.away_until) > new Date() ? ' <span class="awayb">سيدها غائب</span>' : '';
+      const defTxt = awayB + lvl + (c.defense == null ? 'الدفاع <span class="unk">؟؟؟</span>'
         : 'الدفاع ' + Number(c.defense).toLocaleString('ar') + (left ? ` <span class="spied">(كشفها جواسيسك · ${left === 1 ? 'ساعة واحدة باقية' : 'باقي ' + left + ' ساعة'})</span>` : ''));
       return `<div class="castle ${c.mine?'mine':''}"><div class="who">${medal(c.owner_family)}<div>
         <b class="cn">${esc(c.name_ar)}</b> <span class="meta">· ${esc(c.owner_name||'')}</span> ${lost ? `<span class="lost">(مقر ${esc(c.home_name)} الأصلي)</span>` : ''}
@@ -2914,15 +2924,24 @@ async function releaseCastle(){
   if(!(await uiConfirm('التخلي عن سيادة القلعة؟ سيعود الحرس للدفاع عنها.'))) return;
   await sb.rpc('release_castle'); loadCastles(); if(location.hash === '#me') loadMe();
 }
-function whyNoAttack(r){
-  const myC = CASTLES.find(c => me && c.holder_id === me.id);
-  uiAlert(r === 1
-    ? `أنت ${me.gender === 'f' ? 'سيدة' : 'سيد'} ${myC ? esc(myC.name_ar) : 'قلعة'}، وسيد القلعة يبقى فيها ليحميها، فلا يخرج بجيشه للهجوم على القلاع.\n\nإن أردت الهجوم، تخلَّ عن السيادة أولاً من زر «التخلي عن السيادة» بجانب قلعتك. ويبقى الهجوم على اللاعبين متاحاً لك من صفحة المعارك.`
-    : 'عائلتك تملك قلعتين، وهو أقصى ما تملكه عائلة واحدة.\n\nيبقى الهجوم على اللاعبين متاحاً لك من صفحة المعارك.', 'الهجوم على القلاع');
+function whyNoAttack(){
+  const r = CRULES || {};
+  uiAlert(`بلغت عائلتك حدّها من القلاع: ${Number(r.owned||0).toLocaleString('ar')} من ${Number(r.cap||2).toLocaleString('ar')}.\n\nيزيد الحد قلعةً لكل ${Number(r.per||5).toLocaleString('ar')} أفراد في العائلة، حتى ${Number(r.max||5).toLocaleString('ar')} قلاع.\n\nويبقى الهجوم على اللاعبين متاحاً من صفحة المعارك.`, 'الهجوم على القلاع');
+}
+function castleRules(){
+  const r = CRULES || { per:5, min:2, max:5, hours:12 };
+  uiModal({ title:'قواعد القلاع', iconName:'castle', wide:true, html:`<div class="crules">
+    <div class="cr"><b>${icon('castle')} عدد قلاع العائلة</b><p>لكل عائلة حدّ من القلاع يزيد مع عدد أفرادها: قلعة لكل ${Number(r.per).toLocaleString('ar')} أفراد، بحد أدنى ${Number(r.min).toLocaleString('ar')} وأقصى ${Number(r.max).toLocaleString('ar')}.</p></div>
+    <div class="cr"><b>${icon('crown')} سيد القلعة</b><p>يتولى سيادة القلعة فرد واحد من العائلة، ويضاف دفاع جيشه إلى دفاعها. ولكل لاعب قلعة واحدة يكون سيدها. والقلعة بلا سيد يحرسها حرس العائلة بدفاع ثابت.</p></div>
+    <div class="cr"><b>${icon('swords')} خروج السيد للهجوم</b><p>إن هاجم سيد القلعة قلعة أخرى وانتصر، انتقل إلى القلعة الجديدة وصار سيدها، وبقيت قلعته الأولى لعائلته بلا سيد. وإن هُزم، عاد إلى قلعته، لكنها تبقى ${Number(r.hours).toLocaleString('ar')} ساعة بلا دفاع جيشه، يحرسها الحرس وحده، ويظهر عليها «سيدها غائب».</p></div>
+    <div class="cr"><b>${icon('spies')} الجواسيس</b><p>دفاع القلاع مجهول لغير أهلها، ولا يُكشف إلا بإرسال الجواسيس، فيظهر لمن أرسلهم 24 ساعة.</p></div>
+    <div class="cr"><b>${icon('shield')} عائلتك</b><p>لا يهاجم اللاعب قلاع عائلته، ويستطيع أي فرد منها أن يتولى سيادة قلعة بلا سيد.</p></div>
+  </div>`, buttons:[{ label:'إغلاق', value:false }] });
 }
 async function attackCastle(id){
   const c = CASTLES.find(x => x.id === id);
-  if(!(await uiConfirm('الهجوم على ' + c.name_ar + '؟ تحريك الجيش يكلف 2 أيل.'))) return;
+  const myC = CASTLES.find(x => me && x.holder_id === me.id), hrs = CRULES ? Number(CRULES.hours) : 12;
+  if(!(await uiConfirm('الهجوم على ' + c.name_ar + '؟ تحريك الجيش يكلف ' + formatCoins(CRULES && CRULES.cost || 14) + '.' + (myC ? '\n\nأنت ' + (me.gender === 'f' ? 'سيدة ' : 'سيد ') + myC.name_ar + ': إن انتصرت انتقلت إلى ' + c.name_ar + ' وبقيت ' + myC.name_ar + ' لعائلتك بلا سيد. وإن هُزمت بقيت ' + myC.name_ar + ' ' + hrs.toLocaleString('ar') + ' ساعة بلا دفاع جيشك.' : ''), 'الهجوم على قلعة', 'هاجم'))) return;
   const { data, error } = await sb.rpc('attack_castle', { p_castle: id });
   if(error){ uiAlert(cleanErr(error), 'تعذر الهجوم'); return; }
   battleOutcome(data.won, data.won ? 'سقطت ' + data.castle + ' بأيدينا' : 'صمدت ' + data.castle + ' أمام جيشنا');
@@ -4082,6 +4101,7 @@ const TUT = [
   { icon:'shield', t:'اختر عائلتك', b:'عند التسجيل تختار منطقتك ثم عائلتك، فتحمل اسمها، وتقاتل تحت رايتها، وتكتب ليعلو شأنها بين العائلات.', tip:'اختيار العائلة نهائي، فاختر بعناية' },
   { icon:'pen', t:'اكتب مقالاتك', b:'اختر فئة المقال، ثم عنوانه، ثم اكتب. المقالات الأصيلة والمفيدة يقرؤها الجميع، وتكسبك ذهباً ونفوذاً.', tip:'اكتب بأسلوبك، فالمقالات المنسوخة لا تُقبل' },
   { icon:'swords', t:'ابنِ جيشك', b:'بذهبك تشتري جنودك من السوق، من الفلاحين المسلحين حتى الفرسان. كل وحدة تزيد هجومك ودفاعك.', tip:'جيش قوي يحمي ذهبك من المهاجمين' },
+  { icon:'castle', t:'قلاع العائلة', b:'لكل عائلة حدّ من القلاع يزيد مع عدد أفرادها: قلعة لكل 5 أفراد، من قلعتين حتى خمس. ويتولى سيادة كل قلعة فرد من العائلة يحميها بجيشه. وإن خرج السيد للهجوم وهُزم، بقيت قلعته 12 ساعة بلا دفاع جيشه.', tip:'تفاصيل القلاع كاملة في زر «قواعد القلاع» بصفحة القلاع' },
   { icon:'crown', t:'قاتل وارتقِ', b:'هاجم لاعبي العائلات الأخرى، وانتزع القلاع، وارتقِ في الترتيب حتى تنال ألقاب البلاط، وأعلاها ملك الممالك السبع.', tip:'الكلمة تبني الجيش، والجيش يصنع المجد' }
 ];
 function loadHowto(){
