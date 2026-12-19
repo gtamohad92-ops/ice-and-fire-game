@@ -635,7 +635,6 @@
   .atsep{width:1px;margin:10px 0;background:rgba(232,196,126,.25)}
   .atool .nabn{position:absolute;top:-6px;inset-inline-start:2px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;display:grid;place-items:center;background:#c0392b;color:#fff;font-size:11.5px;font-style:normal;font-family:var(--fh);box-shadow:0 0 0 2px #0e141b}
   .bestcd.due .atic{background:#e8c47e;color:#2a1d08}
-  @media (max-width:1280px){ .atx{display:none} .atool{padding:0 7px} }
   .pubrw{text-align:center;white-space:normal} .pubrw p{margin:0 0 12px;color:var(--muted)} .pubrw .gfl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center} .pubrw .gfl span{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-family:var(--fh)} .pubrw .rimg{width:24px;height:24px} .pubrw .gfl span.gfst{padding:0;border:0;background:none}
   .gaf{display:flex;flex-direction:column;gap:10px;margin-top:14px;max-width:720px}
   .gag{display:grid;grid-template-columns:repeat(6,1fr);gap:8px} .gag label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)} .gag input{margin:0;text-align:center}
@@ -644,7 +643,11 @@
   .gaf .btn{align-self:flex-start;width:auto;height:46px;padding:0 28px;flex:none}
   .gfinf{display:inline-flex;align-items:center;gap:5px;color:#f0dcae} .gfinf .ic{width:14px;height:14px;color:#e8c47e}
   @media (max-width:700px){ .gag{grid-template-columns:repeat(3,1fr)} }
-  @media (min-width:641px) and (max-width:1260px){ .howbtn > span:last-child:not(.atx){display:none} .howbtn{padding:5px} }
+  .atl{font-family:var(--fh);font-size:14px;font-weight:700;white-space:nowrap}
+  @media (max-width:1600px){ .wclock .wsep,.wclock .wdate{display:none !important} }
+  @media (min-width:641px) and (max-width:1600px){ body.is-mst .howbtn > span:last-child:not(.atx){display:none} body.is-mst .howbtn{padding:5px} body.is-mst .atl, body.is-mst .atx{display:none} body.is-mst .atool{padding:0 7px} }
+  @media (min-width:641px) and (max-width:1366px){ .howbtn > span:last-child:not(.atx){display:none} .howbtn{padding:5px} .atl,.atx{display:none} .atool{padding:0 7px} }
+  @media (max-width:640px){ .atl{display:none} .atool{padding:0 6px} }
   .scw{display:flex;flex-direction:column;gap:10px;text-align:right;white-space:normal}
   .scg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   .scs{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 12px 14px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.6)),var(--grad);color:#fff;font:inherit;cursor:pointer;overflow:hidden;text-align:center}
@@ -658,6 +661,15 @@
   .scp>span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.3} .scp b{font-family:var(--fh);font-size:15px} .scs.big .scp b{font-size:19px} .scp small{font-size:11.5px;color:rgba(255,255,255,.75)}
   .scv{font-size:13px;font-style:italic}
   @media (max-width:640px){ .scg{grid-template-columns:1fr 1fr} .scs.big{flex-wrap:wrap} }
+  .rlg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;white-space:normal}
+  .rlc{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px 14px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.65)),var(--grad);color:#fff;font:inherit;cursor:pointer;overflow:hidden}
+  .rlc:hover{border-color:rgba(232,196,126,.6)} .rlc.empty{background:rgba(255,255,255,.02);border-style:dashed;cursor:default;color:var(--muted)}
+  .rlr{font-size:11px;color:rgba(255,255,255,.7);padding:1px 9px;border-radius:999px;background:rgba(0,0,0,.35)} .rlc.empty .rlr{color:var(--muted)}
+  .rlt{font-family:var(--fh);font-size:14.5px;color:#f0dcae;margin:4px 0 2px}
+  .rlc img{width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55));margin:2px 0}
+  .rlc b{font-family:var(--fh);font-size:15.5px} .rlc small{font-size:11.5px;color:rgba(255,255,255,.75)}
+  .rlv{width:54px;height:54px;display:grid;place-items:center;opacity:.35} .rlv .ic{width:30px;height:30px}
+  @media (max-width:760px){ .rlg{grid-template-columns:1fr 1fr} }
   .pghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px} .pghead h2{margin:0} .pgsub{color:var(--muted);font-size:14px}
   .hsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
   .hscard{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(10,16,22,.55);display:flex;flex-direction:column}
@@ -1290,7 +1302,7 @@
   <div class="tk-view"><div class="tk-track" id="tkTrack"></div></div>
 </div>
 <header>
-  <div class="hdrside"><div class="hdrme" id="hdrMe"></div><div class="admtools admin-only hidden"><button type="button" class="atool bestcd" onclick="openBestWeek()" title="مقال الأسبوع"><span class="atic" id="bcdSeal"></span><span class="atx"><small>مقال الأسبوع</small><b id="bcdT">…</b></span></button><span class="atsep"></span><button type="button" class="atool" onclick="openNewArticles()" title="مقالات جديدة"><span class="atic" id="nabSeal"></span><span class="atx"><small>مقالات جديدة</small><b id="newArtC">لا جديد</b></span><em class="nabn hidden" id="newArtN"></em></button></div><button type="button" class="howbtn" onclick="openCouncil()" title="المجلس المصغر"><span class="hb-seal" id="scSeal"></span><span>المجلس المصغر</span></button><a class="howbtn hide-adm" href="#howto" title="كيف تلعب"><span class="hb-seal" id="howSeal"></span><span>كيف تلعب</span></a><span class="wclock" id="wClock" tabindex="0"></span><button class="howbtn coinbtn" type="button" onclick="coinGuide()" aria-label="دليل الممالك"><span class="hb-seal gseal"></span><span>دليل الممالك</span></button></div>
+  <div class="hdrside"><div class="hdrme" id="hdrMe"></div><div class="admtools admin-only hidden"><button type="button" class="atool bestcd" onclick="openBestWeek()" title="مقال الأسبوع"><span class="atic" id="bcdSeal"></span><span class="atx"><small>مقال الأسبوع</small><b id="bcdT">…</b></span></button><span class="atsep"></span><button type="button" class="atool" onclick="openNewArticles()" title="مقالات جديدة"><span class="atic" id="nabSeal"></span><span class="atx"><small>مقالات جديدة</small><b id="newArtC">لا جديد</b></span><em class="nabn hidden" id="newArtN"></em></button></div><div class="admtools crtools"><button type="button" class="atool" onclick="openCouncil()" title="المجلس المصغر"><span class="atic" id="scSeal"></span><span class="atl">المجلس المصغر</span></button><span class="atsep"></span><button type="button" class="atool" onclick="openRealms()" title="سادة الممالك"><span class="atic" id="rlSeal"></span><span class="atl">سادة الممالك</span></button></div><a class="howbtn hide-adm" href="#howto" title="كيف تلعب"><span class="hb-seal" id="howSeal"></span><span>كيف تلعب</span></a><span class="wclock" id="wClock" tabindex="0"></span><button class="howbtn coinbtn" type="button" onclick="coinGuide()" aria-label="دليل الممالك"><span class="hb-seal gseal"></span><span>دليل الممالك</span></button></div>
   <a class="brand" href="#articles"><h1 class="wordmark">عالم الجليد والنار</h1></a>
 </header>
 
@@ -3768,6 +3780,7 @@ async function giftAll(){
 const SC_IC = { 2:'crown', 3:'book', 5:'spies', 6:'key', 7:'coin', 8:'ship', 9:'shield' };
 document.addEventListener('DOMContentLoaded', () => { if($('scSeal')) $('scSeal').innerHTML = icon('crown'); });
 if($('scSeal')) $('scSeal').innerHTML = icon('crown');
+if($('rlSeal')) $('rlSeal').innerHTML = icon('castle');
 async function openCouncil(){
   const [{ data, error }] = await Promise.all([sb.rpc('small_council'), sigilColors()]);
   if(error){ uiAlert(cleanErr(error), 'المجلس المصغر'); return; }
@@ -3781,7 +3794,20 @@ async function openCouncil(){
     : `<div class="scs empty ${big ? 'big' : ''}"><span class="scic">${icon(SC_IC[r.rank] || 'crown')}</span><span class="sct">${esc(r.title)}</span><span class="scv">مقعد شاغر</span></div>`;
   uiModal({ title: 'المجلس المصغر', sub: 'مقاعد المجلس لمن علا نفوذه في الممالك، ولا يبقى فيها إلا من حفظ مكانته', iconName: 'crown', wide: true,
     html: `<div class="scw">${hand ? seat(hand, true) : ''}<div class="scg">${rest.map(r => seat(r)).join('')}</div></div>`,
-    buttons: [{ label: 'إغلاق', value: false }] });
+    buttons: [{ label: 'سادة الممالك', value: 'rl', kind: 'ghost' }, { label: 'إغلاق', value: false }] }).then(v => { if(v === 'rl') openRealms(); });
+}
+async function openRealms(){
+  const [{ data, error }] = await Promise.all([sb.rpc('region_lords_list'), sigilColors()]);
+  if(error){ uiAlert(cleanErr(error), 'سادة الممالك'); return; }
+  const rows = data || [];
+  const card = r => r.id
+    ? `<button type="button" class="rlc" style="--grad:${gradFor(r.family_code)}" onclick="closeModal(false);playerCard('${r.id}')">
+        <span class="rlr">${esc(r.region)}</span><span class="rlt">${esc(r.title)}</span>
+        <img src="sigils/${r.family_code}.webp" alt="" onerror="this.remove()"><b>${esc(r.name)}</b><small>${esc(r.family_name || '')}</small></button>`
+    : `<div class="rlc empty"><span class="rlr">${esc(r.region)}</span><span class="rlt">${esc(r.title)}</span><span class="rlv">${icon('castle')}</span><b>المقعد شاغر</b></div>`;
+  uiModal({ title: 'سادة الممالك', sub: 'لكل مملكة سيد من أعلى أهلها نفوذاً، يحمل لقبها ما دام أهلاً له', iconName: 'castle', wide: true,
+    html: `<div class="rlg">${rows.map(card).join('')}</div>`,
+    buttons: [{ label: 'المجلس المصغر', value: 'sc', kind: 'ghost' }, { label: 'إغلاق', value: false }] }).then(v => { if(v === 'sc') openCouncil(); });
 }
 
 // ===== المقالات الجديدة (المايستر الأكبر) =====
