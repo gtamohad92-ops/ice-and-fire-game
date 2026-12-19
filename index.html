@@ -676,6 +676,11 @@
   .cmt-ad .cbonus{color:#e8c47e} .cmt-ad .cbonus .ic{width:13px;height:13px;vertical-align:-2px}
   .rwc{text-align:right}
   .ctban.shut{border-color:var(--line);background:rgba(255,255,255,.03);color:var(--muted)} .ctban.shut .ic{color:var(--muted)} .ctleft{font-weight:600;color:inherit;opacity:.85}
+  .ctcd{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:18px 0 6px;padding:14px 18px;border-radius:16px;border:1px solid rgba(232,196,126,.4);background:linear-gradient(135deg,rgba(232,196,126,.12),rgba(232,196,126,.03))}
+  .ctcd.shut{border-color:var(--line);background:rgba(255,255,255,.03)} .ctcd.shut .ctcdh{color:var(--muted)}
+  .ctcdh{display:flex;align-items:center;gap:8px;font-family:var(--fh);font-size:16px;color:#f0dcae} .ctcdh .ic{width:18px;height:18px;color:#e8c47e}
+  .ctcdn{display:flex;align-items:center;gap:6px;direction:ltr} .ctcdn span{display:flex;flex-direction:column;align-items:center;min-width:62px;padding:6px 8px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid rgba(232,196,126,.3)}
+  .ctcdn b{font-family:var(--fh);font-size:26px;line-height:1.1;color:#f3e6c8;font-variant-numeric:tabular-nums} .ctcdn small{font-size:11px;color:var(--muted)} .ctcdn i{font-style:normal;font-size:22px;color:#e8c47e}
   .pghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px} .pghead h2{margin:0} .pgsub{color:var(--muted);font-size:14px}
   .hsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
   .hscard{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(10,16,22,.55);display:flex;flex-direction:column}
@@ -2452,7 +2457,7 @@ let CASTLE_T = null;
 async function loadComments(id){
   const [{ data, error }, { data: ct }] = await Promise.all([sb.rpc('article_comments_list', { p_article: id }), sb.rpc('castle_topic_info', { p_article: id })]);
   if(id !== CUR_ART) return;
-  CASTLE_T = ct || null;
+  CASTLE_T = ct || null; if(!CASTLE_T) ctCountdown();
   const list = error ? [] : (data || []);
   $('aCommN').textContent = list.length.toLocaleString('ar');
   const one = c => `<div class="cmt ${c.is_admin ? 'maester' : ''} ${c.parent_id ? 'sub' : ''}" id="cmt-${c.id}">
@@ -2466,13 +2471,28 @@ async function loadComments(id){
     : '<div class="cmt-empty">لا ردود بعد. كن أول من يرد.</div>';
   if(SCROLL_CMT){ const el = $('cmt-' + SCROLL_CMT); SCROLL_CMT = null; if(el){ setTimeout(() => { el.scrollIntoView({ behavior:'smooth', block:'center' }); el.classList.add('flash'); }, 200); } }
   const ctClosed = !!(CASTLE_T && CASTLE_T.closed);
-  const ctLeft = CASTLE_T && !ctClosed ? (() => { const ms = new Date(CASTLE_T.ends_at) - Date.now(), d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4); return d ? `${arN(d)} ${d === 1 ? 'يوم' : d === 2 ? 'يومين' : 'أيام'} و${arN(h)} ساعة` : h ? `${arN(h)} ساعة` : `${arN(Math.max(m, 1))} دقيقة`; })() : '';
-  const ctBan = !CASTLE_T ? '' : ctClosed ? `<div class="ctban shut">${icon('key')}<span>أُغلق باب الآراء في هذا الموضوع.</span></div>`
-    : me && !me.is_admin ? `<div class="ctban ${CASTLE_T.claimed ? 'got' : ''}">${icon('castle')}<span>${CASTLE_T.claimed ? 'نلتَ مكافأة المشاركة في هذا الموضوع.' : `شارك برأيك في هذا الموضوع، ولكل مشارك: ${ctRewardTxt(CASTLE_T)}.`} <b class="ctleft">يُغلق باب الآراء بعد ${ctLeft}.</b></span></div>`
-    : `<div class="ctban">${icon('castle')}<span>يُغلق باب الآراء بعد ${ctLeft}.</span></div>`;
+  ctCountdown();
+  const ctBan = !CASTLE_T || ctClosed ? ''
+    : me && !me.is_admin ? `<div class="ctban ${CASTLE_T.claimed ? 'got' : ''}">${icon('castle')}<span>${CASTLE_T.claimed ? 'نلتَ مكافأة المشاركة في هذا الموضوع.' : `شارك برأيك في هذا الموضوع، ولكل مشارك: ${ctRewardTxt(CASTLE_T)}.`}</span></div>`
+    : '';
   if(ctClosed && me && !me.is_admin){ $('aCommForm').innerHTML = ctBan; document.querySelectorAll('#aCommList .cmt-ad button').forEach(b => b.remove()); return; }
   $('aCommForm').innerHTML = ctBan + (me ? `<div class="cmt-form"><textarea id="cmtBody" maxlength="1000" placeholder="اكتب ردّك…"></textarea><div class="cmt-row"><span class="meta" id="cmtMsg"></span><button class="btn" onclick="sendComment()">إرسال الرد</button></div></div>`
     : '<div class="cmt-empty"><a href="#login">سجّل الدخول</a> لترد على المقال.</div>');
+}
+let CT_T = null;
+function ctCountdown(){
+  clearInterval(CT_T);
+  let box = $('ctCd');
+  if(!CASTLE_T){ if(box) box.remove(); return; }
+  if(!box){ $('aComm').insertAdjacentHTML('beforebegin', '<div id="ctCd" class="ctcd"></div>'); box = $('ctCd'); }
+  const draw = () => {
+    const ms = new Date(CASTLE_T.ends_at) - Date.now();
+    if(ms <= 0){ box.innerHTML = `<div class="ctcdh">${icon('key')} أُغلق باب الآراء في هذا الموضوع</div>`; box.classList.add('shut'); clearInterval(CT_T); if(!CASTLE_T.closed){ CASTLE_T.closed = true; loadComments(CUR_ART); } return; }
+    const h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4), sc = Math.floor(ms % 6e4 / 1e3), z = n => String(n).padStart(2, '0');
+    box.classList.remove('shut');
+    box.innerHTML = `<div class="ctcdh">${icon('castle')} يُغلق باب الآراء بعد</div><div class="ctcdn"><span><b>${z(h)}</b><small>ساعة</small></span><i>:</i><span><b>${z(m)}</b><small>دقيقة</small></span><i>:</i><span><b>${z(sc)}</b><small>ثانية</small></span></div>`;
+  };
+  draw(); CT_T = setInterval(() => { if(!$('ctCd') || !CASTLE_T) return clearInterval(CT_T); draw(); }, 1000);
 }
 function ctRewardTxt(t){
   const p = []; if(Number(t.stars)) p.push(formatCoins(t.stars));
