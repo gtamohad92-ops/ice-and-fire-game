@@ -675,6 +675,7 @@
   .cmt-bonus{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:#e8c47e;font-family:var(--fh)} .cmt-bonus .ic{width:13px;height:13px}
   .cmt-ad .cbonus{color:#e8c47e} .cmt-ad .cbonus .ic{width:13px;height:13px;vertical-align:-2px}
   .rwc{text-align:right}
+  .ctban.shut{border-color:var(--line);background:rgba(255,255,255,.03);color:var(--muted)} .ctban.shut .ic{color:var(--muted)} .ctleft{font-weight:600;color:inherit;opacity:.85}
   .pghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px} .pghead h2{margin:0} .pgsub{color:var(--muted);font-size:14px}
   .hsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
   .hscard{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(10,16,22,.55);display:flex;flex-direction:column}
@@ -2464,7 +2465,12 @@ async function loadComments(id){
   $('aCommList').innerHTML = list.length ? tops.map(t => `<div class="cthread">${one(t)}<div class="creplies">${list.filter(c => c.parent_id === t.id).map(one).join('')}</div><div class="rform" id="rf-${t.id}"></div></div>`).join('')
     : '<div class="cmt-empty">لا ردود بعد. كن أول من يرد.</div>';
   if(SCROLL_CMT){ const el = $('cmt-' + SCROLL_CMT); SCROLL_CMT = null; if(el){ setTimeout(() => { el.scrollIntoView({ behavior:'smooth', block:'center' }); el.classList.add('flash'); }, 200); } }
-  const ctBan = CASTLE_T && me && !me.is_admin ? `<div class="ctban ${CASTLE_T.claimed ? 'got' : ''}">${icon('castle')}<span>${CASTLE_T.claimed ? 'نلتَ مكافأة المشاركة في هذا الموضوع.' : `شارك برأيك في هذا الموضوع، ولكل مشارك: ${ctRewardTxt(CASTLE_T)}.`}</span></div>` : '';
+  const ctClosed = !!(CASTLE_T && CASTLE_T.closed);
+  const ctLeft = CASTLE_T && !ctClosed ? (() => { const ms = new Date(CASTLE_T.ends_at) - Date.now(), d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4); return d ? `${arN(d)} ${d === 1 ? 'يوم' : d === 2 ? 'يومين' : 'أيام'} و${arN(h)} ساعة` : h ? `${arN(h)} ساعة` : `${arN(Math.max(m, 1))} دقيقة`; })() : '';
+  const ctBan = !CASTLE_T ? '' : ctClosed ? `<div class="ctban shut">${icon('key')}<span>أُغلق باب الآراء في هذا الموضوع.</span></div>`
+    : me && !me.is_admin ? `<div class="ctban ${CASTLE_T.claimed ? 'got' : ''}">${icon('castle')}<span>${CASTLE_T.claimed ? 'نلتَ مكافأة المشاركة في هذا الموضوع.' : `شارك برأيك في هذا الموضوع، ولكل مشارك: ${ctRewardTxt(CASTLE_T)}.`} <b class="ctleft">يُغلق باب الآراء بعد ${ctLeft}.</b></span></div>`
+    : `<div class="ctban">${icon('castle')}<span>يُغلق باب الآراء بعد ${ctLeft}.</span></div>`;
+  if(ctClosed && me && !me.is_admin){ $('aCommForm').innerHTML = ctBan; document.querySelectorAll('#aCommList .cmt-ad button').forEach(b => b.remove()); return; }
   $('aCommForm').innerHTML = ctBan + (me ? `<div class="cmt-form"><textarea id="cmtBody" maxlength="1000" placeholder="اكتب ردّك…"></textarea><div class="cmt-row"><span class="meta" id="cmtMsg"></span><button class="btn" onclick="sendComment()">إرسال الرد</button></div></div>`
     : '<div class="cmt-empty"><a href="#login">سجّل الدخول</a> لترد على المقال.</div>');
 }
