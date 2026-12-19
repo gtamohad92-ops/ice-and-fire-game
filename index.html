@@ -588,6 +588,7 @@
   .gnfn{display:flex;justify-content:space-between;align-items:baseline;gap:6px} .gnfn b{font-family:var(--fh);font-size:14px} .gnfn span{display:flex;gap:8px;font-size:12px} .gnfn em{font-style:normal} .gnfn .m{color:#8fbbe8} .gnfn .f{color:#e8a0bf}
   .gnlh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap} .gnlh .gnh{margin-bottom:0} .gnlh .ilper{margin-top:20px}
   .gnl{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .mw{text-align:right;white-space:normal} .mw textarea{width:100%;margin:0;min-height:120px} .mwprev{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto;margin-bottom:12px;padding:10px;border-radius:12px;background:rgba(0,0,0,.18)}
   .pghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px} .pghead h2{margin:0} .pgsub{color:var(--muted);font-size:14px}
   .hsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
   .hscard{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(10,16,22,.55);display:flex;flex-direction:column}
@@ -3498,6 +3499,23 @@ function renderGender(){
     <div class="gnl">${list.map(p => `<button type="button" class="cm" onclick="playerCard('${p.id}')"><img src="sigils/${p.family_code}.webp" alt="" onerror="this.remove()">${esc(p.name)}</button>`).join('') || '<div class="empty">لا أحد</div>'}</div>`;
 }
 
+// ===== مراسلة لاعب من بطاقته (المايستر) =====
+async function maesterWrite(id){
+  const [{ data: th }, { data: pr }] = await Promise.all([sb.rpc('admin_mail_thread', { p_player: id }), sb.rpc('public_profile', { p_id: id })]);
+  const last = (th || []).slice(-4);
+  const prev = last.length ? `<div class="mwprev">${last.map(m => `<div class="ambub ${m.mine ? 'me' : 'them'}"><div class="ambody">${esc(m.body)}</div><time>${agoAr(m.created_at)}</time></div>`).join('')}</div>` : '';
+  const lord = pr && pr.gender === 'f' ? 'سيدتي' : 'سيدي';
+  const v = await uiModal({ title: 'رسالة إلى ' + (pr?.name || ''), sub: 'تصله في صندوقه باسم «المايستر الأكبر»', fam: pr?.family_code, wide: true,
+    html: `<div class="mw">${prev}<textarea id="mwBody" maxlength="4000" rows="5" placeholder="${lord}، …"></textarea><div class="msg" id="mwMsg"></div></div>`,
+    buttons: [{ label: 'إلغاء', value: false, kind: 'ghost' }, { label: 'إرسال', value: true }] });
+  if(!v) return;
+  const body = ($('mwBody') ? $('mwBody').value : '').trim();
+  if(!body){ uiAlert('اكتب الرسالة أولاً', 'رسالة'); return; }
+  const { error } = await sb.rpc('admin_mail_reply', { p_player: id, p_body: body });
+  if(error){ uiAlert(cleanErr(error), 'تعذر الإرسال'); return; }
+  toast('أُرسلت الرسالة إلى ' + (pr?.name || ''));
+}
+
 // ===== المقالات الجديدة (المايستر الأكبر) =====
 async function updateNewArts(){
   const b = $('newArtN'); if(!b) return;
@@ -4310,8 +4328,9 @@ async function playerCard(id){
       ${(p.family_castles||[]).length ? `<div class="fcl"><div class="fcl-h">قلاع ${esc(p.family || 'العائلة')}</div>${p.family_castles.map(c => `<div class="fcl-r">${icon('castle')}<b>${esc(c.name)}</b><span>${c.holder ? 'السيد: ' + esc(c.holder) : 'بلا سيد'}${c.home ? '' : ' · مُستولى عليها'}</span></div>`).join('')}</div>` : ''}
     </div>`,
     buttons: me && !me.is_admin && me.id !== id ? [{ label:'إغلاق', value:false, kind:'ghost' }, { label:'مراسلة', value:'msg' }]
-      : me && me.is_admin ? [{ label:'إغلاق', value:false, kind:'ghost' }, { label:'تعديل الاسم', value:'rename' }] : [{ label:'إغلاق', value:false }] }).then(v => {
+      : me && me.is_admin ? [{ label:'إغلاق', value:false, kind:'ghost' }, { label:'تعديل الاسم', value:'rename', kind:'ghost' }, { label:'مراسلة', value:'amsg' }] : [{ label:'إغلاق', value:false }] }).then(v => {
       if(v === 'msg') messageAuthor(id, p.name);
+      if(v === 'amsg') maesterWrite(id);
       if(v === 'rename') renamePlayer(id);
     });
 }
