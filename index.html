@@ -519,6 +519,33 @@
   .ild{font-family:var(--fh);font-size:17px;min-width:48px;text-align:left}
   .infbig .btn{margin-top:8px}
   .mlrow{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(10,16,22,.5)} .mltx{white-space:pre-line;line-height:1.9} .mlrow small{display:block;margin-top:6px;color:var(--muted);font-size:12px}
+  .apane .amail{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:0;align-items:stretch;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(8,12,17,.45);min-height:520px}
+  .amside{border-inline-end:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+  .amtop{padding:12px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px} .amtop span{font-size:12.5px;color:var(--muted)} .amtop b{color:#f0dcae;font-weight:600} .amtop input{margin:0;height:38px}
+  .amside .amlist{max-height:62vh;gap:0;padding:6px}
+  .amside .amrow{border:0;border-radius:12px;background:none;padding:10px;gap:12px;position:relative}
+  .amside .amrow:hover{background:rgba(255,255,255,.04)} .amside .amrow.on{background:rgba(232,196,126,.12)}
+  .amside .amrow.on::before{content:'';position:absolute;inset-inline-start:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:#e8c47e}
+  .amsg{flex:0 0 44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--grad);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)} .amsg img{width:30px;height:30px;object-fit:contain}
+  .amtx{flex:1;min-width:0} .amn{display:flex;align-items:baseline;justify-content:space-between;gap:8px} .amn b{font-family:var(--fh);font-size:14.5px} .amn time{flex:none;font-size:11px;color:var(--muted)}
+  .amtx>span{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px} .amtx i{font-style:normal;color:#c9b48a}
+  .amrow.un .amn b{color:#f3e6c8} .amrow.un .amtx>span{color:#d3dbe3}
+  .amun{flex:none;min-width:22px;height:22px;padding:0 6px;border-radius:11px;display:grid;place-items:center;background:#e8c47e;color:#2a1d08;font-style:normal;font-size:12px;font-family:var(--fh)}
+  .amempty{height:100%;min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:30px;color:var(--muted)} .amempty b{font-family:var(--fh);font-size:17px;color:var(--text)} .amempty.sm{min-height:120px}
+  .amail .amth{border:0;border-radius:0;padding:0;display:flex;flex-direction:column;min-height:520px}
+  .amail .amhd{padding:14px 18px;gap:14px} .amail .amhd img{width:48px;height:48px}
+  .amhn{flex:1;min-width:0} .amhn b{font-size:17px} .amhb{display:flex;gap:6px} .amail .amhd .btn{margin:0;height:32px;padding:0 12px;font-size:13px}
+  .amthread{flex:1;overflow-y:auto;max-height:56vh;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+  .amday{display:flex;align-items:center;gap:10px;margin:8px 0;color:var(--muted);font-size:12px} .amday::before,.amday::after{content:'';flex:1;height:1px;background:var(--line)}
+  .ambub{max-width:78%;padding:10px 14px 8px;border-radius:16px;line-height:1.85;position:relative}
+  .ambub.them{align-self:flex-start;background:rgba(255,255,255,.06);border:1px solid var(--line);border-start-start-radius:6px}
+  .ambub.me{align-self:flex-end;background:linear-gradient(160deg,rgba(232,196,126,.16),rgba(232,196,126,.07));border:1px solid rgba(232,196,126,.35);border-start-end-radius:6px}
+  .amwho{display:flex;align-items:center;gap:6px;font-family:var(--fh);font-size:11.5px;color:#e8c47e;margin-bottom:2px} .amwho svg,.amwho img{width:14px;height:14px}
+  .ambody{white-space:pre-line;font-size:14.5px} .ambub time{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;text-align:end}
+  .amcomp{display:flex;gap:8px;align-items:flex-end;padding:12px 14px;border-top:1px solid var(--line);background:rgba(0,0,0,.15)}
+  .amcomp textarea{flex:1;margin:0;min-height:46px;max-height:160px;resize:vertical} .amcomp .btn{width:auto;height:46px;padding:0 22px}
+  .amail+.msg,.amth>.msg{margin:0 14px 10px}
+  @media (max-width:820px){ .apane .amail{grid-template-columns:minmax(0,1fr)} .amside{border-inline-end:0;border-bottom:1px solid var(--line)} .amside .amlist{max-height:40vh} .ambub{max-width:90%} .amhb{flex-direction:column} }
   .pghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px} .pghead h2{margin:0} .pgsub{color:var(--muted);font-size:14px}
   .hsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
   .hscard{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(10,16,22,.55);display:flex;flex-direction:column}
@@ -1554,8 +1581,8 @@
   <input id="admSearch" aria-label="بحث في عناوين المقالات" placeholder="بحث بالعنوان أو الكاتب" oninput="renderAdminList()" style="margin-top:12px">
   <div id="adminList" class="alist"></div></div>
    <div class="apane" data-p="mail"><h3 class="aph">رسائل اللاعبين</h3>
-    <div class="amail"><div class="amlist" id="amList"></div>
-    <div class="amth" id="amTh"><div class="empty">اختر رسالة من القائمة</div></div></div></div>
+    <div class="amail"><aside class="amside"><div class="amtop"><span id="amCount"></span><input id="amQ" placeholder="ابحث باسم اللاعب" oninput="renderAdminMail()" aria-label="بحث في الرسائل"></div><div class="amlist" id="amList"></div></aside>
+    <div class="amth" id="amTh"><div class="amempty"><b>اختر محادثة</b><span>رسائل اللاعبين إليك تظهر في القائمة، والتي لم تقرأها في أعلاها.</span></div></div></div></div>
    <div class="apane" data-p="reports"><h3 class="aph">تقارير القادة</h3>
     <div class="sub">رسائل المعارك والتهديدات والجواسيس، كما وصلت إلى اللاعبين، من أحدثها.</div>
     <div class="mstabs" style="margin-top:12px"><button type="button" id="arTabB" class="on" onclick="AR_TAB='b';loadAdminReports()">المعارك</button><button type="button" id="arTabT" onclick="AR_TAB='t';loadAdminReports()">التهديدات</button><button type="button" id="arTabS" onclick="AR_TAB='s';loadAdminReports()">الجواسيس</button></div>
@@ -2663,24 +2690,45 @@ async function loadAdminReports(more){
   $('arMore').classList.toggle('hidden', rows.length < 40);
 }
 let AM_PLAYER = null;
+let AM_ROWS = [];
 async function loadAdminMail(){
   const [{ data, error }] = await Promise.all([sb.rpc('admin_mail_threads'), sigilColors()]);
   if(error){ $('amList').innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
-  const n = (data||[]).reduce((a, t) => a + (t.unread||0), 0), b = $('admMailN');
+  AM_ROWS = data || [];
+  const n = AM_ROWS.reduce((a, t) => a + (t.unread||0), 0), b = $('admMailN');
   b.textContent = n; b.classList.toggle('hidden', !n);
-  $('amList').innerHTML = (data||[]).length ? data.map(t => `<button type="button" class="amrow ${t.player===AM_PLAYER?'on':''} ${t.unread?'un':''}" onclick="openAdminMail('${t.player}')">
-      ${avatar('player', t.family_code)}<div><b>${esc(t.name)}</b><span>${esc((t.last_body||'').slice(0,60))}</span></div>
-      <div class="r">${fmtDate(t.last_at)}${t.unread ? `<br><span class="badge pending">${t.unread}</span>` : ''}</div></button>`).join('')
-    : '<div class="empty">لم يراسلك أحد بعد</div>';
+  $('amCount').innerHTML = `${arN(AM_ROWS.length)} ${AM_ROWS.length === 1 ? 'محادثة' : 'محادثات'}${n ? ` · <b>${arN(n)} غير مقروءة</b>` : ''}`;
+  renderAdminMail();
+}
+function renderAdminMail(){
+  const q = ($('amQ') && $('amQ').value || '').trim();
+  const rows = AM_ROWS.filter(t => !q || t.name.includes(q) || (t.family_name||'').includes(q));
+  $('amList').innerHTML = rows.length ? rows.map(t => `<button type="button" class="amrow ${t.player===AM_PLAYER?'on':''} ${t.unread?'un':''}" onclick="openAdminMail('${t.player}')">
+      <span class="amsg" style="--grad:${gradFor(t.family_code)}"><img src="sigils/${t.family_code}.webp" alt="" onerror="this.remove()"></span>
+      <div class="amtx"><div class="amn"><b>${esc(t.name)}</b><time>${t.last_at ? agoAr(t.last_at) : ''}</time></div>
+        <span>${t.last_mine ? '<i>أنت:</i> ' : ''}${esc((t.last_body||'').slice(0, 70))}</span></div>
+      ${t.unread ? `<em class="amun">${arN(t.unread)}</em>` : ''}</button>`).join('')
+    : `<div class="amempty sm"><span>${q ? 'لا نتائج' : 'لم يراسلك أحد بعد'}</span></div>`;
+}
+function amDay(d){
+  const x = new Date(d), t = new Date(); const y = new Date(); y.setDate(t.getDate() - 1);
+  if(x.toDateString() === t.toDateString()) return 'اليوم';
+  if(x.toDateString() === y.toDateString()) return 'أمس';
+  return x.toLocaleDateString('ar', { weekday:'long', day:'numeric', month:'long' });
 }
 async function openAdminMail(id){
-  AM_PLAYER = id;
+  AM_PLAYER = id; renderAdminMail();
   const [{ data }, { data: pr }] = await Promise.all([sb.rpc('admin_mail_thread', { p_player: id }), sb.rpc('public_profile', { p_id: id })]);
-  $('amTh').innerHTML = `<div class="amhd" style="--grad:${gradFor(pr?.family_code)}">${pr?.family_code ? `<img src="sigils/${pr.family_code}.webp" alt="" onerror="this.remove()">` : ''}<div><b>${esc(pr?.name||'')}</b><span>${esc(pr?.family||'')} · ${esc(pr?.region||'')}</span></div>
-      <button type="button" class="btn small ghost" onclick="playerCard('${id}')">بطاقته</button></div>
-    <div class="thread" id="amMsgs">${(data||[]).map(m => `<div class="bubble ${m.mine ? 'me ms' : 'them'}">${esc(m.body)}<small>${new Date(m.created_at).toLocaleString('ar')}</small></div>`).join('')}</div>
-    <textarea id="amBody" maxlength="4000" placeholder="ردّك يصل إلى صندوق اللاعب في «المايستر الأكبر»" style="min-height:90px"></textarea>
-    <button class="btn full" onclick="adminMailReply()">إرسال الرد</button><div class="msg" id="amMsg"></div>`;
+  let day = '';
+  const msgs = (data||[]).map(m => { const d = amDay(m.created_at), sep = d !== day ? `<div class="amday"><span>${d}</span></div>` : ''; day = d;
+    return sep + `<div class="ambub ${m.mine ? 'me' : 'them'}">${m.mine ? `<span class="amwho">${maesterMark()}المايستر الأكبر</span>` : ''}<div class="ambody">${esc(m.body)}</div><time>${new Date(m.created_at).toLocaleTimeString('ar', { hour:'numeric', minute:'2-digit' })}</time></div>`; }).join('');
+  const safe = esc(pr?.name || '').replace(/'/g, '');
+  $('amTh').innerHTML = `<div class="amhd" style="--grad:${gradFor(pr?.family_code)}">${pr?.family_code ? `<img src="sigils/${pr.family_code}.webp" alt="" onerror="this.remove()">` : ''}
+      <div class="amhn"><b>${esc(pr?.name||'')}</b><span>${esc(pr?.family||'')}${pr?.region ? ' · ' + esc(pr.region) : ''}${pr?.castle ? ' · سيد ' + esc(pr.castle) : ''}</span></div>
+      <div class="amhb"><button type="button" class="btn small ghost" onclick="playerCard('${id}')">بطاقته</button><button type="button" class="btn small ghost" onclick="openInfLog('${id}','${safe}')">سجل نفوذه</button></div></div>
+    <div class="amthread" id="amMsgs">${msgs || '<div class="amempty sm"><span>لا رسائل</span></div>'}</div>
+    <div class="amcomp"><textarea id="amBody" maxlength="4000" rows="2" placeholder="اكتب ردك… يصل إلى صندوقه في «المايستر الأكبر»" onkeydown="if(event.key==='Enter'&&(event.ctrlKey||event.metaKey)){event.preventDefault();adminMailReply()}"></textarea>
+      <button class="btn" onclick="adminMailReply()">إرسال</button></div><div class="msg" id="amMsg"></div>`;
   $('amMsgs').scrollTop = 1e9; loadAdminMail();
 }
 async function adminMailReply(){
