@@ -615,6 +615,21 @@
   .gnq{margin:0;max-width:260px;height:38px} .gnl .cm i{font-style:normal;font-size:11px;color:var(--muted);margin-inline-start:4px}
   .btn.danger{color:#f3b1a8;border-color:rgba(192,57,43,.5)}
   @media (max-width:640px){ .aplst{grid-template-columns:repeat(2,1fr)} .aplg{grid-template-columns:repeat(2,1fr)} }
+  .bestcd .bcdt{display:flex;flex-direction:column;gap:1px;line-height:1.25;text-align:right} .bestcd .bcdt b{font-family:var(--fh);font-size:14px} .bestcd .bcdt small{font-size:10.5px;opacity:.75}
+  @media (max-width:1440px){ .newab > span:last-child{display:none} .newab{padding-inline-end:6px} }
+  .bestcd.due{border-color:#e8c47e;box-shadow:0 0 0 1px rgba(232,196,126,.4)}
+  .bcw{text-align:right;white-space:normal} .bcbig{display:flex;justify-content:center;align-items:center;gap:10px;margin:4px 0 6px}
+  .bcbig span{display:flex;flex-direction:column;align-items:center;min-width:78px;padding:12px 8px;border-radius:14px;border:1px solid rgba(232,196,126,.35);background:rgba(232,196,126,.07)}
+  .bcbig b{font-family:var(--fh);font-size:34px;line-height:1.1;color:#f3e6c8} .bcbig small{font-size:12px;color:var(--muted)} .bcbig i{font-style:normal;font-size:24px;color:#e8c47e}
+  .bcbig.done{font-family:var(--fh);font-size:17px;color:#f0dcae;padding:14px;border-radius:14px;border:1px solid rgba(232,196,126,.45);background:rgba(232,196,126,.08)}
+  .bcper{text-align:center;color:var(--muted);font-size:13px} .bcp{line-height:1.9;margin:12px 0;color:#d3dbe3;font-size:14.5px}
+  .bclast{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);color:var(--text);text-decoration:none} .bclast small{color:var(--muted);font-size:12px} .bclast b{font-family:var(--fh)} .bclast span{font-size:13px;color:#c9b48a}
+  .bcl{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .bcr{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)} .bcr:last-child{border-bottom:0} .bcr.top{background:rgba(232,196,126,.04)}
+  .bct{flex:1;min-width:0;color:var(--text);text-decoration:none} .bct b{display:block;font-family:var(--fh);font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .bct small{color:var(--muted);font-size:12px}
+  .bcs{display:flex;gap:6px} .bcs>span{display:flex;flex-direction:column;align-items:center;min-width:52px;padding:3px 6px;border-radius:8px;background:rgba(0,0,0,.2);font-size:11px;color:var(--muted)} .bcs b{font-family:var(--fh);font-size:15px;color:var(--text)}
+  .bcr .btn{margin:0;white-space:nowrap} .bcw.pane{margin:12px 0 18px}
+  @media (max-width:640px){ .bcr{flex-wrap:wrap} .bcs{order:5} .bcbig span{min-width:64px} }
   .pghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px} .pghead h2{margin:0} .pgsub{color:var(--muted);font-size:14px}
   .hsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
   .hscard{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(10,16,22,.55);display:flex;flex-direction:column}
@@ -1247,7 +1262,7 @@
   <div class="tk-view"><div class="tk-track" id="tkTrack"></div></div>
 </div>
 <header>
-  <div class="hdrside"><div class="hdrme" id="hdrMe"></div><button type="button" class="howbtn newab admin-only hidden" onclick="openNewArticles()"><span class="hb-seal" id="nabSeal"></span><b class="nabn hidden" id="newArtN"></b><span>مقالات جديدة</span></button><a class="howbtn" href="#howto"><span class="hb-seal" id="howSeal"></span><span>كيف تلعب</span></a><span class="wclock" id="wClock" tabindex="0"></span><button class="howbtn coinbtn" type="button" onclick="coinGuide()" aria-label="دليل الممالك"><span class="hb-seal gseal"></span><span>دليل الممالك</span></button></div>
+  <div class="hdrside"><div class="hdrme" id="hdrMe"></div><button type="button" class="howbtn bestcd" onclick="openBestWeek()"><span class="hb-seal" id="bcdSeal"></span><span class="bcdt"><b id="bcdT">…</b><small>مقال الأسبوع</small></span></button><button type="button" class="howbtn newab admin-only hidden" onclick="openNewArticles()"><span class="hb-seal" id="nabSeal"></span><b class="nabn hidden" id="newArtN"></b><span>مقالات جديدة</span></button><a class="howbtn" href="#howto"><span class="hb-seal" id="howSeal"></span><span>كيف تلعب</span></a><span class="wclock" id="wClock" tabindex="0"></span><button class="howbtn coinbtn" type="button" onclick="coinGuide()" aria-label="دليل الممالك"><span class="hb-seal gseal"></span><span>دليل الممالك</span></button></div>
   <a class="brand" href="#articles"><h1 class="wordmark">عالم الجليد والنار</h1></a>
 </header>
 
@@ -1651,7 +1666,9 @@
     <div id="dcAdmin" style="margin-top:18px"></div></div>
    <div class="apane" data-p="best">
   <h3>أفضل مقال للأسبوع</h3>
-  <div class="sub">اختر من المقالات المنشورة، وستصل رسالة منك إلى كل اللاعبين</div>
+  <div id="bestTop"></div>
+  <h4 class="gnh">كل المقالات المنشورة</h4>
+  <div class="sub">لا يُختار إلا مقال نُشر في الفترة الحالية.</div>
   <input id="admSearch" aria-label="بحث في عناوين المقالات" placeholder="بحث بالعنوان أو الكاتب" oninput="renderAdminList()" style="margin-top:12px">
   <div id="adminList" class="alist"></div></div>
    <div class="apane" data-p="mail"><h3 class="aph">رسائل اللاعبين</h3>
@@ -2683,6 +2700,7 @@ function admPane(p){
   if(p === 'inflog') loadInfLog();
   if(p === 'writers') loadTopWriters();
   if(p === 'gender') loadGender();
+  if(p === 'best') loadBestTop();
 }
 const SET_GROUPS = { economy:'الاقتصاد والمكافآت', articles:'المقالات والقراءة', war:'المعارك والتجسس', threats:'التهديدات', gifts:'الموارد والرسائل وحرس الليل' };
 let SETTINGS = [];
@@ -2987,7 +3005,9 @@ async function awardBest(id){
   const { error } = await sb.rpc('award_best_article', { p_id: id });
   if(error){ uiAlert(cleanErr(error), 'تعذر الاختيار'); return; }
   const { error: e2 } = await sb.rpc('send_broadcast', { p_title: 'مقال الأسبوع', p_body: body });
-  uiAlert(e2 ? 'اختير المقال، لكن تعذر إرسال الرسالة: ' + cleanErr(e2) : 'اختير المقال، ووصلت رسالتك إلى كل اللاعبين.', 'تم', 'trophy');
+  loadBestCycle();
+  uiAlert(e2 ? 'اختير المقال، لكن تعذر إرسال الرسالة: ' + cleanErr(e2) : 'اختير المقال، وأُعلن في المغدفة، ووصلت رسالتك إلى كل اللاعبين، ووصلت صاحبه رسالة التهنئة بمكافأته. وبدأت فترة الأسبوع الجديد.', 'تم', 'trophy');
+  if($('bestTop')) loadBestTop();
   if(location.hash.startsWith('#article/')) loadArticle(id); else loadAdmin();
 }
 
@@ -3618,6 +3638,58 @@ async function aplGift(id){
   ['aplStars', 'aplUnitN', ...RES.map(q => 'aplR_' + q.k)].forEach(k => $(k).value = 0); $('aplNote').value = ''; $('aplUnit').value = '';
   $('aplConv').scrollTop = 1e9; aplNote('وصلته الهدية، وظهرت في المحادثة', true);
 }
+
+// ===== مقال الأسبوع: العد التنازلي =====
+let BCY = null;
+async function loadBestCycle(){ const { data } = await sb.rpc('best_cycle_info'); if(data){ BCY = data; tickBest(); } }
+function bestLeft(){
+  if(!BCY) return null;
+  const ms = new Date(BCY.ends_at) - Date.now(); if(ms <= 0) return { done: true, txt: 'حان الاختيار' };
+  const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+  return { done: false, d, h, m, txt: d ? `${arN(d)}ي ${arN(h)}س` : h ? `${arN(h)}س ${arN(m)}د` : `${arN(m)} د` };
+}
+function tickBest(){
+  if($('bcdSeal') && !$('bcdSeal').innerHTML) $('bcdSeal').innerHTML = icon('trophy');
+  const l = bestLeft(); if(!l) return;
+  $('bcdT').textContent = l.done ? (me && me.is_admin ? 'حان الاختيار' : 'يُعلن قريباً') : l.txt;
+  document.querySelector('.bestcd')?.classList.toggle('due', l.done);
+  const big = $('bcdBig'); if(big) big.innerHTML = bestBig();
+}
+setInterval(tickBest, 30000);
+function bestBig(){
+  const l = bestLeft(); if(!l) return '';
+  if(l.done) return `<div class="bcbig done">${me && me.is_admin ? 'انتهت الفترة، والاختيار لك' : 'انتهت الفترة، ويُعلن مقال الأسبوع قريباً'}</div>`;
+  return `<div class="bcbig">${[[l.d, 'يوم'], [l.h, 'ساعة'], [l.m, 'دقيقة']].map(([n, t]) => `<span><b>${arN(n)}</b><small>${t}</small></span>`).join('<i>:</i>')}</div>`;
+}
+function bestPeriod(){ const o = { day:'numeric', month:'long' }; return BCY ? `من ${new Date(BCY.started_at).toLocaleDateString('ar', o)} إلى ${new Date(BCY.ends_at).toLocaleDateString('ar', o)}` : ''; }
+async function bestCandsHtml(){
+  const [{ data, error }] = await Promise.all([sb.rpc('admin_best_candidates'), sigilColors()]);
+  if(error) return `<div class="hint">${esc(cleanErr(error))}</div>`;
+  const rows = data || [];
+  if(!rows.length) return '<div class="empty">لم تُنشر مقالات في هذه الفترة بعد</div>';
+  return `<div class="bcl">${rows.map((a, k) => `<div class="bcr ${k < 3 ? 'top' : ''}">
+      <span class="twn ${k < 3 ? 'top' : ''}">${arN(k + 1)}</span>
+      <span class="ilsg" style="--grad:${gradFor(a.family_code)}"><img src="sigils/${a.family_code}.webp" alt="" onerror="this.remove()"></span>
+      <a class="bct" href="#article/${a.id}" onclick="closeModal(false)"><b>${esc(a.title)}</b><small>${esc(a.author)} · ${arN(a.words)} كلمة</small></a>
+      <span class="bcs"><span><b>${arN(a.likes)}</b>إعجاب</span><span><b>${arN(a.views)}</b>قراءة</span></span>
+      <button type="button" class="btn small" onclick="closeModal(false);awardBest(${a.id})">${icon('trophy')} اختيار</button></div>`).join('')}</div>`;
+}
+async function openBestWeek(){
+  if(!BCY) await loadBestCycle();
+  const last = BCY && BCY.last;
+  const lastH = last ? `<a class="bclast" href="#article/${last.id}" onclick="closeModal(false)"><small>آخر مقال للأسبوع</small><b>«${esc(last.title)}»</b><span>${esc(last.author)}</span></a>` : '';
+  const adm = me && me.is_admin;
+  const html = `<div class="bcw"><div id="bcdBig">${bestBig()}</div><div class="bcper">${bestPeriod()}</div>
+    <p class="bcp">يُختار مقال الأسبوع من المقالات المنشورة في هذه الفترة، والأولى بالترشيح أكثرها إعجاباً وقراءة. ويُعلن في المغدفة، وتبدأ فترة جديدة بعد الإعلان مباشرة.</p>
+    ${lastH}${adm ? `<h4 class="gnh">المرشحون</h4>${await bestCandsHtml()}` : ''}</div>`;
+  uiModal({ title: 'مقال الأسبوع', iconName: 'trophy', wide: true, html, buttons: [{ label: 'إغلاق', value: false }] });
+}
+async function loadBestTop(){
+  if(!$('bestTop')) return;
+  await loadBestCycle();
+  $('bestTop').innerHTML = `<div class="bcw pane"><div id="bcdBig2">${bestBig()}</div><div class="bcper">${bestPeriod()}</div><h4 class="gnh">المرشحون: الأكثر إعجاباً ثم الأكثر قراءة</h4>${await bestCandsHtml()}</div>`;
+}
+loadBestCycle();
 
 // ===== المقالات الجديدة (المايستر الأكبر) =====
 async function updateNewArts(){
