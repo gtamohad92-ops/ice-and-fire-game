@@ -575,6 +575,19 @@
   .acmb{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px} .acmt{font-size:13.5px;color:var(--muted)} .acmt b{font-family:var(--fh);color:var(--text);font-size:14.5px}
   .acmx{font-size:14.5px;line-height:1.8;white-space:pre-line} .acm time{font-size:11.5px;color:var(--muted)}
   .acmd{flex:none;font-style:normal;font-size:11px;font-family:var(--fh);padding:1px 9px;border-radius:999px;background:#e8c47e;color:#2a1d08}
+  .gntop{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .gnc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:20px 12px;border-radius:16px;border:1px solid var(--line)}
+  .gnc.m{background:linear-gradient(160deg,rgba(92,150,214,.2),rgba(92,150,214,.04));border-color:rgba(92,150,214,.4)} .gnc.f{background:linear-gradient(160deg,rgba(214,122,160,.2),rgba(214,122,160,.04));border-color:rgba(214,122,160,.4)}
+  .gnc i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.25)} .gnc i .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+  .gnc.m i{color:#8fbbe8} .gnc.f i{color:#e8a0bf} .gnc b{font-family:var(--fh);font-size:38px;line-height:1.2} .gnc span{font-family:var(--fh);font-size:15px} .gnc small{color:var(--muted);font-size:12.5px}
+  .gnbar{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:12px 0;background:rgba(255,255,255,.06)} .gnbar.sm{height:5px;margin:6px 0 0}
+  .gnbar .m{background:#5c96d6} .gnbar .f{background:#d67aa0}
+  .gnh{font-family:var(--fh);font-size:15px;color:#f0dcae;margin:20px 0 10px}
+  .gnfam{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+  .gnf{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line)} .gnf>div{flex:1;min-width:0}
+  .gnfn{display:flex;justify-content:space-between;align-items:baseline;gap:6px} .gnfn b{font-family:var(--fh);font-size:14px} .gnfn span{display:flex;gap:8px;font-size:12px} .gnfn em{font-style:normal} .gnfn .m{color:#8fbbe8} .gnfn .f{color:#e8a0bf}
+  .gnlh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap} .gnlh .gnh{margin-bottom:0} .gnlh .ilper{margin-top:20px}
+  .gnl{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
   .pghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px} .pghead h2{margin:0} .pgsub{color:var(--muted);font-size:14px}
   .hsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
   .hscard{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(10,16,22,.55);display:flex;flex-direction:column}
@@ -1590,6 +1603,7 @@
       <button data-p="news" onclick="admPane('news')"><i class="aic" data-ic="map"></i><span>المغدفة وموضوع الأسبوع</span></button>
       <button data-p="influence" onclick="admPane('influence')"><i class="aic" data-ic="crown"></i><span>النفوذ والترتيب</span></button>
       <button data-p="world" onclick="admPane('world')"><i class="aic" data-ic="castle"></i><span>قلاع وعائلات</span></button>
+      <button data-p="gender" onclick="admPane('gender')"><i class="aic" data-ic="user"></i><span>السادة والسيدات</span></button>
       <button data-p="writers" onclick="admPane('writers')"><i class="aic" data-ic="pen"></i><span>أكثر الكتّاب</span></button>
       <button data-p="inflog" onclick="admPane('inflog')"><i class="aic" data-ic="trophy"></i><span>سجل النفوذ</span></button>
       <button data-p="rules" onclick="admPane('rules')"><i class="aic" data-ic="book"></i><span>قواعد اللعبة</span></button>
@@ -1622,6 +1636,9 @@
     <div class="sub">رسائل المعارك والتهديدات والجواسيس، كما وصلت إلى اللاعبين، من أحدثها.</div>
     <div class="mstabs" style="margin-top:12px"><button type="button" id="arTabB" class="on" onclick="AR_TAB='b';loadAdminReports()">المعارك<em class="tn hidden" id="arNB"></em></button><button type="button" id="arTabT" onclick="AR_TAB='t';loadAdminReports()">التهديدات<em class="tn hidden" id="arNT"></em></button><button type="button" id="arTabS" onclick="AR_TAB='s';loadAdminReports()">الجواسيس<em class="tn hidden" id="arNS"></em></button></div>
     <div id="arList"></div><button class="btn ghost full hidden" id="arMore" onclick="loadAdminReports(true)">عرض الأقدم</button></div>
+   <div class="apane" data-p="gender"><h3 class="aph">السادة والسيدات</h3>
+    <div class="sub">اللاعبون حسب الجنس، في اللعبة كلها وفي كل عائلة.</div>
+    <div id="gnBox"></div></div>
    <div class="apane" data-p="writers"><h3 class="aph">أكثر الكتّاب</h3>
     <div class="sub">اللاعبون مرتبون بعدد مقالاتهم المنشورة.</div>
     <div class="ilper twper" id="twPer"><button data-d="0" class="on">الكل</button><button data-d="30">30 يوماً</button><button data-d="7">7 أيام</button><button data-d="1">اليوم</button></div>
@@ -2637,6 +2654,7 @@ function admPane(p){
   if(p === 'cmts') loadAdminCmts();
   if(p === 'inflog') loadInfLog();
   if(p === 'writers') loadTopWriters();
+  if(p === 'gender') loadGender();
 }
 const SET_GROUPS = { economy:'الاقتصاد والمكافآت', articles:'المقالات والقراءة', war:'المعارك والتجسس', threats:'التهديدات', gifts:'الموارد والرسائل وحرس الليل' };
 let SETTINGS = [];
@@ -3453,6 +3471,31 @@ async function loadAdminCmts(){
         <span class="acmx">${esc(c.body)}</span><time>${agoAr(c.created_at)}</time></span>
       ${c.seen ? '' : '<em class="acmd">جديد</em>'}</button>`).join('') : '<div class="empty">لم يردّ أحد على ردودك بعد</div>';
   if(rows.some(c => !c.seen)) sb.rpc('mark_comment_notifs_read').then(() => updateAdmBadges());
+}
+
+// ===== السادة والسيدات (المايستر) =====
+let GN = null, GN_TAB = 'm';
+async function loadGender(){
+  const [{ data, error }] = await Promise.all([sb.rpc('admin_gender_stats'), sigilColors()]);
+  if(error){ $('gnBox').innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
+  GN = data; renderGender();
+}
+function renderGender(){
+  const d = GN, m = Number(d.m), f = Number(d.f), t = Math.max(m + f, 1), pm = Math.round(m / t * 100), pf = 100 - pm;
+  const male = `<svg viewBox="0 0 24 24" class="ic"><circle cx="10" cy="14" r="6"/><path d="M14.5 9.5 20 4M15 4h5v5"/></svg>`;
+  const fem = `<svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="9" r="6"/><path d="M12 15v7M9 19h6"/></svg>`;
+  const list = (d.list || []).filter(p => p.gender === GN_TAB);
+  $('gnBox').innerHTML = `<div class="gntop">
+      <div class="gnc m"><i>${male}</i><b>${arN(m)}</b><span>سيد</span><small>${arN(pm)}%${Number(d.m_today) ? ` · ${arN(d.m_today)} اليوم` : ''}</small></div>
+      <div class="gnc f"><i>${fem}</i><b>${arN(f)}</b><span>سيدة</span><small>${arN(pf)}%${Number(d.f_today) ? ` · ${arN(d.f_today)} اليوم` : ''}</small></div></div>
+    <div class="gnbar"><i class="m" style="width:${pm}%"></i><i class="f" style="width:${pf}%"></i></div>
+    <h4 class="gnh">حسب العائلة</h4>
+    <div class="gnfam">${(d.families || []).map(x => { const tt = Math.max(Number(x.total), 1); return `<div class="gnf">
+      <span class="ilsg" style="--grad:${gradFor(x.code)}"><img src="sigils/${x.code}.webp" alt="" onerror="this.remove()"></span>
+      <div><div class="gnfn"><b>${esc(x.name_ar)}</b><span><em class="m">${arN(x.m)} سيد</em><em class="f">${arN(x.f)} سيدة</em></span></div>
+        <div class="gnbar sm"><i class="m" style="width:${Math.round(x.m / tt * 100)}%"></i><i class="f" style="width:${Math.round(x.f / tt * 100)}%"></i></div></div></div>`; }).join('')}</div>
+    <div class="gnlh"><h4 class="gnh">الأسماء</h4><div class="ilper"><button class="${GN_TAB === 'm' ? 'on' : ''}" onclick="GN_TAB='m';renderGender()">السادة (${arN(m)})</button><button class="${GN_TAB === 'f' ? 'on' : ''}" onclick="GN_TAB='f';renderGender()">السيدات (${arN(f)})</button></div></div>
+    <div class="gnl">${list.map(p => `<button type="button" class="cm" onclick="playerCard('${p.id}')"><img src="sigils/${p.family_code}.webp" alt="" onerror="this.remove()">${esc(p.name)}</button>`).join('') || '<div class="empty">لا أحد</div>'}</div>`;
 }
 
 // ===== المقالات الجديدة (المايستر الأكبر) =====
