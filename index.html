@@ -687,6 +687,8 @@
   .cbcnt button{width:24px;height:24px;border-radius:50%;border:0;background:#e8c47e;color:#2a1d08;font-size:16px;font-weight:700;line-height:1;cursor:pointer;padding:0}
   .cbcnt button:disabled{opacity:.5}
   @keyframes cbpop{50%{transform:scale(1.4)}}
+  .acard2.pinned{border-color:rgba(232,196,126,.7);box-shadow:0 0 0 1px rgba(232,196,126,.3)}
+  .pinbar{display:flex;align-items:center;gap:7px;padding:7px 12px;background:linear-gradient(90deg,#e8c47e,#c9a45c);color:#2a1d08;font-family:var(--fh);font-size:12.5px;font-weight:700} .pinbar .ic{width:14px;height:14px}
   .pghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px} .pghead h2{margin:0} .pgsub{color:var(--muted);font-size:14px}
   .hsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
   .hscard{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(10,16,22,.55);display:flex;flex-direction:column}
@@ -2391,15 +2393,20 @@ async function loadArticles(){
   loadTopic().then(t => { $('aTopic').classList.toggle('hidden', !t); if(t) $('aTopicTitle').textContent = t.title; });
   const box = $('articlesList');
   box.innerHTML = '<div class="empty">...</div>';
-  let q = sb.from('articles')
-    .select('id,author_id,title,body,view_count,approved_at,best_award,topic_id,category,profiles!articles_author_id_fkey(username,family_code),likes(count),article_comments(count)')
-    .eq('status','approved');
+  const SEL = 'id,author_id,title,body,view_count,approved_at,best_award,topic_id,category,profiles!articles_author_id_fkey(username,family_code),likes(count),article_comments(count)';
+  let q = sb.from('articles').select(SEL).eq('status','approved');
   if(ACAT) q = q.eq('category', ACAT);
-  const { data, error } = await q.order('approved_at', { ascending:false }).limit(60);
+  const [{ data: d0, error }, { data: pins }] = await Promise.all([q.order('approved_at', { ascending:false }).limit(60), (!ACAT || ACAT === 'castle') ? sb.rpc('active_castle_topics') : Promise.resolve({ data: [] })]);
   if(error) return box.innerHTML = `<div class="empty">تعذر تحميل المقالات: ${esc(error.message)}</div>`;
+  let data = d0 || [];
+  const PIN = {}; (pins || []).forEach(p => PIN[p.id] = p.ends_at);
+  const miss = Object.keys(PIN).map(Number).filter(id => !data.some(a => a.id === id));
+  if(miss.length){ const { data: extra } = await sb.from('articles').select(SEL).in('id', miss); data = (extra || []).concat(data); }
+  data.sort((x, y) => (PIN[y.id] ? 1 : 0) - (PIN[x.id] ? 1 : 0));
   if(!data.length) return box.innerHTML = `<div class="empty">${ACAT ? 'لا توجد مقالات في «' + catName(ACAT) + '» بعد' : 'لا توجد مقالات منشورة بعد. كن أول من يكتب!'}</div>`;
   box.innerHTML = `<div class="artgrid">` + data.map(a => { const fc = a.profiles?.family_code, words = (a.body||'').trim().split(/\s+/).filter(Boolean).length, mins = Math.max(1, Math.round(words / 200));
-    return `<article class="acard2" onclick="if(!event.target.closest('a,button'))location.hash='#article/${a.id}'">
+    const pin = PIN[a.id] ? (() => { const ms = new Date(PIN[a.id]) - Date.now(), h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4); return h ? `${h.toLocaleString('ar')} ساعة` : `${Math.max(m, 1).toLocaleString('ar')} دقيقة`; })() : '';
+    return `<article class="acard2 ${pin ? 'pinned' : ''}" onclick="if(!event.target.closest('a,button'))location.hash='#article/${a.id}'">${pin ? `<div class="pinbar">${icon('castle')} موضوع القلعة · يُغلق باب الآراء بعد ${pin}</div>` : ''}
       <div class="ac-hero" style="--grad:${gradFor(fc)}">
         <div class="ac-wm" aria-hidden="true">${fc ? `<img src="sigils/${fc}.webp" alt="" loading="lazy" onerror="this.remove()">` : maesterMark()}</div>
         <div class="ac-tags">${CATS[a.category] ? `<span class="ac-cat">${icon(CATS[a.category][1])} ${CATS[a.category][0]}</span>` : ''}${a.topic_id ? '<span class="ac-cat">موضوع الأسبوع</span>' : ''}${a.best_award ? `<span class="ac-cat gold">${icon('trophy')} أفضل مقال</span>` : ''}</div>
