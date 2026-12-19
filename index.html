@@ -497,6 +497,27 @@
   .cinv{padding:8px 14px 14px} .cinv input{margin:0} .cres2{display:flex;flex-direction:column;margin-top:6px}
   .campb{display:inline-block;font-size:11.5px;padding:1px 9px;border-radius:10px;background:rgba(232,196,126,.15);border:1px solid rgba(232,196,126,.5);color:#f0dcae;font-family:var(--fh)}
   .cnote{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:rgba(232,196,126,.08);border:1px solid rgba(232,196,126,.3);color:#f0dcae;font-size:14px}
+  .ilbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin:14px 0 10px} .ilper{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .ilper button{background:none;border:0;color:var(--muted);font:inherit;font-family:var(--fh);font-size:13.5px;padding:8px 14px;cursor:pointer} .ilper button.on{background:rgba(232,196,126,.16);color:#f0dcae}
+  .ilwho{flex:1;min-width:220px;position:relative} .ilwho input{margin:0}
+  .ilres{position:absolute;z-index:5;inset-inline:0;top:100%;background:#141c25;border:1px solid var(--line);border-radius:10px;overflow:hidden} .ilres:empty{display:none}
+  .ilres button{display:flex;justify-content:space-between;width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:var(--text);font:inherit;padding:8px 12px;cursor:pointer;text-align:right} .ilres button:hover{background:rgba(255,255,255,.05)} .ilres small{color:var(--muted)}
+  .ilchip{display:inline-flex;align-items:center;gap:8px;margin-bottom:10px;padding:5px 6px 5px 12px;border-radius:999px;background:rgba(232,196,126,.12);border:1px solid rgba(232,196,126,.4);font-size:13.5px}
+  .ilchip b{font-family:var(--fh);color:#f0dcae} .ilchip button{width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.3);color:var(--text);cursor:pointer;line-height:1}
+  .iltot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px} .iltot span{display:flex;flex-direction:column;align-items:center;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(10,16,22,.5);font-family:var(--fh);font-size:22px}
+  .iltot small{font-size:12px;color:var(--muted);font-family:var(--fb)} .up{color:#8fd99c} .dn{color:#f08f84}
+  .ilcats{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:8px}
+  .ilc{display:grid;grid-template-columns:30px 1fr auto;grid-template-rows:auto auto;column-gap:8px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line)}
+  .ilc i{grid-row:span 2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(232,196,126,.1);color:#e8c47e} .ilc i .ic{width:15px;height:15px}
+  .ilc b{font-family:var(--fh);font-size:13.5px} .ilc span{display:flex;gap:6px;font-family:var(--fh);font-size:14px} .ilc em{font-style:normal} .ilc small{color:var(--muted);font-size:11.5px}
+  .illist{display:flex;flex-direction:column;margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .ilrow{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)} .ilrow:last-child{border-bottom:0}
+  .ilsg{flex:0 0 36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--grad)} .ilsg img{width:24px;height:24px;object-fit:contain}
+  .ilm{flex:1;min-width:0} .ilm>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px} .ilm small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .iln{background:none;border:0;padding:0;color:var(--text);font:inherit;font-family:var(--fh);font-weight:700;font-size:14.5px;cursor:pointer} .iln:hover{color:#f0dcae}
+  .ilr{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:#d3dbe3;padding:1px 9px;border-radius:999px;background:rgba(255,255,255,.05)} .ilr .ic{width:12px;height:12px;color:#e8c47e}
+  .ild{font-family:var(--fh);font-size:17px;min-width:48px;text-align:left}
+  .infbig .btn{margin-top:8px}
   .pghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px} .pghead h2{margin:0} .pgsub{color:var(--muted);font-size:14px}
   .hsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
   .hscard{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(10,16,22,.55);display:flex;flex-direction:column}
@@ -1511,6 +1532,7 @@
       <button data-p="news" onclick="admPane('news')"><i class="aic" data-ic="map"></i><span>المغدفة وموضوع الأسبوع</span></button>
       <button data-p="influence" onclick="admPane('influence')"><i class="aic" data-ic="crown"></i><span>النفوذ والترتيب</span></button>
       <button data-p="world" onclick="admPane('world')"><i class="aic" data-ic="castle"></i><span>قلاع وعائلات</span></button>
+      <button data-p="inflog" onclick="admPane('inflog')"><i class="aic" data-ic="trophy"></i><span>سجل النفوذ</span></button>
       <button data-p="rules" onclick="admPane('rules')"><i class="aic" data-ic="book"></i><span>قواعد اللعبة</span></button>
       <button data-p="site" onclick="admPane('site')"><i class="aic" data-ic="tower"></i><span>التحكم بالموقع</span></button>
       <button data-p="log" onclick="admPane('log')"><i class="aic" data-ic="pen"></i><span>سجل الأحداث</span></button>
@@ -1537,6 +1559,12 @@
     <div class="sub">رسائل الانتصار والهزيمة كما وصلت إلى اللاعبين، من أحدثها.</div>
     <div class="mstabs" style="margin-top:12px"><button type="button" id="arTabB" class="on" onclick="AR_TAB='b';loadAdminReports()">المعارك</button><button type="button" id="arTabT" onclick="AR_TAB='t';loadAdminReports()">التهديدات</button></div>
     <div id="arList"></div><button class="btn ghost full hidden" id="arMore" onclick="loadAdminReports(true)">عرض الأقدم</button></div>
+   <div class="apane" data-p="inflog"><h3 class="aph">سجل النفوذ</h3>
+    <div class="sub">كل نفوذ يكسبه اللاعبون أو يخسرونه، ومصدره.</div>
+    <div class="ilbar"><div class="ilper" id="ilPer"><button data-d="1">اليوم</button><button data-d="7" class="on">7 أيام</button><button data-d="30">30 يوماً</button></div>
+      <div class="ilwho"><input id="ilQ" placeholder="لاعب معيّن: اكتب اسمه" oninput="ilSearch()" aria-label="تصفية حسب اللاعب"><div id="ilRes" class="ilres"></div></div></div>
+    <div id="ilSel"></div><div id="ilSum" class="ilsum"></div>
+    <div id="ilList"></div><button class="btn ghost full hidden" id="ilMore" onclick="loadInfLog(true)">عرض الأقدم</button></div>
    <div class="apane" data-p="camps"><h3 class="aph">الحملات المشتركة</h3>
     <div class="sub">الحملات القائمة أولاً، ثم ما انتهى خلال 14 يوماً.</div>
     <div id="acList"></div></div>
@@ -2538,6 +2566,7 @@ function admPane(p){
   document.querySelectorAll('#admNav button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
   document.querySelectorAll('#v-admin .apane').forEach(d => d.classList.toggle('on', d.dataset.p === p));
   if(p === 'camps') loadAdminCamps();
+  if(p === 'inflog') loadInfLog();
 }
 const SET_GROUPS = { economy:'الاقتصاد والمكافآت', articles:'المقالات والقراءة', war:'المعارك والتجسس', threats:'التهديدات', gifts:'الموارد والرسائل وحرس الليل' };
 let SETTINGS = [];
@@ -3218,6 +3247,49 @@ async function cancelCamp(id){
   const { error } = await sb.rpc('admin_cancel_campaign', { p_id: id, p_refund: v === 'refund' });
   if(error){ uiAlert(cleanErr(error)); return; }
   toast('أُلغيت الحملة'); loadAdminCamps();
+}
+
+// ===== سجل النفوذ (المايستر) =====
+const INF_R = {
+  article:['نشر مقال','pen'], topic:['مقال موضوع الأسبوع','pen'], read:['قراءة مقال','eye'], like:['إعجاب بمقال','heart'], best:['مقال الأسبوع','trophy'],
+  battle:['معركة','swords'], castle_take:['الاستيلاء على قلعة','castle'], castle_fail:['هجوم فاشل على قلعة','castle'], castle_lost:['خسارة قلعة','castle'],
+  castle_hold:['صدّ هجوم على قلعة','shield'], camp_win:['انتصار حملة','flag'], camp_loss:['هزيمة حملة','flag'], camp_hold:['صدّ حملة','shield'],
+  threat_win:['صدّ تهديد','tower'], threat_loss:['هزيمة أمام تهديد','tower'], watch:['حرس الليل','watchmen'], admin:['تعديل المايستر','key'], removed:['حذف مقال','skull'], other:['أخرى','crown'] };
+const infLabel = (r, d) => r === 'battle' ? (d > 0 ? 'انتصار في معركة' : 'هزيمة في معركة') : (INF_R[r] || INF_R.other)[0];
+let IL = { user: null, name: '', days: 7, last: null }, IL_T = null;
+document.addEventListener('click', e => { const b = e.target.closest('#ilPer button'); if(!b) return; IL.days = Number(b.dataset.d);
+  document.querySelectorAll('#ilPer button').forEach(x => x.classList.toggle('on', x === b)); loadInfSum(); });
+function openInfLog(id, name){ IL.user = id; IL.name = name; try { sessionStorage.setItem('admPane', 'inflog'); } catch(e){} if(location.hash === '#admin') admPane('inflog'); else location.hash = '#admin'; }
+function ilSearch(){
+  clearTimeout(IL_T);
+  IL_T = setTimeout(async () => {
+    const q = $('ilQ').value.trim(); if(q.length < 2){ $('ilRes').innerHTML = ''; return; }
+    const { data } = await sb.rpc('search_players', { p_q: q });
+    $('ilRes').innerHTML = (data || []).slice(0, 6).map(p => `<button type="button" onclick="ilPick('${p.id}','${esc(p.username).replace(/'/g, '')}')"><b>${esc(p.username)}</b><small>${esc(p.family||'')}</small></button>`).join('') || '<div class="meta">لا نتائج</div>';
+  }, 300);
+}
+function ilPick(id, name){ IL.user = id; IL.name = name; $('ilQ').value = ''; $('ilRes').innerHTML = ''; loadInfLog(); }
+function ilClear(){ IL.user = null; IL.name = ''; loadInfLog(); }
+async function loadInfSum(){
+  const { data } = await sb.rpc('admin_influence_summary', { p_user: IL.user, p_days: IL.days });
+  const rows = data || [], g = rows.reduce((a, r) => a + Number(r.gained), 0), l = rows.reduce((a, r) => a + Number(r.lost), 0);
+  $('ilSum').innerHTML = `<div class="iltot"><span class="up"><bdi dir="ltr">+${arN(g)}</bdi><small>مكسب</small></span><span class="dn"><bdi dir="ltr">−${arN(l)}</bdi><small>خسارة</small></span><span><bdi dir="ltr">${g - l >= 0 ? '+' : '−'}${arN(Math.abs(g - l))}</bdi><small>الصافي</small></span></div>`
+    + (rows.length ? `<div class="ilcats">${rows.map(r => `<div class="ilc"><i>${icon((INF_R[r.reason] || INF_R.other)[1])}</i><b>${r.reason === 'battle' ? 'المعارك' : esc(infLabel(r.reason, 1))}</b><span>${Number(r.gained) ? `<em class="up" dir="ltr">+${arN(r.gained)}</em>` : ''}${Number(r.lost) ? `<em class="dn" dir="ltr">−${arN(r.lost)}</em>` : ''}</span><small>${arN(r.times)} مرة</small></div>`).join('')}</div>` : '<div class="empty">لا شيء في هذه المدة</div>');
+}
+async function loadInfLog(more){
+  if(!more){ IL.last = null; $('ilList').innerHTML = ''; loadInfSum(); }
+  $('ilSel').innerHTML = IL.user ? `<div class="ilchip">سجل <b>${esc(IL.name)}</b><button type="button" onclick="ilClear()" aria-label="إلغاء التصفية">×</button></div>` : '';
+  const [{ data, error }] = await Promise.all([sb.rpc('admin_influence_log', { p_user: IL.user, p_before: more ? IL.last : null }), sigilColors()]);
+  if(error){ $('ilList').innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
+  const rows = data || [];
+  if(rows.length) IL.last = rows[rows.length - 1].id;
+  $('ilMore').classList.toggle('hidden', rows.length < 80);
+  if(!rows.length && !more){ $('ilList').innerHTML = '<div class="empty">لم يُسجَّل نفوذ بعد</div>'; return; }
+  $('ilList').insertAdjacentHTML('beforeend', `<div class="illist">${rows.map(r => `<div class="ilrow">
+    <span class="ilsg" style="--grad:${gradFor(r.family_code)}"><img src="sigils/${r.family_code}.webp" alt="" onerror="this.remove()"></span>
+    <div class="ilm"><div><button type="button" class="iln" onclick="ilPick('${r.user_id}','${esc(r.name).replace(/'/g, '')}')">${esc(r.name)}</button><span class="ilr">${icon((INF_R[r.reason] || INF_R.other)[1])}${esc(infLabel(r.reason, r.delta))}</span></div>
+      <small>${r.ref ? esc(r.ref) + ' · ' : ''}${agoAr(r.created_at)}${r.total != null ? ' · صار نفوذه ' + arN(r.total) : ''}</small></div>
+    <b class="ild ${r.delta > 0 ? 'up' : 'dn'}" dir="ltr">${r.delta > 0 ? '+' : '−'}${arN(Math.abs(r.delta))}</b></div>`).join('')}</div>`);
 }
 
 // ===== المقالات الجديدة (المايستر الأكبر) =====
@@ -4024,7 +4096,7 @@ async function playerCard(id){
   uiModal({ title: p.name, sub: [p.family, p.region].filter(Boolean).join(' · '), cover: p.family_code,
     html:`<div class="pcrd">
       ${hs.length ? `<div class="tchips">${hs.map(t => titleChip(t)).join('')}</div>` : ''}
-      ${p.influence != null ? `<div class="infbig"><span>النفوذ</span><b>${Number(p.influence).toLocaleString('ar')}</b><small>يراه المايستر فقط</small></div>` : ''}
+      ${p.influence != null ? `<div class="infbig"><span>النفوذ</span><b>${Number(p.influence).toLocaleString('ar')}</b><small>يراه المايستر فقط</small><button type="button" class="btn small ghost" onclick="closeModal(false);openInfLog('${p.id}','${esc(p.name).replace(/'/g, '')}')">سجل نفوذه</button></div>` : ''}
       <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">
         <div><b>${p.castle ? esc(p.castle) : '—'}</b><span>${p.castle ? (p.gender === 'f' ? 'سيدة القلعة' : 'سيد القلعة') : 'بلا قلعة'}</span></div>
         <div><b>${Number((p.family_castles||[]).length).toLocaleString('ar')}</b><span>قلاع العائلة</span></div>
