@@ -1262,7 +1262,7 @@
   <div class="tk-view"><div class="tk-track" id="tkTrack"></div></div>
 </div>
 <header>
-  <div class="hdrside"><div class="hdrme" id="hdrMe"></div><button type="button" class="howbtn bestcd" onclick="openBestWeek()"><span class="hb-seal" id="bcdSeal"></span><span class="bcdt"><b id="bcdT">…</b><small>مقال الأسبوع</small></span></button><button type="button" class="howbtn newab admin-only hidden" onclick="openNewArticles()"><span class="hb-seal" id="nabSeal"></span><b class="nabn hidden" id="newArtN"></b><span>مقالات جديدة</span></button><a class="howbtn" href="#howto"><span class="hb-seal" id="howSeal"></span><span>كيف تلعب</span></a><span class="wclock" id="wClock" tabindex="0"></span><button class="howbtn coinbtn" type="button" onclick="coinGuide()" aria-label="دليل الممالك"><span class="hb-seal gseal"></span><span>دليل الممالك</span></button></div>
+  <div class="hdrside"><div class="hdrme" id="hdrMe"></div><button type="button" class="howbtn bestcd admin-only hidden" onclick="openBestWeek()"><span class="hb-seal" id="bcdSeal"></span><span class="bcdt"><b id="bcdT">…</b><small>مقال الأسبوع</small></span></button><button type="button" class="howbtn newab admin-only hidden" onclick="openNewArticles()"><span class="hb-seal" id="nabSeal"></span><b class="nabn hidden" id="newArtN"></b><span>مقالات جديدة</span></button><a class="howbtn" href="#howto"><span class="hb-seal" id="howSeal"></span><span>كيف تلعب</span></a><span class="wclock" id="wClock" tabindex="0"></span><button class="howbtn coinbtn" type="button" onclick="coinGuide()" aria-label="دليل الممالك"><span class="hb-seal gseal"></span><span>دليل الممالك</span></button></div>
   <a class="brand" href="#articles"><h1 class="wordmark">عالم الجليد والنار</h1></a>
 </header>
 
@@ -1863,7 +1863,7 @@ function updateNav(){
   document.querySelectorAll('.guest-only').forEach(e => e.classList.toggle('hidden', !!me));
   document.querySelectorAll('.admin-only').forEach(e => e.classList.toggle('hidden', !(me && me.is_admin)));
   document.querySelectorAll('.player-only').forEach(e => e.classList.toggle('hidden', !(me && !me.is_admin)));
-  updateUnread(); updateAlertCount(); updateNewArts(); updateAdmBadges(); claimDaily(); renderHeaderMe(); updateRepCount(); loadNews(); loadWatch(); runAutoEvents(); if(me && !me.is_admin) sb.rpc('touch_seen').then(() => {});
+  updateUnread(); updateAlertCount(); updateNewArts(); updateAdmBadges(); loadBestCycle(); claimDaily(); renderHeaderMe(); updateRepCount(); loadNews(); loadWatch(); runAutoEvents(); if(me && !me.is_admin) sb.rpc('touch_seen').then(() => {});
   if(me && !me.is_admin){ let seen = true; try { seen = !!localStorage.getItem('tut_seen_' + me.id); } catch(e){}
     if(!seen) location.hash = '#howto'; }
 }
@@ -3641,7 +3641,7 @@ async function aplGift(id){
 
 // ===== مقال الأسبوع: العد التنازلي =====
 let BCY = null;
-async function loadBestCycle(){ const { data } = await sb.rpc('best_cycle_info'); if(data){ BCY = data; tickBest(); } }
+async function loadBestCycle(){ if(!me || !me.is_admin) return; const { data } = await sb.rpc('best_cycle_info'); if(data){ BCY = data; tickBest(); } }
 function bestLeft(){
   if(!BCY) return null;
   const ms = new Date(BCY.ends_at) - Date.now(); if(ms <= 0) return { done: true, txt: 'حان الاختيار' };
