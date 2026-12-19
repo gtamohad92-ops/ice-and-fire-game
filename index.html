@@ -476,7 +476,6 @@
   .rn-x{margin-top:4px;font-size:14px;color:#c9d2db;line-height:1.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .rnot time{display:block;margin-top:4px;font-size:12px;color:var(--muted)} .rn-dot{width:9px;height:9px;border-radius:50%;background:#e8c47e;margin-top:6px;box-shadow:0 0 8px rgba(232,196,126,.7)}
   .cmt.flash .cmt-b{animation:cflash 2.2s ease} @keyframes cflash{0%,30%{box-shadow:0 0 0 2px #e8c47e;border-radius:10px}100%{box-shadow:0 0 0 0 transparent}}
-  .newab{position:relative;border:0;cursor:pointer} .nabn{position:absolute;top:-4px;inset-inline-start:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;display:grid;place-items:center;background:#c0392b;color:#fff;font-size:11.5px;font-family:var(--fh);box-shadow:0 0 0 2px #0e141b}
   .nalist{display:flex;flex-direction:column;gap:6px;text-align:right;white-space:normal}
   .narow{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--text);text-decoration:none}
   .narow:hover,.narow:focus-visible{border-color:rgba(232,196,126,.55);background:rgba(232,196,126,.05)}
@@ -615,9 +614,6 @@
   .gnq{margin:0;max-width:260px;height:38px} .gnl .cm i{font-style:normal;font-size:11px;color:var(--muted);margin-inline-start:4px}
   .btn.danger{color:#f3b1a8;border-color:rgba(192,57,43,.5)}
   @media (max-width:640px){ .aplst{grid-template-columns:repeat(2,1fr)} .aplg{grid-template-columns:repeat(2,1fr)} }
-  .bestcd .bcdt{display:flex;flex-direction:column;gap:1px;line-height:1.25;text-align:right} .bestcd .bcdt b{font-family:var(--fh);font-size:14px} .bestcd .bcdt small{font-size:10.5px;opacity:.75}
-  @media (max-width:1440px){ .newab > span:last-child{display:none} .newab{padding-inline-end:6px} }
-  .bestcd.due{border-color:#e8c47e;box-shadow:0 0 0 1px rgba(232,196,126,.4)}
   .bcw{text-align:right;white-space:normal} .bcbig{display:flex;justify-content:center;align-items:center;gap:10px;margin:4px 0 6px}
   .bcbig span{display:flex;flex-direction:column;align-items:center;min-width:78px;padding:12px 8px;border-radius:14px;border:1px solid rgba(232,196,126,.35);background:rgba(232,196,126,.07)}
   .bcbig b{font-family:var(--fh);font-size:34px;line-height:1.1;color:#f3e6c8} .bcbig small{font-size:12px;color:var(--muted)} .bcbig i{font-style:normal;font-size:24px;color:#e8c47e}
@@ -630,6 +626,16 @@
   .bcs{display:flex;gap:6px} .bcs>span{display:flex;flex-direction:column;align-items:center;min-width:52px;padding:3px 6px;border-radius:8px;background:rgba(0,0,0,.2);font-size:11px;color:var(--muted)} .bcs b{font-family:var(--fh);font-size:15px;color:var(--text)}
   .bcr .btn{margin:0;white-space:nowrap} .bcw.pane{margin:12px 0 18px}
   @media (max-width:640px){ .bcr{flex-wrap:wrap} .bcs{order:5} .bcbig span{min-width:64px} }
+  body.is-mst .hide-adm{display:none}
+  .admtools{display:flex;align-items:stretch;height:46px;border-radius:40px;border:1px solid rgba(232,196,126,.35);background:linear-gradient(180deg,rgba(232,196,126,.12),rgba(232,196,126,.04));overflow:visible}
+  .atool{position:relative;display:flex;align-items:center;gap:9px;padding:0 14px 0 8px;border:0;background:none;color:#f0dcae;font:inherit;cursor:pointer;border-radius:40px}
+  .atool:hover{background:rgba(232,196,126,.08)}
+  .atic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.35);border:1px solid rgba(232,196,126,.4);color:#e8c47e} .atic .ic{width:15px;height:15px}
+  .atx{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2} .atx small{font-size:10.5px;color:rgba(240,220,174,.7);font-family:var(--fb)} .atx b{font-family:var(--fh);font-size:14px;font-weight:700;white-space:nowrap}
+  .atsep{width:1px;margin:10px 0;background:rgba(232,196,126,.25)}
+  .atool .nabn{position:absolute;top:-6px;inset-inline-start:2px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;display:grid;place-items:center;background:#c0392b;color:#fff;font-size:11.5px;font-style:normal;font-family:var(--fh);box-shadow:0 0 0 2px #0e141b}
+  .bestcd.due .atic{background:#e8c47e;color:#2a1d08}
+  @media (max-width:1280px){ .atx{display:none} .atool{padding:0 7px} }
   .pghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px} .pghead h2{margin:0} .pgsub{color:var(--muted);font-size:14px}
   .hsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
   .hscard{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(10,16,22,.55);display:flex;flex-direction:column}
@@ -1262,7 +1268,7 @@
   <div class="tk-view"><div class="tk-track" id="tkTrack"></div></div>
 </div>
 <header>
-  <div class="hdrside"><div class="hdrme" id="hdrMe"></div><button type="button" class="howbtn bestcd admin-only hidden" onclick="openBestWeek()"><span class="hb-seal" id="bcdSeal"></span><span class="bcdt"><b id="bcdT">…</b><small>مقال الأسبوع</small></span></button><button type="button" class="howbtn newab admin-only hidden" onclick="openNewArticles()"><span class="hb-seal" id="nabSeal"></span><b class="nabn hidden" id="newArtN"></b><span>مقالات جديدة</span></button><a class="howbtn" href="#howto"><span class="hb-seal" id="howSeal"></span><span>كيف تلعب</span></a><span class="wclock" id="wClock" tabindex="0"></span><button class="howbtn coinbtn" type="button" onclick="coinGuide()" aria-label="دليل الممالك"><span class="hb-seal gseal"></span><span>دليل الممالك</span></button></div>
+  <div class="hdrside"><div class="hdrme" id="hdrMe"></div><div class="admtools admin-only hidden"><button type="button" class="atool bestcd" onclick="openBestWeek()" title="مقال الأسبوع"><span class="atic" id="bcdSeal"></span><span class="atx"><small>مقال الأسبوع</small><b id="bcdT">…</b></span></button><span class="atsep"></span><button type="button" class="atool" onclick="openNewArticles()" title="مقالات جديدة"><span class="atic" id="nabSeal"></span><span class="atx"><small>مقالات جديدة</small><b id="newArtC">لا جديد</b></span><em class="nabn hidden" id="newArtN"></em></button></div><a class="howbtn hide-adm" href="#howto"><span class="hb-seal" id="howSeal"></span><span>كيف تلعب</span></a><span class="wclock" id="wClock" tabindex="0"></span><button class="howbtn coinbtn" type="button" onclick="coinGuide()" aria-label="دليل الممالك"><span class="hb-seal gseal"></span><span>دليل الممالك</span></button></div>
   <a class="brand" href="#articles"><h1 class="wordmark">عالم الجليد والنار</h1></a>
 </header>
 
@@ -1273,8 +1279,6 @@
   <a href="#market" data-r="market" class="auth-only hidden">السوق</a>
   <a href="#war" data-r="war" class="player-only hidden">المعارك</a>
   <a href="#castles" data-r="castles" class="auth-only">القلاع</a>
-  <a href="#houses" data-r="houses" class="admin-only hidden">العائلات</a>
-  <a href="#lords" data-r="lords" class="admin-only hidden">سادة القلاع</a>
   <a href="#inbox" data-r="inbox" class="player-only hidden">الرسائل <span id="unread" class="badge pending hidden"></span></a>
   <a href="#admin" data-r="admin" class="admin-only hidden">لوحة المايستر <span id="admTotal" class="badge pending hidden"></span></a>
   <a href="#players" data-r="players" class="admin-only hidden">اللاعبون</a>
@@ -1653,7 +1657,7 @@
       <button data-p="site" onclick="admPane('site')"><i class="aic" data-ic="tower"></i><span>التحكم بالموقع</span></button>
       <button data-p="log" onclick="admPane('log')"><i class="aic" data-ic="pen"></i><span>سجل الأحداث</span></button>
     </div>
-    <div class="admlinks"><a href="#players">اللاعبون</a><a href="#moderation">الرقابة</a><a href="#alerts">التنبيهات</a><a href="#market">السوق</a></div>
+    <div class="admlinks"><a href="#houses">العائلات</a><a href="#lords">سادة القلاع</a><a href="#players">اللاعبون</a><a href="#moderation">الرقابة</a><a href="#alerts">التنبيهات</a><a href="#market">السوق</a></div>
   </aside>
   <div class="admmain">
    <div id="admAlerts"></div>
@@ -1862,6 +1866,7 @@ function updateNav(){
   document.querySelectorAll('.auth-only').forEach(e => e.classList.toggle('hidden', !me));
   document.querySelectorAll('.guest-only').forEach(e => e.classList.toggle('hidden', !!me));
   document.querySelectorAll('.admin-only').forEach(e => e.classList.toggle('hidden', !(me && me.is_admin)));
+  document.body.classList.toggle('is-mst', !!(me && me.is_admin));
   document.querySelectorAll('.player-only').forEach(e => e.classList.toggle('hidden', !(me && !me.is_admin)));
   updateUnread(); updateAlertCount(); updateNewArts(); updateAdmBadges(); loadBestCycle(); claimDaily(); renderHeaderMe(); updateRepCount(); loadNews(); loadWatch(); runAutoEvents(); if(me && !me.is_admin) sb.rpc('touch_seen').then(() => {});
   if(me && !me.is_admin){ let seen = true; try { seen = !!localStorage.getItem('tut_seen_' + me.id); } catch(e){}
@@ -3698,6 +3703,7 @@ async function updateNewArts(){
   if(!me || !me.is_admin){ b.classList.add('hidden'); return; }
   const { data } = await sb.rpc('admin_new_articles_count');
   const n = Number(data || 0); b.textContent = n > 99 ? '99+' : n.toLocaleString('ar'); b.classList.toggle('hidden', !n);
+  if($('newArtC')) $('newArtC').textContent = n ? n.toLocaleString('ar') + ' ' + (n === 1 ? 'مقال' : n <= 10 ? 'مقالات' : 'مقالاً') : 'لا جديد';
 }
 function agoAr(d){
   const m = Math.max(0, Math.round((Date.now() - new Date(d)) / 6e4));
