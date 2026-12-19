@@ -2458,7 +2458,7 @@ async function loadComments(id){
       <div class="cmt-av">${c.is_admin ? `<span class="medal" style="--sz:${c.parent_id ? 32 : 38}px;--grad:linear-gradient(135deg,#e8c47e,#5a4318)">${maesterMark()}</span>` : medal(c.family_code, c.parent_id ? 32 : 38)}</div>
       <div class="cmt-b"><div class="cmt-top">${c.is_admin ? '<span class="pname">المايستر الأكبر</span>' : nameWithTitle(c.author_id, c.name)}<time>${fmtDate(c.created_at)}${c.edited_at ? ' · معدّل' : ''}</time></div>
         ${c.reply_to_name ? `<div class="cmt-to">ردًا على <b>${esc(c.reply_to_name)}</b></div>` : ''}
-        <div class="cmt-tx">${esc(c.body)}</div>${c.bonus ? `<div class="cmt-bonus">${icon('crown')} كافأه المايستر الأكبر على هذا الرد</div>` : ''}
+        <div class="cmt-tx">${esc(c.body)}</div>${c.bonus && me && me.is_admin ? `<div class="cmt-bonus">${icon('crown')} كافأته على هذا الرد</div>` : ''}
         <div class="cmt-ad">${me && me.is_admin && CASTLE_T && !c.is_admin ? `<button type="button" class="cbonus" onclick="rewardComment(${c.id}, '${esc(c.name).replace(/'/g, '')}')">${icon('crown')} مكافأة</button>` : ''}${me ? `<button type="button" onclick="replyTo(${c.id}, ${c.parent_id || c.id}, '${esc(c.is_admin ? 'المايستر الأكبر' : c.name).replace(/'/g, '')}')">ردّ</button>` : ''}${me && me.is_admin ? `<button type="button" onclick="editComment(${c.id})">تعديل</button><button type="button" class="del" onclick="deleteComment(${c.id})">حذف</button>` : ''}</div></div></div>`;
   const tops = list.filter(c => !c.parent_id);
   $('aCommList').innerHTML = list.length ? tops.map(t => `<div class="cthread">${one(t)}<div class="creplies">${list.filter(c => c.parent_id === t.id).map(one).join('')}</div><div class="rform" id="rf-${t.id}"></div></div>`).join('')
