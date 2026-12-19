@@ -476,6 +476,12 @@
   .rn-x{margin-top:4px;font-size:14px;color:#c9d2db;line-height:1.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .rnot time{display:block;margin-top:4px;font-size:12px;color:var(--muted)} .rn-dot{width:9px;height:9px;border-radius:50%;background:#e8c47e;margin-top:6px;box-shadow:0 0 8px rgba(232,196,126,.7)}
   .cmt.flash .cmt-b{animation:cflash 2.2s ease} @keyframes cflash{0%,30%{box-shadow:0 0 0 2px #e8c47e;border-radius:10px}100%{box-shadow:0 0 0 0 transparent}}
+  .newab{position:relative;border:0;cursor:pointer} .nabn{position:absolute;top:-4px;inset-inline-start:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;display:grid;place-items:center;background:#c0392b;color:#fff;font-size:11.5px;font-family:var(--fh);box-shadow:0 0 0 2px #0e141b}
+  .nalist{display:flex;flex-direction:column;gap:6px;text-align:right;white-space:normal}
+  .narow{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--text);text-decoration:none}
+  .narow:hover,.narow:focus-visible{border-color:rgba(232,196,126,.55);background:rgba(232,196,126,.05)}
+  .nasg{flex:0 0 40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--grad)} .nasg img{width:28px;height:28px;object-fit:contain}
+  .nat{min-width:0;flex:1} .nat b{display:block;font-family:var(--fh);font-size:15.5px;line-height:1.5} .nat small{display:block;color:var(--muted);font-size:12.5px;line-height:1.6}
   .pghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px} .pghead h2{margin:0} .pgsub{color:var(--muted);font-size:14px}
   .hsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
   .hscard{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(10,16,22,.55);display:flex;flex-direction:column}
@@ -1108,7 +1114,7 @@
   <div class="tk-view"><div class="tk-track" id="tkTrack"></div></div>
 </div>
 <header>
-  <div class="hdrside"><div class="hdrme" id="hdrMe"></div><a class="howbtn" href="#howto"><span class="hb-seal" id="howSeal"></span><span>كيف تلعب</span></a><span class="wclock" id="wClock" tabindex="0"></span><button class="howbtn coinbtn" type="button" onclick="coinGuide()" aria-label="دليل الممالك"><span class="hb-seal gseal"></span><span>دليل الممالك</span></button></div>
+  <div class="hdrside"><div class="hdrme" id="hdrMe"></div><button type="button" class="howbtn newab admin-only hidden" onclick="openNewArticles()"><span class="hb-seal" id="nabSeal"></span><b class="nabn hidden" id="newArtN"></b><span>مقالات جديدة</span></button><a class="howbtn" href="#howto"><span class="hb-seal" id="howSeal"></span><span>كيف تلعب</span></a><span class="wclock" id="wClock" tabindex="0"></span><button class="howbtn coinbtn" type="button" onclick="coinGuide()" aria-label="دليل الممالك"><span class="hb-seal gseal"></span><span>دليل الممالك</span></button></div>
   <a class="brand" href="#articles"><h1 class="wordmark">عالم الجليد والنار</h1></a>
 </header>
 
@@ -1680,7 +1686,7 @@ function updateNav(){
   document.querySelectorAll('.guest-only').forEach(e => e.classList.toggle('hidden', !!me));
   document.querySelectorAll('.admin-only').forEach(e => e.classList.toggle('hidden', !(me && me.is_admin)));
   document.querySelectorAll('.player-only').forEach(e => e.classList.toggle('hidden', !(me && !me.is_admin)));
-  updateUnread(); updateAlertCount(); claimDaily(); renderHeaderMe(); updateRepCount(); loadNews(); loadWatch(); runAutoEvents(); if(me && !me.is_admin) sb.rpc('touch_seen').then(() => {});
+  updateUnread(); updateAlertCount(); updateNewArts(); claimDaily(); renderHeaderMe(); updateRepCount(); loadNews(); loadWatch(); runAutoEvents(); if(me && !me.is_admin) sb.rpc('touch_seen').then(() => {});
   if(me && !me.is_admin){ let seen = true; try { seen = !!localStorage.getItem('tut_seen_' + me.id); } catch(e){}
     if(!seen) location.hash = '#howto'; }
 }
@@ -2162,6 +2168,7 @@ async function loadArticles(){
 
 async function loadArticle(id){
   await Promise.all([loadTitles(), sigilColors(), loadFamilyMap()]);
+  if(me && me.is_admin) sb.rpc('admin_mark_article_read', { p_id: Number(id) }).then(() => updateNewArts());
   $('aTitle').textContent = '...'; $('aCat').innerHTML = ''; $('aAuthor').innerHTML = ''; $('aBody').textContent = ''; $('aActions').innerHTML = ''; $('aMsg').textContent = '';
   const { data: a, error } = await sb.from('articles')
     .select('id,author_id,title,body,status,created_at,best_award,view_count,category,profiles!articles_author_id_fkey(username,family_code),likes(count)').eq('id', id).maybeSingle();
@@ -3094,6 +3101,34 @@ async function loadFamilyBoard(){
       <div class="who"><b>${esc(f.name_ar)}</b>${mine === f.code ? '<span class="you">عائلتك</span>' : ''}<small>${esc(f.region||'')}</small></div>
       <div class="end fst"><span><b>${n(f.castles)}</b>قلاع</span><span><b>${n(f.members)}</b>أفراد</span><span><b>${n(f.power)}</b>قوة</span></div>
     </div>`).join('')}</div>`;
+}
+
+// ===== المقالات الجديدة (المايستر الأكبر) =====
+async function updateNewArts(){
+  const b = $('newArtN'); if(!b) return;
+  if($('nabSeal') && !$('nabSeal').innerHTML) $('nabSeal').innerHTML = icon('pen');
+  if(!me || !me.is_admin){ b.classList.add('hidden'); return; }
+  const { data } = await sb.rpc('admin_new_articles_count');
+  const n = Number(data || 0); b.textContent = n > 99 ? '99+' : n.toLocaleString('ar'); b.classList.toggle('hidden', !n);
+}
+function agoAr(d){
+  const m = Math.max(0, Math.round((Date.now() - new Date(d)) / 6e4));
+  if(m < 1) return 'الآن'; if(m < 60) return `قبل ${m.toLocaleString('ar')} دقيقة`;
+  const h = Math.round(m / 60); if(h < 24) return `قبل ${h.toLocaleString('ar')} ساعة`;
+  return fmtDate(d);
+}
+async function openNewArticles(){
+  const [{ data, error }] = await Promise.all([sb.rpc('admin_new_articles'), sigilColors()]);
+  if(error){ uiAlert(cleanErr(error)); return; }
+  const rows = data || [];
+  const html = rows.length ? `<div class="nalist">${rows.map(a => `
+    <a class="narow" href="#article/${a.id}" onclick="closeModal(false)" style="--grad:${gradFor(a.family_code)}">
+      <span class="nasg">${a.family_code ? `<img src="sigils/${a.family_code}.webp" alt="" onerror="this.remove()">` : ''}</span>
+      <span class="nat"><b>${esc(a.title)}</b><small>${esc(a.author)}${catName(a.category) ? ` · ${esc(catName(a.category))}` : ''} · ${agoAr(a.at)}</small></span>
+    </a>`).join('')}</div>` : '<div class="empty">قرأت كل المقالات</div>';
+  const v = await uiModal({ title: 'مقالات جديدة', sub: rows.length ? `${rows.length.toLocaleString('ar')} لم تقرأها بعد` : '', iconName: 'pen', wide: true, html,
+    buttons: rows.length ? [{ label: 'تعليم الكل كمقروء', value: 'all', kind: 'ghost' }, { label: 'إغلاق', value: false }] : [{ label: 'إغلاق', value: false }] });
+  if(v === 'all'){ if(await uiConfirm('تعليم ' + rows.length.toLocaleString('ar') + ' مقالاً كمقروء؟', 'المقالات الجديدة', 'تعليم الكل')){ await sb.rpc('admin_mark_all_articles_read'); updateNewArts(); } }
 }
 
 // ===== العائلات وأفرادها =====
