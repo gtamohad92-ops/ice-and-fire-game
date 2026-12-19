@@ -518,6 +518,7 @@
   .ilr{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:#d3dbe3;padding:1px 9px;border-radius:999px;background:rgba(255,255,255,.05)} .ilr .ic{width:12px;height:12px;color:#e8c47e}
   .ild{font-family:var(--fh);font-size:17px;min-width:48px;text-align:left}
   .infbig .btn{margin-top:8px}
+  .mlrow{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(10,16,22,.5)} .mltx{white-space:pre-line;line-height:1.9} .mlrow small{display:block;margin-top:6px;color:var(--muted);font-size:12px}
   .pghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px} .pghead h2{margin:0} .pgsub{color:var(--muted);font-size:14px}
   .hsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
   .hscard{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(10,16,22,.55);display:flex;flex-direction:column}
@@ -1556,8 +1557,8 @@
     <div class="amail"><div class="amlist" id="amList"></div>
     <div class="amth" id="amTh"><div class="empty">اختر رسالة من القائمة</div></div></div></div>
    <div class="apane" data-p="reports"><h3 class="aph">تقارير القادة</h3>
-    <div class="sub">رسائل الانتصار والهزيمة كما وصلت إلى اللاعبين، من أحدثها.</div>
-    <div class="mstabs" style="margin-top:12px"><button type="button" id="arTabB" class="on" onclick="AR_TAB='b';loadAdminReports()">المعارك</button><button type="button" id="arTabT" onclick="AR_TAB='t';loadAdminReports()">التهديدات</button></div>
+    <div class="sub">رسائل المعارك والتهديدات والجواسيس ورسائل المايستر الآلية، كما وصلت إلى اللاعبين، من أحدثها.</div>
+    <div class="mstabs" style="margin-top:12px"><button type="button" id="arTabB" class="on" onclick="AR_TAB='b';loadAdminReports()">المعارك</button><button type="button" id="arTabT" onclick="AR_TAB='t';loadAdminReports()">التهديدات</button><button type="button" id="arTabS" onclick="AR_TAB='s';loadAdminReports()">الجواسيس</button><button type="button" id="arTabM" onclick="AR_TAB='m';loadAdminReports()">رسائل المايستر</button></div>
     <div id="arList"></div><button class="btn ghost full hidden" id="arMore" onclick="loadAdminReports(true)">عرض الأقدم</button></div>
    <div class="apane" data-p="inflog"><h3 class="aph">سجل النفوذ</h3>
     <div class="sub">كل نفوذ يكسبه اللاعبون أو يخسرونه، ومصدره.</div>
@@ -2636,13 +2637,20 @@ let AR_TAB = 'b', AR_LAST = null;
 function asPlayer(p, fn){ const real = me; me = Object.assign({}, real, { id: p.id, family_code: p.family, gender: p.gender, is_admin: false }); try { return fn(); } finally { me = real; } }
 function arTo(name, fam){ return `<div class="arto">${fam ? `<img src="sigils/${fam}.webp" alt="" onerror="this.remove()">` : ''}وصلت إلى <b>${esc(name)}</b></div>`; }
 async function loadAdminReports(more){
-  $('arTabB').classList.toggle('on', AR_TAB === 'b'); $('arTabT').classList.toggle('on', AR_TAB === 't');
+  ['B','T','S','M'].forEach(k => $('arTab' + k).classList.toggle('on', AR_TAB === k.toLowerCase()));
   if(!more){ AR_LAST = null; $('arList').innerHTML = '<div class="empty">...</div>'; }
   await Promise.all([loadUnits(), loadFamilyMap(), sigilColors()]);
-  const { data, error } = await sb.rpc(AR_TAB === 'b' ? 'admin_battle_feed' : 'admin_threat_feed', { p_before: more ? AR_LAST : null });
+  const { data, error } = await sb.rpc({ b:'admin_battle_feed', t:'admin_threat_feed', s:'admin_spy_feed', m:'admin_maester_letters' }[AR_TAB], { p_before: more ? AR_LAST : null });
   if(error){ $('arList').innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
   const rows = data || [];
   const html = rows.map(r => {
+    if(AR_TAB === 's'){
+      const spy = asPlayer({ id: r.spy_id, family: r.s_family, gender: r.s_gender }, () => spyLetter(Object.assign({}, r, { role: 'spy' })));
+      const caught = !r.success && r.holder_id ? asPlayer({ id: r.holder_id, family: r.h_family, gender: r.h_gender }, () => spyLetter(Object.assign({}, r, { role: 'caught' }))) : '';
+      return `<div class="arcard"><div class="arhd"><b>${esc(r.spy_name)}</b> يتجسس على <b>${esc(r.castle_name)}</b><span>${new Date(r.created_at).toLocaleString('ar')}</span></div>
+        <div class="argrid ${caught ? '' : 'one'}"><div>${arTo(r.spy_name, r.s_family)}${spy}</div>${caught ? `<div>${arTo(r.holder_name, r.h_family)}${caught}</div>` : ''}</div></div>`;
+    }
+    if(AR_TAB === 'm') return `<div class="arcard">${arTo(r.to_name, r.to_family)}<div class="mlrow"><div class="mltx">${esc(r.body)}</div><small>${new Date(r.created_at).toLocaleString('ar')} · ${r.read_at ? 'قرأها' : 'لم يقرأها بعد'}</small></div></div>`;
     if(AR_TAB === 't') return `<div class="arcard">${arTo(r.user_name, r.user_family)}${asPlayer({ id: r.user_id, family: r.user_family, gender: r.user_gender }, () => threatLetter(r))}</div>`;
     const fams = { [r.attacker_id]: r.a_family }; if(r.defender_id) fams[r.defender_id] = r.d_family;
     const att = asPlayer({ id: r.attacker_id, family: r.a_family, gender: r.a_gender }, () => renderReport(r, fams));
@@ -2650,7 +2658,7 @@ async function loadAdminReports(more){
     return `<div class="arcard"><div class="arhd"><b>${esc(r.attacker_name)}</b> ضد <b>${esc(r.defender_name)}</b><span>${new Date(r.created_at).toLocaleString('ar')}</span></div>
       <div class="argrid ${def ? '' : 'one'}"><div>${arTo(r.attacker_name, r.a_family)}${att}</div>${def ? `<div>${arTo(r.defender_name, r.d_family)}${def}</div>` : ''}</div></div>`;
   }).join('');
-  if(more) $('arList').insertAdjacentHTML('beforeend', html); else $('arList').innerHTML = html || `<div class="empty">${AR_TAB === 'b' ? 'لم تقع معارك بعد' : 'لا نتائج تهديدات بعد'}</div>`;
+  if(more) $('arList').insertAdjacentHTML('beforeend', html); else $('arList').innerHTML = html || `<div class="empty">${{ b:'لم تقع معارك بعد', t:'لا رسائل تهديدات بعد', s:'لم يُرسَل جواسيس بعد', m:'لا رسائل بعد' }[AR_TAB]}</div>`;
   if(rows.length) AR_LAST = rows[rows.length - 1].id;
   $('arMore').classList.toggle('hidden', rows.length < 40);
 }
