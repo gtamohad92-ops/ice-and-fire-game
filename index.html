@@ -476,6 +476,38 @@
   .rn-x{margin-top:4px;font-size:14px;color:#c9d2db;line-height:1.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .rnot time{display:block;margin-top:4px;font-size:12px;color:var(--muted)} .rn-dot{width:9px;height:9px;border-radius:50%;background:#e8c47e;margin-top:6px;box-shadow:0 0 8px rgba(232,196,126,.7)}
   .cmt.flash .cmt-b{animation:cflash 2.2s ease} @keyframes cflash{0%,30%{box-shadow:0 0 0 2px #e8c47e;border-radius:10px}100%{box-shadow:0 0 0 0 transparent}}
+  .pghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px} .pghead h2{margin:0} .pgsub{color:var(--muted);font-size:14px}
+  .hsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
+  .hscard{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(10,16,22,.55);display:flex;flex-direction:column}
+  .hscard.me{border-color:rgba(232,196,126,.6)}
+  .hshead{position:relative;display:flex;align-items:center;gap:12px;padding:16px;background:var(--grad);cursor:pointer;overflow:hidden;min-height:88px}
+  .hshead::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.05),rgba(0,0,0,.45))}
+  .hshead img{position:relative;z-index:1;width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+  .hst{position:relative;z-index:1;flex:1;min-width:0} .hst h3{margin:0;padding:0;border:0;font-family:var(--fh);font-size:20px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5)} .hst small{color:rgba(255,255,255,.8);font-size:13px}
+  .hshead .you{position:relative;z-index:1;font-size:11px;color:#2a1d08;background:#e8c47e;border-radius:999px;padding:2px 9px;font-family:var(--fh)}
+  .hsstats{display:flex;border-bottom:1px solid var(--line)} .hsstats span{flex:1;display:flex;align-items:baseline;justify-content:center;gap:6px;padding:9px 6px;color:var(--muted);font-size:13px}
+  .hsstats span+span{border-inline-start:1px solid var(--line)} .hsstats b{font-family:var(--fh);font-size:18px;color:#f3e6c8}
+  .hml{display:flex;flex-direction:column;padding:6px} .hml.full{padding:0;text-align:right}
+  .hm{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:10px;background:none;color:var(--text);font:inherit;text-align:right;cursor:pointer}
+  .hm:hover,.hm:focus-visible{background:rgba(255,255,255,.05)}
+  .hk{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-family:var(--fh);color:var(--muted);border:1px solid var(--line)}
+  .hk.top{color:#2a1d08;background:#e8c47e;border-color:#e8c47e}
+  .hn{flex:1;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap} .hn b{font-family:var(--fh);font-weight:700;font-size:15px}
+  .hi{font-family:var(--fh);font-size:13px;color:#e8c47e;border:1px solid rgba(232,196,126,.35);border-radius:999px;padding:1px 9px}
+  .hsmore{margin:auto 12px 12px;padding:8px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);font:inherit;font-size:13.5px;cursor:pointer}
+  .hsmore:hover{border-color:rgba(232,196,126,.5)}
+  .ldreg{font-family:var(--fh);font-size:17px;color:#f0dcae;margin:22px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .ldgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+  .ldcard{display:flex;flex-direction:column;padding:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(10,16,22,.55);color:var(--text);font:inherit;text-align:right;cursor:pointer}
+  .ldcard:hover,.ldcard:focus-visible{border-color:rgba(232,196,126,.55)} .ldcard.me{border-color:rgba(232,196,126,.7)}
+  .ldc{position:relative;display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--grad)}
+  .ldc::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.05),rgba(0,0,0,.45))}
+  .ldc>*{position:relative;z-index:1} .ldc img{width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+  .ldc b{display:block;font-family:var(--fh);font-size:19px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5)} .ldc small{color:rgba(255,255,255,.82);font-size:12.5px}
+  .ldl{display:flex;align-items:center;gap:12px;padding:12px 16px} .ldl>div{flex:1;min-width:0}
+  .ldl small{display:block;color:var(--muted);font-size:12px} .ldl b{display:block;font-family:var(--fh);font-size:16px;margin:1px 0}
+  .ldav{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--grad);border:1px solid rgba(255,255,255,.15)} .ldav img{width:28px;height:28px;object-fit:contain}
+  @media (max-width:640px){ .hsgrid,.ldgrid{grid-template-columns:1fr} }
   .ctitle{display:flex;align-items:center;justify-content:space-between;gap:10px} .ctitle h2{margin:0}
   .cmine{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:14px 0 0;padding:12px 14px;border-radius:12px;border:1px solid rgba(232,196,126,.3);background:rgba(232,196,126,.06);font-size:14px}
   .cmine .ic{width:15px;height:15px;color:#e8c47e;vertical-align:-2px} .cmine b{font-family:var(--fh);color:#f3e6c8} .cmine .away{color:#f3b1a8;font-size:13px}
@@ -1087,6 +1119,8 @@
   <a href="#market" data-r="market" class="auth-only hidden">السوق</a>
   <a href="#war" data-r="war" class="player-only hidden">المعارك</a>
   <a href="#castles" data-r="castles" class="auth-only">القلاع</a>
+  <a href="#houses" data-r="houses" class="auth-only">العائلات</a>
+  <a href="#lords" data-r="lords" class="auth-only">سادة القلاع</a>
   <a href="#inbox" data-r="inbox" class="player-only hidden">الرسائل <span id="unread" class="badge pending hidden"></span></a>
   <a href="#admin" data-r="admin" class="admin-only hidden">لوحة المايستر</a>
   <a href="#players" data-r="players" class="admin-only hidden">اللاعبون</a>
@@ -1359,6 +1393,19 @@
   </div>
 </section>
 
+<!-- العائلات وأفرادها -->
+<section id="v-houses" class="card hidden">
+  <div class="pghead"><h2>العائلات</h2><span class="pgsub" id="hsSub"></span></div>
+  <input id="hsSearch" oninput="renderHouses()" placeholder="ابحث باسم عائلة أو لاعب" aria-label="بحث في العائلات">
+  <div id="hsGrid" class="hsgrid"></div>
+</section>
+
+<!-- سادة القلاع -->
+<section id="v-lords" class="card hidden">
+  <div class="pghead"><h2>سادة القلاع</h2><span class="pgsub" id="ldSub"></span></div>
+  <div id="ldList"></div>
+</section>
+
 <!-- الرقابة على الرسائل (المايستر) -->
 <section id="v-moderation" class="card hidden">
   <h2>الرقابة على الرسائل</h2>
@@ -1576,7 +1623,7 @@ async function route(){
   let r = (location.hash || '#articles').slice(1);
   let id = null;
   if(r.startsWith('article/')){ id = r.split('/')[1]; r = 'article'; }
-  if(['write','me','admin','inbox','alerts','players','market','war','castles','board','moderation'].includes(r) && !me){ location.hash = '#login'; return; }
+  if(['write','me','admin','inbox','alerts','players','market','war','castles','board','moderation','houses','lords'].includes(r) && !me){ location.hash = '#login'; return; }
   if(['admin','alerts','players','moderation'].includes(r) && !me.is_admin){ location.hash = '#articles'; return; }
   if(r === 'login' && me && $('doneBox').classList.contains('hidden')){ location.hash = '#articles'; return; }
   if(r === 'login' && !me) showTab($('tabSignup').classList.contains('active') ? 'signup' : 'login');
@@ -1610,6 +1657,8 @@ async function route(){
   if(r === 'market')   loadMarket();
   if(r === 'war')      loadWar();
   if(r === 'castles')  loadCastles();
+  if(r === 'houses')   loadHouses();
+  if(r === 'lords')    loadLords();
 }
 window.addEventListener('hashchange', route);
 
@@ -3045,6 +3094,72 @@ async function loadFamilyBoard(){
       <div class="who"><b>${esc(f.name_ar)}</b>${mine === f.code ? '<span class="you">عائلتك</span>' : ''}<small>${esc(f.region||'')}</small></div>
       <div class="end fst"><span><b>${n(f.castles)}</b>قلاع</span><span><b>${n(f.members)}</b>أفراد</span><span><b>${n(f.power)}</b>قوة</span></div>
     </div>`).join('')}</div>`;
+}
+
+// ===== العائلات وأفرادها =====
+let HOUSES = [];
+const arN = x => Number(x||0).toLocaleString('ar');
+const famMark = code => `<img src="sigils/${code}.webp" alt="" loading="lazy" onerror="this.remove()">`;
+async function loadHouses(){
+  $('hsGrid').innerHTML = '<div class="empty">جارٍ التحميل…</div>';
+  const [{ data, error }] = await Promise.all([sb.rpc('families_roster'), sigilColors(), loadTitles(true)]);
+  if(error){ $('hsGrid').innerHTML = `<div class="empty">${esc(cleanErr(error))}</div>`; return; }
+  HOUSES = data || [];
+  const players = HOUSES.reduce((a, f) => a + Number(f.members), 0);
+  $('hsSub').textContent = `${arN(HOUSES.length)} عائلة، و${arN(players)} ${players === 1 ? 'لاعب' : 'لاعباً'}`;
+  renderHouses();
+}
+function hsMember(m, k, showInf){
+  const t = honorList(m.id)[0];
+  return `<button type="button" class="hm" onclick="playerCard('${m.id}')">
+    <span class="hk ${k < 3 ? 'top' : ''}">${arN(k + 1)}</span>
+    <span class="hn"><b>${esc(m.name)}</b>${t ? titleChip(t) : ''}</span>
+    ${showInf && m.influence != null ? `<span class="hi" title="النفوذ">${arN(m.influence)}</span>` : ''}</button>`;
+}
+function renderHouses(){
+  const q = ($('hsSearch').value || '').trim();
+  const adm = me && me.is_admin, mine = me && me.family_code;
+  const rows = HOUSES.map(f => {
+    if(!q || f.name_ar.includes(q) || (f.region||'').includes(q)) return { f, hit: null };
+    const hit = f.list.filter(m => m.name.includes(q)); return hit.length ? { f, hit } : null;
+  }).filter(Boolean);
+  if(!rows.length){ $('hsGrid').innerHTML = `<div class="empty">${q ? 'لا نتائج لهذا البحث' : 'لم ينضم أحد إلى العائلات بعد'}</div>`; return; }
+  $('hsGrid').innerHTML = rows.map(({ f, hit }) => {
+    const show = hit || f.list.slice(0, 5), more = hit ? 0 : f.list.length - show.length;
+    return `<article class="hscard ${mine === f.code ? 'me' : ''}" style="--grad:${gradFor(f.code)}">
+      <header class="hshead" onclick="openHouse('${f.code}')">${famMark(f.code)}
+        <div class="hst"><h3>${esc(f.name_ar)}</h3><small>${esc(f.region||'')}</small></div>
+        ${mine === f.code ? '<span class="you">عائلتك</span>' : ''}
+      </header>
+      <div class="hsstats"><span><b>${arN(f.members)}</b>${Number(f.members) === 1 ? 'فرد' : 'أفراد'}</span><span><b>${arN(f.castles)}</b>${Number(f.castles) === 1 ? 'قلعة' : 'قلاع'}</span></div>
+      <div class="hml">${show.map(m => hsMember(m, f.list.indexOf(m), adm)).join('')}</div>
+      ${more > 0 ? `<button type="button" class="hsmore" onclick="openHouse('${f.code}')">الأفراد كلهم (${arN(f.list.length)})</button>` : ''}
+    </article>`;
+  }).join('');
+}
+function openHouse(code){
+  const f = HOUSES.find(x => x.code === code); if(!f) return;
+  const adm = me && me.is_admin;
+  uiModal({ title: f.name_ar, sub: `${f.region || ''} · ${arN(f.members)} ${Number(f.members) === 1 ? 'فرد' : 'أفراد'} · ${arN(f.castles)} ${Number(f.castles) === 1 ? 'قلعة' : 'قلاع'}`, fam: f.code, wide: true,
+    html: `<div class="hml full">${f.list.map((m, k) => hsMember(m, k, adm)).join('')}</div>`, buttons:[{ label:'إغلاق', value:false }] });
+}
+
+// ===== سادة القلاع =====
+async function loadLords(){
+  $('ldList').innerHTML = '<div class="empty">جارٍ التحميل…</div>';
+  const [{ data, error }] = await Promise.all([sb.rpc('castle_lords'), sigilColors(), loadTitles(true)]);
+  if(error){ $('ldList').innerHTML = `<div class="empty">${esc(cleanErr(error))}</div>`; return; }
+  const rows = data || [];
+  $('ldSub').textContent = rows.length ? `${arN(rows.length)} ${rows.length === 1 ? 'قلعة لها سيد' : 'قلاع لها سادة'}` : '';
+  if(!rows.length){ $('ldList').innerHTML = '<div class="empty">لا سيد على أي قلعة بعد</div>'; return; }
+  const regions = [...new Set(rows.map(r => r.region))];
+  $('ldList').innerHTML = regions.map(rg => `<h3 class="ldreg">${esc(rg)}</h3><div class="ldgrid">${rows.filter(r => r.region === rg).map(r => `
+    <button type="button" class="ldcard ${me && r.holder_id === me.id ? 'me' : ''}" style="--grad:${gradFor(r.owner_family)}" onclick="playerCard('${r.holder_id}')">
+      <div class="ldc">${famMark(r.owner_family)}<div><b>${esc(r.castle)}</b><small>لـ${esc(r.owner_name||'')}${r.home_name && r.home_name !== r.owner_name ? ` · مقر ${esc(r.home_name)} الأصلي` : ''}</small></div></div>
+      <div class="ldl"><span class="ldav" style="--grad:${gradFor(r.holder_family)}">${famMark(r.holder_family)}</span>
+        <div><small>${r.gender === 'f' ? 'سيدتها' : 'سيدها'}</small><b>${esc(r.holder_name)}</b><small>${esc(r.holder_family_name||'')}</small></div>
+        ${r.away ? '<span class="awayb">سيدها غائب</span>' : ''}</div>
+    </button>`).join('')}</div>`).join('');
 }
 
 // ===== مكافأة الدخول اليومي =====
