@@ -675,6 +675,7 @@
   .cmt-bonus{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:#e8c47e;font-family:var(--fh)} .cmt-bonus .ic{width:13px;height:13px}
   .cmt-ad .cbonus{color:#e8c47e} .cmt-ad .cbonus .ic{width:13px;height:13px;vertical-align:-2px}
   .rwc{text-align:right}
+  .ctban .btn{margin-inline-start:auto;flex:none}
   .ctban.shut{border-color:var(--line);background:rgba(255,255,255,.03);color:var(--muted)} .ctban.shut .ic{color:var(--muted)} .ctleft{font-weight:600;color:inherit;opacity:.85}
   .ctcd{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:18px 0 6px;padding:14px 18px;border-radius:16px;border:1px solid rgba(232,196,126,.4);background:linear-gradient(135deg,rgba(232,196,126,.12),rgba(232,196,126,.03))}
   .ctcd.shut{border-color:var(--line);background:rgba(255,255,255,.03)} .ctcd.shut .ctcdh{color:var(--muted)}
@@ -2474,7 +2475,7 @@ async function loadComments(id){
   ctCountdown();
   const ctBan = !CASTLE_T || ctClosed ? ''
     : me && !me.is_admin ? `<div class="ctban ${CASTLE_T.claimed ? 'got' : ''}">${icon('castle')}<span>${CASTLE_T.claimed ? 'نلتَ مكافأة المشاركة في هذا الموضوع.' : `شارك برأيك في هذا الموضوع، ولكل مشارك: ${ctRewardTxt(CASTLE_T)}.`}</span></div>`
-    : '';
+    : me && me.is_admin ? `<div class="ctban ${CASTLE_T.letter ? 'got' : ''}">${icon('mail')}<span>${CASTLE_T.letter ? 'وصلت رسالة هذا الموضوع إلى صناديق جميع اللاعبين.' : 'لم تُرسل رسالة هذا الموضوع إلى اللاعبين بعد.'}</span>${CASTLE_T.letter ? '' : `<button type="button" class="btn small" onclick="sendCastleLetter()">أرسلها الآن</button>`}</div>` : '';
   if(ctClosed && me && !me.is_admin){ $('aCommForm').innerHTML = ctBan; document.querySelectorAll('#aCommList .cmt-ad button').forEach(b => b.remove()); return; }
   $('aCommForm').innerHTML = ctBan + (me ? `<div class="cmt-form"><textarea id="cmtBody" maxlength="1000" placeholder="اكتب ردّك…"></textarea><div class="cmt-row"><span class="meta" id="cmtMsg"></span><button class="btn" onclick="sendComment()">إرسال الرد</button></div></div>`
     : '<div class="cmt-empty"><a href="#login">سجّل الدخول</a> لترد على المقال.</div>');
@@ -2493,6 +2494,11 @@ function ctCountdown(){
     box.innerHTML = `<div class="ctcdh">${icon('castle')} يُغلق باب الآراء بعد</div><div class="ctcdn"><span><b>${z(h)}</b><small>ساعة</small></span><i>:</i><span><b>${z(m)}</b><small>دقيقة</small></span><i>:</i><span><b>${z(sc)}</b><small>ثانية</small></span></div>`;
   };
   draw(); CT_T = setInterval(() => { if(!$('ctCd') || !CASTLE_T) return clearInterval(CT_T); draw(); }, 1000);
+}
+async function sendCastleLetter(){
+  const { error } = await sb.rpc('admin_send_castle_letter', { p_article: CUR_ART });
+  if(error){ uiAlert(cleanErr(error), 'تعذّر الإرسال'); return; }
+  toast('وصلت رسالة الموضوع إلى جميع اللاعبين'); loadComments(CUR_ART);
 }
 function ctRewardTxt(t){
   const p = []; if(Number(t.stars)) p.push(formatCoins(t.stars));
