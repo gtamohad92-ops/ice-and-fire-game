@@ -603,7 +603,7 @@
   .aplst span{font-size:11.5px;color:var(--muted)} .aplst b{font-family:var(--fh);font-size:17px;text-align:center}
   .aplres{display:flex;flex-wrap:wrap;gap:6px} .aplres span{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;padding:3px 10px 3px 6px;border-radius:999px;background:rgba(255,255,255,.05)} .aplres .rimg{width:18px;height:18px}
   .aplh{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font-family:var(--fh);font-size:15px;color:#f0dcae} .aplh .ic{width:16px;height:16px;color:#e8c47e}
-  .aplg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px} .aplg label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)} .aplg input{margin:0;padding:0 6px;height:38px;text-align:center}
+  .aplg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px} .aplg label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)} .aplg input{margin:0;padding:0 6px;height:38px;text-align:center}
   .aplu{display:grid;grid-template-columns:1fr 90px;gap:6px} .aplu select,.aplu input{margin:0} #aplNote{margin:0}
   .aplchat{min-height:0;display:flex;flex-direction:column;padding:18px 20px 16px}
   .aplconv{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;background:rgba(0,0,0,.2);border:1px solid var(--line);margin-top:8px}
@@ -637,6 +637,13 @@
   .bestcd.due .atic{background:#e8c47e;color:#2a1d08}
   @media (max-width:1280px){ .atx{display:none} .atool{padding:0 7px} }
   .pubrw{text-align:center;white-space:normal} .pubrw p{margin:0 0 12px;color:var(--muted)} .pubrw .gfl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center} .pubrw .gfl span{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-family:var(--fh)} .pubrw .rimg{width:24px;height:24px} .pubrw .gfl span.gfst{padding:0;border:0;background:none}
+  .gaf{display:flex;flex-direction:column;gap:10px;margin-top:14px;max-width:720px}
+  .gag{display:grid;grid-template-columns:repeat(6,1fr);gap:8px} .gag label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)} .gag input{margin:0;text-align:center}
+  .gau{display:grid;grid-template-columns:1fr 120px;gap:8px} .gau select,.gau input,#gaNote{margin:0}
+  .gaprev{padding:12px;border-radius:12px;background:rgba(0,0,0,.2);border:1px dashed var(--line)} .gaprev:empty{display:none} .gaph{font-size:12px;color:var(--muted);margin-bottom:8px}
+  .gaf .btn{align-self:flex-start;width:auto;height:46px;padding:0 28px;flex:none}
+  .gfinf{display:inline-flex;align-items:center;gap:5px;color:#f0dcae} .gfinf .ic{width:14px;height:14px;color:#e8c47e}
+  @media (max-width:700px){ .gag{grid-template-columns:repeat(3,1fr)} }
   .pghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px} .pghead h2{margin:0} .pgsub{color:var(--muted);font-size:14px}
   .hsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
   .hscard{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(10,16,22,.55);display:flex;flex-direction:column}
@@ -1649,6 +1656,7 @@
       <button data-p="cmts" onclick="admPane('cmts')"><i class="aic" data-ic="heart"></i><span>الردود عليك</span><em class="anb hidden" id="admCmtN"></em></button>
       <button data-p="reports" onclick="admPane('reports')"><i class="aic" data-ic="swords"></i><span>تقارير القادة</span><em class="anb hidden" id="admRepN"></em></button>
       <button data-p="camps" onclick="admPane('camps')"><i class="aic" data-ic="flag"></i><span>الحملات</span><em class="anb hidden" id="admCampN"></em></button>
+      <button data-p="giftall" onclick="admPane('giftall')"><i class="aic" data-ic="crown"></i><span>هدية للجميع</span></button>
       <button data-p="broadcast" onclick="admPane('broadcast')"><i class="aic" data-ic="mail"></i><span>رسالة جماعية</span></button>
       <button data-p="news" onclick="admPane('news')"><i class="aic" data-ic="map"></i><span>المغدفة وموضوع الأسبوع</span></button>
       <button data-p="influence" onclick="admPane('influence')"><i class="aic" data-ic="crown"></i><span>النفوذ والترتيب</span></button>
@@ -1704,6 +1712,17 @@
    <div class="apane" data-p="camps"><h3 class="aph">الحملات المشتركة</h3>
     <div class="sub">الحملات القائمة أولاً، ثم ما انتهى خلال 14 يوماً.</div>
     <div id="acList"></div></div>
+   <div class="apane" data-p="giftall"><h3 class="aph">هدية لكل اللاعبين</h3>
+    <div class="sub" id="gaSub">تصل الهدية إلى كل لاعب، وتظهر في صندوقه بطاقة «هدية من المايستر الأكبر».</div>
+    <div class="gaf">
+      <div class="gag"><label>نجوم<input id="gaStars" type="number" min="0" value="0"></label><label>نفوذ<input id="gaInf" type="number" min="0" value="0"></label>
+        <label>خشب<input id="gaR_wood" type="number" min="0" value="0"></label><label>حديد<input id="gaR_iron" type="number" min="0" value="0"></label>
+        <label>حبوب<input id="gaR_grain" type="number" min="0" value="0"></label><label>خيول<input id="gaR_horses" type="number" min="0" value="0"></label></div>
+      <div class="gau"><select id="gaUnit"><option value="">بلا جنود</option></select><input id="gaUnitN" type="number" min="0" value="0" aria-label="عدد الجنود لكل لاعب"></div>
+      <input id="gaNote" maxlength="200" placeholder="كلمة ترافق الهدية (اختياري)، مثل: بمناسبة مرور أسبوع على الممالك">
+      <div class="gaprev" id="gaPrev"></div>
+      <button class="btn" onclick="giftAll()">إرسال الهدية للجميع</button>
+      <div class="msg" id="gaMsg"></div></div></div>
    <div class="apane" data-p="broadcast">
   <h3>رسالة جماعية إلى كل اللاعبين</h3>
   <label>العنوان</label>
@@ -2712,6 +2731,7 @@ function admPane(p){
   if(p === 'inflog') loadInfLog();
   if(p === 'writers') loadTopWriters();
   if(p === 'gender') loadGender();
+  if(p === 'giftall') loadGiftAll();
   if(p === 'best') loadBestTop();
 }
 const SET_GROUPS = { economy:'الاقتصاد والمكافآت', articles:'المقالات والقراءة', war:'المعارك والتجسس', threats:'التهديدات', gifts:'الموارد والرسائل وحرس الليل' };
@@ -3435,7 +3455,7 @@ const INF_R = {
   article:['نشر مقال','pen'], topic:['مقال موضوع الأسبوع','pen'], read:['قراءة مقال','eye'], like:['إعجاب بمقال','heart'], best:['مقال الأسبوع','trophy'],
   battle:['معركة','swords'], castle_take:['الاستيلاء على قلعة','castle'], castle_fail:['هجوم فاشل على قلعة','castle'], castle_lost:['خسارة قلعة','castle'],
   castle_hold:['صدّ هجوم على قلعة','shield'], camp_win:['انتصار حملة','flag'], camp_loss:['هزيمة حملة','flag'], camp_hold:['صدّ حملة','shield'],
-  threat_win:['صدّ تهديد','tower'], threat_loss:['هزيمة أمام تهديد','tower'], watch:['حرس الليل','watchmen'], admin:['تعديل المايستر','key'], removed:['حذف مقال','skull'], other:['أخرى','crown'] };
+  gift:['هدية المايستر','crown'], threat_win:['صدّ تهديد','tower'], threat_loss:['هزيمة أمام تهديد','tower'], watch:['حرس الليل','watchmen'], admin:['تعديل المايستر','key'], removed:['حذف مقال','skull'], other:['أخرى','crown'] };
 const infLabel = (r, d) => r === 'battle' ? (d > 0 ? 'انتصار في معركة' : 'هزيمة في معركة') : (INF_R[r] || INF_R.other)[0];
 let IL = { user: null, name: '', days: 7, last: null }, IL_T = null;
 document.addEventListener('click', e => { const b = e.target.closest('#ilPer button'); if(!b) return; IL.days = Number(b.dataset.d);
@@ -3614,7 +3634,7 @@ async function adminPlayer(id){
         </div>
         <div class="aplres">${RES.map(q => `<span>${resImg(q.k)}${arN(r[q.k] || 0)} ${q.n}</span>`).join('')}</div>
         <h4 class="aplh">${icon('crown')} إرسال هدية</h4>
-        <div class="aplg"><label>نجوم<input id="aplStars" type="number" min="0" value="0"></label>${RES.map(q => `<label>${q.n}<input id="aplR_${q.k}" type="number" min="0" value="0"></label>`).join('')}</div>
+        <div class="aplg"><label>نجوم<input id="aplStars" type="number" min="0" value="0"></label><label>نفوذ<input id="aplInf" type="number" min="0" value="0"></label>${RES.map(q => `<label>${q.n}<input id="aplR_${q.k}" type="number" min="0" value="0"></label>`).join('')}</div>
         <div class="aplu"><select id="aplUnit"><option value="">بلا جنود</option>${UNITS.map(u => `<option value="${u.code}">${esc(u.name_ar)}</option>`).join('')}</select><input id="aplUnitN" type="number" min="0" value="0" aria-label="عدد الجنود"></div>
         <input id="aplNote" maxlength="200" placeholder="كلمة ترافق الهدية (اختياري)">
         <button type="button" class="btn full" onclick="aplGift('${id}')">إرسال الهدية</button>
@@ -3641,13 +3661,13 @@ async function aplGift(id){
   const n = k => Math.max(0, parseInt($(k).value || '0', 10) || 0);
   const res = {}; RES.forEach(q => res[q.k] = n('aplR_' + q.k));
   const units = {}; if($('aplUnit').value && n('aplUnitN')) units[$('aplUnit').value] = n('aplUnitN');
-  const g = { maester: true, stars: n('aplStars'), ...res, units, note: $('aplNote').value.trim() };
-  if(!g.stars && !Object.values(res).some(Boolean) && !Object.keys(units).length){ aplNote('حدّد ما تريد إرساله'); return; }
-  const { error } = await sb.rpc('admin_gift', { p_player: id, p_stars: g.stars, p_res: res, p_units: units, p_note: g.note || null });
+  const g = { maester: true, stars: n('aplStars'), inf: n('aplInf'), ...res, units, note: $('aplNote').value.trim() };
+  if(!g.stars && !g.inf && !Object.values(res).some(Boolean) && !Object.keys(units).length){ aplNote('حدّد ما تريد إرساله'); return; }
+  const { error } = await sb.rpc('admin_gift', { p_player: id, p_stars: g.stars, p_res: res, p_units: units, p_note: g.note || null, p_influence: g.inf });
   if(error){ aplNote(cleanErr(error)); return; }
   $('aplConv').querySelector('.aplnone')?.remove();
   $('aplConv').insertAdjacentHTML('beforeend', `<div class="ambub me"><span class="amwho">${maesterMark()}المايستر الأكبر</span><div class="ambody">${giftBubble(g, true)}</div><time>الآن</time></div>`);
-  ['aplStars', 'aplUnitN', ...RES.map(q => 'aplR_' + q.k)].forEach(k => $(k).value = 0); $('aplNote').value = ''; $('aplUnit').value = '';
+  ['aplStars', 'aplInf', 'aplUnitN', ...RES.map(q => 'aplR_' + q.k)].forEach(k => $(k).value = 0); $('aplNote').value = ''; $('aplUnit').value = '';
   $('aplConv').scrollTop = 1e9; aplNote('وصلته الهدية، وظهرت في المحادثة', true);
 }
 
@@ -3702,6 +3722,33 @@ async function loadBestTop(){
   $('bestTop').innerHTML = `<div class="bcw pane"><div id="bcdBig2">${bestBig()}</div><div class="bcper">${bestPeriod()}</div><h4 class="gnh">المرشحون: الأكثر إعجاباً ثم الأكثر قراءة</h4>${await bestCandsHtml()}</div>`;
 }
 loadBestCycle();
+
+// ===== هدية لكل اللاعبين =====
+let GA_N = 0;
+async function loadGiftAll(){
+  await loadUnits();
+  const sel = $('gaUnit'); if(sel.options.length < 2) sel.insertAdjacentHTML('beforeend', UNITS.map(u => `<option value="${u.code}">${esc(u.name_ar)}</option>`).join(''));
+  const { data } = await sb.rpc('admin_players_count'); GA_N = Number(data || 0);
+  $('gaSub').textContent = `تصل الهدية إلى كل لاعب (${arN(GA_N)} لاعباً)، وتظهر في صندوقه بطاقة «هدية من المايستر الأكبر».`;
+  document.querySelectorAll('.gaf input, .gaf select').forEach(e => e.oninput = gaPreview); gaPreview();
+}
+function gaVals(){
+  const n = k => Math.max(0, parseInt($(k).value || '0', 10) || 0);
+  const res = {}; RES.forEach(q => res[q.k] = n('gaR_' + q.k));
+  const units = {}; if($('gaUnit').value && n('gaUnitN')) units[$('gaUnit').value] = n('gaUnitN');
+  return { maester: true, all: true, stars: n('gaStars'), inf: n('gaInf'), ...res, units, note: $('gaNote').value.trim() };
+}
+function gaEmpty(g){ return !g.stars && !g.inf && !RES.some(q => g[q.k]) && !Object.keys(g.units).length; }
+function gaPreview(){ const g = gaVals(); $('gaPrev').innerHTML = gaEmpty(g) ? '' : `<div class="gaph">هكذا تظهر في صندوق كل لاعب:</div>${giftBubble(Object.assign({}, g, { inf: g.inf }), false)}`; }
+async function giftAll(){
+  const g = gaVals(); if(gaEmpty(g)){ $('gaMsg').textContent = 'حدّد ما تريد إرساله'; $('gaMsg').className = 'msg err'; return; }
+  if(!(await uiConfirm(`تُرسل هذه الهدية إلى ${arN(GA_N)} لاعباً: ${giftWords(g).replace('نفوذ', g.inf + ' نفوذ')} لكل لاعب.`, 'هدية لكل اللاعبين', 'إرسال'))) return;
+  const res = {}; RES.forEach(q => res[q.k] = g[q.k]);
+  const { data, error } = await sb.rpc('admin_gift_all', { p_stars: g.stars, p_res: res, p_units: g.units, p_influence: g.inf, p_note: g.note || null });
+  if(error){ $('gaMsg').textContent = cleanErr(error); $('gaMsg').className = 'msg err'; return; }
+  document.querySelectorAll('.gaf input[type=number]').forEach(e => e.value = 0); $('gaNote').value = ''; $('gaUnit').value = ''; gaPreview();
+  $('gaMsg').textContent = `وصلت الهدية إلى ${arN(data)} لاعباً`; $('gaMsg').className = 'msg ok';
+}
 
 // ===== المقالات الجديدة (المايستر الأكبر) =====
 async function updateNewArts(){
@@ -4578,10 +4625,11 @@ function dmPreview(b){ const g = giftOf(b); return g ? (g.maester ? 'هدية: '
 function giftBubble(g, mine){
   const st = Number(g.stars || 0) > 0 ? `<span class="gfst">${coinsHtml(g.stars)}</span>` : '';
   const un = Object.entries(g.units || {}).map(([k, n]) => `<span>${Number(n).toLocaleString('ar')} ${esc(unitName(k))}</span>`).join('');
-  const t = g.maester ? (mine ? 'أرسلتَ هدية' : 'هدية من المايستر الأكبر') : (mine ? 'أرسلتَ موارد' : 'وصلتك موارد');
-  return `<div class="gfb ${g.maester ? 'mg' : ''}"><b>${t}</b><div class="gfl">${st}${RES.filter(r => g[r.k] > 0).map(r => `<span>${resImg(r.k)}${Number(g[r.k]).toLocaleString('ar')} ${r.n}</span>`).join('')}${un}</div>${g.note ? `<div class="gfn">${esc(g.note)}</div>` : ''}</div>`;
+  const t = g.maester ? (mine ? (g.all ? 'أرسلتَ هدية لكل اللاعبين' : 'أرسلتَ هدية') : (g.all ? 'هدية من المايستر الأكبر إلى أهل الممالك' : 'هدية من المايستر الأكبر')) : (mine ? 'أرسلتَ موارد' : 'وصلتك موارد');
+  const inf = Number(g.inf || 0) > 0 ? `<span class="gfinf">${icon('crown')}${mine ? Number(g.inf).toLocaleString('ar') + ' نفوذ' : 'نفوذ في الممالك'}</span>` : '';
+  return `<div class="gfb ${g.maester ? 'mg' : ''}"><b>${t}</b><div class="gfl">${st}${RES.filter(r => g[r.k] > 0).map(r => `<span>${resImg(r.k)}${Number(g[r.k]).toLocaleString('ar')} ${r.n}</span>`).join('')}${un}${inf}</div>${g.note ? `<div class="gfn">${esc(g.note)}</div>` : ''}</div>`;
 }
-function giftWords(g){ const p = []; if(Number(g.stars)) p.push(formatCoins(g.stars)); RES.forEach(r => { if(g[r.k] > 0) p.push(g[r.k] + ' ' + r.n); }); Object.entries(g.units || {}).forEach(([k, n]) => p.push(n + ' ' + unitName(k))); return p.join('، '); }
+function giftWords(g){ const p = []; if(Number(g.stars)) p.push(formatCoins(g.stars)); RES.forEach(r => { if(g[r.k] > 0) p.push(g[r.k] + ' ' + r.n); }); Object.entries(g.units || {}).forEach(([k, n]) => p.push(n + ' ' + unitName(k))); if(Number(g.inf)) p.push('نفوذ'); return p.join('، '); }
 async function giftDialog(){
   if(!threadWith) return;
   const { data: st, error } = await sb.rpc('gift_state', { p_to: threadWith });
