@@ -589,19 +589,28 @@
   .gnlh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap} .gnlh .gnh{margin-bottom:0} .gnlh .ilper{margin-top:20px}
   .gnl{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
   .mw{text-align:right;white-space:normal} .mw textarea{width:100%;margin:0;min-height:120px} .mwprev{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto;margin-bottom:12px;padding:10px;border-radius:12px;background:rgba(0,0,0,.18)}
-  .apl{text-align:right;white-space:normal}
-  .aplst{display:grid;grid-template-columns:repeat(4,1fr);gap:8px} .aplst>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.18)}
-  .aplst span{font-size:11.5px;color:var(--muted)} .aplst b{font-family:var(--fh);font-size:16px;text-align:center}
-  .aplt{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-  .aplres{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px} .aplres span{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;padding:3px 10px 3px 6px;border-radius:999px;background:rgba(255,255,255,.05)} .aplres .rimg{width:18px;height:18px}
-  .apltabs{display:flex;gap:6px;margin:16px 0 10px;border-bottom:1px solid var(--line)}
-  .apltabs button{display:inline-flex;align-items:center;gap:6px;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font:inherit;font-family:var(--fh);font-size:14px;padding:8px 12px;cursor:pointer;margin-bottom:-1px}
-  .apltabs button.on{color:#f0dcae;border-bottom-color:#e8c47e} .apltabs .ic{width:15px;height:15px}
-  .aplpane{display:none} .aplpane.on{display:block}
-  .aplsend{display:flex;gap:8px;align-items:flex-end} .aplsend textarea{flex:1;margin:0;min-height:70px} .aplsend .btn{width:auto;padding:0 22px;height:44px}
-  .aplg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px} .aplg label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)} .aplg label .rimg{width:16px;height:16px;vertical-align:-3px} .aplg input{margin:0}
-  .aplu{display:grid;grid-template-columns:1fr 110px;gap:8px;margin:10px 0} .aplu select,.aplu input{margin:0}
-  #aplNote{margin:0 0 10px}
+  .aplov{position:fixed;inset:0;z-index:90;background:rgba(4,7,11,.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:2vh 2vw}
+  body.noscroll{overflow:hidden}
+  .aplbox{width:min(1240px,100%);height:min(900px,96vh);display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--panel);border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6);text-align:right}
+  .aplhd{position:relative;flex:none;display:flex;align-items:center;gap:16px;padding:16px 22px;background:linear-gradient(90deg,rgba(0,0,0,.1),rgba(0,0,0,.6)),var(--grad)}
+  .aplhd>img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
+  .aplhn{flex:1;min-width:0;color:#fff} .aplhn b{display:block;font-family:var(--fh);font-size:24px;text-shadow:0 2px 6px rgba(0,0,0,.5)} .aplhn>span{font-size:13.5px;color:rgba(255,255,255,.85)}
+  .aplhn .aplt{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .aplhb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end} .aplhb .btn{margin:0;background:rgba(0,0,0,.35);color:#fff;border-color:rgba(255,255,255,.25)}
+  .aplx{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.4);color:#fff;font-size:22px;line-height:1;cursor:pointer;margin-inline-start:6px}
+  .aplgrid{flex:1;min-height:0;display:grid;grid-template-columns:400px 1fr}
+  .aplside{overflow-y:auto;padding:18px 20px;border-inline-end:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+  .aplst{display:grid;grid-template-columns:1fr 1fr;gap:8px} .aplst>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.18)}
+  .aplst span{font-size:11.5px;color:var(--muted)} .aplst b{font-family:var(--fh);font-size:17px;text-align:center}
+  .aplres{display:flex;flex-wrap:wrap;gap:6px} .aplres span{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;padding:3px 10px 3px 6px;border-radius:999px;background:rgba(255,255,255,.05)} .aplres .rimg{width:18px;height:18px}
+  .aplh{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font-family:var(--fh);font-size:15px;color:#f0dcae} .aplh .ic{width:16px;height:16px;color:#e8c47e}
+  .aplg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px} .aplg label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)} .aplg input{margin:0;padding:0 6px;height:38px;text-align:center}
+  .aplu{display:grid;grid-template-columns:1fr 90px;gap:6px} .aplu select,.aplu input{margin:0} #aplNote{margin:0}
+  .aplchat{min-height:0;display:flex;flex-direction:column;padding:18px 20px 16px}
+  .aplconv{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;background:rgba(0,0,0,.2);border:1px solid var(--line);margin-top:8px}
+  .aplconv .ambub{max-width:80%} .aplnone{margin:auto;color:var(--muted);text-align:center}
+  .aplsend{flex:none;display:flex;gap:8px;align-items:flex-end;margin-top:10px} .aplsend textarea{flex:1;margin:0;min-height:64px;resize:vertical} .aplsend .btn{width:auto;padding:0 26px;height:48px}
+  @media (max-width:900px){ .aplbox{height:96vh} .aplgrid{grid-template-columns:1fr;overflow-y:auto} .aplside{overflow:visible;border-inline-end:0;border-bottom:1px solid var(--line)} .aplchat{min-height:70vh} .aplhd{flex-wrap:wrap} .aplhb{width:100%;justify-content:flex-start} .aplg{grid-template-columns:repeat(3,1fr)} }
   .gfb.mg{border-color:rgba(232,196,126,.5)} .gfst{font-family:var(--fh)} .gfn{margin-top:6px;font-size:13.5px;color:#e9dcc0;font-style:italic}
   .gnq{margin:0;max-width:260px;height:38px} .gnl .cm i{font-style:normal;font-size:11px;color:var(--muted);margin-inline-start:4px}
   .btn.danger{color:#f3b1a8;border-color:rgba(192,57,43,.5)}
@@ -1490,6 +1499,7 @@
 <div id="cgWrap" class="hidden" role="dialog" aria-modal="true" aria-labelledby="cgTitle" onclick="if(event.target===this)coinGuide(false)"><div class="cg" id="cgBox"></div></div>
 <div id="maint" class="maint hidden" role="alertdialog" aria-labelledby="maintT"><div class="mtbox"><div class="mtseal" id="maintSeal"></div>
   <h2 id="maintT">الأبواب مغلقة</h2><p id="maintMsg"></p><button type="button" class="mtlink" onclick="maintLogin()">دخول المايستر الأكبر</button></div></div>
+<div id="aplOv" class="aplov hidden" onclick="if(event.target===this)closeApl()"><div class="aplbox" id="aplBox" role="dialog" aria-modal="true"></div></div>
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="mbox"><div class="mhead" id="mHead"><div class="crest" id="mCrest"></div><div class="msub" id="mPre"></div><h3 id="mTitle"></h3><div class="msub" id="mSubT"></div></div>
   <div class="mbody" id="mBody"></div><div class="mact" id="mAct"></div></div>
@@ -3542,46 +3552,58 @@ async function maesterWrite(id){
 }
 
 // ===== لوحة اللاعب (المايستر) =====
+let APL_ID = null;
+function closeApl(){ $('aplOv').classList.add('hidden'); document.body.classList.remove('noscroll'); APL_ID = null; }
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && APL_ID && $('modal').classList.contains('hidden')) closeApl(); });
 async function adminPlayer(id){
+  if(!$('modal').classList.contains('hidden')) closeModal(false);
+  APL_ID = id;
+  $('aplBox').innerHTML = '<div class="empty" style="padding:60px">…</div>';
+  $('aplOv').classList.remove('hidden'); document.body.classList.add('noscroll');
   const [{ data: p }, { data: x }, { data: th }] = await Promise.all([sb.rpc('public_profile', { p_id: id }), sb.rpc('admin_player_extra', { p_id: id }), sb.rpc('admin_mail_thread', { p_player: id }), loadTitles(), sigilColors(), loadUnits()]);
-  if(!p){ uiAlert('لم يُعثر على هذا اللاعب.', 'لوحة اللاعب'); return; }
+  if(!p){ closeApl(); uiAlert('لم يُعثر على هذا اللاعب.', 'لوحة اللاعب'); return; }
   const lord = p.gender === 'f' ? 'سيدتي' : 'سيدي', hs = honorList(id), r = (x && x.res) || {};
-  const last = (th || []).slice(-5);
-  const conv = last.length ? last.map(m => `<div class="ambub ${m.mine ? 'me' : 'them'}"><div class="ambody">${giftOf(m.body) ? giftBubble(giftOf(m.body), m.mine) : esc(m.body)}</div><time>${agoAr(m.created_at)}</time></div>`).join('') : '<div class="meta" style="text-align:center;padding:10px">لا مراسلات بينكما بعد</div>';
-  const html = `<div class="apl">
-    <div class="aplst">
-      <div><span>النفوذ</span><b>${arN(p.influence)}</b></div>
-      <div><span>الخزينة</span><b>${coinsHtml(x ? x.treasury : 0)}</b></div>
-      <div><span>المقالات</span><b>${arN(p.articles)}</b></div>
-      <div><span>القلعة</span><b>${p.castle ? esc(p.castle) : '—'}</b></div>
+  const conv = (th || []).map(m => `<div class="ambub ${m.mine ? 'me' : 'them'}">${m.mine ? `<span class="amwho">${maesterMark()}المايستر الأكبر</span>` : ''}<div class="ambody">${giftOf(m.body) ? giftBubble(giftOf(m.body), m.mine) : esc(m.body)}</div><time>${new Date(m.created_at).toLocaleString('ar', { day:'numeric', month:'short', hour:'numeric', minute:'2-digit' })}</time></div>`).join('')
+    || '<div class="aplnone">لا مراسلات بينكما بعد. اكتب أول رسالة في الأسفل.</div>';
+  $('aplBox').innerHTML = `
+    <div class="aplhd" style="--grad:${gradFor(p.family_code)}">
+      <img src="sigils/${p.family_code}.webp" alt="" onerror="this.remove()">
+      <div class="aplhn"><b>${esc(p.name)}</b><span>${esc(p.family || '')}${p.region ? ' · ' + esc(p.region) : ''}${p.castle ? ' · ' + (p.gender === 'f' ? 'سيدة ' : 'سيد ') + esc(p.castle) : ''}</span>${hs.length ? `<div class="aplt">${hs.map(titleChip).join('')}</div>` : ''}</div>
+      <div class="aplhb"><button type="button" class="btn small ghost" onclick="closeApl();managePlayer('${id}')">إدارة كاملة</button><button type="button" class="btn small ghost" onclick="closeApl();renamePlayer('${id}')">تعديل الاسم</button><button type="button" class="btn small ghost" onclick="closeApl();openInfLog('${id}','${esc(p.name).replace(/'/g, '')}')">سجل النفوذ</button><button type="button" class="btn small ghost" onclick="closeApl();playerCard('${id}',true)">البطاقة العامة</button>
+        <button type="button" class="aplx" onclick="closeApl()" aria-label="إغلاق">×</button></div>
     </div>
-    ${hs.length ? `<div class="aplt">${hs.map(titleChip).join('')}</div>` : ''}
-    <div class="aplres">${RES.map(q => `<span>${resImg(q.k)}${arN(r[q.k] || 0)} ${q.n}</span>`).join('')}</div>
-    <div class="apltabs"><button type="button" class="on" data-t="msg" onclick="aplTab('msg')">${icon('mail')} مراسلة</button><button type="button" data-t="gift" onclick="aplTab('gift')">${icon('crown')} هدية</button></div>
-    <div class="aplpane on" data-t="msg"><div class="mwprev" id="aplConv">${conv}</div>
-      <div class="aplsend"><textarea id="aplBody" rows="3" maxlength="4000" placeholder="${lord}، …"></textarea><button type="button" class="btn" onclick="aplSend('${id}')">إرسال</button></div></div>
-    <div class="aplpane" data-t="gift">
-      <div class="aplg"><label>نجوم<input id="aplStars" type="number" min="0" value="0"></label>${RES.map(q => `<label>${resImg(q.k)} ${q.n}<input id="aplR_${q.k}" type="number" min="0" value="0"></label>`).join('')}</div>
-      <div class="aplu"><select id="aplUnit"><option value="">بلا جنود</option>${UNITS.map(u => `<option value="${u.code}">${esc(u.name_ar)}</option>`).join('')}</select><input id="aplUnitN" type="number" min="0" value="0" aria-label="عدد الجنود"></div>
-      <input id="aplNote" maxlength="200" placeholder="كلمة ترافق الهدية (اختياري)">
-      <button type="button" class="btn full" onclick="aplGift('${id}')">إرسال الهدية</button></div>
-    <div class="msg" id="aplMsg"></div></div>`;
-  const v = await uiModal({ title: p.name, sub: `${p.family || ''}${p.region ? ' · ' + p.region : ''}`, fam: p.family_code, wide: true, html,
-    buttons: [{ label: 'إدارة', value: 'manage', kind: 'ghost' }, { label: 'الاسم', value: 'rename', kind: 'ghost' }, { label: 'النفوذ', value: 'inf', kind: 'ghost' }, { label: 'البطاقة', value: 'card', kind: 'ghost' }, { label: 'إغلاق', value: false }] });
-  if(v === 'manage') managePlayer(id);
-  if(v === 'rename') renamePlayer(id);
-  if(v === 'inf') openInfLog(id, p.name);
-  if(v === 'card') playerCard(id, true);
-  const cv = $('aplConv'); if(cv) cv.scrollTop = 1e9;
+    <div class="aplgrid">
+      <section class="aplside">
+        <div class="aplst">
+          <div><span>النفوذ</span><b>${arN(p.influence)}</b></div>
+          <div><span>الخزينة</span><b>${coinsHtml(x ? x.treasury : 0)}</b></div>
+          <div><span>المقالات</span><b>${arN(p.articles)}</b></div>
+          <div><span>القلعة</span><b>${p.castle ? esc(p.castle) : '—'}</b></div>
+        </div>
+        <div class="aplres">${RES.map(q => `<span>${resImg(q.k)}${arN(r[q.k] || 0)} ${q.n}</span>`).join('')}</div>
+        <h4 class="aplh">${icon('crown')} إرسال هدية</h4>
+        <div class="aplg"><label>نجوم<input id="aplStars" type="number" min="0" value="0"></label>${RES.map(q => `<label>${q.n}<input id="aplR_${q.k}" type="number" min="0" value="0"></label>`).join('')}</div>
+        <div class="aplu"><select id="aplUnit"><option value="">بلا جنود</option>${UNITS.map(u => `<option value="${u.code}">${esc(u.name_ar)}</option>`).join('')}</select><input id="aplUnitN" type="number" min="0" value="0" aria-label="عدد الجنود"></div>
+        <input id="aplNote" maxlength="200" placeholder="كلمة ترافق الهدية (اختياري)">
+        <button type="button" class="btn full" onclick="aplGift('${id}')">إرسال الهدية</button>
+        <div class="msg" id="aplMsg"></div>
+      </section>
+      <section class="aplchat">
+        <h4 class="aplh">${icon('mail')} المراسلة</h4>
+        <div class="aplconv" id="aplConv">${conv}</div>
+        <div class="aplsend"><textarea id="aplBody" rows="3" maxlength="4000" placeholder="${lord}، …" onkeydown="if(event.key==='Enter'&&(event.ctrlKey||event.metaKey)){event.preventDefault();aplSend('${id}')}"></textarea><button type="button" class="btn" onclick="aplSend('${id}')">إرسال</button></div>
+      </section>
+    </div>`;
+  $('aplConv').scrollTop = 1e9;
 }
-function aplTab(t){ document.querySelectorAll('.apltabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); document.querySelectorAll('.aplpane').forEach(d => d.classList.toggle('on', d.dataset.t === t)); }
-function aplNote(t, ok){ const m = $('aplMsg'); m.textContent = t; m.className = 'msg ' + (ok ? 'ok' : 'err'); }
+function aplNote(t, ok){ const m = $('aplMsg'); if(!m) return; m.textContent = t; m.className = 'msg ' + (ok ? 'ok' : 'err'); }
 async function aplSend(id){
   const body = $('aplBody').value.trim(); if(!body) return;
   const { error } = await sb.rpc('admin_mail_reply', { p_player: id, p_body: body });
   if(error){ aplNote(cleanErr(error)); return; }
-  $('aplConv').insertAdjacentHTML('beforeend', `<div class="ambub me"><div class="ambody">${esc(body)}</div><time>الآن</time></div>`);
-  $('aplConv').scrollTop = 1e9; $('aplBody').value = ''; aplNote('أُرسلت الرسالة', true);
+  $('aplConv').querySelector('.aplnone')?.remove();
+  $('aplConv').insertAdjacentHTML('beforeend', `<div class="ambub me"><span class="amwho">${maesterMark()}المايستر الأكبر</span><div class="ambody">${esc(body)}</div><time>الآن</time></div>`);
+  $('aplConv').scrollTop = 1e9; $('aplBody').value = '';
 }
 async function aplGift(id){
   const n = k => Math.max(0, parseInt($(k).value || '0', 10) || 0);
@@ -3591,9 +3613,10 @@ async function aplGift(id){
   if(!g.stars && !Object.values(res).some(Boolean) && !Object.keys(units).length){ aplNote('حدّد ما تريد إرساله'); return; }
   const { error } = await sb.rpc('admin_gift', { p_player: id, p_stars: g.stars, p_res: res, p_units: units, p_note: g.note || null });
   if(error){ aplNote(cleanErr(error)); return; }
-  $('aplConv').insertAdjacentHTML('beforeend', `<div class="ambub me"><div class="ambody">${giftBubble(g, true)}</div><time>الآن</time></div>`);
+  $('aplConv').querySelector('.aplnone')?.remove();
+  $('aplConv').insertAdjacentHTML('beforeend', `<div class="ambub me"><span class="amwho">${maesterMark()}المايستر الأكبر</span><div class="ambody">${giftBubble(g, true)}</div><time>الآن</time></div>`);
   ['aplStars', 'aplUnitN', ...RES.map(q => 'aplR_' + q.k)].forEach(k => $(k).value = 0); $('aplNote').value = ''; $('aplUnit').value = '';
-  aplTab('msg'); $('aplConv').scrollTop = 1e9; aplNote('وصلته الهدية، وظهرت في محادثتكما', true);
+  $('aplConv').scrollTop = 1e9; aplNote('وصلته الهدية، وظهرت في المحادثة', true);
 }
 
 // ===== المقالات الجديدة (المايستر الأكبر) =====
