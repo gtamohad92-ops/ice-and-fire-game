@@ -626,7 +626,7 @@
   .bcs{display:flex;gap:6px} .bcs>span{display:flex;flex-direction:column;align-items:center;min-width:52px;padding:3px 6px;border-radius:8px;background:rgba(0,0,0,.2);font-size:11px;color:var(--muted)} .bcs b{font-family:var(--fh);font-size:15px;color:var(--text)}
   .bcr .btn{margin:0;white-space:nowrap} .bcw.pane{margin:12px 0 18px}
   @media (max-width:640px){ .bcr{flex-wrap:wrap} .bcs{order:5} .bcbig span{min-width:64px} }
-  body.is-mst .hide-adm{display:none}
+  body.is-mst .hide-adm{display:none} body.is-mst nav a{padding:8px 11px;font-size:14.5px}
   .admtools{display:flex;align-items:stretch;height:46px;border-radius:40px;border:1px solid rgba(232,196,126,.35);background:linear-gradient(180deg,rgba(232,196,126,.12),rgba(232,196,126,.04));overflow:visible}
   .atool{position:relative;display:flex;align-items:center;gap:9px;padding:0 14px 0 8px;border:0;background:none;color:#f0dcae;font:inherit;cursor:pointer;border-radius:40px}
   .atool:hover{background:rgba(232,196,126,.08)}
@@ -1280,6 +1280,8 @@
   <a href="#market" data-r="market" class="auth-only hidden">السوق</a>
   <a href="#war" data-r="war" class="player-only hidden">المعارك</a>
   <a href="#castles" data-r="castles" class="auth-only">القلاع</a>
+  <a href="#houses" data-r="houses" class="admin-only hidden">العائلات</a>
+  <a href="#lords" data-r="lords" class="admin-only hidden">سادة القلاع</a>
   <a href="#inbox" data-r="inbox" class="player-only hidden">الرسائل <span id="unread" class="badge pending hidden"></span></a>
   <a href="#admin" data-r="admin" class="admin-only hidden">لوحة المايستر <span id="admTotal" class="badge pending hidden"></span></a>
   <a href="#players" data-r="players" class="admin-only hidden">اللاعبون</a>
@@ -1658,7 +1660,7 @@
       <button data-p="site" onclick="admPane('site')"><i class="aic" data-ic="tower"></i><span>التحكم بالموقع</span></button>
       <button data-p="log" onclick="admPane('log')"><i class="aic" data-ic="pen"></i><span>سجل الأحداث</span></button>
     </div>
-    <div class="admlinks"><a href="#houses">العائلات</a><a href="#lords">سادة القلاع</a><a href="#players">اللاعبون</a><a href="#moderation">الرقابة</a><a href="#alerts">التنبيهات</a><a href="#market">السوق</a></div>
+    <div class="admlinks"><a href="#players">اللاعبون</a><a href="#moderation">الرقابة</a><a href="#alerts">التنبيهات</a><a href="#market">السوق</a></div>
   </aside>
   <div class="admmain">
    <div id="admAlerts"></div>
