@@ -1557,8 +1557,8 @@
     <div class="amail"><div class="amlist" id="amList"></div>
     <div class="amth" id="amTh"><div class="empty">اختر رسالة من القائمة</div></div></div></div>
    <div class="apane" data-p="reports"><h3 class="aph">تقارير القادة</h3>
-    <div class="sub">رسائل المعارك والتهديدات والجواسيس ورسائل المايستر الآلية، كما وصلت إلى اللاعبين، من أحدثها.</div>
-    <div class="mstabs" style="margin-top:12px"><button type="button" id="arTabB" class="on" onclick="AR_TAB='b';loadAdminReports()">المعارك</button><button type="button" id="arTabT" onclick="AR_TAB='t';loadAdminReports()">التهديدات</button><button type="button" id="arTabS" onclick="AR_TAB='s';loadAdminReports()">الجواسيس</button><button type="button" id="arTabM" onclick="AR_TAB='m';loadAdminReports()">رسائل المايستر</button></div>
+    <div class="sub">رسائل المعارك والتهديدات والجواسيس، كما وصلت إلى اللاعبين، من أحدثها.</div>
+    <div class="mstabs" style="margin-top:12px"><button type="button" id="arTabB" class="on" onclick="AR_TAB='b';loadAdminReports()">المعارك</button><button type="button" id="arTabT" onclick="AR_TAB='t';loadAdminReports()">التهديدات</button><button type="button" id="arTabS" onclick="AR_TAB='s';loadAdminReports()">الجواسيس</button></div>
     <div id="arList"></div><button class="btn ghost full hidden" id="arMore" onclick="loadAdminReports(true)">عرض الأقدم</button></div>
    <div class="apane" data-p="inflog"><h3 class="aph">سجل النفوذ</h3>
     <div class="sub">كل نفوذ يكسبه اللاعبون أو يخسرونه، ومصدره.</div>
@@ -2637,7 +2637,7 @@ let AR_TAB = 'b', AR_LAST = null;
 function asPlayer(p, fn){ const real = me; me = Object.assign({}, real, { id: p.id, family_code: p.family, gender: p.gender, is_admin: false }); try { return fn(); } finally { me = real; } }
 function arTo(name, fam){ return `<div class="arto">${fam ? `<img src="sigils/${fam}.webp" alt="" onerror="this.remove()">` : ''}وصلت إلى <b>${esc(name)}</b></div>`; }
 async function loadAdminReports(more){
-  ['B','T','S','M'].forEach(k => $('arTab' + k).classList.toggle('on', AR_TAB === k.toLowerCase()));
+  ['B','T','S'].forEach(k => $('arTab' + k).classList.toggle('on', AR_TAB === k.toLowerCase()));
   if(!more){ AR_LAST = null; $('arList').innerHTML = '<div class="empty">...</div>'; }
   await Promise.all([loadUnits(), loadFamilyMap(), sigilColors()]);
   const { data, error } = await sb.rpc({ b:'admin_battle_feed', t:'admin_threat_feed', s:'admin_spy_feed', m:'admin_maester_letters' }[AR_TAB], { p_before: more ? AR_LAST : null });
