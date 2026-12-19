@@ -2873,6 +2873,7 @@ function renderCastles(){
         if(c.mine && c.holder_id !== me.id && !iHold) btn = `<button class="btn small ghost" onclick="claimCastle(${c.id})">تولّي السيادة</button>`;
         else if(c.holder_id === me.id) btn = `<button class="btn small ghost" onclick="releaseCastle()">التخلي عن السيادة</button>`;
         else if(!c.mine && myCastles < 2 && !iHold) btn = `<button class="btn small" onclick="attackCastle(${c.id})">${icon('swords')} هجوم</button>`;
+        else if(!c.mine) btn = `<button class="btn small ghost locked" onclick="whyNoAttack(${iHold ? 1 : 2})" title="لماذا لا أستطيع الهجوم؟">${icon('key')} هجوم</button>`;
         if(!c.mine) btn = `<div class="cbtns"><button class="btn small ghost" onclick="spyCastle(${c.id})">${icon('spies')} أرسل جواسيس</button>${btn}</div>`;
       }
       const left = c.spied_until ? Math.max(1, Math.ceil((new Date(c.spied_until) - new Date()) / 36e5)) : 0;
@@ -2912,6 +2913,12 @@ async function claimCastle(id){
 async function releaseCastle(){
   if(!(await uiConfirm('التخلي عن سيادة القلعة؟ سيعود الحرس للدفاع عنها.'))) return;
   await sb.rpc('release_castle'); loadCastles(); if(location.hash === '#me') loadMe();
+}
+function whyNoAttack(r){
+  const myC = CASTLES.find(c => me && c.holder_id === me.id);
+  uiAlert(r === 1
+    ? `أنت ${me.gender === 'f' ? 'سيدة' : 'سيد'} ${myC ? esc(myC.name_ar) : 'قلعة'}، وسيد القلعة يبقى فيها ليحميها، فلا يخرج بجيشه للهجوم على القلاع.\n\nإن أردت الهجوم، تخلَّ عن السيادة أولاً من زر «التخلي عن السيادة» بجانب قلعتك. ويبقى الهجوم على اللاعبين متاحاً لك من صفحة المعارك.`
+    : 'عائلتك تملك قلعتين، وهو أقصى ما تملكه عائلة واحدة.\n\nيبقى الهجوم على اللاعبين متاحاً لك من صفحة المعارك.', 'الهجوم على القلاع');
 }
 async function attackCastle(id){
   const c = CASTLES.find(x => x.id === id);
