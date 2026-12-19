@@ -491,6 +491,7 @@
   .cst.w{color:#b9f0c2} .cst.l{color:#f3b1a8} .cst.c{color:var(--muted)}
   .cmem{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px 4px}
   .cm{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 6px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;font-family:var(--fh)}
+  button.cm{background:none;color:var(--text);font:inherit;font-family:var(--fh);font-size:13.5px;cursor:pointer} button.cm:hover{border-color:rgba(232,196,126,.5)}
   .cm img{width:20px;height:20px;object-fit:contain} .cm i{font-style:normal;font-size:11px;color:var(--muted)} .cm.invited{opacity:.7;border-style:dashed}
   .cres{padding:4px 14px;font-size:13px;color:var(--muted)} .cact{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px 14px}
   .cinv{padding:8px 14px 14px} .cinv input{margin:0} .cres2{display:flex;flex-direction:column;margin-top:6px}
@@ -1505,6 +1506,7 @@
       <button data-p="best" onclick="admPane('best')"><i class="aic" data-ic="trophy"></i><span>أفضل مقال</span></button>
       <button data-p="mail" onclick="admPane('mail')"><i class="aic" data-ic="mail"></i><span>رسائل اللاعبين</span><em class="anb hidden" id="admMailN"></em></button>
       <button data-p="reports" onclick="admPane('reports')"><i class="aic" data-ic="swords"></i><span>تقارير القادة</span></button>
+      <button data-p="camps" onclick="admPane('camps')"><i class="aic" data-ic="flag"></i><span>الحملات</span><em class="anb hidden" id="admCampN"></em></button>
       <button data-p="broadcast" onclick="admPane('broadcast')"><i class="aic" data-ic="mail"></i><span>رسالة جماعية</span></button>
       <button data-p="news" onclick="admPane('news')"><i class="aic" data-ic="map"></i><span>المغدفة وموضوع الأسبوع</span></button>
       <button data-p="influence" onclick="admPane('influence')"><i class="aic" data-ic="crown"></i><span>النفوذ والترتيب</span></button>
@@ -1535,6 +1537,9 @@
     <div class="sub">رسائل الانتصار والهزيمة كما وصلت إلى اللاعبين، من أحدثها.</div>
     <div class="mstabs" style="margin-top:12px"><button type="button" id="arTabB" class="on" onclick="AR_TAB='b';loadAdminReports()">المعارك</button><button type="button" id="arTabT" onclick="AR_TAB='t';loadAdminReports()">التهديدات</button></div>
     <div id="arList"></div><button class="btn ghost full hidden" id="arMore" onclick="loadAdminReports(true)">عرض الأقدم</button></div>
+   <div class="apane" data-p="camps"><h3 class="aph">الحملات المشتركة</h3>
+    <div class="sub">الحملات القائمة أولاً، ثم ما انتهى خلال 14 يوماً.</div>
+    <div id="acList"></div></div>
    <div class="apane" data-p="broadcast">
   <h3>رسالة جماعية إلى كل اللاعبين</h3>
   <label>العنوان</label>
@@ -2532,6 +2537,7 @@ function admPane(p){
   ADM_PANE = p; try { sessionStorage.setItem('admPane', p); } catch(e){}
   document.querySelectorAll('#admNav button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
   document.querySelectorAll('#v-admin .apane').forEach(d => d.classList.toggle('on', d.dataset.p === p));
+  if(p === 'camps') loadAdminCamps();
 }
 const SET_GROUPS = { economy:'الاقتصاد والمكافآت', articles:'المقالات والقراءة', war:'المعارك والتجسس', threats:'التهديدات', gifts:'الموارد والرسائل وحرس الليل' };
 let SETTINGS = [];
@@ -2663,7 +2669,7 @@ async function loadAdmin(){
   $('admCrest').innerHTML = maesterMark();
   document.querySelectorAll('#admNav .aic').forEach(e => { if(!e.innerHTML) e.innerHTML = icon(e.dataset.ic); });
   let p0 = 'overview'; try { p0 = sessionStorage.getItem('admPane') || 'overview'; } catch(e){}
-  admPane(p0); renderNext();
+  admPane(p0); renderNext(); if(p0 !== 'camps') loadAdminCamps();
   loadRegions(); loadAdminMail(); loadSettings(); loadLog(); loadAdminReports(); loadBroadcasts(); loadBoard(); showCurTopic(); loadNewsAdmin(); renderOverview(); loadInfluence(); renderDecreesAdmin(); renderTreasury(); renderMerchant(); renderWatch(); renderThreats();
   const box = $('adminList');
   box.innerHTML = '<div class="empty">...</div>';
@@ -3184,6 +3190,34 @@ async function declareCampaign(id){
   if(error){ uiAlert(cleanErr(error), 'تعذر إعلان الحملة'); return; }
   await loadCastles();
   uiAlert('أُعلنت الحملة على ' + c.name_ar + '. ادعُ حلفاءك من بطاقة الحملة أعلى الصفحة قبل أن ينتهي وقت الحشد.', 'الحملة المشتركة', 'flag');
+}
+
+async function loadAdminCamps(){
+  const [{ data, error }] = await Promise.all([sb.rpc('admin_campaigns'), sigilColors()]);
+  if(error){ $('acList').innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
+  const rows = data || [], live = rows.filter(c => c.status === 'gathering').length, b = $('admCampN');
+  if(b){ b.textContent = live; b.classList.toggle('hidden', !live); }
+  if(!rows.length){ $('acList').innerHTML = '<div class="empty">لم تُعلن أي حملة بعد</div>'; return; }
+  const pen = CAMPR ? Number(CAMPR.penalty) : 10;
+  $('acList').innerHTML = `<div class="camps">${rows.map(c => {
+    const g = c.status === 'gathering', mem = c.members || [], joined = mem.filter(m => m.status === 'joined');
+    const sum = joined.reduce((a, m) => a + Number(m.atk || 0), 0), eff = Math.max(0.1, 1 - pen / 100 * (joined.length - 1));
+    const st = g ? `<span class="cst g">${icon('flag')} تزحف بعد ${campLeft(c.strikes_at)}</span>`
+      : c.status === 'won' ? '<span class="cst w">انتصرت</span>' : c.status === 'lost' ? '<span class="cst l">هُزمت</span>' : '<span class="cst c">تفرّقت</span>';
+    return `<div class="camp ${g ? 'on' : ''}" style="--grad:${gradFor(c.owner_family)}">
+      <div class="chd"><img src="sigils/${c.owner_family}.webp" alt="" onerror="this.remove()"><div><b>${esc(c.castle)}</b><small>${esc(c.owner_name||'')} · ${esc(c.region)} · ${c.holder_name ? 'السيد: ' + esc(c.holder_name) : 'بلا سيد'} · أُعلنت ${agoAr(c.created_at)}</small></div>${st}</div>
+      <div class="cmem">${mem.map(m => `<button type="button" class="cm ${m.status}" onclick="playerCard('${m.id}')"><img src="sigils/${m.family}.webp" alt="" onerror="this.remove()">${esc(m.name)}<i>${m.leader ? 'القائد' : m.status === 'joined' ? 'انضم' : m.status === 'declined' ? 'اعتذر' : 'مدعو'}${m.status === 'joined' ? ' · هجوم ' + arN(m.atk) : ''}</i></button>`).join('')}</div>
+      <div class="cres">${g ? `قوة الحملة المتوقعة: ${arN(Math.round(sum * eff))} (${arN(sum)} قبل نقص الكفاءة)` : c.attack ? `قوة الحملة ${arN(c.attack)} مقابل دفاع ${arN(c.defense)}` : esc(c.note || '')}</div>
+      ${g ? `<div class="cact"><button class="btn small ghost" onclick="cancelCamp(${c.id})">إلغاء الحملة</button></div>` : ''}
+    </div>`; }).join('')}</div>`;
+}
+async function cancelCamp(id){
+  const v = await uiModal({ title: 'إلغاء الحملة', text: 'تُلغى الحملة ويُبلَّغ أعضاؤها. هل يُردّ إليهم ما دفعوا؟', iconName: 'flag',
+    buttons: [{ label: 'تراجع', value: false, kind: 'ghost' }, { label: 'إلغاء دون ردّ', value: 'keep', kind: 'ghost' }, { label: 'إلغاء مع الردّ', value: 'refund' }] });
+  if(!v) return;
+  const { error } = await sb.rpc('admin_cancel_campaign', { p_id: id, p_refund: v === 'refund' });
+  if(error){ uiAlert(cleanErr(error)); return; }
+  toast('أُلغيت الحملة'); loadAdminCamps();
 }
 
 // ===== المقالات الجديدة (المايستر الأكبر) =====
