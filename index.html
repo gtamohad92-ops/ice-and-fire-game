@@ -607,6 +607,7 @@
   .aplu{display:grid;grid-template-columns:1fr 90px;gap:6px} .aplu select,.aplu input{margin:0} #aplNote{margin:0}
   .aplchat{min-height:0;display:flex;flex-direction:column;padding:18px 20px 16px}
   .aplconv{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;background:rgba(0,0,0,.2);border:1px solid var(--line);margin-top:8px}
+  .dmdel{display:inline-grid;place-items:center;width:22px;height:22px;margin-inline-start:8px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);cursor:pointer;opacity:.5;vertical-align:middle} .dmdel:hover{opacity:1;color:#e7806b;background:rgba(231,128,107,.12)} .amwho .dmdel svg{width:13px;height:13px}
   .aplconv .ambub{max-width:80%} .aplnone{margin:auto;color:var(--muted);text-align:center}
   .aplsend{flex:none;display:flex;gap:8px;align-items:flex-end;margin-top:10px} .aplsend textarea{flex:1;margin:0;min-height:64px;resize:vertical} .aplsend .btn{width:auto;padding:0 26px;height:48px}
   @media (max-width:900px){ .aplbox{height:96vh} .aplgrid{grid-template-columns:1fr;overflow-y:auto} .aplside{overflow:visible;border-inline-end:0;border-bottom:1px solid var(--line)} .aplchat{min-height:70vh} .aplhd{flex-wrap:wrap} .aplhb{width:100%;justify-content:flex-start} .aplg{grid-template-columns:repeat(3,1fr)} }
@@ -3068,7 +3069,7 @@ async function openAdminMail(id){
   const [{ data }, { data: pr }] = await Promise.all([sb.rpc('admin_mail_thread', { p_player: id }), sb.rpc('public_profile', { p_id: id })]);
   let day = '';
   const msgs = (data||[]).map(m => { const d = amDay(m.created_at), sep = d !== day ? `<div class="amday"><span>${d}</span></div>` : ''; day = d;
-    return sep + `<div class="ambub ${m.mine ? 'me' : 'them'}">${m.mine ? `<span class="amwho">${maesterMark()}المايستر الأكبر</span>` : ''}<div class="ambody">${dmCard(m.body, m.mine)}</div><time>${new Date(m.created_at).toLocaleTimeString('ar', { hour:'numeric', minute:'2-digit' })}</time></div>`; }).join('');
+    return sep + `<div class="ambub ${m.mine ? 'me' : 'them'}" data-dm="${m.id}">${m.mine ? `<span class="amwho">${maesterMark()}المايستر الأكبر${dmDelBtn(m.id)}</span>` : ''}<div class="ambody">${dmCard(m.body, m.mine)}</div><time>${new Date(m.created_at).toLocaleTimeString('ar', { hour:'numeric', minute:'2-digit' })}</time></div>`; }).join('');
   const safe = esc(pr?.name || '').replace(/'/g, '');
   $('amTh').innerHTML = `<div class="amhd" style="--grad:${gradFor(pr?.family_code)}">${pr?.family_code ? `<img src="sigils/${pr.family_code}.webp" alt="" onerror="this.remove()">` : ''}
       <div class="amhn"><b>${esc(pr?.name||'')}</b><span>${esc(pr?.family||'')}${pr?.region ? ' · ' + esc(pr.region) : ''}${pr?.castle ? ' · سيد ' + esc(pr.castle) : ''}</span></div>
@@ -3812,6 +3813,13 @@ async function maesterWrite(id){
   toast('أُرسلت الرسالة إلى ' + (pr?.name || ''));
 }
 
+function dmDelBtn(id){ return `<button type="button" class="dmdel" onclick="delMyDm(${id}, this)" title="حذف الرسالة" aria-label="حذف الرسالة"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>`; }
+async function delMyDm(id, btn){
+  if(!(await uiConfirm('حذف هذه الرسالة من محادثة اللاعب؟ لن يراها بعد ذلك.', 'حذف الرسالة', 'حذف'))) return;
+  const { error } = await sb.rpc('admin_delete_dm', { p_id: id });
+  if(error){ uiAlert(cleanErr(error), 'تعذر الحذف'); return; }
+  const b = btn.closest('.ambub'); if(b) b.remove();
+}
 // ===== لوحة اللاعب (المايستر) =====
 let APL_ID = null;
 function closeApl(){ $('aplOv').classList.add('hidden'); document.body.classList.remove('noscroll'); APL_ID = null; }
@@ -3824,7 +3832,7 @@ async function adminPlayer(id){
   const [{ data: p }, { data: x }, { data: th }] = await Promise.all([sb.rpc('public_profile', { p_id: id }), sb.rpc('admin_player_extra', { p_id: id }), sb.rpc('admin_mail_thread', { p_player: id }), loadTitles(), sigilColors(), loadUnits()]);
   if(!p){ closeApl(); uiAlert('لم يُعثر على هذا اللاعب.', 'لوحة اللاعب'); return; }
   const lord = p.gender === 'f' ? 'سيدتي' : 'سيدي', hs = honorList(id), r = (x && x.res) || {};
-  const conv = (th || []).map(m => `<div class="ambub ${m.mine ? 'me' : 'them'}">${m.mine ? `<span class="amwho">${maesterMark()}المايستر الأكبر</span>` : ''}<div class="ambody">${dmCard(m.body, m.mine)}</div><time>${new Date(m.created_at).toLocaleString('ar', { day:'numeric', month:'short', hour:'numeric', minute:'2-digit' })}</time></div>`).join('')
+  const conv = (th || []).map(m => `<div class="ambub ${m.mine ? 'me' : 'them'}" data-dm="${m.id}">${m.mine ? `<span class="amwho">${maesterMark()}المايستر الأكبر${dmDelBtn(m.id)}</span>` : ''}<div class="ambody">${dmCard(m.body, m.mine)}</div><time>${new Date(m.created_at).toLocaleString('ar', { day:'numeric', month:'short', hour:'numeric', minute:'2-digit' })}</time></div>`).join('')
     || '<div class="aplnone">لا مراسلات بينكما بعد. اكتب أول رسالة في الأسفل.</div>';
   $('aplBox').innerHTML = `
     <div class="aplhd" style="--grad:${gradFor(p.family_code)}">
