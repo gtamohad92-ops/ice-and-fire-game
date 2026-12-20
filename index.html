@@ -693,6 +693,17 @@
   .mletter.gc .mlh{background:radial-gradient(90% 160% at 95% 0%,rgba(255,214,110,.25),rgba(255,214,110,0) 60%),linear-gradient(135deg,#7a5c16,#1e1505);border-bottom-color:rgba(255,214,110,.3)}
   .mletter.gc .mlh.mimg.gcimg{background:linear-gradient(to left,rgba(14,17,24,.55) 0%,rgba(14,17,24,0) 40%),url(art/goldcloak_letters.webp?v=1) center/100% 100% no-repeat,linear-gradient(135deg,#7a5c16,#1e1505)!important}
   .mletter.gc .mlh b{color:#ffe08a} .mletter.gc .crest{color:#ffe08a}
+  .rvp{width:100%;padding:16px 18px;border-radius:16px;border:1px solid rgba(232,196,126,.5);background:rgba(232,196,126,.06);display:flex;flex-direction:column;gap:10px}
+  .rvh{display:flex;align-items:center;gap:8px;font-family:var(--fh);font-size:16px;color:#f0dcae} .rvh .ic{width:17px;height:17px;color:#e8c47e}
+  .rvl{font-size:13px;color:var(--muted)} .rvchips{display:flex;flex-wrap:wrap;gap:6px} .rvchips span{display:flex;align-items:baseline;gap:5px;padding:4px 12px;border-radius:999px;background:rgba(0,0,0,.25);font-size:12.5px;color:var(--muted)} .rvchips b{font-family:var(--fh);font-size:15px;color:var(--text)}
+  .rvbtns{display:flex;flex-wrap:wrap;gap:8px} .rvbtns .btn{width:auto;margin:0}
+  .rvc{display:flex;flex-direction:column;gap:10px;padding-top:6px;border-top:1px dashed var(--line)}
+  .rvgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .rvs{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border-radius:12px;background:rgba(0,0,0,.2)} .rvs>span{font-size:12px;color:var(--muted)}
+  .rvs>div{display:flex;align-items:center;gap:10px} .rvs b{min-width:34px;text-align:center;font-family:var(--fh);font-size:18px}
+  .rvs button{width:30px;height:30px;border-radius:50%;border:1px solid rgba(232,196,126,.5);background:rgba(232,196,126,.12);color:#f0dcae;font-size:17px;line-height:1;cursor:pointer;padding:0}
+  .pendc{font-style:normal;font-size:11px;font-family:var(--fh);padding:1px 8px;border-radius:999px;background:#e8c47e;color:#2a1d08;margin-inline-end:6px;vertical-align:2px}
+  @media (max-width:640px){ .rvgrid{grid-template-columns:1fr 1fr} }
   .pghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px} .pghead h2{margin:0} .pgsub{color:var(--muted);font-size:14px}
   .hsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
   .hscard{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(10,16,22,.55);display:flex;flex-direction:column}
@@ -2447,7 +2458,7 @@ async function loadArticle(id){
   if(me && me.is_admin) sb.rpc('admin_mark_article_read', { p_id: Number(id) }).then(() => updateNewArts());
   $('aTitle').textContent = '...'; $('aCat').innerHTML = ''; $('aAuthor').innerHTML = ''; $('aBody').textContent = ''; $('aActions').innerHTML = ''; $('aMsg').textContent = '';
   const { data: a, error } = await sb.from('articles')
-    .select('id,author_id,title,body,status,created_at,best_award,view_count,category,profiles!articles_author_id_fkey(username,family_code),likes(count)').eq('id', id).maybeSingle();
+    .select('id,author_id,title,body,status,created_at,best_award,view_count,category,word_count,topic_id,reward_stars,influence_total,prop_res,profiles!articles_author_id_fkey(username,family_code),likes(count)').eq('id', id).maybeSingle();
   if(error || !a){ $('aTitle').textContent = 'المقال غير موجود'; return; }
   const fc = a.profiles?.family_code;
   $('v-article').style.setProperty('--fg', gradFor(fc).replace('135deg', '90deg'));
@@ -2470,6 +2481,10 @@ async function loadArticle(id){
 
   if(me && !me.is_admin && me.id !== a.author_id && a.status === 'approved') trackView(a.id);
   CUR_SHARE = { id: a.id, title: a.title, name: a.profiles?.username || '', fam }; CUR_ART = a.id; $('aComm').classList.toggle('hidden', a.status !== 'approved'); if(a.status === 'approved') loadComments(a.id);
+  if(a.status === 'pending'){
+    if(me && me.is_admin) $('aActions').innerHTML = reviewPanel(a);
+    else if(me && me.id === a.author_id) $('aActions').innerHTML = `<div class="ctban">${icon('pen')}<span>مقالك بانتظار اعتماد المايستر الأكبر، ويُنشر في صفحة المقالات بعد اعتماده.</span></div>`;
+  }
   if(a.status === 'approved'){
     const own = me && me.id === a.author_id;
     const liked = myLikes.has(a.id);
@@ -2692,6 +2707,11 @@ async function submitArticle(){
   await Promise.all([refreshMe(), loadRes()]);
   const gained = (me?.treasury_stars || 0) - before;
   const got = RES.map(r => [r, Number((MYRES || {})[r.k] || 0) - Number(resBefore[r.k] || 0)]).filter(([, n]) => n > 0);
+  if(!me.is_admin){
+    m.textContent = 'أُرسل المقال إلى المايستر الأكبر.'; m.className = 'msg ok';
+    uiModal({ title: 'أُرسل مقالك', iconName: 'pen', html: `<div class="pubrw"><p style="margin:0;color:var(--text);line-height:1.9">وصل مقالك إلى المايستر الأكبر، ويُنشر في صفحة المقالات بعد اعتماده، وتصلك مكافأته في صندوقك حينها.</p></div>`, buttons: [{ label: 'حسناً', value: false }] });
+    return;
+  }
   m.textContent = 'نُشر المقال.'; m.className = 'msg ok';
   if(gained > 0 || got.length) uiModal({ title: 'نُشر مقالك', iconName: 'pen',
     html: `<div class="pubrw"><p>أُضيف إلى خزائنك:</p><div class="gfl">${gained > 0 ? `<span class="gfst">${coinsHtml(gained)}</span>` : ''}${got.map(([r, n]) => `<span>${resImg(r.k)}${n.toLocaleString('ar')} ${r.n}</span>`).join('')}</div></div>`,
@@ -3639,13 +3659,15 @@ async function updateAdmBadges(){
   set('admTotal', rep + Number(data.mail) + Number(data.cmts || 0));
   const items = [];
   if(Number(data.mail)) items.push(['mail', 'mail', `${arN(data.mail)} ${Number(data.mail) === 1 ? 'رسالة جديدة' : 'رسائل جديدة'} من اللاعبين`]);
+  const { data: pend } = await sb.rpc('admin_pending_count');
+  if(Number(pend)) items.push(['__new', 'pen', `${arN(pend)} ${Number(pend) === 1 ? 'مقال بانتظار اعتمادك' : 'مقالات بانتظار اعتمادك'}`]);
   if(Number(data.cmts)) items.push(['cmts', 'heart', `${arN(data.cmts)} ${Number(data.cmts) === 1 ? 'ردّ جديد على ردودك' : 'ردود جديدة على ردودك'}`]);
   if(Number(data.b)) items.push(['reports', 'swords', `${arN(data.b)} ${Number(data.b) === 1 ? 'معركة جديدة' : 'معارك جديدة'}`, 'b']);
   if(Number(data.t)) items.push(['reports', 'tower', `${arN(data.t)} ${Number(data.t) === 1 ? 'رسالة تهديد جديدة' : 'رسائل تهديد جديدة'}`, 't']);
   if(Number(data.s)) items.push(['reports', 'spies', `${arN(data.s)} ${Number(data.s) === 1 ? 'مهمة تجسس جديدة' : 'مهام تجسس جديدة'}`, 's']);
   if(Number(data.camps)) items.push(['camps', 'flag', `${arN(data.camps)} ${Number(data.camps) === 1 ? 'حملة تُحشد الآن' : 'حملات تُحشد الآن'}`]);
   const box = $('admAlerts');
-  if(box) box.innerHTML = items.length ? `<div class="admal">${items.map(([p, ic, t, tab]) => `<button type="button" onclick="${tab ? `AR_TAB='${tab}';` : ''}admPane('${p}')${p === 'mail' ? ';loadAdminMail()' : ''}"><i>${icon(ic)}</i>${t}</button>`).join('')}</div>` : '';
+  if(box) box.innerHTML = items.length ? `<div class="admal">${items.map(([p, ic, t, tab]) => `<button type="button" onclick="${p === '__new' ? 'openNewArticles()' : `${tab ? `AR_TAB='${tab}';` : ''}admPane('${p}')${p === 'mail' ? ';loadAdminMail()' : ''}`}"><i>${icon(ic)}</i>${t}</button>`).join('')}</div>` : '';
 }
 setInterval(() => { if(me && me.is_admin && !document.hidden) updateAdmBadges(); }, 60000);
 
@@ -3962,6 +3984,36 @@ async function delGold(id){
   await sb.rpc('delete_broadcast', { p_id: id }); loadGold();
 }
 
+// ===== مراجعة المقالات (المايستر) =====
+let RV = null;
+const RV_F = [['stars','نجوم'],['inf','نفوذ'],['wood','خشب'],['iron','حديد'],['grain','حبوب'],['horses','خيل']];
+function reviewPanel(a){
+  const r = a.prop_res || {};
+  RV = { id: a.id, base: { stars: Number(a.reward_stars || 0), inf: Number(a.influence_total || 0), wood: Number(r.wood || 0), iron: Number(r.iron || 0), grain: Number(r.grain || 0), horses: Number(r.horses || 0) } };
+  RV.cur = Object.assign({}, RV.base);
+  const chips = RV_F.map(([k, n]) => `<span><b>${arN(RV.base[k])}</b>${n}</span>`).join('');
+  return `<div class="rvp" id="rvp">
+    <div class="rvh">${icon('pen')} مراجعة المقال · ${arN(a.word_count || 0)} كلمة</div>
+    <div class="rvl">المكافأة المعتادة لهذا المقال:</div><div class="rvchips">${chips}</div>
+    ${RV.base.stars === 0 && RV.base.inf === 0 ? '<div class="rvl">لا مكافأة معتادة لهذا المقال: أقل من الحد الأدنى للكلمات، أو تجاوز صاحبه عدد المقالات المكافأة اليوم.</div>' : ''}
+    <div class="rvbtns"><button type="button" class="btn" onclick="approveArticle(false)">اعتماده بالمكافأة المعتادة</button><button type="button" class="btn ghost" onclick="rvCustom()">تخصيص المكافأة</button></div>
+    <div class="rvc hidden" id="rvc"></div></div>`;
+}
+function rvCustom(){
+  const c = $('rvc'); c.classList.remove('hidden');
+  c.innerHTML = `<div class="rvgrid">${RV_F.map(([k, n]) => `<div class="rvs"><span>${n}</span><div><button type="button" onclick="rvStep('${k}',-1)">−</button><b id="rv_${k}">${arN(RV.cur[k])}</b><button type="button" onclick="rvStep('${k}',1)">+</button></div></div>`).join('')}</div>
+    <div class="rvbtns"><button type="button" class="btn small ghost" onclick="rvSet(0)">تصفير الكل</button><button type="button" class="btn small ghost" onclick="rvSet(0.5)">النصف</button><button type="button" class="btn small ghost" onclick="rvSet(1)">المعتادة</button></div>
+    <button type="button" class="btn full" onclick="approveArticle(true)">اعتماده بهذه المكافأة</button>`;
+}
+function rvStep(k, d){ const step = k === 'stars' ? 7 : 1; RV.cur[k] = Math.max(0, RV.cur[k] + d * step); $('rv_' + k).textContent = arN(RV.cur[k]); }
+function rvSet(f){ RV_F.forEach(([k]) => { RV.cur[k] = Math.floor(RV.base[k] * f); const e = $('rv_' + k); if(e) e.textContent = arN(RV.cur[k]); }); }
+async function approveArticle(custom){
+  const v = custom ? RV.cur : RV.base;
+  const { error } = await sb.rpc('admin_approve_article', { p_id: RV.id, p_stars: v.stars, p_inf: v.inf, p_res: { wood: v.wood, iron: v.iron, grain: v.grain, horses: v.horses } });
+  if(error){ uiAlert(cleanErr(error), 'تعذّر الاعتماد'); return; }
+  toast('اعتُمد المقال ونُشر، ووصلت صاحبه مكافأته'); updateNewArts(); loadArticle(RV.id);
+}
+
 // ===== المقالات الجديدة (المايستر الأكبر) =====
 async function updateNewArts(){
   const b = $('newArtN'); if(!b) return;
@@ -3984,9 +4036,9 @@ async function openNewArticles(){
   const html = rows.length ? `<div class="nalist">${rows.map(a => `
     <a class="narow" href="#article/${a.id}" onclick="closeModal(false)" style="--grad:${gradFor(a.family_code)}">
       <span class="nasg">${a.family_code ? `<img src="sigils/${a.family_code}.webp" alt="" onerror="this.remove()">` : ''}</span>
-      <span class="nat"><b>${esc(a.title)}</b><small>${esc(a.author)}${catName(a.category) ? ` · ${esc(catName(a.category))}` : ''} · ${agoAr(a.at)}</small></span>
+      <span class="nat"><b>${a.status === 'pending' ? '<em class="pendc">بانتظار اعتمادك</em>' : ''}${esc(a.title)}</b><small>${esc(a.author)}${catName(a.category) ? ` · ${esc(catName(a.category))}` : ''} · ${agoAr(a.at)}</small></span>
     </a>`).join('')}</div>` : '<div class="empty">قرأت كل المقالات</div>';
-  const v = await uiModal({ title: 'مقالات جديدة', sub: rows.length ? `${rows.length.toLocaleString('ar')} لم تقرأها بعد` : '', iconName: 'pen', wide: true, html,
+  const v = await uiModal({ title: 'مقالات جديدة', sub: rows.length ? (() => { const p = rows.filter(a => a.status === 'pending').length; return (p ? `${p.toLocaleString('ar')} بانتظار اعتمادك` : '') + (p && rows.length - p ? ' · ' : '') + (rows.length - p ? `${(rows.length - p).toLocaleString('ar')} لم تقرأها بعد` : ''); })() : '', iconName: 'pen', wide: true, html,
     buttons: rows.length ? [{ label: 'تعليم الكل كمقروء', value: 'all', kind: 'ghost' }, { label: 'إغلاق', value: false }] : [{ label: 'إغلاق', value: false }] });
   if(v === 'all'){ if(await uiConfirm('تعليم ' + rows.length.toLocaleString('ar') + ' مقالاً كمقروء؟', 'المقالات الجديدة', 'تعليم الكل')){ await sb.rpc('admin_mark_all_articles_read'); updateNewArts(); } }
 }
