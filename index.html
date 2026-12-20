@@ -4106,7 +4106,7 @@ function fallOf(b){ if(typeof b !== 'string' || !b.startsWith('§fall:')) return
 function lordOf(b){ if(typeof b !== 'string' || !b.startsWith('§lord:')) return null; try { return JSON.parse(b.slice(6)); } catch(e){ return null; } }
 function lordLetter(f){
   return `<article class="mletter lordl ${f.gain ? '' : 'lost'}" style="--grad:${gradFor(f.family)}">
-    <div class="lordh"><img src="sigils/${f.family}.webp" alt="" onerror="this.remove()"><div><span>${f.gain ? (f.k === 'realm' ? 'سيادة المملكة' : 'سيادة العائلة') : 'انتقال السيادة'}</span><b>${esc(f.gain ? f.title : f.fam)}</b></div></div>
+    <div class="lordh"><img src="sigils/${f.family}.webp" alt="" onerror="this.remove()"><div><span>${f.k === 'court' ? (f.gain ? 'المجلس المصغر' : 'الخروج من المجلس') : f.gain ? (f.k === 'realm' ? 'سيادة المملكة' : 'سيادة العائلة') : 'انتقال السيادة'}</span><b>${esc(f.gain ? f.title : f.fam)}</b></div></div>
     <div class="mlb"><div class="mtx">${esc(f.text)}</div><div class="mdt">بختم المايستر الأكبر</div></div></article>`;
 }
 function dmCard(b, mine){ const g = giftOf(b); if(g) return giftBubble(g, mine); const f = fallOf(b); if(f) return fallLetter(f); const l = lordOf(b); if(l) return lordLetter(l); return esc(b); }
