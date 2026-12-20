@@ -2466,7 +2466,7 @@ async function loadArticles(){
   let data = d0 || [];
   const PIN = {}; (pins || []).forEach(p => PIN[p.id] = p.ends_at);
   const miss = Object.keys(PIN).map(Number).filter(id => !data.some(a => a.id === id));
-  if(miss.length){ const { data: extra } = await sb.from('articles').select(SEL).in('id', miss); data = (extra || []).concat(data); }
+  if(miss.length){ const { data: extra } = await sb.from('articles').select(SEL).in('id', miss); (extra || []).forEach(a => { if(a.excerpt == null) a.excerpt = (a.body || '').slice(0, 220); }); data = (extra || []).concat(data); }
   data.sort((x, y) => (PIN[y.id] ? 1 : 0) - (PIN[x.id] ? 1 : 0));
   if(!data.length) return box.innerHTML = `<div class="empty">${ACAT ? 'لا توجد مقالات في «' + catName(ACAT) + '» بعد' : 'لا توجد مقالات منشورة بعد. كن أول من يكتب!'}</div>`;
   box.innerHTML = `<div class="artgrid">` + data.map(a => { const fc = a.profiles?.family_code, words = Number(a.word_count || 0), mins = Math.max(1, Math.round(words / 200));
