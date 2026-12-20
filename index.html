@@ -2491,8 +2491,9 @@ async function loadArticle(id){
   if(me && me.is_admin) sb.rpc('admin_mark_article_read', { p_id: Number(id) }).then(() => updateNewArts());
   $('aTitle').textContent = '...'; $('aCat').innerHTML = ''; $('aAuthor').innerHTML = ''; $('aBody').textContent = ''; $('aActions').innerHTML = ''; $('aMsg').textContent = '';
   const { data: a, error } = await sb.from('articles')
-    .select('id,author_id,title,body,status,created_at,best_award,view_count,category,word_count,topic_id,reward_stars,influence_total,prop_res,profiles!articles_author_id_fkey(username,family_code),likes(count)').eq('id', id).maybeSingle();
+    .select('id,author_id,title,body,status,created_at,best_award,view_count,category,word_count,topic_id,profiles!articles_author_id_fkey(username,family_code),likes(count)').eq('id', id).maybeSingle();
   if(error || !a){ $('aTitle').textContent = 'المقال غير موجود'; return; }
+  if(me && me.is_admin && a.status === 'pending'){ const { data: rw } = await sb.rpc('admin_article_reward', { p_id: a.id }); if(rw) Object.assign(a, rw); }
   const fc = a.profiles?.family_code;
   $('v-article').style.setProperty('--fg', gradFor(fc).replace('135deg', '90deg'));
   $('aHero').style.setProperty('--grad', gradFor(fc));
