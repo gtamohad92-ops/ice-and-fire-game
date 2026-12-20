@@ -4003,13 +4003,14 @@ function rvCustom(){
   const c = $('rvc'); c.classList.remove('hidden');
   c.innerHTML = `<div class="rvgrid">${RV_F.map(([k, n]) => `<div class="rvs"><span>${n}</span><div><button type="button" onclick="rvStep('${k}',-1)">−</button><b id="rv_${k}">${arN(RV.cur[k])}</b><button type="button" onclick="rvStep('${k}',1)">+</button></div></div>`).join('')}</div>
     <div class="rvbtns"><button type="button" class="btn small ghost" onclick="rvSet(0)">تصفير الكل</button><button type="button" class="btn small ghost" onclick="rvSet(0.5)">النصف</button><button type="button" class="btn small ghost" onclick="rvSet(1)">المعتادة</button></div>
+    <div class="rvl">المقال المعتمد بمكافأة مخصّصة لا يكسب صاحبه شيئاً من الإعجابات والقراءات بعد نشره، ولا يعلم بذلك أحد غيرك.</div>
     <button type="button" class="btn full" onclick="approveArticle(true)">اعتماده بهذه المكافأة</button>`;
 }
 function rvStep(k, d){ const step = k === 'stars' ? 7 : 1; RV.cur[k] = Math.max(0, RV.cur[k] + d * step); $('rv_' + k).textContent = arN(RV.cur[k]); }
 function rvSet(f){ RV_F.forEach(([k]) => { RV.cur[k] = Math.floor(RV.base[k] * f); const e = $('rv_' + k); if(e) e.textContent = arN(RV.cur[k]); }); }
 async function approveArticle(custom){
   const v = custom ? RV.cur : RV.base;
-  const { error } = await sb.rpc('admin_approve_article', { p_id: RV.id, p_stars: v.stars, p_inf: v.inf, p_res: { wood: v.wood, iron: v.iron, grain: v.grain, horses: v.horses } });
+  const { error } = await sb.rpc('admin_approve_article', { p_id: RV.id, p_stars: v.stars, p_inf: v.inf, p_res: { wood: v.wood, iron: v.iron, grain: v.grain, horses: v.horses }, p_custom: !!custom });
   if(error){ uiAlert(cleanErr(error), 'تعذّر الاعتماد'); return; }
   toast('اعتُمد المقال ونُشر، ووصلت صاحبه مكافأته'); updateNewArts(); loadArticle(RV.id);
 }
