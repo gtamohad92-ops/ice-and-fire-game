@@ -1,0 +1,20 @@
+-- فهارس لتخفيف الضغط على قاعدة البيانات (آمن لو شُغّل أكثر من مرة)
+create index if not exists dm_to on direct_messages (to_id, id desc);
+create index if not exists dm_from on direct_messages (from_id, id desc);
+create index if not exists articles_status_time on articles (status, approved_at desc);
+create index if not exists articles_author on articles (author_id, created_at desc);
+create index if not exists articles_topic on articles (topic_id) where topic_id is not null;
+create index if not exists profiles_family on profiles (family_code);
+create index if not exists profiles_seen on profiles (last_seen desc);
+create index if not exists profiles_influence on profiles (influence desc);
+create index if not exists likes_user on likes (user_id);
+create index if not exists article_views_user on article_views (user_id);
+create index if not exists message_reads_user on message_reads (user_id);
+create index if not exists battles_attacker on battles (attacker_id, created_at desc);
+create index if not exists battles_defender on battles (defender_id, created_at desc);
+create index if not exists battles_time on battles (created_at desc);
+create index if not exists news_time on news (created_at desc);
+create index if not exists messages_time on messages (created_at desc);
+create index if not exists castles_owner on castles (owner_family);
+analyze;
+select 'تم' as "الفهارس";

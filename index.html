@@ -4174,7 +4174,7 @@ async function loadAlliance(){
     <aside class="alside"><h4>${icon('swords')} قوة العائلة</h4>${power}<h4>${icon('castle')} قلاع العائلة</h4>${castles}${data.am_head ? '<div class="meta">بصفتك سيد العائلة، تعيّن حامي كل قلعة من القائمة.</div>' : ''}
       <h4>${icon('crown')} أبناء العائلة</h4><div class="alml">${members}</div></aside></div>`;
   await loadAlliMsgs(true);
-  clearInterval(AL_T); AL_T = setInterval(() => { if(location.hash === '#alliance' && !document.hidden) loadAlliMsgs(false); else clearInterval(AL_T); }, 15000);
+  clearInterval(AL_T); AL_T = setInterval(() => { if(location.hash === '#alliance' && !document.hidden) loadAlliMsgs(false); else clearInterval(AL_T); }, 30000);
 }
 async function loadAlliMsgs(scroll){
   const { data } = await sb.rpc('alliance_feed', { p_family: null, p_before: null });
@@ -5387,7 +5387,7 @@ async function launchSale(){
   renderTreasury();
 }
 setInterval(() => { if(me && me.is_admin && location.hash === '#admin'){ renderOverview(); renderNext(); renderTreasury(); renderMerchant(); renderWatch(); renderThreats(); } }, 60000);
-setInterval(() => { if(me && !me.is_admin) sb.rpc('touch_seen').then(() => {}); }, 120000);
+setInterval(() => { if(me && !me.is_admin && !document.hidden) sb.rpc('touch_seen').then(() => {}); }, 300000);
 setInterval(() => { if(me && me.is_admin && location.hash === '#admin' && ADM_PANE === 'overview' && !document.hidden) renderOverview(); }, 60000);
 
 // ===== نافذة التعليم =====
@@ -5418,7 +5418,7 @@ async function loadNews(){
   $('tkTrack').style.setProperty('--tk-dur', Math.max(25, data.length * 7) + 's');
   $('ticker').classList.remove('hidden');
 }
-setInterval(loadNews, 120000);
+setInterval(() => { if(!document.hidden) loadNews(); }, 300000);
 
 sigilColors();
 
