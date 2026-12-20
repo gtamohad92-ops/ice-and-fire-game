@@ -720,7 +720,7 @@
   .alm b{flex:1;font-family:var(--fh);font-size:14px} .alm em{font-style:normal;font-size:10.5px;padding:0 7px;border-radius:999px;background:#e8c47e;color:#2a1d08} .alm small{font-size:11px;color:var(--muted)}
   .aal{display:flex;flex-direction:column;gap:8px;margin-top:12px} .aalr{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--text);font:inherit;text-align:right;cursor:pointer} .aalr:hover{border-color:rgba(232,196,126,.5)}
   .aalr .ilsg{background:var(--grad)} .aalt b{display:block;font-family:var(--fh)} .aalt small{color:var(--muted);font-size:12px}
-  .mletter.fall .mlh.mimg.fallimg{background:linear-gradient(to left,rgba(14,17,24,.6) 0%,rgba(14,17,24,0) 45%),url(art/alliance_fall.webp?v=1) center/100% 100% no-repeat,var(--grad)!important;background-blend-mode:normal,luminosity,normal!important}
+  .mletter.fall .mlh.mimg.fallimg{background:linear-gradient(to left,rgba(14,17,24,.6) 0%,rgba(14,17,24,0) 45%),var(--fallimg) center/100% 100% no-repeat,var(--grad)!important;background-blend-mode:normal!important}
   .mletter.fall .crest img{width:28px;height:28px;object-fit:contain}
   @media (max-width:860px){ .algrid{grid-template-columns:1fr} }
   .pghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px} .pghead h2{margin:0} .pgsub{color:var(--muted);font-size:14px}
@@ -4049,7 +4049,7 @@ async function approveArticle(custom){
 function fallOf(b){ if(typeof b !== 'string' || !b.startsWith('§fall:')) return null; try { return JSON.parse(b.slice(6)); } catch(e){ return null; } }
 function dmCard(b, mine){ const g = giftOf(b); if(g) return giftBubble(g, mine); const f = fallOf(b); if(f) return fallLetter(f); return esc(b); }
 function fallLetter(f){
-  return `<article class="mletter fall" style="--grad:${gradFor(f.family)}"><div class="mhero mlh mimg fallimg"><div class="crest"><img src="sigils/${f.family}.webp" alt="" onerror="this.remove()"></div><div><b>انهار التحالف</b><div class="msub">${esc(f.name)}</div></div></div>
+  return `<article class="mletter fall" style="--grad:${gradFor(f.family)};--fallimg:url(art/fall/${f.family}.webp)"><div class="mhero mlh mimg fallimg"><div class="crest"><img src="sigils/${f.family}.webp" alt="" onerror="this.remove()"></div><div><b>انهار التحالف</b><div class="msub">${esc(f.name)}</div></div></div>
     <div class="mlb"><h4>سقطت ${esc(f.castle)}</h4><div class="mtx">سقط مقرّ العائلة ${esc(f.castle)}${f.by ? ' بيد ' + esc(f.by) : ''}، فانهار معه تحالف «${esc(f.name)}».\n\nولا يقوم التحالف من جديد إلا إذا استعادت العائلة مقرّها، وافتتحه سيدها مرة أخرى.</div></div></article>`;
 }
 let AL = null, AL_T = null;
