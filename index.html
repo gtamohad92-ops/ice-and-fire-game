@@ -690,6 +690,9 @@
   .acard2.pinned{border-color:rgba(232,196,126,.7);box-shadow:0 0 0 1px rgba(232,196,126,.3)}
   .pinbar{display:flex;align-items:center;gap:7px;padding:7px 12px;background:linear-gradient(90deg,#e8c47e,#c9a45c);color:#2a1d08;font-family:var(--fh);font-size:12.5px;font-weight:700} .pinbar .ic{width:14px;height:14px}
   .bkbox{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:18px 0 10px} .bkbox .btn{width:auto;height:48px;padding:0 28px} .bklast{color:var(--muted);font-size:13.5px} .bklast b{color:var(--text);font-weight:600}
+  .mletter.gc .mlh{background:radial-gradient(90% 160% at 95% 0%,rgba(255,214,110,.25),rgba(255,214,110,0) 60%),linear-gradient(135deg,#7a5c16,#1e1505);border-bottom-color:rgba(255,214,110,.3)}
+  .mletter.gc .mlh.mimg.gcimg{background:linear-gradient(to left,rgba(14,17,24,.55) 0%,rgba(14,17,24,0) 40%),url(art/goldcloak_letters.webp?v=1) center/100% 100% no-repeat,linear-gradient(135deg,#7a5c16,#1e1505)!important}
+  .mletter.gc .mlh b{color:#ffe08a} .mletter.gc .crest{color:#ffe08a}
   .pghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px} .pghead h2{margin:0} .pgsub{color:var(--muted);font-size:14px}
   .hsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
   .hscard{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(10,16,22,.55);display:flex;flex-direction:column}
@@ -1703,6 +1706,7 @@
       <button data-p="reports" onclick="admPane('reports')"><i class="aic" data-ic="swords"></i><span>تقارير القادة</span><em class="anb hidden" id="admRepN"></em></button>
       <button data-p="camps" onclick="admPane('camps')"><i class="aic" data-ic="flag"></i><span>الحملات</span><em class="anb hidden" id="admCampN"></em></button>
       <button data-p="giftall" onclick="admPane('giftall')"><i class="aic" data-ic="crown"></i><span>هدية للجميع</span></button>
+      <button data-p="gold" onclick="admPane('gold')"><i class="aic" data-ic="shield"></i><span>العباءات الذهبية</span></button>
       <button data-p="broadcast" onclick="admPane('broadcast')"><i class="aic" data-ic="mail"></i><span>رسالة جماعية</span></button>
       <button data-p="news" onclick="admPane('news')"><i class="aic" data-ic="map"></i><span>المغدفة وموضوع الأسبوع</span></button>
       <button data-p="influence" onclick="admPane('influence')"><i class="aic" data-ic="crown"></i><span>النفوذ والترتيب</span></button>
@@ -1774,6 +1778,16 @@
       <div class="gaprev" id="gaPrev"></div>
       <button class="btn" onclick="giftAll()">إرسال الهدية للجميع</button>
       <div class="msg" id="gaMsg"></div></div></div>
+   <div class="apane" data-p="gold">
+  <h3>رسالة من قائد العباءات الذهبية</h3>
+  <div class="sub">تصل إلى صناديق كل اللاعبين باسم قائد العباءات الذهبية، حرس كينجزلاندينج، لا باسمك.</div>
+  <label>العنوان</label>
+  <input id="gcTitle" maxlength="150">
+  <label>نص الرسالة</label>
+  <textarea id="gcBody" style="min-height:140px"></textarea>
+  <button class="btn full" onclick="sendGold()">إرسال إلى صناديق اللاعبين</button>
+  <div class="msg" id="gcMsg"></div>
+  <div id="gcList"></div></div>
    <div class="apane" data-p="broadcast">
   <h3>رسالة جماعية إلى كل اللاعبين</h3>
   <label>العنوان</label>
@@ -2848,6 +2862,7 @@ function admPane(p){
   if(p === 'inflog') loadInfLog();
   if(p === 'writers') loadTopWriters();
   if(p === 'gender') loadGender();
+  if(p === 'gold') loadGold();
   if(p === 'backup') bkShowLast();
   if(p === 'giftall') loadGiftAll();
   if(p === 'best') loadBestTop();
@@ -3923,6 +3938,30 @@ async function doBackup(){
   m.className = 'msg ok'; bkShowLast();
 }
 
+// ===== العباءات الذهبية =====
+function goldLetter(m){
+  return `<article class="mletter gc"><div class="mhero mlh mimg gcimg"><div class="crest">${icon('shield')}</div><div><b>قائد العباءات الذهبية</b><div class="msub">حرس مدينة كينجزلاندينج</div></div></div>
+    <div class="mlb"><h4>${esc(m.title)}</h4><div class="mtx">${esc(m.body)}</div><div class="mdt">${new Date(m.created_at).toLocaleDateString('ar', { day:'numeric', month:'long', year:'numeric' })}</div></div></article>`;
+}
+async function sendGold(){
+  const m = $('gcMsg'), t = $('gcTitle').value, b = $('gcBody').value;
+  if(!(await uiConfirm('تُرسل الرسالة إلى صناديق كل اللاعبين باسم قائد العباءات الذهبية.', 'العباءات الذهبية', 'إرسال'))) return;
+  const { error } = await sb.rpc('admin_send_gold', { p_title: t, p_body: b });
+  if(error){ m.textContent = cleanErr(error); m.className = 'msg err'; return; }
+  $('gcTitle').value = ''; $('gcBody').value = ''; m.textContent = 'وصلت الرسالة إلى صناديق كل اللاعبين'; m.className = 'msg ok'; loadGold();
+}
+async function loadGold(){
+  const { data } = await sb.from('messages').select('*').eq('sender', 'gold').order('created_at', { ascending:false }).limit(60);
+  const rows = data || [];
+  $('gcList').innerHTML = `<h3 style="margin-top:22px">رسائل القائد المرسلة ${rows.length ? `<span class="badge">${rows.length.toLocaleString('ar')}</span>` : ''}</h3>` + (rows.length ? rows.map(m => `
+    <details class="bcl"><summary><span class="bct">${esc(m.title)}</span><time>${new Date(m.created_at).toLocaleString('ar', { day:'numeric', month:'long', hour:'numeric', minute:'2-digit' })}</time>
+      <button type="button" class="btn small ghost" onclick="event.preventDefault();delGold(${m.id})">حذف</button></summary><div style="margin-top:10px">${goldLetter(m)}</div></details>`).join('') : '<div class="hint">لم ترسل رسائل باسم القائد بعد</div>');
+}
+async function delGold(id){
+  if(!(await uiConfirm('حذف هذه الرسالة من صناديق كل اللاعبين؟'))) return;
+  await sb.rpc('delete_broadcast', { p_id: id }); loadGold();
+}
+
 // ===== المقالات الجديدة (المايستر الأكبر) =====
 async function updateNewArts(){
   const b = $('newArtN'); if(!b) return;
@@ -4294,6 +4333,7 @@ function avatar(kind, code){
   if(kind === 'maester') return `<div class="av" style="--grad:linear-gradient(135deg,#3a3122,#16120b)">${maesterMark()}</div>`;
   if(kind === 'watch') return `<div class="av" style="--grad:linear-gradient(135deg,#1c2733,#06090d);color:#cfe3f3">${icon('tower')}</div>`;
   if(kind === 'merchant') return `<div class="av" style="--grad:linear-gradient(135deg,#3b2350,#170c22);color:#d9b8f0">${icon('ship')}</div>`;
+  if(kind === 'gold') return `<div class="av" style="--grad:linear-gradient(135deg,#8a6a1c,#2a1e06);color:#ffe8a3">${icon('shield')}</div>`;
   if(kind === 'treasury') return `<div class="av" style="--grad:linear-gradient(135deg,#5a1414,#2a0b0b);color:#e8c47e">${TR_ICON}</div>`;
   if(kind === 'spies') return `<div class="av" style="--grad:linear-gradient(135deg,#1c2a22,#0d1410);color:#b9dca9">${icon('spies')}</div>`;
   if(kind === 'army') return `<div class="av" style="--grad:${gradFor(me.family_code)}">${icon('swords')}</div>`;
@@ -4312,7 +4352,7 @@ async function loadChats(){
   const { data: sp } = await sb.rpc('my_spy_reports');
   const items = [];
   { const readSet = new Set((br||[]).map(x => x.message_id));
-    [['maester','المايستر الأكبر'], ['treasury','الخزانة الملكية'], ['merchant','التاجر اللايسيني'], ['watch','حرس الليل']].forEach(([k, n]) => {
+    [['maester','المايستر الأكبر'], ['gold','قائد العباءات الذهبية'], ['treasury','الخزانة الملكية'], ['merchant','التاجر اللايسيني'], ['watch','حرس الليل']].forEach(([k, n]) => {
       const list = (bc||[]).filter(m => (m.sender || 'maester') === k);
       if(list.length && k !== 'maester') items.push({ kind:k, name:n, last:list[0].title, at:list[0].created_at, unread:list.filter(m => !readSet.has(m.id)).length });
       if(k === 'maester') MS_LIST = { list, unread: list.filter(m => !readSet.has(m.id)).length };
@@ -4528,15 +4568,16 @@ async function openSpecial(kind){
   threadWith = null; inboxTab('thread'); $('thReply').classList.add('hidden'); $('thMsgs').style.maxHeight = 'none'; $('giftBtn').classList.remove('hidden');
   if(kind === 'maester') return openMaester();
   if(kind === 'replies') return openReplies();
-  if(kind === 'maester' || kind === 'treasury' || kind === 'merchant' || kind === 'watch'){
-    const tr = kind === 'treasury', mc = kind === 'merchant', wt = kind === 'watch';
-    $('thHead').innerHTML = avatar(kind) + `<b>${wt ? 'حرس الليل' : mc ? 'التاجر اللايسيني' : tr ? 'الخزانة الملكية' : 'المايستر الأكبر'}</b>`;
+  if(kind === 'maester' || kind === 'treasury' || kind === 'merchant' || kind === 'watch' || kind === 'gold'){
+    const tr = kind === 'treasury', mc = kind === 'merchant', wt = kind === 'watch', gc = kind === 'gold';
+    $('thHead').innerHTML = avatar(kind) + `<b>${gc ? 'قائد العباءات الذهبية' : wt ? 'حرس الليل' : mc ? 'التاجر اللايسيني' : tr ? 'الخزانة الملكية' : 'المايستر الأكبر'}</b>`;
     const [{ data: all }, { data: reads }] = await Promise.all([
       sb.from('messages').select('*').order('created_at').limit(300),
       sb.from('message_reads').select('message_id').eq('user_id', me.id)]);
     const msgs = (all||[]).filter(m => (m.sender || 'maester') === kind);
     if(wt) $('thMsgs').innerHTML = await watchLetters(msgs||[]);
     else if(mc) $('thMsgs').innerHTML = await merchantLetters(msgs||[]);
+    else if(gc) $('thMsgs').innerHTML = (msgs||[]).slice().reverse().map(goldLetter).join('') || '<div class="empty">لا رسائل</div>';
     else $('thMsgs').innerHTML = (msgs||[]).slice().reverse().map(m => `<article class="mletter ${tr ? 'tr' : ''}">
       ${tr ? `<div class="mhero mlh mimg trimg"><div class="crest">${TR_ICON}</div><div><b>الخزانة الملكية</b><div class="msub">من كينجزلاندينج</div></div></div>`
         : `<div class="mhero mlh mimg ${m.title === 'مقال الأسبوع' ? 'award' : ''}"><div class="crest">${maesterMark()}</div><div><b>${m.title === 'مقال الأسبوع' ? 'مقال الأسبوع' : 'المايستر الأكبر'}</b><div class="msub">${m.title === 'مقال الأسبوع' ? 'بختم المايستر الأكبر' : 'من القلعة في البلدة القديمة'}</div></div></div>`}
