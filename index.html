@@ -704,6 +704,25 @@
   .rvs button{width:30px;height:30px;border-radius:50%;border:1px solid rgba(232,196,126,.5);background:rgba(232,196,126,.12);color:#f0dcae;font-size:17px;line-height:1;cursor:pointer;padding:0}
   .pendc{font-style:normal;font-size:11px;font-family:var(--fh);padding:1px 8px;border-radius:999px;background:#e8c47e;color:#2a1d08;margin-inline-end:6px;vertical-align:2px}
   @media (max-width:640px){ .rvgrid{grid-template-columns:1fr 1fr} }
+  .alhd{display:flex;align-items:center;gap:16px;margin:-6px -6px 16px;padding:18px 20px;border-radius:16px;background:linear-gradient(90deg,rgba(0,0,0,.1),rgba(0,0,0,.6)),var(--grad);color:#fff}
+  .alhd img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))} .alhd h2{margin:0;color:#fff;font-size:24px} .alhd span{font-size:13.5px;color:rgba(255,255,255,.85)} .alhd b{color:#ffe08a}
+  .alshut{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:30px 20px} .alshut>.ic{width:40px;height:40px;color:#e8c47e;opacity:.8} .alshut h3{margin:4px 0} .alshut p{max-width:520px;line-height:1.9;color:#d3dbe3;margin:0} .alshut .alwhy{color:#f0dcae} .alshut .btn{width:auto;margin-top:10px}
+  .algrid{display:grid;grid-template-columns:1fr 320px;gap:14px}
+  .alchat{display:flex;flex-direction:column;min-height:520px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(0,0,0,.15)}
+  .alconv{flex:1;overflow-y:auto;max-height:60vh;padding:14px;display:flex;flex-direction:column;gap:8px}
+  .alsend{display:flex;gap:8px;align-items:flex-end;padding:10px 12px;border-top:1px solid var(--line)} .alsend textarea{flex:1;margin:0;min-height:48px} .alsend .btn{width:auto;height:48px;padding:0 22px}
+  .alwho{display:block;font-family:var(--fh);font-size:12.5px;color:#e8c47e;margin-bottom:2px} .alwho em{font-style:normal;font-size:10.5px;padding:0 7px;border-radius:999px;background:#e8c47e;color:#2a1d08}
+  .alsys{align-self:center;max-width:90%;text-align:center;font-size:12.5px;color:#f0dcae;padding:5px 14px;border-radius:999px;background:rgba(232,196,126,.1);border:1px solid rgba(232,196,126,.3)}
+  .alside{display:flex;flex-direction:column;gap:8px} .alside h4{display:flex;align-items:center;gap:7px;margin:6px 0 2px;font-family:var(--fh);color:#f0dcae;font-size:15px} .alside h4 .ic{width:16px;height:16px;color:#e8c47e}
+  .alc{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;border:1px solid var(--line)} .alc b{font-family:var(--fh)} .alc em{font-style:normal;font-size:10.5px;margin-inline-start:6px;padding:0 7px;border-radius:999px;background:rgba(232,196,126,.2);color:#f0dcae} .alc small{display:block;font-size:12px;color:var(--muted)} .alc select{margin:0;height:42px;padding:0 10px;line-height:1.4}
+  .alml{display:flex;flex-direction:column;max-height:340px;overflow-y:auto}
+  .alm{display:flex;align-items:center;gap:8px;padding:7px 8px;border:0;border-radius:10px;background:none;color:var(--text);font:inherit;text-align:right;cursor:pointer} .alm:hover{background:rgba(255,255,255,.04)}
+  .alm b{flex:1;font-family:var(--fh);font-size:14px} .alm em{font-style:normal;font-size:10.5px;padding:0 7px;border-radius:999px;background:#e8c47e;color:#2a1d08} .alm small{font-size:11px;color:var(--muted)}
+  .aal{display:flex;flex-direction:column;gap:8px;margin-top:12px} .aalr{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--text);font:inherit;text-align:right;cursor:pointer} .aalr:hover{border-color:rgba(232,196,126,.5)}
+  .aalr .ilsg{background:var(--grad)} .aalt b{display:block;font-family:var(--fh)} .aalt small{color:var(--muted);font-size:12px}
+  .mletter.fall .mlh.mimg.fallimg{background:linear-gradient(to left,rgba(14,17,24,.6) 0%,rgba(14,17,24,0) 45%),url(art/alliance_fall.webp?v=1) center/100% 100% no-repeat,var(--grad)!important;background-blend-mode:normal,luminosity,normal!important}
+  .mletter.fall .crest img{width:28px;height:28px;object-fit:contain}
+  @media (max-width:860px){ .algrid{grid-template-columns:1fr} }
   .pghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px} .pghead h2{margin:0} .pgsub{color:var(--muted);font-size:14px}
   .hsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
   .hscard{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(10,16,22,.55);display:flex;flex-direction:column}
@@ -1347,8 +1366,9 @@
   <a href="#market" data-r="market" class="auth-only hidden">السوق</a>
   <a href="#war" data-r="war" class="player-only hidden">المعارك</a>
   <a href="#castles" data-r="castles" class="auth-only">القلاع</a>
+  <a href="#alliance" data-r="alliance" class="player-only hidden">التحالف <span id="alN" class="badge hidden"></span></a>
   <a href="#houses" data-r="houses" class="admin-only hidden">العائلات</a>
-  <a href="#lords" data-r="lords" class="admin-only hidden">سادة القلاع</a>
+  <a href="#lords" data-r="lords" class="admin-only hidden">حماة القلاع</a>
   <a href="#inbox" data-r="inbox" class="player-only hidden">الرسائل <span id="unread" class="badge pending hidden"></span></a>
   <a href="#admin" data-r="admin" class="admin-only hidden">لوحة المايستر <span id="admTotal" class="badge pending hidden"></span></a>
   <a href="#players" data-r="players" class="admin-only hidden">اللاعبون</a>
@@ -1623,6 +1643,9 @@
   </div>
 </section>
 
+<!-- تحالف العائلة -->
+<section id="v-alliance" class="card hidden"><div id="alBox"></div></section>
+
 <!-- العائلات وأفرادها -->
 <section id="v-houses" class="card hidden">
   <div class="pghead"><h2>العائلات</h2><span class="pgsub" id="hsSub"></span></div>
@@ -1632,7 +1655,7 @@
 
 <!-- سادة القلاع -->
 <section id="v-lords" class="card hidden">
-  <div class="pghead"><h2>سادة القلاع</h2><span class="pgsub" id="ldSub"></span></div>
+  <div class="pghead"><h2>حماة القلاع</h2><span class="pgsub" id="ldSub"></span></div>
   <div id="ldList"></div>
 </section>
 
@@ -1717,6 +1740,7 @@
       <button data-p="reports" onclick="admPane('reports')"><i class="aic" data-ic="swords"></i><span>تقارير القادة</span><em class="anb hidden" id="admRepN"></em></button>
       <button data-p="camps" onclick="admPane('camps')"><i class="aic" data-ic="flag"></i><span>الحملات</span><em class="anb hidden" id="admCampN"></em></button>
       <button data-p="giftall" onclick="admPane('giftall')"><i class="aic" data-ic="crown"></i><span>هدية للجميع</span></button>
+      <button data-p="alliances" onclick="admPane('alliances')"><i class="aic" data-ic="castle"></i><span>التحالفات</span></button>
       <button data-p="gold" onclick="admPane('gold')"><i class="aic" data-ic="shield"></i><span>العباءات الذهبية</span></button>
       <button data-p="broadcast" onclick="admPane('broadcast')"><i class="aic" data-ic="mail"></i><span>رسالة جماعية</span></button>
       <button data-p="news" onclick="admPane('news')"><i class="aic" data-ic="map"></i><span>المغدفة وموضوع الأسبوع</span></button>
@@ -1789,6 +1813,8 @@
       <div class="gaprev" id="gaPrev"></div>
       <button class="btn" onclick="giftAll()">إرسال الهدية للجميع</button>
       <div class="msg" id="gaMsg"></div></div></div>
+   <div class="apane" data-p="alliances"><h3 class="aph">تحالفات العائلات</h3>
+    <div class="sub">التحالفات المفتوحة، ومحادثات أبناء كل عائلة.</div><div id="aalList"></div></div>
    <div class="apane" data-p="gold">
   <h3>رسالة من قائد العباءات الذهبية</h3>
   <div class="sub">تصل إلى صناديق كل اللاعبين باسم قائد العباءات الذهبية، حرس كينجزلاندينج، لا باسمك.</div>
@@ -1908,7 +1934,7 @@ async function route(){
   let r = (location.hash || '#articles').slice(1);
   let id = null;
   if(r.startsWith('article/')){ id = r.split('/')[1]; r = 'article'; }
-  if(['write','me','admin','inbox','alerts','players','market','war','castles','board','moderation','houses','lords'].includes(r) && !me){ location.hash = '#login'; return; }
+  if(['write','me','admin','inbox','alerts','players','market','war','castles','board','moderation','houses','lords','alliance'].includes(r) && !me){ location.hash = '#login'; return; }
   if(['admin','alerts','players','moderation','houses','lords'].includes(r) && !me.is_admin){ location.hash = '#articles'; return; }
   if(r === 'login' && me && $('doneBox').classList.contains('hidden')){ location.hash = '#articles'; return; }
   if(r === 'login' && !me) showTab($('tabSignup').classList.contains('active') ? 'signup' : 'login');
@@ -1943,6 +1969,7 @@ async function route(){
   if(r === 'war')      loadWar();
   if(r === 'castles')  loadCastles();
   if(r === 'houses')   loadHouses();
+  if(r === 'alliance') loadAlliance();
   if(r === 'lords')    loadLords();
 }
 window.addEventListener('hashchange', route);
@@ -1966,7 +1993,7 @@ function updateNav(){
   document.querySelectorAll('.admin-only').forEach(e => e.classList.toggle('hidden', !(me && me.is_admin)));
   document.body.classList.toggle('is-mst', !!(me && me.is_admin));
   document.querySelectorAll('.player-only').forEach(e => e.classList.toggle('hidden', !(me && !me.is_admin)));
-  updateUnread(); updateAlertCount(); updateNewArts(); updateAdmBadges(); loadBestCycle(); claimDaily(); renderHeaderMe(); updateRepCount(); loadNews(); loadWatch(); runAutoEvents(); if(me && !me.is_admin) sb.rpc('touch_seen').then(() => {});
+  updateUnread(); updateAlertCount(); updateNewArts(); updateAdmBadges(); loadBestCycle(); updateAlliN(); claimDaily(); renderHeaderMe(); updateRepCount(); loadNews(); loadWatch(); runAutoEvents(); if(me && !me.is_admin) sb.rpc('touch_seen').then(() => {});
   if(me && !me.is_admin){ let seen = true; try { seen = !!localStorage.getItem('tut_seen_' + me.id); } catch(e){}
     if(!seen) location.hash = '#howto'; }
 }
@@ -2381,17 +2408,18 @@ function honorsHtml(id){
   const h = TITLES && TITLES[id]; if(!h) return '';
   return (h.court ? `<span class="title-badge">${esc(h.court)}</span> ` : '')
        + (h.lord ? `<span class="lord-badge">${esc(h.lord)}</span> ` : '')
+       + (h.head_title ? `<span class="lord-badge">${esc(h.head_title)}</span> ` : '')
        + (h.castle_title ? `<span class="lord-badge">${esc(h.castle_title)}</span> ` : '');
 }
-const TITLE_ICON = { court:'crown', lord:'map', castle_title:'castle', watch:'tower' };
+const TITLE_ICON = { court:'crown', lord:'map', head:'castle', castle_title:'shield', watch:'tower' };
 function honorList(id){
   const h = TITLES && TITLES[id];
   if(!h) return WATCH && WATCH.friend === id ? [['watch','صديق حرس الليل']] : [];
-  return [['court',h.court],['lord',h.lord],['castle_title',h.castle_title],['watch', WATCH && WATCH.friend === id ? (TITLES[id].gender === 'f' ? 'صديقة حرس الليل' : 'صديق حرس الليل') : null]].filter(x => x[1]);
+  return [['court',h.court],['lord',h.lord],['head',h.head_title],['castle_title',h.castle_title],['watch', WATCH && WATCH.friend === id ? (TITLES[id].gender === 'f' ? 'صديقة حرس الليل' : 'صديق حرس الليل') : null]].filter(x => x[1]);
 }
 function titleChip(t){
   const king = t[0] === 'court' && /^ملك/.test(t[1]);
-  const cls = king ? 'king' : t[0] === 'court' ? 'royal' : t[0] === 'lord' ? 'lord' : t[0] === 'castle_title' ? 'seat' : t[0] === 'watch' ? 'watch' : '';
+  const cls = king ? 'king' : t[0] === 'court' ? 'royal' : t[0] === 'lord' ? 'lord' : t[0] === 'castle_title' || t[0] === 'head' ? 'seat' : t[0] === 'watch' ? 'watch' : '';
   return `<span class="tchip ${cls}">${icon(TITLE_ICON[t[0]] || 'crown')}<span>${esc(t[1])}</span></span>`;
 }
 function nameWithTitle(id, name){
@@ -2882,6 +2910,7 @@ function admPane(p){
   if(p === 'inflog') loadInfLog();
   if(p === 'writers') loadTopWriters();
   if(p === 'gender') loadGender();
+  if(p === 'alliances') loadAdminAlliances();
   if(p === 'gold') loadGold();
   if(p === 'backup') bkShowLast();
   if(p === 'giftall') loadGiftAll();
@@ -3015,7 +3044,7 @@ async function openAdminMail(id){
   const [{ data }, { data: pr }] = await Promise.all([sb.rpc('admin_mail_thread', { p_player: id }), sb.rpc('public_profile', { p_id: id })]);
   let day = '';
   const msgs = (data||[]).map(m => { const d = amDay(m.created_at), sep = d !== day ? `<div class="amday"><span>${d}</span></div>` : ''; day = d;
-    return sep + `<div class="ambub ${m.mine ? 'me' : 'them'}">${m.mine ? `<span class="amwho">${maesterMark()}المايستر الأكبر</span>` : ''}<div class="ambody">${giftOf(m.body) ? giftBubble(giftOf(m.body), m.mine) : esc(m.body)}</div><time>${new Date(m.created_at).toLocaleTimeString('ar', { hour:'numeric', minute:'2-digit' })}</time></div>`; }).join('');
+    return sep + `<div class="ambub ${m.mine ? 'me' : 'them'}">${m.mine ? `<span class="amwho">${maesterMark()}المايستر الأكبر</span>` : ''}<div class="ambody">${dmCard(m.body, m.mine)}</div><time>${new Date(m.created_at).toLocaleTimeString('ar', { hour:'numeric', minute:'2-digit' })}</time></div>`; }).join('');
   const safe = esc(pr?.name || '').replace(/'/g, '');
   $('amTh').innerHTML = `<div class="amhd" style="--grad:${gradFor(pr?.family_code)}">${pr?.family_code ? `<img src="sigils/${pr.family_code}.webp" alt="" onerror="this.remove()">` : ''}
       <div class="amhn"><b>${esc(pr?.name||'')}</b><span>${esc(pr?.family||'')}${pr?.region ? ' · ' + esc(pr.region) : ''}${pr?.castle ? ' · سيد ' + esc(pr.castle) : ''}</span></div>
@@ -3342,7 +3371,7 @@ function renderCastles(){
       let btn = '';
       if(me && me.is_admin) btn = `<button class="btn small ghost" onclick="manageCastle(${c.id})">إدارة</button>`;
       if(me && !me.is_admin){
-        if(c.mine && c.holder_id !== me.id && !iHold) btn = `<button class="btn small ghost" onclick="claimCastle(${c.id})">تولّي السيادة</button>`;
+        if(c.mine && c.holder_id !== me.id && !iHold) btn = `<button class="btn small ghost" onclick="claimCastle(${c.id})">تولّي الحماية</button>`;
         else if(c.holder_id === me.id) btn = `<button class="btn small ghost" onclick="releaseCastle()">التخلي عن السيادة</button>`;
         else if(!c.mine && myCastles < (CRULES ? CRULES.cap : 2)) btn = (underCamp(c.id) || myGathering() ? '' : `<button class="btn small ghost" onclick="declareCampaign(${c.id})">${icon('flag')} حملة</button>`) + `<button class="btn small" onclick="attackCastle(${c.id})">${icon('swords')} هجوم</button>`;
         else if(!c.mine) btn = `<button class="btn small ghost locked" onclick="whyNoAttack()" title="لماذا لا أستطيع الهجوم؟">${icon('key')} هجوم</button>`;
@@ -3350,12 +3379,12 @@ function renderCastles(){
       }
       const left = c.spied_until ? Math.max(1, Math.ceil((new Date(c.spied_until) - new Date()) / 36e5)) : 0;
       const lvl = c.level ? `<span class="clv l${c.level}">${CASTLE_LEVELS[c.level]}</span> ` : '';
-      const awayB = (c.away_until && new Date(c.away_until) > new Date() ? ' <span class="awayb">سيدها غائب</span>' : '') + (underCamp(c.id) ? ' <span class="campb">تُحشد عليها حملة</span>' : '');
+      const awayB = (c.away_until && new Date(c.away_until) > new Date() ? ' <span class="awayb">حاميها غائب</span>' : '') + (underCamp(c.id) ? ' <span class="campb">تُحشد عليها حملة</span>' : '');
       const defTxt = awayB + lvl + (c.defense == null ? 'الدفاع <span class="unk">؟؟؟</span>'
         : 'الدفاع ' + Number(c.defense).toLocaleString('ar') + (left ? ` <span class="spied">(كشفها جواسيسك · ${left === 1 ? 'ساعة واحدة باقية' : 'باقي ' + left + ' ساعة'})</span>` : ''));
       return `<div class="castle ${c.mine?'mine':''}"><div class="who">${medal(c.owner_family)}<div>
         <b class="cn">${esc(c.name_ar)}</b> <span class="meta">· ${esc(c.owner_name||'')}</span> ${lost ? `<span class="lost">(مقر ${esc(c.home_name)} الأصلي)</span>` : ''}
-        <div class="meta">${c.holder_id ? 'السيد: ' + esc(c.holder_name) : 'بلا سيد، يحرسها حرس ' + esc(c.owner_name||'')} · ${defTxt}</div>
+        <div class="meta">${c.holder_id ? 'الحامي: ' + esc(c.holder_name) : 'بلا حامٍ، يحرسها حرس ' + esc(c.owner_name||'')} · ${defTxt}</div>
       </div></div>${btn}</div>`;
     }).join('');
   }).join('') || '<div class="empty">لا نتائج</div>';
@@ -3364,11 +3393,11 @@ async function manageCastle(id){
   const c = CASTLES.find(x => x.id === id);
   const { data: fams } = await sb.rpc('families_with_counts');
   const regions = [...new Set((fams||[]).map(f => f.region))];
-  const ok = await uiModal({ title: c.name_ar, sub: (c.owner_name||'') + (c.holder_name ? ' · السيد: ' + c.holder_name : ''), iconName:'castle',
+  const ok = await uiModal({ title: c.name_ar, sub: (c.owner_name||'') + (c.holder_name ? ' · الحامي: ' + c.holder_name : ''), iconName:'castle',
     html:`<div style="text-align:right;display:grid;gap:10px">
       <label style="margin:0">نقل القلعة إلى عائلة
         <select id="mcF" style="width:100%;margin-top:4px">${regions.map(r => `<optgroup label="${esc(r)}">${fams.filter(f => f.region===r).map(f => `<option value="${f.code}" ${f.code===c.owner_family?'selected':''}>${esc(f.name_ar)}</option>`).join('')}</optgroup>`).join('')}</select></label>
-      <label style="display:flex;align-items:center;gap:8px;margin:0;color:var(--text)"><input id="mcH" type="checkbox" style="width:auto"> إزالة سيد القلعة الحالي</label>
+      <label style="display:flex;align-items:center;gap:8px;margin:0;color:var(--text)"><input id="mcH" type="checkbox" style="width:auto"> إزالة حامي القلعة الحالي</label>
     </div>`,
     buttons:[{ label:'إلغاء', value:false, kind:'ghost' }, { label:'حفظ', value:true }] });
   if(!ok) return;
@@ -3378,7 +3407,7 @@ async function manageCastle(id){
 }
 async function claimCastle(id){
   const c = CASTLES.find(x => x.id === id);
-  if(!(await uiConfirm('تولّي سيادة ' + c.name_ar + '؟ سيدافع جيشك عنها.'))) return;
+  if(!(await uiConfirm('تولّي حماية ' + c.name_ar + '؟ سيدافع جيشك عنها.'))) return;
   const { error } = await sb.rpc('claim_castle', { p_castle: id });
   $('castleResult').innerHTML = error ? `<div class="result lose">${esc(cleanErr(error))}</div>` : `<div class="result win">أصبحت ${me.gender==='f'?'سيدة':'سيد'} ${esc(c.name_ar)}</div>`;
   loadCastles();
@@ -3395,8 +3424,9 @@ function castleRules(){
   const r = CRULES || { per:5, min:2, max:5, hours:12 };
   uiModal({ title:'قواعد القلاع', iconName:'castle', wide:true, html:`<div class="crules">
     <div class="cr"><b>${icon('castle')} عدد قلاع العائلة</b><p>لكل عائلة حدّ من القلاع يزيد مع عدد أفرادها: قلعة لكل ${Number(r.per).toLocaleString('ar')} أفراد، بحد أدنى ${Number(r.min).toLocaleString('ar')} وأقصى ${Number(r.max).toLocaleString('ar')}.</p></div>
-    <div class="cr"><b>${icon('crown')} سيد القلعة</b><p>يتولى سيادة القلعة فرد واحد من العائلة، ويضاف دفاع جيشه إلى دفاعها. ولكل لاعب قلعة واحدة يكون سيدها. والقلعة بلا سيد يحرسها حرس العائلة بدفاع ثابت.</p></div>
-    <div class="cr"><b>${icon('swords')} خروج السيد للهجوم</b><p>إن هاجم سيد القلعة قلعة أخرى وانتصر، انتقل إلى القلعة الجديدة وصار سيدها، وبقيت قلعته الأولى لعائلته بلا سيد. وإن هُزم، عاد إلى قلعته، لكنها تبقى ${Number(r.hours).toLocaleString('ar')} ساعة بلا دفاع جيشه، يحرسها الحرس وحده، ويظهر عليها «سيدها غائب».</p></div>
+    <div class="cr"><b>${icon('crown')} سيد العائلة</b><p>صاحب أعلى نفوذ في العائلة هو سيدها، ويحمل لقب مقرّها، مثل «سيد وينترفل»، ما دامت عائلته تملك المقر. فإن خسرته العائلة فقد اللقب حتى تستعيده.</p></div>
+    <div class="cr"><b>${icon('shield')} حامي القلعة</b><p>يحمي كل قلعة فرد واحد من العائلة، فيضاف دفاع جيشه إلى دفاعها. ولكل لاعب قلعة واحدة يحميها. والقلعة بلا حامٍ يحرسها حرس العائلة بدفاع ثابت. ويعيّن سيد العائلة حماة قلاعها من تحالف العائلة.</p></div>
+    <div class="cr"><b>${icon('swords')} خروج الحامي للهجوم</b><p>إن هاجم حامي القلعة قلعة أخرى وانتصر، انتقل إلى القلعة الجديدة وصار حاميها، وبقيت قلعته الأولى لعائلته بلا حامٍ. وإن هُزم، عاد إلى قلعته، لكنها تبقى ${Number(r.hours).toLocaleString('ar')} ساعة بلا دفاع جيشه، يحرسها الحرس وحده، ويظهر عليها «حاميها غائب».</p></div>
     <div class="cr"><b>${icon('flag')} الحملة المشتركة</b><p>${campRulesTxt()}</p></div>
     <div class="cr"><b>${icon('spies')} الجواسيس</b><p>دفاع القلاع مجهول لغير أهلها، ولا يُكشف إلا بإرسال الجواسيس، فيظهر لمن أرسلهم 24 ساعة.</p></div>
     <div class="cr"><b>${icon('shield')} عائلتك</b><p>لا يهاجم اللاعب قلاع عائلته، ويستطيع أي فرد منها أن يتولى سيادة قلعة بلا سيد.</p></div>
@@ -3447,9 +3477,9 @@ function spyLetter(r){
   } else if(r.success){
     title = 'تقرير عن ' + r.castle_name;
     text = `${lord}، عاد رجالنا من ${r.castle_name}. ` + (r.holder_name
-      ? `سيدها ${r.holder_name}، وهذا ما رأوه من دفاعها وجيشه.` : 'لا سيد لها، ويحرسها حرس العائلة.') + ' بقي أحدنا هناك ولن يعود.';
+      ? `حاميها ${r.holder_name}، وهذا ما رأوه من دفاعها وجيشه.` : 'لا حامي لها، ويحرسها حرس العائلة.') + ' بقي أحدنا هناك ولن يعود.';
     extra = `<div class="spnums"><div><b>${Number(r.defense||0).toLocaleString('ar')}</b><span>دفاع القلعة</span></div>
-      <div><b>${r.army_high != null ? Number(r.army_low).toLocaleString('ar') + ' – ' + Number(r.army_high).toLocaleString('ar') : '—'}</b><span>${r.holder_name ? 'هجوم جيش سيدها تقريباً' : 'لا جيش لسيد'}</span></div></div>
+      <div><b>${r.army_high != null ? Number(r.army_low).toLocaleString('ar') + ' – ' + Number(r.army_high).toLocaleString('ar') : '—'}</b><span>${r.holder_name ? 'هجوم جيش حاميها تقريباً' : 'لا جيش لحامٍ'}</span></div></div>
       <span class="sptag ${r.live ? 'on' : 'off'}">${r.live ? 'التقرير صالح حتى ' + new Date(new Date(r.created_at).getTime() + 864e5).toLocaleString('ar', { weekday:'long', hour:'numeric', minute:'2-digit' }) : 'انتهت صلاحية هذا التقرير'}</span>`;
   } else {
     title = 'فشلت المهمة في ' + r.castle_name;
@@ -3466,7 +3496,7 @@ async function loadMyCastles(){
   const { data } = await sb.rpc('castles_list');
   const mine = (data||[]).filter(c => c.mine);
   $('pCastles').innerHTML = mine.length ? mine.map(c => `<div class="row"><span>${esc(c.name_ar)} <span class="meta">· ${esc(c.region)}</span></span>
-      <span class="meta">${c.holder_id === me.id ? (me.gender==='f'?'أنتِ سيدتها':'أنت سيدها') : c.holder_id ? 'السيد: ' + esc(c.holder_name) : 'بلا سيد'}</span></div>`).join('')
+      <span class="meta">${c.holder_id === me.id ? (me.gender==='f'?'أنتِ حاميتها':'أنت حاميها') : c.holder_id ? 'الحامي: ' + esc(c.holder_name) : 'بلا حامٍ'}</span></div>`).join('')
       + '<div class="hint">نصيبك من دخل قلاع عائلتك يُصرف يومياً مع مكافأة الدخول</div>'
     : '<div class="empty">عائلتك لا تملك قلاعاً الآن. <a href="#castles" style="color:var(--gold)">تصفّح القلاع</a></div>';
 }
@@ -3517,7 +3547,7 @@ const myGathering = () => MYCAMPS.some(c => c.status === 'gathering' && c.my_sta
 function campRulesTxt(){
   const r = CAMPR || { cost:98, move:14, hours:6, max:4, penalty:10, cooldown:3, min_days:3 };
   return `يعلن القائد حملة على قلعة بثمن ${formatCoins(r.cost)} فوق تحريك جيشه، ويدعو حلفاء من أي عائلة إلا العائلة التي تملك القلعة، حتى ${arN(r.max)} جيوش. ولا يقود اللاعب أكثر من حملة كل ${arN(r.cooldown)} أيام، ولا يشارك فيها إلا من مضى على تسجيله ${arN(r.min_days)} أيام، ونشر مقالاً لا يقل عن ${arN(r.min_words || 300)} كلمة.
-تُحشد الحملة ${arN(r.hours)} ساعات، ويُبلَّغ سيد القلعة بها، ثم تزحف تلقائياً إن انضم إليها حليف واحد على الأقل. ويُحجز جيش كل مشارك فلا يهاجم حتى تنتهي.
+تُحشد الحملة ${arN(r.hours)} ساعات، ويُبلَّغ حامي القلعة بها، ثم تزحف تلقائياً إن انضم إليها حليف واحد على الأقل. ويُحجز جيش كل مشارك فلا يهاجم حتى تنتهي.
 تُجمع قوة هجوم الجيوش، وينقص منها ${arN(r.penalty)}% عن كل حليف بعد الأول، لصعوبة تنسيق الجيوش. فإن انتصرت صارت القلعة لعائلة القائد وصار سيدها، وإن هُزمت خسر الجميع جنوداً ونفوذاً.`;
 }
 function campLeft(d){
@@ -3588,7 +3618,7 @@ async function loadAdminCamps(){
     const st = g ? `<span class="cst g">${icon('flag')} تزحف بعد ${campLeft(c.strikes_at)}</span>`
       : c.status === 'won' ? '<span class="cst w">انتصرت</span>' : c.status === 'lost' ? '<span class="cst l">هُزمت</span>' : '<span class="cst c">تفرّقت</span>';
     return `<div class="camp ${g ? 'on' : ''}" style="--grad:${gradFor(c.owner_family)}">
-      <div class="chd"><img src="sigils/${c.owner_family}.webp" alt="" onerror="this.remove()"><div><b>${esc(c.castle)}</b><small>${esc(c.owner_name||'')} · ${esc(c.region)} · ${c.holder_name ? 'السيد: ' + esc(c.holder_name) : 'بلا سيد'} · أُعلنت ${agoAr(c.created_at)}</small></div>${st}</div>
+      <div class="chd"><img src="sigils/${c.owner_family}.webp" alt="" onerror="this.remove()"><div><b>${esc(c.castle)}</b><small>${esc(c.owner_name||'')} · ${esc(c.region)} · ${c.holder_name ? 'الحامي: ' + esc(c.holder_name) : 'بلا سيد'} · أُعلنت ${agoAr(c.created_at)}</small></div>${st}</div>
       <div class="cmem">${mem.map(m => `<button type="button" class="cm ${m.status}" onclick="playerCard('${m.id}')"><img src="sigils/${m.family}.webp" alt="" onerror="this.remove()">${esc(m.name)}<i>${m.leader ? 'القائد' : m.status === 'joined' ? 'انضم' : m.status === 'declined' ? 'اعتذر' : 'مدعو'}${m.status === 'joined' ? ' · هجوم ' + arN(m.atk) : ''}</i></button>`).join('')}</div>
       <div class="cres">${g ? `قوة الحملة المتوقعة: ${arN(Math.round(sum * eff))} (${arN(sum)} قبل نقص الكفاءة)` : c.attack ? `قوة الحملة ${arN(c.attack)} مقابل دفاع ${arN(c.defense)}` : esc(c.note || '')}</div>
       ${g ? `<div class="cact"><button class="btn small ghost" onclick="cancelCamp(${c.id})">إلغاء الحملة</button></div>` : ''}
@@ -3745,7 +3775,7 @@ function renderGenderList(){
 async function maesterWrite(id){
   const [{ data: th }, { data: pr }] = await Promise.all([sb.rpc('admin_mail_thread', { p_player: id }), sb.rpc('public_profile', { p_id: id })]);
   const last = (th || []).slice(-4);
-  const prev = last.length ? `<div class="mwprev">${last.map(m => `<div class="ambub ${m.mine ? 'me' : 'them'}"><div class="ambody">${giftOf(m.body) ? giftBubble(giftOf(m.body), m.mine) : esc(m.body)}</div><time>${agoAr(m.created_at)}</time></div>`).join('')}</div>` : '';
+  const prev = last.length ? `<div class="mwprev">${last.map(m => `<div class="ambub ${m.mine ? 'me' : 'them'}"><div class="ambody">${dmCard(m.body, m.mine)}</div><time>${agoAr(m.created_at)}</time></div>`).join('')}</div>` : '';
   const lord = pr && pr.gender === 'f' ? 'سيدتي' : 'سيدي';
   const v = await uiModal({ title: 'رسالة إلى ' + (pr?.name || ''), sub: 'تصله في صندوقه باسم «المايستر الأكبر»', fam: pr?.family_code, wide: true,
     html: `<div class="mw">${prev}<textarea id="mwBody" maxlength="4000" rows="5" placeholder="${lord}، …"></textarea><div class="msg" id="mwMsg"></div></div>`,
@@ -3770,7 +3800,7 @@ async function adminPlayer(id){
   const [{ data: p }, { data: x }, { data: th }] = await Promise.all([sb.rpc('public_profile', { p_id: id }), sb.rpc('admin_player_extra', { p_id: id }), sb.rpc('admin_mail_thread', { p_player: id }), loadTitles(), sigilColors(), loadUnits()]);
   if(!p){ closeApl(); uiAlert('لم يُعثر على هذا اللاعب.', 'لوحة اللاعب'); return; }
   const lord = p.gender === 'f' ? 'سيدتي' : 'سيدي', hs = honorList(id), r = (x && x.res) || {};
-  const conv = (th || []).map(m => `<div class="ambub ${m.mine ? 'me' : 'them'}">${m.mine ? `<span class="amwho">${maesterMark()}المايستر الأكبر</span>` : ''}<div class="ambody">${giftOf(m.body) ? giftBubble(giftOf(m.body), m.mine) : esc(m.body)}</div><time>${new Date(m.created_at).toLocaleString('ar', { day:'numeric', month:'short', hour:'numeric', minute:'2-digit' })}</time></div>`).join('')
+  const conv = (th || []).map(m => `<div class="ambub ${m.mine ? 'me' : 'them'}">${m.mine ? `<span class="amwho">${maesterMark()}المايستر الأكبر</span>` : ''}<div class="ambody">${dmCard(m.body, m.mine)}</div><time>${new Date(m.created_at).toLocaleString('ar', { day:'numeric', month:'short', hour:'numeric', minute:'2-digit' })}</time></div>`).join('')
     || '<div class="aplnone">لا مراسلات بينكما بعد. اكتب أول رسالة في الأسفل.</div>';
   $('aplBox').innerHTML = `
     <div class="aplhd" style="--grad:${gradFor(p.family_code)}">
@@ -4015,6 +4045,95 @@ async function approveArticle(custom){
   toast('اعتُمد المقال ونُشر، ووصلت صاحبه مكافأته'); updateNewArts(); loadArticle(RV.id);
 }
 
+// ===== تحالف العائلة =====
+function fallOf(b){ if(typeof b !== 'string' || !b.startsWith('§fall:')) return null; try { return JSON.parse(b.slice(6)); } catch(e){ return null; } }
+function dmCard(b, mine){ const g = giftOf(b); if(g) return giftBubble(g, mine); const f = fallOf(b); if(f) return fallLetter(f); return esc(b); }
+function fallLetter(f){
+  return `<article class="mletter fall" style="--grad:${gradFor(f.family)}"><div class="mhero mlh mimg fallimg"><div class="crest"><img src="sigils/${f.family}.webp" alt="" onerror="this.remove()"></div><div><b>انهار التحالف</b><div class="msub">${esc(f.name)}</div></div></div>
+    <div class="mlb"><h4>سقطت ${esc(f.castle)}</h4><div class="mtx">سقط مقرّ العائلة ${esc(f.castle)}${f.by ? ' بيد ' + esc(f.by) : ''}، فانهار معه تحالف «${esc(f.name)}».\n\nولا يقوم التحالف من جديد إلا إذا استعادت العائلة مقرّها، وافتتحه سيدها مرة أخرى.</div></div></article>`;
+}
+let AL = null, AL_T = null;
+async function loadAlliance(){
+  const box = $('alBox'); if(!box) return;
+  if(!me || me.is_admin){ box.innerHTML = '<div class="empty">هذه الصفحة للاعبين</div>'; return; }
+  const [{ data, error }] = await Promise.all([sb.rpc('my_alliance'), sigilColors(), loadTitles()]);
+  if(error || !data){ box.innerHTML = `<div class="empty">${esc(error ? cleanErr(error) : 'تعذر تحميل التحالف')}</div>`; return; }
+  AL = data;
+  const head = data.head ? `${data.head.gender === 'f' ? 'سيدة العائلة' : 'سيد العائلة'}: <b>${esc(data.head.name)}</b>` : '';
+  const top = `<div class="alhd" style="--grad:${gradFor(data.family_code)}"><img src="sigils/${data.family_code}.webp" alt="" onerror="this.remove()">
+      <div><h2>${esc(data.name)}</h2><span>${esc(data.family_name)} · ${arN(data.members)} ${Number(data.members) <= 10 ? 'أفراد' : 'فرداً'}${head ? ' · ' + head : ''}</span></div></div>`;
+  if(!data.opened){
+    const need = Number(data.min) + 1, enough = Number(data.members) >= need;
+    let why = '';
+    if(!data.seat_owned) why = `لا يُفتتح التحالف إلا والعائلة تملك مقرّها الرئيسي${data.seat ? ' «' + esc(data.seat) + '»' : ''}.`;
+    else if(!enough) why = `يُفتتح التحالف حين يبلغ أفراد العائلة ${arN(need)}، وعددهم الآن ${arN(data.members)}.`;
+    else if(!data.am_head) why = `اكتمل عدد العائلة، وينتظر التحالف أن يفتتحه ${data.head && data.head.gender === 'f' ? 'سيدة العائلة' : 'سيد العائلة'}.`;
+    box.innerHTML = top + `<div class="alshut">${icon('castle')}<h3>التحالف لم يُفتتح بعد</h3><p>تحالف العائلة مجلس يجتمع فيه أبناؤها، يتشاورون فيما ينفع العائلة، ويعيّن فيه سيدها حماة قلاعها.</p>
+      ${why ? `<p class="alwhy">${why}</p>` : ''}${data.am_head && data.seat_owned && enough ? `<button class="btn" onclick="openAlliance()">افتتاح تحالف «${esc(data.name)}»</button>` : ''}</div>`;
+    return;
+  }
+  const castles = (data.castles || []).map(c => `<div class="alc"><div><b>${esc(c.name)}</b>${c.seat ? '<em>المقر</em>' : ''}<small>${c.holder ? 'الحامي: ' + esc(c.holder) : 'بلا حامٍ'}</small></div>
+      ${data.am_head ? `<select onchange="assignHolder(${c.id}, this.value)" aria-label="حامي ${esc(c.name)}"><option value="">${c.holder ? 'إزالة الحامي' : 'اختر حامياً'}</option>${(data.list || []).map(m => `<option value="${m.id}" ${m.id === c.holder_id ? 'selected' : ''}>${esc(m.name)}${m.castle && m.id !== c.holder_id ? ' (يحمي ' + esc(m.castle) + ')' : ''}</option>`).join('')}</select>` : ''}</div>`).join('') || '<div class="meta">لا تملك العائلة قلاعاً الآن</div>';
+  const members = (data.list || []).map((m, k) => `<button type="button" class="alm" onclick="playerCard('${m.id}')"><span class="hk ${k < 3 ? 'top' : ''}">${arN(k + 1)}</span><b>${esc(m.name)}</b>${m.head ? `<em>${m.gender === 'f' ? 'سيدة العائلة' : 'سيد العائلة'}</em>` : m.castle ? `<small>يحمي ${esc(m.castle)}</small>` : ''}</button>`).join('');
+  box.innerHTML = top + `<div class="algrid">
+    <section class="alchat"><div class="alconv" id="alConv"><div class="empty">…</div></div>
+      <div class="alsend"><textarea id="alBody" maxlength="1000" rows="2" placeholder="اكتب لأبناء عائلتك…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAlliance()}"></textarea><button class="btn" onclick="sendAlliance()">إرسال</button></div></section>
+    <aside class="alside"><h4>${icon('castle')} قلاع العائلة</h4>${castles}${data.am_head ? '<div class="meta">بصفتك سيد العائلة، تعيّن حامي كل قلعة من القائمة.</div>' : ''}
+      <h4>${icon('crown')} أبناء العائلة</h4><div class="alml">${members}</div></aside></div>`;
+  await loadAlliMsgs(true);
+  clearInterval(AL_T); AL_T = setInterval(() => { if(location.hash === '#alliance' && !document.hidden) loadAlliMsgs(false); else clearInterval(AL_T); }, 15000);
+}
+async function loadAlliMsgs(scroll){
+  const { data } = await sb.rpc('alliance_feed', { p_family: null, p_before: null });
+  const cv = $('alConv'); if(!cv) return;
+  const atBottom = cv.scrollHeight - cv.scrollTop - cv.clientHeight < 60;
+  cv.innerHTML = alliMsgsHtml(data || [], me && me.id);
+  if(scroll || atBottom) cv.scrollTop = 1e9;
+  const b = $('alN'); if(b) b.classList.add('hidden');
+}
+function alliMsgsHtml(rows, myId){
+  let day = '';
+  return rows.map(m => { const d = amDay(m.created_at), sep = d !== day ? `<div class="amday"><span>${d}</span></div>` : ''; day = d;
+    if(!m.user_id) return sep + `<div class="alsys">${esc(m.body)}</div>`;
+    return sep + `<div class="ambub ${m.user_id === myId ? 'me' : 'them'}">${m.user_id === myId ? '' : `<span class="alwho">${esc(m.name || '')}${m.is_head ? ` <em>${m.gender === 'f' ? 'سيدة العائلة' : 'سيد العائلة'}</em>` : ''}</span>`}<div class="ambody">${esc(m.body)}</div><time>${new Date(m.created_at).toLocaleTimeString('ar', { hour:'numeric', minute:'2-digit' })}</time></div>`; }).join('')
+    || '<div class="aplnone">لا رسائل بعد. ابدأ الحديث.</div>';
+}
+async function sendAlliance(){
+  const t = $('alBody'), body = (t.value || '').trim(); if(!body) return;
+  const { error } = await sb.rpc('alliance_send', { p_body: body });
+  if(error){ uiAlert(cleanErr(error), 'تعذر الإرسال'); return; }
+  t.value = ''; loadAlliMsgs(true);
+}
+async function openAlliance(){
+  if(!(await uiConfirm('افتتاح تحالف «' + AL.name + '» لأبناء العائلة؟', 'تحالف العائلة', 'افتتاح'))) return;
+  const { error } = await sb.rpc('alliance_open');
+  if(error){ uiAlert(cleanErr(error), 'تعذر الافتتاح'); return; }
+  loadAlliance();
+}
+async function assignHolder(cid, uid){
+  const { error } = await sb.rpc('alliance_assign', { p_castle: cid, p_user: uid || null });
+  if(error){ uiAlert(cleanErr(error), 'تعذر التعيين'); }
+  loadAlliance();
+}
+async function updateAlliN(){
+  const b = $('alN'); if(!b || !me || me.is_admin) return;
+  const { data } = await sb.rpc('alliance_unread'); const n = Number(data || 0);
+  b.textContent = n > 99 ? '99+' : n.toLocaleString('ar'); b.classList.toggle('hidden', !n || location.hash === '#alliance');
+}
+// ===== التحالفات (المايستر) =====
+async function loadAdminAlliances(){
+  const [{ data, error }] = await Promise.all([sb.rpc('admin_alliances'), sigilColors()]);
+  if(error){ $('aalList').innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
+  const rows = data || [];
+  $('aalList').innerHTML = rows.length ? `<div class="aal">${rows.map(a => `<button type="button" class="aalr" style="--grad:${gradFor(a.family_code)}" onclick="openAdminAlliance('${a.family_code}', '${esc(a.name).replace(/'/g, '')}')">
+      <span class="ilsg"><img src="sigils/${a.family_code}.webp" alt="" onerror="this.remove()"></span><span class="aalt"><b>${esc(a.name)}</b><small>${esc(a.family_name)} · ${arN(a.members)} فرداً · ${arN(a.messages)} رسالة${a.last_at ? ' · آخر نشاط ' + agoAr(a.last_at) : ''}</small></span></button>`).join('')}</div>`
+    : '<div class="empty">لم يُفتتح أي تحالف بعد</div>';
+}
+async function openAdminAlliance(fam, name){
+  const { data } = await sb.rpc('alliance_feed', { p_family: fam, p_before: null });
+  uiModal({ title: name, sub: 'محادثة التحالف كما يراها أبناء العائلة', fam, wide: true, html: `<div class="aplconv" style="max-height:60vh;text-align:right">${alliMsgsHtml(data || [], null)}</div>`, buttons: [{ label: 'إغلاق', value: false }] });
+}
+
 // ===== المقالات الجديدة (المايستر الأكبر) =====
 async function updateNewArts(){
   const b = $('newArtN'); if(!b) return;
@@ -4105,8 +4224,8 @@ async function loadLords(){
     <button type="button" class="ldcard ${me && r.holder_id === me.id ? 'me' : ''}" style="--grad:${gradFor(r.owner_family)}" onclick="playerCard('${r.holder_id}')">
       <div class="ldc">${famMark(r.owner_family)}<div><b>${esc(r.castle)}</b><small>لـ${esc(r.owner_name||'')}${r.home_name && r.home_name !== r.owner_name ? ` · مقر ${esc(r.home_name)} الأصلي` : ''}</small></div></div>
       <div class="ldl"><span class="ldav" style="--grad:${gradFor(r.holder_family)}">${famMark(r.holder_family)}</span>
-        <div><small>${r.gender === 'f' ? 'سيدتها' : 'سيدها'}</small><b>${esc(r.holder_name)}</b><small>${esc(r.holder_family_name||'')}</small></div>
-        ${r.away ? '<span class="awayb">سيدها غائب</span>' : ''}</div>
+        <div><small>${r.gender === 'f' ? 'حاميتها' : 'حاميها'}</small><b>${esc(r.holder_name)}</b><small>${esc(r.holder_family_name||'')}</small></div>
+        ${r.away ? '<span class="awayb">حاميها غائب</span>' : ''}</div>
     </button>`).join('')}</div>`).join('');
 }
 
@@ -4470,7 +4589,7 @@ async function openThread(other){
     sb.rpc('my_threads'), sb.from('profiles').select('family_code').eq('id', other).maybeSingle()]);
   const t = (threads||[]).find(x => x.other_id === other);
   $('thHead').innerHTML = avatar('player', pr?.family_code) + `<b>${esc(t ? t.other_name : '')}</b>`;
-  $('thMsgs').innerHTML = (msgs||[]).map(m => `<div class="bubble ${m.from_id===me.id?'me':'them'}${giftOf(m.body) ? ' gift' : ''}">${giftOf(m.body) ? giftBubble(giftOf(m.body), m.from_id===me.id) : esc(m.body)}<small>${new Date(m.created_at).toLocaleString('ar')}${m.from_id!==me.id ? ` · <a href="#" style="color:var(--muted)" onclick="reportMsg(${m.id});return false">إبلاغ</a>` : ''}</small></div>`).join('');
+  $('thMsgs').innerHTML = (msgs||[]).map(m => `<div class="bubble ${m.from_id===me.id?'me':'them'}${giftOf(m.body) || fallOf(m.body) ? ' gift' : ''}">${giftOf(m.body) ? giftBubble(giftOf(m.body), m.from_id===me.id) : esc(m.body)}<small>${new Date(m.created_at).toLocaleString('ar')}${m.from_id!==me.id ? ` · <a href="#" style="color:var(--muted)" onclick="reportMsg(${m.id});return false">إبلاغ</a>` : ''}</small></div>`).join('');
   $('thMsgs').scrollTop = 1e9; $('thMsg').textContent = '';
   await sb.rpc('mark_thread_read', { p_other: other }); updateUnread();
 }
@@ -4597,7 +4716,7 @@ async function openMaester(){
     $('thReply').classList.remove('hidden'); $('giftBtn').classList.add('hidden');
     $('thBody').placeholder = 'اكتب رسالتك إلى المايستر الأكبر: سؤال، اقتراح، أو شكوى…';
     $('thMsgs').innerHTML = tabs + `<div class="msnote">${maesterMark()}<div><b>مراسلة خاصة</b><span>لا يقرأ هذه الرسائل أحد غير المايستر الأكبر. يمكنك أن ترسل حتى 10 رسائل في اليوم.</span></div></div>`
-      + ((mail||[]).map(m => `<div class="bubble ${m.mine ? 'me' : 'them ms'}${giftOf(m.body) ? ' gift' : ''}">${m.mine ? '' : '<b class="msby">المايستر الأكبر</b>'}${giftOf(m.body) ? giftBubble(giftOf(m.body), m.mine) : esc(m.body)}<small>${new Date(m.created_at).toLocaleString('ar')}</small></div>`).join('') || '<div class="empty" style="padding:18px">لم تراسل المايستر الأكبر بعد. اكتب رسالتك في الأسفل.</div>');
+      + ((mail||[]).map(m => `<div class="bubble ${m.mine ? 'me' : 'them ms'}${giftOf(m.body) || fallOf(m.body) ? ' gift' : ''}">${m.mine ? '' : '<b class="msby">المايستر الأكبر</b>'}${dmCard(m.body, m.mine)}<small>${new Date(m.created_at).toLocaleString('ar')}</small></div>`).join('') || '<div class="empty" style="padding:18px">لم تراسل المايستر الأكبر بعد. اكتب رسالتك في الأسفل.</div>');
     $('thMsgs').scrollTop = 1e9;
   }
   updateUnread();
@@ -4825,7 +4944,7 @@ async function playerCard(id, pub){
       ${hs.length ? `<div class="tchips">${hs.map(t => titleChip(t)).join('')}</div>` : ''}
       ${p.influence != null ? `<div class="infbig"><span>النفوذ</span><b>${Number(p.influence).toLocaleString('ar')}</b><small>يراه المايستر فقط</small><button type="button" class="btn small ghost" onclick="closeModal(false);openInfLog('${p.id}','${esc(p.name).replace(/'/g, '')}')">سجل نفوذه</button></div>` : ''}
       <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-        <div><b>${p.castle ? esc(p.castle) : '—'}</b><span>${p.castle ? (p.gender === 'f' ? 'سيدة القلعة' : 'سيد القلعة') : 'بلا قلعة'}</span></div>
+        <div><b>${p.castle ? esc(p.castle) : '—'}</b><span>${p.castle ? (p.gender === 'f' ? 'حامية القلعة' : 'حامي القلعة') : 'بلا قلعة'}</span></div>
         <div><b>${Number((p.family_castles||[]).length).toLocaleString('ar')}</b><span>قلاع العائلة</span></div>
         <div><b>${Number(p.articles||0).toLocaleString('ar')}</b><span>مقال منشور</span></div></div>
       ${(p.family_castles||[]).length ? `<div class="fcl"><div class="fcl-h">قلاع ${esc(p.family || 'العائلة')}</div>${p.family_castles.map(c => `<div class="fcl-r">${icon('castle')}<b>${esc(c.name)}</b><span>${c.holder ? 'السيد: ' + esc(c.holder) : 'بلا سيد'}${c.home ? '' : ' · مُستولى عليها'}</span></div>`).join('')}</div>` : ''}
@@ -4888,7 +5007,7 @@ function resImg(k){ return `<img class="rimg" src="resources/${k}.webp?v=1" alt=
 async function loadRes(){ if(!me || me.is_admin) return; const { data } = await sb.rpc('my_resources'); if(data) MYRES = data; }
 function resChips(o, short){ return RES.filter(r => (o[r.k]||0) > 0).map(r => `<span class="rchip ${short && short[r.k] ? 'short' : ''}">${resImg(r.k)}${Number(o[r.k]).toLocaleString('ar')} ${r.n}</span>`).join(''); }
 function giftOf(b){ if(!b || !b.startsWith('§gift:')) return null; try { return JSON.parse(b.slice(6)); } catch(e){ return null; } }
-function dmPreview(b){ const g = giftOf(b); return g ? (g.maester ? 'هدية: ' + giftWords(g) : 'موارد: ' + resWords(g)) : (b || ''); }
+function dmPreview(b){ const f = fallOf(b); if(f) return 'انهار تحالف «' + f.name + '»'; const g = giftOf(b); return g ? (g.maester ? 'هدية: ' + giftWords(g) : 'موارد: ' + resWords(g)) : (b || ''); }
 function giftBubble(g, mine){
   const st = Number(g.stars || 0) > 0 ? `<span class="gfst">${coinsHtml(g.stars)}</span>` : '';
   const un = Object.entries(g.units || {}).map(([k, n]) => `<span>${Number(n).toLocaleString('ar')} ${esc(unitName(k))}</span>`).join('');
