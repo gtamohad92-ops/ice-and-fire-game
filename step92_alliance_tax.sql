@@ -3,6 +3,7 @@ insert into game_settings (key, value, label, grp, sort, min_v, max_v) values
   ('acamp_castle_tax', 49, 'ضريبة إعلان حملة التحالف عن كل قلعة تملكها العائلة (نجوم)', 'war', 43, 0, 2000),
   ('acamp_castle_tax_move', 7, 'ضريبة الانضمام لحملة التحالف عن كل قلعة (نجوم)', 'war', 44, 0, 500),
   ('acamp_loss_army', 5, 'نسبة ما يخسره كل فرد في العائلة من جيشه عند هزيمة حملة التحالف (%)', 'war', 45, 0, 50),
+  ('acamp_loss_days', 3, 'لا يخسر عند هزيمة حملة التحالف إلا من دخل اللعبة خلال هذه الأيام', 'war', 47, 1, 30),
   ('acamp_loss_stars', 5, 'نسبة ما يخسره كل فرد في العائلة من خزينته عند هزيمة حملة التحالف (%)', 'war', 46, 0, 50)
 on conflict (key) do nothing;
 
@@ -80,6 +81,7 @@ begin
     -- هزيمة حملة التحالف: يدفع ثمنها كل أبناء العائلة
     if cp.alliance and not won then
       for mem in select p.id, p.gender from profiles p where p.family_code = cp.family_code and not p.is_admin and not p.banned
+                   and p.last_seen > now() - make_interval(days => gs('acamp_loss_days')::int)
                    and not exists (select 1 from campaign_members m where m.campaign_id = cp.id and m.user_id = p.id and m.status = 'joined') loop
         perform apply_losses(mem.id, gs('acamp_loss_army') / 100.0);
         update profiles set treasury_stars = treasury_stars - floor(treasury_stars * gs('acamp_loss_stars') / 100.0) where id = mem.id;

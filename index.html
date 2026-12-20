@@ -4079,7 +4079,7 @@ async function allianceCampaign(){
   const ok = await uiModal({ title: 'حملة تحالف «' + AL.name + '»', iconName: 'flag', wide: true,
     html: `<div class="crules"><p style="margin:0;line-height:1.9">يقود سيد العائلة حملة يشارك فيها حتى ${arN(Number(r.amax || 5) - 1)} من أبناء العائلة، وتُجمع جيوشهم بكامل قوتها دون نقص. وتُحشد ${arN(r.hours || 6)} ساعات ثم تزحف.</p>
       <p style="margin:10px 0 0;line-height:1.9">وتحريك جيوش التحالف أغلى من الحملات العادية، ويزداد ثمنه بكل قلعة تملكها العائلة. فإعلانها الآن يكلفك ${formatCoins(aLead())}، ويدفع كل من ينضم ${formatCoins(aMove())}.</p>
-      <p class="cnote">وإن هُزمت الحملة لم يقتصر الثمن على من شارك فيها، بل يخسر كل أبناء العائلة شيئاً من جيوشهم وخزائنهم. فراجعوا قراركم قبل الزحف.</p>
+      <p class="cnote">وإن هُزمت الحملة لم يقتصر الثمن على من شارك فيها، بل يخسر كل أبناء العائلة الحاضرين في الأيام الأخيرة شيئاً من جيوشهم وخزائنهم. فراجعوا قراركم قبل الزحف.</p>
       <label class="meta" style="display:block;margin-top:12px">القلعة المستهدفة</label><select id="acT" style="margin:6px 0 0" onchange="ACT=Number(this.value)">${list.map(c => `<option value="${c.id}">${esc(c.name_ar)} · ${esc(c.owner_name || '')} · ${esc(c.region)}</option>`).join('')}</select></div>`,
     buttons: [{ label: 'إلغاء', value: false, kind: 'ghost' }, { label: 'أعلن الحملة', value: true }] });
   if(!ok) return;
