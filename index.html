@@ -3919,7 +3919,7 @@ async function doBackup(){
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   try { localStorage.setItem('lastBackup', d.toISOString()); } catch(e){}
   const tb = data.tables || {}, cnt = k => (tb[k] || []).length;
-  m.innerHTML = `حُفظت النسخة في ملف «${name}»: ${arN(cnt('profiles'))} لاعباً، و${arN(cnt('articles'))} مقالاً، و${arN(cnt('article_comments'))} رداً، و${arN(cnt('direct_messages'))} رسالة. حجمها ${(blob.size / 1048576).toLocaleString('ar', { maximumFractionDigits: 1 })} ميغابايت.`;
+  m.innerHTML = `حُفظت النسخة في ملف «${name}»: ${arN(cnt('profiles'))} لاعباً، و${arN(cnt('articles'))} مقالاً، و${arN(cnt('article_comments'))} رداً، و${arN(cnt('direct_messages'))} رسالة. حجمها ${blob.size >= 1048576 ? (blob.size / 1048576).toLocaleString('ar', { maximumFractionDigits: 1 }) + ' ميغابايت' : Math.max(1, Math.round(blob.size / 1024)).toLocaleString('ar') + ' كيلوبايت'}.`;
   m.className = 'msg ok'; bkShowLast();
 }
 
