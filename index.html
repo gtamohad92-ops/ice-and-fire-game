@@ -2393,7 +2393,7 @@ async function loadArticles(){
   loadTopic().then(t => { $('aTopic').classList.toggle('hidden', !t); if(t) $('aTopicTitle').textContent = t.title; });
   const box = $('articlesList');
   box.innerHTML = '<div class="empty">...</div>';
-  const SEL = 'id,author_id,title,body,view_count,approved_at,best_award,topic_id,category,profiles!articles_author_id_fkey(username,family_code),likes(count),article_comments(count)';
+  const SEL = 'id,author_id,title,excerpt,word_count,view_count,approved_at,best_award,topic_id,category,profiles!articles_author_id_fkey(username,family_code),likes(count),article_comments(count)';
   let q = sb.from('articles').select(SEL).eq('status','approved');
   if(ACAT) q = q.eq('category', ACAT);
   const [{ data: d0, error }, { data: pins }] = await Promise.all([q.order('approved_at', { ascending:false }).limit(60), (!ACAT || ACAT === 'castle') ? sb.rpc('active_castle_topics') : Promise.resolve({ data: [] })]);
@@ -2404,7 +2404,7 @@ async function loadArticles(){
   if(miss.length){ const { data: extra } = await sb.from('articles').select(SEL).in('id', miss); data = (extra || []).concat(data); }
   data.sort((x, y) => (PIN[y.id] ? 1 : 0) - (PIN[x.id] ? 1 : 0));
   if(!data.length) return box.innerHTML = `<div class="empty">${ACAT ? 'لا توجد مقالات في «' + catName(ACAT) + '» بعد' : 'لا توجد مقالات منشورة بعد. كن أول من يكتب!'}</div>`;
-  box.innerHTML = `<div class="artgrid">` + data.map(a => { const fc = a.profiles?.family_code, words = (a.body||'').trim().split(/\s+/).filter(Boolean).length, mins = Math.max(1, Math.round(words / 200));
+  box.innerHTML = `<div class="artgrid">` + data.map(a => { const fc = a.profiles?.family_code, words = Number(a.word_count || 0), mins = Math.max(1, Math.round(words / 200));
     const pin = PIN[a.id] ? (() => { const ms = new Date(PIN[a.id]) - Date.now(), h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4); return h ? `${h.toLocaleString('ar')} ساعة` : `${Math.max(m, 1).toLocaleString('ar')} دقيقة`; })() : '';
     return `<article class="acard2 ${pin ? 'pinned' : ''}" onclick="if(!event.target.closest('a,button'))location.hash='#article/${a.id}'">${pin ? `<div class="pinbar">${icon('castle')} موضوع القلعة · يُغلق باب الآراء بعد ${pin}</div>` : ''}
       <div class="ac-hero" style="--grad:${gradFor(fc)}">
@@ -2413,7 +2413,7 @@ async function loadArticles(){
         <a class="ac-title" href="#article/${a.id}">${esc(a.title)}</a>
       </div>
       <div class="ac-body">
-        <div class="ex">${esc((a.body||'').slice(0,200))}</div>
+        <div class="ex">${esc((a.excerpt||'').slice(0,200))}</div>
         <div class="ac-foot">${medal(fc, 34)}<div class="ac-who"><span class="pname">${esc(a.profiles?.username || '')}</span>${(() => { const t = honorList(a.author_id)[0]; return t ? titleChip(t) : ''; })()}</div>
           <span class="ac-st">${icon('heart')} ${a.likes?.[0]?.count || 0}</span><span class="ac-st">${icon('eye')} ${a.view_count || 0}</span><span class="ac-st">${icon('mail')} ${a.article_comments?.[0]?.count || 0}</span></div>
         <div class="ac-meta"><span>${fmtDate(a.approved_at)}</span><span>${mins.toLocaleString('ar')} ${mins === 1 ? 'دقيقة' : mins === 2 ? 'دقيقتان' : mins <= 10 ? 'دقائق' : 'دقيقة'} قراءة</span></div>
