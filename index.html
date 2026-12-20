@@ -644,9 +644,9 @@
   .gfinf{display:inline-flex;align-items:center;gap:5px;color:#f0dcae} .gfinf .ic{width:14px;height:14px;color:#e8c47e}
   @media (max-width:700px){ .gag{grid-template-columns:repeat(3,1fr)} }
   .atl{font-family:var(--fh);font-size:14px;font-weight:700;white-space:nowrap}
-  @media (max-width:1600px){ .wclock .wsep,.wclock .wdate{display:none !important} }
-  @media (min-width:641px) and (max-width:1600px){ body.is-mst .howbtn > span:last-child:not(.atx){display:none} body.is-mst .howbtn{padding:5px} body.is-mst .atl, body.is-mst .atx{display:none} body.is-mst .atool{padding:0 7px} }
-  @media (min-width:641px) and (max-width:1366px){ .howbtn > span:last-child:not(.atx){display:none} .howbtn{padding:5px} .atl,.atx{display:none} .atool{padding:0 7px} }
+  @media (max-width:1880px){ .wclock .wsep,.wclock .wdate{display:none !important} }
+  @media (min-width:641px) and (max-width:1880px){ body.is-mst .howbtn > span:last-child:not(.atx){display:none} body.is-mst .howbtn{padding:5px} body.is-mst .atl, body.is-mst .atx{display:none} body.is-mst .atool{padding:0 7px} }
+  @media (min-width:641px) and (max-width:1720px){ .howbtn > span:last-child:not(.atx){display:none} .howbtn{padding:5px} .atl,.atx{display:none} .atool{padding:0 7px} }
   @media (max-width:640px){ .atl{display:none} .atool{padding:0 6px} }
   .scw{display:flex;flex-direction:column;gap:10px;text-align:right;white-space:normal}
   .scg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -669,6 +669,8 @@
   .rlc img{width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55));margin:2px 0}
   .rlc b{font-family:var(--fh);font-size:15.5px} .rlc small{font-size:11.5px;color:rgba(255,255,255,.75)}
   .rlv{width:54px;height:54px;display:grid;place-items:center;opacity:.35} .rlv .ic{width:30px;height:30px}
+  .hlg{max-height:62vh;overflow-y:auto;padding:2px}
+  .rlc.lost{filter:saturate(.35)} .rlc.lost .rlt{color:#e7a08f} .rlc[disabled]{cursor:default}
   @media (max-width:760px){ .rlg{grid-template-columns:1fr 1fr} }
   .ctban{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding:10px 14px;border-radius:12px;border:1px solid rgba(232,196,126,.4);background:rgba(232,196,126,.08);color:#f0dcae;font-size:14px;line-height:1.8}
   .ctban .ic{width:18px;height:18px;flex:none;color:#e8c47e} .ctban.got{border-color:rgba(143,217,156,.35);background:rgba(143,217,156,.07);color:#b9f0c2} .ctban.got .ic{color:#8fd99c}
@@ -1360,7 +1362,7 @@
   <div class="tk-view"><div class="tk-track" id="tkTrack"></div></div>
 </div>
 <header>
-  <div class="hdrside"><div class="hdrme" id="hdrMe"></div><div class="admtools admin-only hidden"><button type="button" class="atool bestcd" onclick="openBestWeek()" title="مقال الأسبوع"><span class="atic" id="bcdSeal"></span><span class="atx"><small>مقال الأسبوع</small><b id="bcdT">…</b></span></button><span class="atsep"></span><button type="button" class="atool" onclick="openNewArticles()" title="مقالات جديدة"><span class="atic" id="nabSeal"></span><span class="atx"><small>مقالات جديدة</small><b id="newArtC">لا جديد</b></span><em class="nabn hidden" id="newArtN"></em></button></div><div class="admtools crtools"><button type="button" class="atool" onclick="openCouncil()" title="المجلس المصغر"><span class="atic" id="scSeal"></span><span class="atl">المجلس المصغر</span></button><span class="atsep"></span><button type="button" class="atool" onclick="openRealms()" title="سادة الممالك"><span class="atic" id="rlSeal"></span><span class="atl">سادة الممالك</span></button></div><a class="howbtn hide-adm" href="#howto" title="كيف تلعب"><span class="hb-seal" id="howSeal"></span><span>كيف تلعب</span></a><span class="wclock" id="wClock" tabindex="0"></span><button class="howbtn coinbtn" type="button" onclick="coinGuide()" aria-label="دليل الممالك"><span class="hb-seal gseal"></span><span>دليل الممالك</span></button></div>
+  <div class="hdrside"><div class="hdrme" id="hdrMe"></div><div class="admtools admin-only hidden"><button type="button" class="atool bestcd" onclick="openBestWeek()" title="مقال الأسبوع"><span class="atic" id="bcdSeal"></span><span class="atx"><small>مقال الأسبوع</small><b id="bcdT">…</b></span></button><span class="atsep"></span><button type="button" class="atool" onclick="openNewArticles()" title="مقالات جديدة"><span class="atic" id="nabSeal"></span><span class="atx"><small>مقالات جديدة</small><b id="newArtC">لا جديد</b></span><em class="nabn hidden" id="newArtN"></em></button></div><div class="admtools crtools"><button type="button" class="atool" onclick="openCouncil()" title="المجلس المصغر"><span class="atic" id="scSeal"></span><span class="atl">المجلس المصغر</span></button><span class="atsep"></span><button type="button" class="atool" onclick="openRealms()" title="سادة الممالك"><span class="atic" id="rlSeal"></span><span class="atl">سادة الممالك</span></button><span class="atsep"></span><button type="button" class="atool" onclick="openHouseLords()" title="سادة العائلات"><span class="atic" id="hlSeal"></span><span class="atl">سادة العائلات</span></button></div><a class="howbtn hide-adm" href="#howto" title="كيف تلعب"><span class="hb-seal" id="howSeal"></span><span>كيف تلعب</span></a><span class="wclock" id="wClock" tabindex="0"></span><button class="howbtn coinbtn" type="button" onclick="coinGuide()" aria-label="دليل الممالك"><span class="hb-seal gseal"></span><span>دليل الممالك</span></button></div>
   <a class="brand" href="#articles"><h1 class="wordmark">عالم الجليد والنار</h1></a>
 </header>
 
@@ -3945,7 +3947,8 @@ async function giftAll(){
 const SC_IC = { 2:'crown', 3:'book', 5:'spies', 6:'key', 7:'coin', 8:'ship', 9:'shield' };
 document.addEventListener('DOMContentLoaded', () => { if($('scSeal')) $('scSeal').innerHTML = icon('crown'); });
 if($('scSeal')) $('scSeal').innerHTML = icon('crown');
-if($('rlSeal')) $('rlSeal').innerHTML = icon('castle');
+if($('rlSeal')) $('rlSeal').innerHTML = icon('map');
+if($('hlSeal')) $('hlSeal').innerHTML = icon('castle');
 async function openCouncil(){
   const [{ data, error }] = await Promise.all([sb.rpc('small_council'), sigilColors()]);
   if(error){ uiAlert(cleanErr(error), 'المجلس المصغر'); return; }
@@ -3972,7 +3975,20 @@ async function openRealms(){
     : `<div class="rlc empty"><span class="rlr">${esc(r.region)}</span><span class="rlt">${esc(r.title)}</span><span class="rlv">${icon('castle')}</span><b>المقعد شاغر</b></div>`;
   uiModal({ title: 'سادة الممالك', sub: 'لكل مملكة سيد من أعلى أهلها نفوذاً، يحمل لقبها ما دام أهلاً له', iconName: 'castle', wide: true,
     html: `<div class="rlg">${rows.map(card).join('')}</div>`,
-    buttons: [{ label: 'المجلس المصغر', value: 'sc', kind: 'ghost' }, { label: 'إغلاق', value: false }] }).then(v => { if(v === 'sc') openCouncil(); });
+    buttons: [{ label: 'المجلس المصغر', value: 'sc', kind: 'ghost' }, { label: 'سادة العائلات', value: 'hl', kind: 'ghost' }, { label: 'إغلاق', value: false }] }).then(v => { if(v === 'sc') openCouncil(); if(v === 'hl') openHouseLords(); });
+}
+async function openHouseLords(){
+  const [{ data, error }] = await Promise.all([sb.rpc('family_lords_list'), sigilColors()]);
+  if(error){ uiAlert(cleanErr(error), 'سادة العائلات'); return; }
+  const rows = data || [];
+  const t = r => !r.seat ? (r.gender === 'f' ? 'سيدة ' : 'سيد ') + r.family_name : r.seat_owned ? (r.gender === 'f' ? 'سيدة ' : 'سيد ') + r.seat : 'بلا معقل';
+  const card = r => `<button type="button" class="rlc ${r.seat && !r.seat_owned ? 'lost' : ''}" style="--grad:${gradFor(r.family_code)}" ${r.id ? `onclick="closeModal(false);playerCard('${r.id}')"` : 'disabled'}>
+      <span class="rlr">${esc(r.family_name)}</span><span class="rlt">${esc(t(r))}</span>
+      <img src="sigils/${r.family_code}.webp" alt="" onerror="this.remove()"><b>${esc(r.name || '—')}</b>
+      <small>${r.seat && !r.seat_owned ? esc(r.seat) + ' بيد ' + esc(r.seat_holder || 'غيرهم') : r.seat ? 'مقرّ العائلة' : ''}</small></button>`;
+  uiModal({ title: 'سادة العائلات', sub: 'سيد كل عائلة أعلى أفرادها نفوذاً، ويحمل لقب مقرّها ما دامت العائلة تملكه', iconName: 'castle', wide: true,
+    html: `<div class="rlg hlg">${rows.map(card).join('') || '<div class="empty">لا عائلات بعد</div>'}</div>`,
+    buttons: [{ label: 'سادة الممالك', value: 'rl', kind: 'ghost' }, { label: 'إغلاق', value: false }] }).then(v => { if(v === 'rl') openRealms(); });
 }
 
 // ===== النسخة الاحتياطية =====
