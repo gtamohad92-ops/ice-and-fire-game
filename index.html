@@ -4058,6 +4058,8 @@ function fallLetter(f){
     <div class="mlb"><h4>سقطت ${esc(f.castle)}</h4><div class="mtx">سقط مقرّ العائلة ${esc(f.castle)}${f.by ? ' بيد ' + esc(f.by) : ''}، فانهار معه تحالف «${esc(f.name)}».\n\nولا يقوم التحالف من جديد إلا إذا استعادت العائلة مقرّها، وافتتحه سيدها مرة أخرى.</div></div></article>`;
 }
 
+const aMove = () => { const r = CAMPR || {}; return Number(r.amove || 28) + Number(r.atax_move || 7) * Number(AL.ncastles || 0); };
+const aLead = () => { const r = CAMPR || {}; return Number(r.acost || 196) + Number(r.amove || 28) + Number(r.atax || 49) * Number(AL.ncastles || 0); };
 function alCampHtml(c, pc){
   const r = CAMPR || {}, max = Number(r.amax || 5);
   if(!c && pc) return `<div class="alcamp on"><div class="alch">${icon('flag')}<div><b>حملة التحالف على ${esc(pc.castle)}</b><small>تزحف بعد ${campLeft(pc.strikes_at)}</small></div></div></div>`;
@@ -4066,7 +4068,7 @@ function alCampHtml(c, pc){
   const inv = c.leader && mem.length < max ? (AL.list || []).filter(m => !ids.has(m.id)) : [];
   return `<div class="alcamp on"><div class="alch">${icon('flag')}<div><b>حملة التحالف على ${esc(c.castle)}</b><small>${esc(c.owner_name || '')} · تزحف بعد ${campLeft(c.strikes_at)}</small></div></div>
     <div class="cmem">${mem.map(m => `<span class="cm ${m.status}">${esc(m.name)}<i>${m.leader ? 'القائد' : m.status === 'joined' ? 'انضم' : 'مدعو'}</i></span>`).join('')}</div>
-    ${c.my_status === 'invited' ? `<div class="cact"><button class="btn small" onclick="respondCamp(${c.id},true)">انضم إلى الحملة (${formatCoins(r.amove || 28)})</button><button class="btn small ghost" onclick="respondCamp(${c.id},false)">اعتذر</button></div>` : ''}
+    ${c.my_status === 'invited' ? `<div class="cact"><button class="btn small" onclick="respondCamp(${c.id},true)">انضم إلى الحملة (${formatCoins(aMove())})</button><button class="btn small ghost" onclick="respondCamp(${c.id},false)">اعتذر</button></div>` : ''}
     ${inv.length ? `<div class="alinv"><span>ادعُ من أبناء العائلة:</span>${inv.map(m => `<button type="button" class="cm" onclick="inviteCamp(${c.id},'${m.id}')">${esc(m.name)} +</button>`).join('')}</div>` : ''}</div>`;
 }
 async function allianceCampaign(){
@@ -4075,7 +4077,9 @@ async function allianceCampaign(){
   ACT = list.length ? list[0].id : null;
   if(!list.length){ uiAlert('لا توجد قلعة متاحة للحملة الآن', 'حملة التحالف'); return; }
   const ok = await uiModal({ title: 'حملة تحالف «' + AL.name + '»', iconName: 'flag', wide: true,
-    html: `<div class="crules"><p style="margin:0;line-height:1.9">يقود سيد العائلة حملة يشارك فيها حتى ${arN(Number(r.amax || 5) - 1)} من أبناء العائلة، وتُجمع جيوشهم بكامل قوتها دون نقص. وتحريك جيوش التحالف أغلى من الحملات العادية: إعلانها ${formatCoins(Number(r.acost || 196) + Number(r.amove || 28))}، ويدفع كل من ينضم ${formatCoins(r.amove || 28)}. وتُحشد ${arN(r.hours || 6)} ساعات ثم تزحف.</p>
+    html: `<div class="crules"><p style="margin:0;line-height:1.9">يقود سيد العائلة حملة يشارك فيها حتى ${arN(Number(r.amax || 5) - 1)} من أبناء العائلة، وتُجمع جيوشهم بكامل قوتها دون نقص. وتُحشد ${arN(r.hours || 6)} ساعات ثم تزحف.</p>
+      <p style="margin:10px 0 0;line-height:1.9">وتحريك جيوش التحالف أغلى من الحملات العادية، ويزداد ثمنه بكل قلعة تملكها العائلة. فإعلانها الآن يكلفك ${formatCoins(aLead())}، ويدفع كل من ينضم ${formatCoins(aMove())}.</p>
+      <p class="cnote">وإن هُزمت الحملة لم يقتصر الثمن على من شارك فيها، بل يخسر كل أبناء العائلة شيئاً من جيوشهم وخزائنهم. فراجعوا قراركم قبل الزحف.</p>
       <label class="meta" style="display:block;margin-top:12px">القلعة المستهدفة</label><select id="acT" style="margin:6px 0 0" onchange="ACT=Number(this.value)">${list.map(c => `<option value="${c.id}">${esc(c.name_ar)} · ${esc(c.owner_name || '')} · ${esc(c.region)}</option>`).join('')}</select></div>`,
     buttons: [{ label: 'إلغاء', value: false, kind: 'ghost' }, { label: 'أعلن الحملة', value: true }] });
   if(!ok) return;
@@ -4089,7 +4093,7 @@ async function loadAlliance(){
   if(!me || me.is_admin){ box.innerHTML = '<div class="empty">هذه الصفحة للاعبين</div>'; return; }
   const [{ data, error }, { data: pw }, { data: camps }, { data: cr }] = await Promise.all([sb.rpc('my_alliance'), sb.rpc('alliance_power'), sb.rpc('my_campaigns'), sb.rpc('campaign_rules'), sigilColors(), loadTitles()]);
   if(error || !data){ box.innerHTML = `<div class="empty">${esc(error ? cleanErr(error) : 'تعذر تحميل التحالف')}</div>`; return; }
-  AL = data; CAMPR = cr || CAMPR;
+  AL = data; CAMPR = cr || CAMPR; AL.ncastles = pw ? Number(pw.castles) : (data.castles || []).length;
   const acamp = (camps || []).find(c => c.alliance && c.status === 'gathering');
   const head = data.head ? `${data.head.gender === 'f' ? 'سيدة العائلة' : 'سيد العائلة'}: <b>${esc(data.head.name)}</b>` : '';
   const top = `<div class="alhd" style="--grad:${gradFor(data.family_code)}"><img src="sigils/${data.family_code}.webp" alt="" onerror="this.remove()">
