@@ -3450,8 +3450,8 @@ function castleRules(){
   const r = CRULES || { per:5, min:2, max:5, hours:12 };
   uiModal({ title:'قواعد القلاع', iconName:'castle', wide:true, html:`<div class="crules">
     <div class="cr"><b>${icon('castle')} عدد قلاع العائلة</b><p>لكل عائلة حدّ من القلاع يزيد مع عدد أفرادها: قلعة لكل ${Number(r.per).toLocaleString('ar')} أفراد، بحد أدنى ${Number(r.min).toLocaleString('ar')} وأقصى ${Number(r.max).toLocaleString('ar')}.</p></div>
-    <div class="cr"><b>${icon('crown')} سيد العائلة</b><p>سيد العائلة أكثر أبنائها كتابةً للمقالات المعتمدة في آخر 30 يوماً، ويحمل لقب مقرّها، مثل «سيد وينترفل»، ما دامت عائلته تملك المقر. فإن خسرته العائلة فقد اللقب حتى تستعيده.</p></div>
-    <div class="cr"><b>${icon('map')} سيد المملكة</b><p>سيد كل مملكة هو حامي عاصمتها: فحامي وينترفل «حامي الشمال»، وحامي كاسترلي روك «حامي الغرب»، وهكذا. فمن أراد السيادة على مملكة، أخذ عاصمتها وحماها.</p></div>
+    <div class="cr"><b>${icon('crown')} سيد العائلة</b><p>صاحب أعلى نفوذ في العائلة هو سيدها، ويحمل لقب مقرّها، مثل «سيد وينترفل»، ما دامت عائلته تملك المقر. فإن خسرته العائلة فقد اللقب حتى تستعيده.</p></div>
+    <div class="cr"><b>${icon('map')} سيد المملكة</b><p>سيد كل مملكة صاحب أقوى جيش بين أهلها، هجوماً ودفاعاً، فيحمل لقبها، مثل «حامي الشمال» أو «حامي الغرب»، ما دام جيشه الأقوى.</p></div>
     <div class="cr"><b>${icon('shield')} حامي القلعة</b><p>يحمي كل قلعة فرد واحد من العائلة، فيضاف دفاع جيشه إلى دفاعها. ولكل لاعب قلعة واحدة يحميها. والقلعة بلا حامٍ يحرسها حرس العائلة بدفاع ثابت. ويعيّن سيد العائلة حماة قلاعها من تحالف العائلة.</p></div>
     <div class="cr"><b>${icon('swords')} خروج الحامي للهجوم</b><p>إن هاجم حامي القلعة قلعة أخرى وانتصر، انتقل إلى القلعة الجديدة وصار حاميها، وبقيت قلعته الأولى لعائلته بلا حامٍ. وإن هُزم، عاد إلى قلعته، لكنها تبقى ${Number(r.hours).toLocaleString('ar')} ساعة بلا دفاع جيشه، يحرسها الحرس وحده، ويظهر عليها «حاميها غائب».</p></div>
     <div class="cr"><b>${icon('flag')} الحملة المشتركة</b><p>${campRulesTxt()}</p></div>
@@ -3986,7 +3986,7 @@ async function openCouncil(){
         <span class="scp"><img src="sigils/${r.family_code}.webp" alt="" onerror="this.remove()"><span><b>${esc(r.name)}</b><small>${esc(r.family_name || '')}</small></span></span>
       </button>`
     : `<div class="scs empty ${big ? 'big' : ''}"><span class="scic">${icon(SC_IC[r.rank] || 'crown')}</span><span class="sct">${esc(r.title)}</span><span class="scv">مقعد شاغر</span></div>`;
-  uiModal({ title: 'المجلس المصغر', sub: 'مقاعد المجلس لمن علا نفوذه في الممالك، ولا يبقى فيها إلا من حفظ مكانته', iconName: 'crown', wide: true,
+  uiModal({ title: 'المجلس المصغر', sub: 'مقاعد المجلس لأكثر الكتّاب في الممالك خلال الشهر الأخير، ولا يبقى فيها إلا من واصل الكتابة', iconName: 'crown', wide: true,
     html: `<div class="scw">${hand ? seat(hand, true) : ''}<div class="scg">${rest.map(r => seat(r)).join('')}</div></div>`,
     buttons: [{ label: 'سادة الممالك', value: 'rl', kind: 'ghost' }, { label: 'إغلاق', value: false }] }).then(v => { if(v === 'rl') openRealms(); });
 }
@@ -3999,7 +3999,7 @@ async function openRealms(){
         <span class="rlr">${esc(r.region)}</span><span class="rlt">${esc(r.title)}</span>
         <img src="sigils/${r.family_code}.webp" alt="" onerror="this.remove()"><b>${esc(r.name)}</b><small>${esc(r.family_name || '')}</small></button>`
     : `<div class="rlc empty"><span class="rlr">${esc(r.region)}</span><span class="rlt">${esc(r.title)}</span><span class="rlv">${icon('castle')}</span><b>المقعد شاغر</b></div>`;
-  uiModal({ title: 'سادة الممالك', sub: 'سيد كل مملكة هو حامي عاصمتها، ويحمل لقبها ما دام يحميها', iconName: 'castle', wide: true,
+  uiModal({ title: 'سادة الممالك', sub: 'سيد كل مملكة صاحب أقوى جيش بين أهلها، يحمل لقبها ما دام جيشه الأقوى', iconName: 'castle', wide: true,
     html: `<div class="rlg">${rows.map(card).join('')}</div>`,
     buttons: [{ label: 'المجلس المصغر', value: 'sc', kind: 'ghost' }, { label: 'سادة العائلات', value: 'hl', kind: 'ghost' }, { label: 'إغلاق', value: false }] }).then(v => { if(v === 'sc') openCouncil(); if(v === 'hl') openHouseLords(); });
 }
@@ -4012,7 +4012,7 @@ async function openHouseLords(){
       <span class="rlr">${esc(r.family_name)}</span><span class="rlt">${esc(t(r))}</span>
       <img src="sigils/${r.family_code}.webp" alt="" onerror="this.remove()"><b>${esc(r.name || '—')}</b>
       <small>${r.seat && !r.seat_owned ? esc(r.seat) + ' بيد ' + esc(r.seat_holder || 'غيرهم') : r.seat ? 'مقرّ العائلة' : ''}</small></button>`;
-  uiModal({ title: 'سادة العائلات', sub: 'سيد كل عائلة أكثر أبنائها كتابةً في الشهر الأخير، ويحمل لقب مقرّها ما دامت العائلة تملكه', iconName: 'castle', wide: true,
+  uiModal({ title: 'سادة العائلات', sub: 'سيد كل عائلة أعلى أفرادها نفوذاً، ويحمل لقب مقرّها ما دامت العائلة تملكه', iconName: 'castle', wide: true,
     html: `<div class="rlg hlg">${rows.map(card).join('') || '<div class="empty">لا عائلات بعد</div>'}</div>`,
     buttons: [{ label: 'سادة الممالك', value: 'rl', kind: 'ghost' }, { label: 'إغلاق', value: false }] }).then(v => { if(v === 'rl') openRealms(); });
 }
