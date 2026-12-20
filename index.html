@@ -689,6 +689,7 @@
   @keyframes cbpop{50%{transform:scale(1.4)}}
   .acard2.pinned{border-color:rgba(232,196,126,.7);box-shadow:0 0 0 1px rgba(232,196,126,.3)}
   .pinbar{display:flex;align-items:center;gap:7px;padding:7px 12px;background:linear-gradient(90deg,#e8c47e,#c9a45c);color:#2a1d08;font-family:var(--fh);font-size:12.5px;font-weight:700} .pinbar .ic{width:14px;height:14px}
+  .bkbox{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:18px 0 10px} .bkbox .btn{width:auto;height:48px;padding:0 28px} .bklast{color:var(--muted);font-size:13.5px} .bklast b{color:var(--text);font-weight:600}
   .pghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px} .pghead h2{margin:0} .pgsub{color:var(--muted);font-size:14px}
   .hsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
   .hscard{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(10,16,22,.55);display:flex;flex-direction:column}
@@ -1709,6 +1710,7 @@
       <button data-p="gender" onclick="admPane('gender')"><i class="aic" data-ic="user"></i><span>السادة والسيدات</span></button>
       <button data-p="writers" onclick="admPane('writers')"><i class="aic" data-ic="pen"></i><span>أكثر الكتّاب</span></button>
       <button data-p="inflog" onclick="admPane('inflog')"><i class="aic" data-ic="trophy"></i><span>سجل النفوذ</span></button>
+      <button data-p="backup" onclick="admPane('backup')"><i class="aic" data-ic="shield"></i><span>النسخة الاحتياطية</span></button>
       <button data-p="rules" onclick="admPane('rules')"><i class="aic" data-ic="book"></i><span>قواعد اللعبة</span></button>
       <button data-p="site" onclick="admPane('site')"><i class="aic" data-ic="tower"></i><span>التحكم بالموقع</span></button>
       <button data-p="log" onclick="admPane('log')"><i class="aic" data-ic="pen"></i><span>سجل الأحداث</span></button>
@@ -1754,6 +1756,10 @@
       <div class="ilwho"><input id="ilQ" placeholder="لاعب معيّن: اكتب اسمه" oninput="ilSearch()" aria-label="تصفية حسب اللاعب"><div id="ilRes" class="ilres"></div></div></div>
     <div id="ilSel"></div><div id="ilSum" class="ilsum"></div>
     <div id="ilList"></div><button class="btn ghost full hidden" id="ilMore" onclick="loadInfLog(true)">عرض الأقدم</button></div>
+   <div class="apane" data-p="backup"><h3 class="aph">النسخة الاحتياطية</h3>
+    <div class="sub">يحفظ هذا الزر نسخة من كل بيانات الموقع في ملف على جهازك: اللاعبين والمقالات والردود والجيوش والقلاع والرسائل وكل شيء. احفظ الملف في مكان آمن، وكرّر ذلك كل يوم أو يومين. وإن حدث يوماً ما يُفقد البيانات، أعيدها من هذا الملف.</div>
+    <div class="bkbox"><button class="btn" id="bkBtn" onclick="doBackup()">تنزيل نسخة احتياطية الآن</button><div class="bklast" id="bkLast"></div></div>
+    <div class="msg" id="bkMsg"></div></div>
    <div class="apane" data-p="camps"><h3 class="aph">الحملات المشتركة</h3>
     <div class="sub">الحملات القائمة أولاً، ثم ما انتهى خلال 14 يوماً.</div>
     <div id="acList"></div></div>
@@ -2842,6 +2848,7 @@ function admPane(p){
   if(p === 'inflog') loadInfLog();
   if(p === 'writers') loadTopWriters();
   if(p === 'gender') loadGender();
+  if(p === 'backup') bkShowLast();
   if(p === 'giftall') loadGiftAll();
   if(p === 'best') loadBestTop();
 }
@@ -3893,6 +3900,27 @@ async function openRealms(){
   uiModal({ title: 'سادة الممالك', sub: 'لكل مملكة سيد من أعلى أهلها نفوذاً، يحمل لقبها ما دام أهلاً له', iconName: 'castle', wide: true,
     html: `<div class="rlg">${rows.map(card).join('')}</div>`,
     buttons: [{ label: 'المجلس المصغر', value: 'sc', kind: 'ghost' }, { label: 'إغلاق', value: false }] }).then(v => { if(v === 'sc') openCouncil(); });
+}
+
+// ===== النسخة الاحتياطية =====
+function bkShowLast(){
+  let t = null; try { t = localStorage.getItem('lastBackup'); } catch(e){}
+  $('bkLast').innerHTML = t ? `آخر نسخة حفظتها من هذا الجهاز: <b>${new Date(t).toLocaleString('ar', { weekday:'long', day:'numeric', month:'long', hour:'numeric', minute:'2-digit' })}</b>` : 'لم تحفظ نسخة احتياطية من هذا الجهاز بعد.';
+}
+async function doBackup(){
+  const b = $('bkBtn'), m = $('bkMsg'); b.disabled = true; b.textContent = 'جارٍ تجهيز النسخة…'; m.textContent = '';
+  const { data, error } = await sb.rpc('admin_backup');
+  b.disabled = false; b.textContent = 'تنزيل نسخة احتياطية الآن';
+  if(error){ m.textContent = cleanErr(error); m.className = 'msg err'; return; }
+  const d = new Date(), z = n => String(n).padStart(2, '0');
+  const name = `westeros-backup-${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}.json`;
+  const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  try { localStorage.setItem('lastBackup', d.toISOString()); } catch(e){}
+  const tb = data.tables || {}, cnt = k => (tb[k] || []).length;
+  m.innerHTML = `حُفظت النسخة في ملف «${name}»: ${arN(cnt('profiles'))} لاعباً، و${arN(cnt('articles'))} مقالاً، و${arN(cnt('article_comments'))} رداً، و${arN(cnt('direct_messages'))} رسالة. حجمها ${(blob.size / 1048576).toLocaleString('ar', { maximumFractionDigits: 1 })} ميغابايت.`;
+  m.className = 'msg ok'; bkShowLast();
 }
 
 // ===== المقالات الجديدة (المايستر الأكبر) =====
