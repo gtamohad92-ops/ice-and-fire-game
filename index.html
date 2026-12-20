@@ -730,6 +730,7 @@
   .mletter.fall .mlh.mimg.fallimg{background:linear-gradient(to left,rgba(14,17,24,.6) 0%,rgba(14,17,24,0) 45%),var(--fallimg) center/100% 100% no-repeat,var(--grad)!important;background-blend-mode:normal!important}
   .mletter.fall .crest img{width:28px;height:28px;object-fit:contain}
   @media (max-width:860px){ .algrid{grid-template-columns:1fr} }
+  .nah{margin:14px 0 6px;font-family:var(--fh);font-size:15px;color:#f0dcae;text-align:right} .nah:first-child{margin-top:0}
   .pghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px} .pghead h2{margin:0} .pgsub{color:var(--muted);font-size:14px}
   .hsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
   .hscard{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(10,16,22,.55);display:flex;flex-direction:column}
@@ -4207,11 +4208,15 @@ async function openNewArticles(){
   const [{ data, error }] = await Promise.all([sb.rpc('admin_new_articles'), sigilColors()]);
   if(error){ uiAlert(cleanErr(error)); return; }
   const rows = data || [];
-  const html = rows.length ? `<div class="nalist">${rows.map(a => `
+  const pendR = rows.filter(a => a.status === 'pending'), doneR = rows.filter(a => a.status !== 'pending');
+  const row = a => `
     <a class="narow" href="#article/${a.id}" onclick="closeModal(false)" style="--grad:${gradFor(a.family_code)}">
       <span class="nasg">${a.family_code ? `<img src="sigils/${a.family_code}.webp" alt="" onerror="this.remove()">` : ''}</span>
       <span class="nat"><b>${a.status === 'pending' ? '<em class="pendc">بانتظار اعتمادك</em>' : ''}${esc(a.title)}</b><small>${esc(a.author)}${catName(a.category) ? ` · ${esc(catName(a.category))}` : ''} · ${agoAr(a.at)}</small></span>
-    </a>`).join('')}</div>` : '<div class="empty">قرأت كل المقالات</div>';
+    </a>`;
+  const html0 = (pendR.length ? `<h4 class="nah">بانتظار اعتمادك (${arN(pendR.length)})</h4><div class="nalist">${pendR.map(row).join('')}</div>` : '<h4 class="nah">لا مقالات بانتظار اعتمادك</h4>')
+    + (doneR.length ? `<h4 class="nah">منشورة لم تقرأها (${arN(doneR.length)})</h4><div class="nalist">${doneR.map(row).join('')}</div>` : '');
+  const html = rows.length ? html0 : '<div class="empty">قرأت كل المقالات</div>';
   const v = await uiModal({ title: 'مقالات جديدة', sub: rows.length ? (() => { const p = rows.filter(a => a.status === 'pending').length; return (p ? `${p.toLocaleString('ar')} بانتظار اعتمادك` : '') + (p && rows.length - p ? ' · ' : '') + (rows.length - p ? `${(rows.length - p).toLocaleString('ar')} لم تقرأها بعد` : ''); })() : '', iconName: 'pen', wide: true, html,
     buttons: rows.length ? [{ label: 'تعليم الكل كمقروء', value: 'all', kind: 'ghost' }, { label: 'إغلاق', value: false }] : [{ label: 'إغلاق', value: false }] });
   if(v === 'all'){ if(await uiConfirm('تعليم ' + rows.length.toLocaleString('ar') + ' مقالاً كمقروء؟', 'المقالات الجديدة', 'تعليم الكل')){ await sb.rpc('admin_mark_all_articles_read'); updateNewArts(); } }
