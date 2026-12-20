@@ -2461,7 +2461,7 @@ async function loadArticles(){
   let q = sb.from('articles').select(SEL).eq('status','approved');
   if(ACAT) q = q.eq('category', ACAT);
   let [{ data: d0, error }, { data: pins }] = await Promise.all([q.order('approved_at', { ascending:false }).limit(60), (!ACAT || ACAT === 'castle') ? sb.rpc('active_castle_topics') : Promise.resolve({ data: [] })]);
-  if(error && /excerpt/.test(error.message || '')){ SEL = SEL.replace('excerpt,', 'body,'); let q2 = sb.from('articles').select(SEL).eq('status','approved'); if(ACAT) q2 = q2.eq('category', ACAT); ({ data: d0, error } = await q2.order('approved_at', { ascending:false }).limit(60)); (d0 || []).forEach(a => a.excerpt = (a.body || '').slice(0, 220)); }
+  if(error && /excerpt|permission denied/.test(error.message || '')){ SEL = SEL.replace('excerpt,', 'body,'); let q2 = sb.from('articles').select(SEL).eq('status','approved'); if(ACAT) q2 = q2.eq('category', ACAT); ({ data: d0, error } = await q2.order('approved_at', { ascending:false }).limit(60)); (d0 || []).forEach(a => a.excerpt = (a.body || '').slice(0, 220)); }
   if(error) return box.innerHTML = `<div class="empty">تعذر تحميل المقالات: ${esc(error.message)}</div>`;
   let data = d0 || [];
   const PIN = {}; (pins || []).forEach(p => PIN[p.id] = p.ends_at);
