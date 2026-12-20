@@ -704,6 +704,11 @@
   .rvs button{width:30px;height:30px;border-radius:50%;border:1px solid rgba(232,196,126,.5);background:rgba(232,196,126,.12);color:#f0dcae;font-size:17px;line-height:1;cursor:pointer;padding:0}
   .pendc{font-style:normal;font-size:11px;font-family:var(--fh);padding:1px 8px;border-radius:999px;background:#e8c47e;color:#2a1d08;margin-inline-end:6px;vertical-align:2px}
   @media (max-width:640px){ .rvgrid{grid-template-columns:1fr 1fr} }
+  .alpw{display:grid;grid-template-columns:repeat(3,1fr);gap:6px} .alpw span{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:12px;border:1px solid var(--line);font-size:12px;color:var(--muted)} .alpw b{font-family:var(--fh);font-size:16px;color:#f0dcae}
+  .alcamp{margin:0 0 14px;padding:12px 14px;border-radius:14px;border:1px dashed rgba(232,196,126,.4)} .alcamp.on{border-style:solid;background:rgba(232,196,126,.06)}
+  .alch{display:flex;align-items:center;gap:12px} .alch>.ic{width:22px;height:22px;color:#e8c47e;flex:none} .alch>div{flex:1} .alch b{display:block;font-family:var(--fh)} .alch small{color:var(--muted);font-size:12.5px} .alch .btn{width:auto}
+  .alcamp .cmem{margin-top:10px} .alcamp .cact{margin-top:10px}
+  .alinv{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;color:var(--muted)}
   .alhd{display:flex;align-items:center;gap:16px;margin:-6px -6px 16px;padding:18px 20px;border-radius:16px;background:linear-gradient(90deg,rgba(0,0,0,.1),rgba(0,0,0,.6)),var(--grad);color:#fff}
   .alhd img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))} .alhd h2{margin:0;color:#fff;font-size:24px} .alhd span{font-size:13.5px;color:rgba(255,255,255,.85)} .alhd b{color:#ffe08a}
   .alshut{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:30px 20px} .alshut>.ic{width:40px;height:40px;color:#e8c47e;opacity:.8} .alshut h3{margin:4px 0} .alshut p{max-width:520px;line-height:1.9;color:#d3dbe3;margin:0} .alshut .alwhy{color:#f0dcae} .alshut .btn{width:auto;margin-top:10px}
@@ -3565,11 +3570,11 @@ function renderCamps(){
     const mine = mem.find(m => me && m.id === me.id);
     const loss = mine && mine.losses && Object.keys(mine.losses).length ? `<div class="cres">خسائرك: ${Object.entries(mine.losses).map(([u, n]) => `${arN(n)} ${esc(unitName(u))}`).join('، ')}</div>` : '';
     return `<div class="camp ${g ? 'on' : ''}" style="--grad:${gradFor(c.owner_family)}">
-      <div class="chd"><img src="sigils/${c.owner_family}.webp" alt="" onerror="this.remove()"><div><b>حملة على ${esc(c.castle)}</b><small>${esc(c.owner_name||'')} · ${esc(c.region)} · بقيادة ${esc(c.leader_name)}</small></div>${st}</div>
+      <div class="chd"><img src="sigils/${c.owner_family}.webp" alt="" onerror="this.remove()"><div><b>${c.alliance ? 'حملة تحالف «' + esc(c.alliance_name) + '»' : 'حملة'} على ${esc(c.castle)}</b><small>${esc(c.owner_name||'')} · ${esc(c.region)} · بقيادة ${esc(c.leader_name)}</small></div>${st}</div>
       <div class="cmem">${mem.map(m => `<span class="cm ${m.status}"><img src="sigils/${m.family}.webp" alt="" onerror="this.remove()">${esc(m.name)}<i>${m.leader ? 'القائد' : m.status === 'joined' ? 'انضم' : 'مدعو'}</i></span>`).join('')}</div>
       ${!g && c.attack ? `<div class="cres">قوة الحملة ${arN(c.attack)} مقابل دفاع ${arN(c.defense)}</div>` : ''}${!g && c.note ? `<div class="cres">${esc(c.note)}</div>` : ''}${loss}
       ${g && c.my_status === 'invited' ? `<div class="cact"><button class="btn small" onclick="respondCamp(${c.id},true)">انضم إلى الحملة</button><button class="btn small ghost" onclick="respondCamp(${c.id},false)">اعتذر</button><span class="meta">الانضمام يكلف ${formatCoins(CAMPR ? CAMPR.move : 14)} ويحجز جيشك حتى الزحف</span></div>` : ''}
-      ${g && c.leader && active < max ? `<div class="cinv"><input id="ci${c.id}" placeholder="ادعُ حليفاً: اكتب اسمه" oninput="campSearch(${c.id})" aria-label="دعوة حليف"><div class="cres2" id="cr${c.id}"></div></div>` : ''}
+      ${g && c.leader && !c.alliance && active < max ? `<div class="cinv"><input id="ci${c.id}" placeholder="ادعُ حليفاً: اكتب اسمه" oninput="campSearch(${c.id})" aria-label="دعوة حليف"><div class="cres2" id="cr${c.id}"></div></div>` : ''}
     </div>`; }).join('')}</div>`;
 }
 function unitName(u){ const x = (typeof UNITS !== 'undefined' && UNITS) ? UNITS.find(v => v.code === u) : null; return x ? x.name_ar : u; }
@@ -3586,12 +3591,12 @@ function campSearch(id){
 async function inviteCamp(id, uid){
   const { error } = await sb.rpc('invite_to_campaign', { p_campaign: id, p_user: uid });
   if(error){ uiAlert(cleanErr(error), 'تعذرت الدعوة'); return; }
-  loadCastles();
+  location.hash === '#alliance' ? loadAlliance() : loadCastles();
 }
 async function respondCamp(id, yes){
   const { error } = await sb.rpc('respond_campaign', { p_campaign: id, p_accept: yes });
   if(error){ uiAlert(cleanErr(error), 'تعذر ذلك'); return; }
-  loadCastles();
+  location.hash === '#alliance' ? loadAlliance() : loadCastles();
 }
 async function declareCampaign(id){
   const c = CASTLES.find(x => x.id === id), r = CAMPR || { cost:98, move:14, hours:6, max:4 };
@@ -4052,13 +4057,40 @@ function fallLetter(f){
   return `<article class="mletter fall" style="--grad:${gradFor(f.family)};--fallimg:url(art/fall/${f.family}.webp)"><div class="mhero mlh mimg fallimg"><div class="crest"><img src="sigils/${f.family}.webp" alt="" onerror="this.remove()"></div><div><b>انهار التحالف</b><div class="msub">${esc(f.name)}</div></div></div>
     <div class="mlb"><h4>سقطت ${esc(f.castle)}</h4><div class="mtx">سقط مقرّ العائلة ${esc(f.castle)}${f.by ? ' بيد ' + esc(f.by) : ''}، فانهار معه تحالف «${esc(f.name)}».\n\nولا يقوم التحالف من جديد إلا إذا استعادت العائلة مقرّها، وافتتحه سيدها مرة أخرى.</div></div></article>`;
 }
-let AL = null, AL_T = null;
+
+function alCampHtml(c, pc){
+  const r = CAMPR || {}, max = Number(r.amax || 5);
+  if(!c && pc) return `<div class="alcamp on"><div class="alch">${icon('flag')}<div><b>حملة التحالف على ${esc(pc.castle)}</b><small>تزحف بعد ${campLeft(pc.strikes_at)}</small></div></div></div>`;
+  if(!c) return AL.am_head ? `<div class="alcamp"><div class="alch">${icon('flag')}<div><b>حملة التحالف</b><small>يقود سيد العائلة جيشه ومعه حتى ${arN(max - 1)} من أبناء العائلة في حملة واحدة، بكامل قوتهم.</small></div><button class="btn small" onclick="allianceCampaign()">قيادة حملة</button></div></div>` : '';
+  const mem = c.members || [], ids = new Set(mem.map(m => m.id));
+  const inv = c.leader && mem.length < max ? (AL.list || []).filter(m => !ids.has(m.id)) : [];
+  return `<div class="alcamp on"><div class="alch">${icon('flag')}<div><b>حملة التحالف على ${esc(c.castle)}</b><small>${esc(c.owner_name || '')} · تزحف بعد ${campLeft(c.strikes_at)}</small></div></div>
+    <div class="cmem">${mem.map(m => `<span class="cm ${m.status}">${esc(m.name)}<i>${m.leader ? 'القائد' : m.status === 'joined' ? 'انضم' : 'مدعو'}</i></span>`).join('')}</div>
+    ${c.my_status === 'invited' ? `<div class="cact"><button class="btn small" onclick="respondCamp(${c.id},true)">انضم إلى الحملة (${formatCoins(r.amove || 28)})</button><button class="btn small ghost" onclick="respondCamp(${c.id},false)">اعتذر</button></div>` : ''}
+    ${inv.length ? `<div class="alinv"><span>ادعُ من أبناء العائلة:</span>${inv.map(m => `<button type="button" class="cm" onclick="inviteCamp(${c.id},'${m.id}')">${esc(m.name)} +</button>`).join('')}</div>` : ''}</div>`;
+}
+async function allianceCampaign(){
+  const r = CAMPR || {}, [{ data: cs }] = await Promise.all([sb.rpc('castles_list')]);
+  const list = (cs || []).filter(c => c.owner_family !== AL.family_code && !underCamp(c.id));
+  ACT = list.length ? list[0].id : null;
+  if(!list.length){ uiAlert('لا توجد قلعة متاحة للحملة الآن', 'حملة التحالف'); return; }
+  const ok = await uiModal({ title: 'حملة تحالف «' + AL.name + '»', iconName: 'flag', wide: true,
+    html: `<div class="crules"><p style="margin:0;line-height:1.9">يقود سيد العائلة حملة يشارك فيها حتى ${arN(Number(r.amax || 5) - 1)} من أبناء العائلة، وتُجمع جيوشهم بكامل قوتها دون نقص. وتحريك جيوش التحالف أغلى من الحملات العادية: إعلانها ${formatCoins(Number(r.acost || 196) + Number(r.amove || 28))}، ويدفع كل من ينضم ${formatCoins(r.amove || 28)}. وتُحشد ${arN(r.hours || 6)} ساعات ثم تزحف.</p>
+      <label class="meta" style="display:block;margin-top:12px">القلعة المستهدفة</label><select id="acT" style="margin:6px 0 0" onchange="ACT=Number(this.value)">${list.map(c => `<option value="${c.id}">${esc(c.name_ar)} · ${esc(c.owner_name || '')} · ${esc(c.region)}</option>`).join('')}</select></div>`,
+    buttons: [{ label: 'إلغاء', value: false, kind: 'ghost' }, { label: 'أعلن الحملة', value: true }] });
+  if(!ok) return;
+  const { error } = await sb.rpc('declare_alliance_campaign', { p_castle: ACT });
+  if(error){ uiAlert(cleanErr(error), 'تعذر إعلان الحملة'); return; }
+  loadAlliance();
+}
+let AL = null, AL_T = null, ACT = null;
 async function loadAlliance(){
   const box = $('alBox'); if(!box) return;
   if(!me || me.is_admin){ box.innerHTML = '<div class="empty">هذه الصفحة للاعبين</div>'; return; }
-  const [{ data, error }] = await Promise.all([sb.rpc('my_alliance'), sigilColors(), loadTitles()]);
+  const [{ data, error }, { data: pw }, { data: camps }, { data: cr }] = await Promise.all([sb.rpc('my_alliance'), sb.rpc('alliance_power'), sb.rpc('my_campaigns'), sb.rpc('campaign_rules'), sigilColors(), loadTitles()]);
   if(error || !data){ box.innerHTML = `<div class="empty">${esc(error ? cleanErr(error) : 'تعذر تحميل التحالف')}</div>`; return; }
-  AL = data;
+  AL = data; CAMPR = cr || CAMPR;
+  const acamp = (camps || []).find(c => c.alliance && c.status === 'gathering');
   const head = data.head ? `${data.head.gender === 'f' ? 'سيدة العائلة' : 'سيد العائلة'}: <b>${esc(data.head.name)}</b>` : '';
   const top = `<div class="alhd" style="--grad:${gradFor(data.family_code)}"><img src="sigils/${data.family_code}.webp" alt="" onerror="this.remove()">
       <div><h2>${esc(data.name)}</h2><span>${esc(data.family_name)} · ${arN(data.members)} ${Number(data.members) <= 10 ? 'أفراد' : 'فرداً'}${head ? ' · ' + head : ''}</span></div></div>`;
@@ -4075,10 +4107,11 @@ async function loadAlliance(){
   const castles = (data.castles || []).map(c => `<div class="alc"><div><b>${esc(c.name)}</b>${c.seat ? '<em>المقر</em>' : ''}<small>${c.holder ? 'الحامي: ' + esc(c.holder) : 'بلا حامٍ'}</small></div>
       ${data.am_head ? `<select onchange="assignHolder(${c.id}, this.value)" aria-label="حامي ${esc(c.name)}"><option value="">${c.holder ? 'إزالة الحامي' : 'اختر حامياً'}</option>${(data.list || []).map(m => `<option value="${m.id}" ${m.id === c.holder_id ? 'selected' : ''}>${esc(m.name)}${m.castle && m.id !== c.holder_id ? ' (يحمي ' + esc(m.castle) + ')' : ''}</option>`).join('')}</select>` : ''}</div>`).join('') || '<div class="meta">لا تملك العائلة قلاعاً الآن</div>';
   const members = (data.list || []).map((m, k) => `<button type="button" class="alm" onclick="playerCard('${m.id}')"><span class="hk ${k < 3 ? 'top' : ''}">${arN(k + 1)}</span><b>${esc(m.name)}</b>${m.head ? `<em>${m.gender === 'f' ? 'سيدة العائلة' : 'سيد العائلة'}</em>` : m.castle ? `<small>يحمي ${esc(m.castle)}</small>` : ''}</button>`).join('');
-  box.innerHTML = top + `<div class="algrid">
+  const power = pw ? `<div class="alpw"><span><b>${arN(pw.atk)}</b>هجوم</span><span><b>${arN(pw.def)}</b>دفاع</span><span><b>${arN(pw.castles)}</b>قلاع</span></div>` : '';
+  box.innerHTML = top + alCampHtml(acamp, pw && pw.camp) + `<div class="algrid">
     <section class="alchat"><div class="alconv" id="alConv"><div class="empty">…</div></div>
       <div class="alsend"><textarea id="alBody" maxlength="1000" rows="2" placeholder="اكتب لأبناء عائلتك…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAlliance()}"></textarea><button class="btn" onclick="sendAlliance()">إرسال</button></div></section>
-    <aside class="alside"><h4>${icon('castle')} قلاع العائلة</h4>${castles}${data.am_head ? '<div class="meta">بصفتك سيد العائلة، تعيّن حامي كل قلعة من القائمة.</div>' : ''}
+    <aside class="alside"><h4>${icon('swords')} قوة العائلة</h4>${power}<h4>${icon('castle')} قلاع العائلة</h4>${castles}${data.am_head ? '<div class="meta">بصفتك سيد العائلة، تعيّن حامي كل قلعة من القائمة.</div>' : ''}
       <h4>${icon('crown')} أبناء العائلة</h4><div class="alml">${members}</div></aside></div>`;
   await loadAlliMsgs(true);
   clearInterval(AL_T); AL_T = setInterval(() => { if(location.hash === '#alliance' && !document.hidden) loadAlliMsgs(false); else clearInterval(AL_T); }, 15000);
