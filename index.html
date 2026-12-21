@@ -2945,7 +2945,7 @@ function admPane(p){
   if(p === 'giftall') loadGiftAll();
   if(p === 'best') loadBestTop();
 }
-const SET_GROUPS = { economy:'الاقتصاد والمكافآت', articles:'المقالات والقراءة', war:'المعارك والتجسس', threats:'التهديدات', gifts:'الموارد والرسائل وحرس الليل' };
+const SET_GROUPS = { economy:'الاقتصاد والمكافآت', articles:'المقالات والقراءة', war:'المعارك والتجسس', threats:'التهديدات', gifts:'الموارد والرسائل وحرس الليل', families:'العائلات' };
 let SETTINGS = [];
 async function loadSettings(){
   const { data, error } = await sb.rpc('admin_settings');
