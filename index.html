@@ -2083,7 +2083,8 @@ function setMsg(t, type, html){ const m=$('msg'); if(html) m.innerHTML=t; else m
 
 let HOME_CASTLE = {};
 async function loadFamilies(){
-  const [{ data, error }, { data: cs }] = await Promise.all([sb.rpc('families_with_counts'), sb.from('castles').select('name_ar,home_family')]);
+  const [{ data, error }, { data: cs }, { data: fmx }] = await Promise.all([sb.rpc('families_with_counts'), sb.from('castles').select('name_ar,home_family'), sb.rpc('family_max')]);
+  if(fmx) FAM_MAX = Number(fmx);
   if(error) return setMsg('تعذر تحميل العائلات','err');
   families = data;
   HOME_CASTLE = Object.fromEntries((cs||[]).map(c => [c.home_family, c.name_ar]));
@@ -2092,7 +2093,7 @@ async function loadFamilies(){
   const regions = [...new Set(data.map(f => f.region))];
   sel.innerHTML = '<option value="">— اختر عائلتك —</option>' + regions.map(r =>
     `<optgroup label="${esc(r)}">` + data.filter(f => f.region===r).map(f =>
-      `<option value="${f.code}" ${f.members>=30?'disabled':''}>${esc(f.name_ar)}${f.members>=30?' (ممتلئة)':''}</option>`).join('') + '</optgroup>').join('');
+      `<option value="${f.code}" ${f.members>=FAM_MAX?'disabled':''}>${esc(f.name_ar)}${f.members>=FAM_MAX?' (ممتلئة)':''}</option>`).join('') + '</optgroup>').join('');
   sel.value = cur;
   renderFamGrid();
 }
@@ -2112,7 +2113,7 @@ function renderFamGrid(){
   const r = $('regionSel').value, cur = $('family').value, box = $('famGrid');
   if(!r){ box.innerHTML = ''; return; }
   box.innerHTML = families.filter(f => f.region === r).map(f => {
-    const full = f.members >= 30, castle = HOME_CASTLE[f.code];
+    const full = f.members >= FAM_MAX, castle = HOME_CASTLE[f.code];
     return `<button type="button" class="fcard ${f.code===cur?'on':''}" style="--grad:${gradFor(f.code)}" ${full?'disabled':''} onclick="pickFamily('${f.code}')">
       ${full ? '<em class="full">ممتلئة</em>' : ''}<span class="fc-top"><img src="sigils/${f.code}.webp" alt="" onerror="this.style.visibility='hidden'"></span>
       <span class="fc-txt"><b>${esc(f.name_ar)}</b><span>${castle ? 'سادة ' + esc(castle) : esc(f.region)}</span></span></button>`;
@@ -2400,6 +2401,7 @@ const ICONS = {
   coin:'<circle cx="12" cy="12" r="8"/><path d="M12 7.5v9M9.8 10c0-1.1 1-1.8 2.2-1.8s2.2.7 2.2 1.8-1 1.6-2.2 1.9-2.2.9-2.2 2 1 1.9 2.2 1.9 2.2-.8 2.2-1.9"/>'
 };
 const MH_RULE = '<div class="mrule" aria-hidden="true"><span></span><i></i><span></span></div>';
+let FAM_MAX = 40;
 const MAESTER_MARK = '<rect x="10.50" y="2.00" width="3" height="5.2" rx="1.5" transform="rotate(90.0 12.00 4.60)" fill="none" stroke="#e8c47e" stroke-width="1.35"/><rect x="15.10" y="3.29" width="1.2" height="4.6" rx=".6" transform="rotate(120.0 15.70 5.59)" fill="#c9d3dc"/><rect x="16.91" y="5.70" width="3" height="5.2" rx="1.5" transform="rotate(150.0 18.41 8.30)" fill="none" stroke="#c7774a" stroke-width="1.35"/><rect x="18.80" y="9.70" width="1.2" height="4.6" rx=".6" transform="rotate(180.0 19.40 12.00)" fill="#8a949e"/><rect x="16.91" y="13.10" width="3" height="5.2" rx="1.5" transform="rotate(210.0 18.41 15.70)" fill="none" stroke="#d9a441" stroke-width="1.35"/><rect x="15.10" y="16.11" width="1.2" height="4.6" rx=".6" transform="rotate(240.0 15.70 18.41)" fill="#5b6470"/><rect x="10.50" y="16.80" width="3" height="5.2" rx="1.5" transform="rotate(270.0 12.00 19.40)" fill="none" stroke="#e8c47e" stroke-width="1.35"/><rect x="7.70" y="16.11" width="1.2" height="4.6" rx=".6" transform="rotate(300.0 8.30 18.41)" fill="#c9d3dc"/><rect x="4.09" y="13.10" width="3" height="5.2" rx="1.5" transform="rotate(330.0 5.59 15.70)" fill="none" stroke="#c7774a" stroke-width="1.35"/><rect x="4.00" y="9.70" width="1.2" height="4.6" rx=".6" transform="rotate(360.0 4.60 12.00)" fill="#8a949e"/><rect x="4.09" y="5.70" width="3" height="5.2" rx="1.5" transform="rotate(390.0 5.59 8.30)" fill="none" stroke="#d9a441" stroke-width="1.35"/><rect x="7.70" y="3.29" width="1.2" height="4.6" rx=".6" transform="rotate(420.0 8.30 5.59)" fill="#5b6470"/><path d="M14.9 8.6 C12.6 9.1 10.6 11.2 9.6 14.6 C11.6 14.2 13.9 12.2 14.9 8.6 Z" fill="#f3e2bd"/><path d="M14.4 9.2 L9.1 15.4" stroke="#7a5a22" stroke-width=".55" stroke-linecap="round"/><path d="M9.6 14.6 L8.9 15.6" stroke="#f3e2bd" stroke-width=".9" stroke-linecap="round"/>';
 function maesterMark(){ return `<svg class="ic mm" viewBox="0 0 24 24" aria-hidden="true">${MAESTER_MARK}</svg>`; }
 function icon(n){ return `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`; }
