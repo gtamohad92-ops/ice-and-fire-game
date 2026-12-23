@@ -1525,6 +1525,33 @@
   .counter{display:flex;justify-content:space-between;color:var(--muted);font-size:15px;margin-top:6px}
   .empty{color:var(--muted);text-align:center;padding:24px 0}
 
+  /* ===== صفحة الألقاب ===== */
+  .ttx{position:fixed;inset:0;z-index:940;display:flex;flex-direction:column;background:radial-gradient(1200px 500px at 50% -10%,rgba(232,196,126,.12),transparent 60%),#0f141c;color:var(--text);direction:rtl}
+  .ttx-h{position:relative;flex:none;padding:34px 40px 0;text-align:center;border-bottom:1px solid rgba(232,196,126,.15);background:linear-gradient(180deg,rgba(20,16,10,.6),rgba(15,20,28,0))}
+  .ttx-x{position:absolute;top:22px;left:24px}
+  .ttx-k{display:block;font-size:13px;letter-spacing:.02em;color:#c9a55a;margin-bottom:6px} .ttx-ht h2{margin:0;font-family:var(--fh);font-size:40px;color:#f0dcae;line-height:1.2} .ttx-ht p{margin:10px auto 0;max-width:640px;color:#aeb7c2;font-size:15.5px;line-height:1.8}
+  .ttx-tabs{display:flex;justify-content:center;gap:6px;margin-top:22px} .ttx-tabs button{position:relative;padding:12px 22px 14px;border:0;background:none;color:#aeb7c2;font-family:var(--fh);font-size:16px;font-weight:600;cursor:pointer}
+  .ttx-tabs button:hover{color:#f0dcae} .ttx-tabs button.on{color:#f0dcae} .ttx-tabs button.on::after{content:'';position:absolute;left:18px;right:18px;bottom:-1px;height:2px;background:#e8c47e;border-radius:2px}
+  .ttx-b{flex:1;overflow-y:auto} .ttx-in{max-width:1240px;margin:0 auto;padding:30px 40px 40px}
+  .ttx-ft{text-align:center;color:var(--muted);font-size:13px;margin:30px 0 0}
+  .tth{font-family:var(--fh);font-size:18px;color:#d9cdb3;margin:34px 0 14px}
+  .ttfeat{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .ttg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px} .ttg.realms{grid-template-columns:repeat(4,minmax(0,1fr))} .ttg.houses{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .ttc{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:20px 22px;border-radius:18px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(160deg,rgba(0,0,0,.15),rgba(0,0,0,.62)),var(--grad);color:#fff;font:inherit;text-align:right;cursor:pointer;overflow:hidden;transition:transform .15s,border-color .15s}
+  .ttc:hover:not(:disabled):not(.empty){transform:translateY(-2px);border-color:rgba(232,196,126,.55)} .ttc:focus-visible{outline:2px solid #e8c47e;outline-offset:2px}
+  .ttc.empty{background:rgba(255,255,255,.03);border-style:dashed;cursor:default} .ttc.lost{filter:saturate(.55)}
+  .tti{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.35);border:1px solid rgba(232,196,126,.45);color:#e8c47e} .tti .ic{width:20px;height:20px} .tti.big{width:64px;height:64px} .tti.big .ic{width:28px;height:28px}
+  .ttt{font-family:var(--fh);font-size:17px;color:#f3dfae;font-weight:700} .ttv{color:#aeb7c2;font-size:14px}
+  .ttw{display:flex;align-items:center;gap:10px;margin-top:auto} .ttw img{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))} .ttw b{display:block;font-family:var(--fh);font-size:19px} .ttw small{color:rgba(255,255,255,.72);font-size:12.5px}
+  .ttc.king,.ttc.hand{min-height:190px;padding:26px 28px} .ttc.king .ttt,.ttc.hand .ttt{font-size:22px} .ttc.king .ttw b,.ttc.hand .ttw b{font-size:24px} .ttc.king .ttw img,.ttc.hand .ttw img{width:54px;height:54px}
+  .ttc.king{border-color:rgba(232,196,126,.45)} .ttnote{font-size:12.5px;color:rgba(255,255,255,.65)}
+  .ttc.tall{align-items:center;text-align:center;padding:18px 14px 20px;min-height:250px}
+  .ttr{padding:3px 12px;border-radius:999px;background:rgba(0,0,0,.38);font-size:12.5px;color:#e6e0d2}
+  .ttsig{width:86px;height:86px;object-fit:contain;margin:8px 0 2px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.55))} .ttg.houses .ttsig{width:70px;height:70px}
+  .ttn{font-family:var(--fh);font-size:19px;margin-top:auto} .ttf{font-size:12.5px;color:rgba(255,255,255,.72)}
+  .ttq{display:flex;align-items:center;gap:12px;margin-bottom:18px} .ttq input{flex:1;margin:0;height:46px;font-size:15px} .ttq span{color:var(--muted);font-size:13px;white-space:nowrap}
+  @media (max-width:1100px){ .ttg.houses{grid-template-columns:repeat(4,minmax(0,1fr))} .ttg.realms{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @media (max-width:820px){ .ttx-h{padding:56px 16px 0} .ttx-ht h2{font-size:30px} .ttx-in{padding:20px 16px 30px} .ttfeat{grid-template-columns:1fr} .ttg,.ttg.realms,.ttg.houses{grid-template-columns:repeat(2,minmax(0,1fr))} .ttx-tabs button{padding:10px 12px 12px;font-size:14.5px} }
   /* ===== شريط الأدوات تحت الرأس ===== */
   .hbar{width:min(1100px,94vw);display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 0;padding:7px 10px 7px 7px;background:rgba(14,18,26,.82);border:1px solid rgba(232,196,126,.2);border-radius:14px;position:relative;z-index:30}
   .hbgrp{display:flex;align-items:center;gap:8px}
@@ -4233,47 +4260,64 @@ async function giftAll(){
 const SC_IC = { 2:'crown', 3:'book', 5:'spies', 6:'key', 7:'coin', 8:'ship', 9:'shield' };
 
 
-async function openCouncil(){
-  const [{ data, error }] = await Promise.all([sb.rpc('small_council'), sigilColors()]);
-  if(error){ uiAlert(cleanErr(error), 'المجلس المصغر'); return; }
-  const rows = data || [], hand = rows.find(r => r.rank === 2), rest = rows.filter(r => r.rank !== 2);
-  const seat = (r, big) => r.id
-    ? `<button type="button" class="scs ${big ? 'big' : ''}" style="--grad:${gradFor(r.family_code)}" onclick="closeModal(false);playerCard('${r.id}')">
-        <span class="scic">${icon(SC_IC[r.rank] || 'crown')}</span>
-        <span class="sct">${esc(r.title)}</span>
-        <span class="scp"><img src="sigils/${r.family_code}.webp" alt="" onerror="this.remove()"><span><b>${esc(r.name)}</b><small>${esc(r.family_name || '')}</small></span></span>
-      </button>`
-    : `<div class="scs empty ${big ? 'big' : ''}"><span class="scic">${icon(SC_IC[r.rank] || 'crown')}</span><span class="sct">${esc(r.title)}</span><span class="scv">مقعد شاغر</span></div>`;
-  uiModal({ title: 'المجلس المصغر', sub: 'مقاعد المجلس لأكثر الكتّاب في الممالك خلال الشهر الأخير، ولا يبقى فيها إلا من واصل الكتابة', iconName: 'crown', wide: true,
-    html: `<div class="scw">${hand ? seat(hand, true) : ''}<div class="scg">${rest.map(r => seat(r)).join('')}</div></div>`,
-    buttons: [{ label: 'سادة الممالك', value: 'rl', kind: 'ghost' }, { label: 'إغلاق', value: false }] }).then(v => { if(v === 'rl') openRealms(); });
+async function openCouncil(){ openTitles('council'); }
+async function openRealms(){ openTitles('realms'); }
+async function openHouseLords(){ openTitles('houses'); }
+const TTL = { tab: 'council', q: '', data: {} };
+const TTL_TABS = [['council', 'المجلس المصغر', 'مقاعد المجلس لأكثر الكتّاب في الممالك خلال الشهر الأخير، ولا يبقى فيها إلا من واصل الكتابة.'],
+  ['realms', 'سادة الممالك', 'سيد كل مملكة صاحب أقوى جيش بين أهلها، ويحمل لقبها ما دام جيشه الأقوى.'],
+  ['houses', 'سادة العائلات', 'سيد كل عائلة أعلى أفرادها نفوذاً، ويحمل لقب مقرّها ما دامت العائلة تملكه.']];
+async function openTitles(tab){
+  TTL.tab = tab || TTL.tab; TTL.q = '';
+  let ov = $('ttlOv'); if(!ov){ ov = document.createElement('div'); ov.id = 'ttlOv'; document.body.appendChild(ov); }
+  document.body.classList.add('alx-open');
+  ov.innerHTML = `<div class="ttx"><div class="empty" style="margin:auto">…</div></div>`;
+  await Promise.all([ttlLoad(TTL.tab), sigilColors()]);
+  renderTitles();
 }
-async function openRealms(){
-  const [{ data, error }] = await Promise.all([sb.rpc('region_lords_list'), sigilColors()]);
-  if(error){ uiAlert(cleanErr(error), 'سادة الممالك'); return; }
-  const rows = data || [];
-  const card = r => r.id
-    ? `<button type="button" class="rlc" style="--grad:${gradFor(r.family_code)}" onclick="closeModal(false);playerCard('${r.id}')">
-        <span class="rlr">${esc(r.region)}</span><span class="rlt">${esc(r.title)}</span>
-        <img src="sigils/${r.family_code}.webp" alt="" onerror="this.remove()"><b>${esc(r.name)}</b><small>${esc(r.family_name || '')}</small></button>`
-    : `<div class="rlc empty"><span class="rlr">${esc(r.region)}</span><span class="rlt">${esc(r.title)}</span><span class="rlv">${icon('castle')}</span><b>المقعد شاغر</b></div>`;
-  uiModal({ title: 'سادة الممالك', sub: 'سيد كل مملكة صاحب أقوى جيش بين أهلها، يحمل لقبها ما دام جيشه الأقوى', iconName: 'castle', wide: true,
-    html: `<div class="rlg">${rows.map(card).join('')}</div>`,
-    buttons: [{ label: 'المجلس المصغر', value: 'sc', kind: 'ghost' }, { label: 'سادة العائلات', value: 'hl', kind: 'ghost' }, { label: 'إغلاق', value: false }] }).then(v => { if(v === 'sc') openCouncil(); if(v === 'hl') openHouseLords(); });
+async function ttlLoad(tab){
+  if(tab === 'council'){
+    const [{ data: c }, { data: ci }] = await Promise.all([sb.rpc('small_council'), sb.rpc('court_info')]);
+    let king = null; if(ci && ci.king){ const { data: kp } = await sb.rpc('public_profile', { p_id: ci.king }); if(kp) king = { id: ci.king, name: kp.name, family_code: kp.family_code, family_name: kp.family, gender: kp.gender }; }
+    TTL.data.council = { rows: c || [], king };
+  } else if(tab === 'realms'){ const { data } = await sb.rpc('region_lords_list'); TTL.data.realms = data || []; }
+  else { const { data } = await sb.rpc('family_lords_list'); TTL.data.houses = data || []; }
 }
-async function openHouseLords(){
-  const [{ data, error }] = await Promise.all([sb.rpc('family_lords_list'), sigilColors()]);
-  if(error){ uiAlert(cleanErr(error), 'سادة العائلات'); return; }
-  const rows = data || [];
-  const t = r => !r.seat ? (r.gender === 'f' ? 'سيدة ' : 'سيد ') + r.family_name : r.seat_owned ? (r.gender === 'f' ? 'سيدة ' : 'سيد ') + r.seat : 'بلا معقل';
-  const card = r => `<button type="button" class="rlc ${r.seat && !r.seat_owned ? 'lost' : ''}" style="--grad:${gradFor(r.family_code)}" ${r.id ? `onclick="closeModal(false);playerCard('${r.id}')"` : 'disabled'}>
-      <span class="rlr">${esc(r.family_name)}</span><span class="rlt">${esc(t(r))}</span>
-      <img src="sigils/${r.family_code}.webp" alt="" onerror="this.remove()"><b>${esc(r.name || '—')}</b>
-      <small>${r.seat && !r.seat_owned ? esc(r.seat) + ' بيد ' + esc(r.seat_holder || 'غيرهم') : r.seat ? 'مقرّ العائلة' : ''}</small></button>`;
-  uiModal({ title: 'سادة العائلات', sub: 'سيد كل عائلة أعلى أفرادها نفوذاً، ويحمل لقب مقرّها ما دامت العائلة تملكه', iconName: 'castle', wide: true,
-    html: `<div class="rlg hlg">${rows.map(card).join('') || '<div class="empty">لا عائلات بعد</div>'}</div>`,
-    buttons: [{ label: 'سادة الممالك', value: 'rl', kind: 'ghost' }, { label: 'إغلاق', value: false }] }).then(v => { if(v === 'rl') openRealms(); });
+async function ttlTab(t){ TTL.tab = t; TTL.q = ''; if(!TTL.data[t]){ await ttlLoad(t); } renderTitles(); const b = document.querySelector('.ttx-b'); if(b) b.scrollTop = 0; }
+function ttlOpenPlayer(id){ playerCard(id); }
+function renderTitles(){
+  const ov = $('ttlOv'); if(!ov) return;
+  const cur = TTL_TABS.find(x => x[0] === TTL.tab), q = TTL.q.trim();
+  const who = (id, fc, name, fam) => `<span class="ttw"><img src="sigils/${fc}.webp" alt="" onerror="this.remove()"><span><b>${esc(name)}</b><small>${esc(fam || '')}</small></span></span>`;
+  let body = '';
+  if(TTL.tab === 'council'){
+    const d = TTL.data.council || { rows: [] }, k = d.king, hand = d.rows.find(r => r.rank === 2), rest = d.rows.filter(r => r.rank !== 2);
+    const seat = (r, cls) => r.id
+      ? `<button type="button" class="ttc ${cls || ''}" style="--grad:${gradFor(r.family_code)}" onclick="ttlOpenPlayer('${r.id}')"><span class="tti">${icon(SC_IC[r.rank] || 'crown')}</span><span class="ttt">${esc(r.title)}</span>${who(r.id, r.family_code, r.name, r.family_name)}</button>`
+      : `<div class="ttc empty ${cls || ''}"><span class="tti">${icon(SC_IC[r.rank] || 'crown')}</span><span class="ttt">${esc(r.title)}</span><span class="ttv">المقعد شاغر</span></div>`;
+    body = `<div class="ttfeat">${k ? `<button type="button" class="ttc king" style="--grad:${gradFor(k.family_code)}" onclick="ttlOpenPlayer('${k.id}')"><span class="tti">${icon('crown')}</span><span class="ttt">${k.gender === 'f' ? 'ملكة الممالك السبع' : 'ملك الممالك السبع'}</span>${who(k.id, k.family_code, k.name, k.family_name)}<span class="ttnote">صاحب العرش الحديدي، لأعلى اللاعبين نفوذاً</span></button>`
+        : `<div class="ttc king empty"><span class="tti">${icon('crown')}</span><span class="ttt">العرش الحديدي</span><span class="ttv">العرش شاغر</span></div>`}
+      ${hand ? seat(hand, 'hand') : ''}</div>
+      <h3 class="tth">مقاعد المجلس</h3><div class="ttg">${rest.map(r => seat(r)).join('')}</div>`;
+  } else if(TTL.tab === 'realms'){
+    body = `<div class="ttg realms">${(TTL.data.realms || []).map(r => r.id
+      ? `<button type="button" class="ttc tall" style="--grad:${gradFor(r.family_code)}" onclick="ttlOpenPlayer('${r.id}')"><span class="ttr">${esc(r.region)}</span><img class="ttsig" src="sigils/${r.family_code}.webp" alt="" onerror="this.remove()"><span class="ttt">${esc(r.title)}</span><b class="ttn">${esc(r.name)}</b><small class="ttf">${esc(r.family_name || '')}</small></button>`
+      : `<div class="ttc tall empty"><span class="ttr">${esc(r.region)}</span><span class="tti big">${icon('castle')}</span><span class="ttt">${esc(r.title)}</span><b class="ttn">المقعد شاغر</b></div>`).join('')}</div>`;
+  } else {
+    const t = r => !r.seat ? (r.gender === 'f' ? 'سيدة ' : 'سيد ') + r.family_name : r.seat_owned ? (r.gender === 'f' ? 'سيدة ' : 'سيد ') + r.seat : 'بلا معقل';
+    const rows = (TTL.data.houses || []).filter(r => !q || (r.family_name + ' ' + (r.name || '') + ' ' + (r.seat || '')).includes(q));
+    body = `<div class="ttq"><input placeholder="ابحث باسم عائلة أو سيد أو مقرّ…" value="${esc(TTL.q)}" oninput="TTL.q=this.value;clearTimeout(TTL.t);TTL.t=setTimeout(()=>{renderTitles();const i=document.querySelector('.ttq input');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}},250)"><span>${arN(rows.length)} عائلة</span></div>
+      <div class="ttg houses">${rows.map(r => `<button type="button" class="ttc tall ${r.seat && !r.seat_owned ? 'lost' : ''} ${r.id ? '' : 'empty'}" style="--grad:${gradFor(r.family_code)}" ${r.id ? `onclick="ttlOpenPlayer('${r.id}')"` : 'disabled'}>
+        <span class="ttr">${esc(r.family_name)}</span><img class="ttsig" src="sigils/${r.family_code}.webp" alt="" onerror="this.remove()"><span class="ttt">${esc(t(r))}</span><b class="ttn">${esc(r.name || 'لا سيد بعد')}</b>
+        <small class="ttf">${r.seat && !r.seat_owned ? esc(r.seat) + ' بيد ' + esc(r.seat_holder || 'غيرهم') : r.seat ? 'يملكون مقرّهم: ' + esc(r.seat) : ''}</small></button>`).join('') || '<div class="empty">لا نتائج</div>'}</div>`;
+  }
+  ov.innerHTML = `<div class="ttx"><div class="ttx-h"><button type="button" class="alx-x ttx-x" onclick="closeTitles()" aria-label="إغلاق">✕</button>
+      <div class="ttx-ht"><span class="ttx-k">ألقاب الممالك السبع</span><h2>${cur[1]}</h2><p>${cur[2]}</p></div>
+      <div class="ttx-tabs">${TTL_TABS.map(([k, n]) => `<button type="button" class="${TTL.tab === k ? 'on' : ''}" onclick="ttlTab('${k}')">${n}</button>`).join('')}</div></div>
+    <div class="ttx-b"><div class="ttx-in">${body}<p class="ttx-ft">تُحدّث الألقاب كل ليلة بعد منتصف الليل بتوقيت مسقط.</p></div></div></div>`;
 }
+function closeTitles(){ const ov = $('ttlOv'); if(ov) ov.remove(); TTL.data = {}; if(!$('aalOv') && !$('ppOv') && location.hash !== '#alliance' && location.hash !== '#moderation') document.body.classList.remove('alx-open'); }
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('ttlOv') && !$('ppOv')) closeTitles(); });
 
 // ===== النسخة الاحتياطية =====
 function bkShowLast(){
@@ -6002,7 +6046,7 @@ async function playerCard(id, pub){
           <span class="s"><span>${icon('heart')}${arN(a.likes?.[0]?.count || 0)}</span><span>${icon('eye')}${arN(a.view_count || 0)}</span></span></a>`).join('')}</div>` : '<div class="empty">لا مقالات معتمدة بعد</div>'}
       </main></div></div>`;
 }
-function closePP(){ const ov = $('ppOv'); if(ov) ov.remove(); if(!$('aalOv') && location.hash !== '#alliance' && location.hash !== '#moderation') document.body.classList.remove('alx-open'); }
+function closePP(){ const ov = $('ppOv'); if(ov) ov.remove(); if(!$('aalOv') && !$('ttlOv') && location.hash !== '#alliance' && location.hash !== '#moderation') document.body.classList.remove('alx-open'); }
 window.addEventListener('hashchange', () => { const ov = $('ppOv'); if(ov) closePP(); });
 async function loadBoard(target='board'){
   await Promise.all([loadFamilyMap(), sigilColors(), loadTitles()]);
