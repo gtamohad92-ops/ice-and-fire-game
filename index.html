@@ -802,6 +802,7 @@
   .parts-r .t{flex:1;min-width:0} .parts-r b{display:block;font-family:var(--fh);font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .parts-r small{font-size:11.5px;color:var(--muted)}
   .parts-r .s{display:flex;gap:10px;font-size:12px;color:var(--muted);flex:none} .parts-r .s span{display:inline-flex;align-items:center;gap:3px} .parts-r .s .ic{width:12px;height:12px}
   .idbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 10px} .idbar label{display:flex;align-items:center;gap:8px;font-size:14px} .idbar input{width:80px;margin:0;height:38px;text-align:center} .idbar .sp{flex:1} .idbar .btn{width:auto}
+  .idq{flex:1;min-width:220px;margin:0;height:40px} .idnv{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;padding:0 12px;height:40px;border:1px solid var(--line);border-radius:10px} .idnv input{width:17px;height:17px;margin:0;accent-color:#e8c47e}
   .idcount{font-size:13px;color:#f0dcae;margin-bottom:8px} .idl{display:flex;flex-direction:column;gap:6px}
   .idr{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer} .idr:has(input:checked){border-color:#e7806b;background:rgba(231,128,107,.07)}
   .idr input{width:18px;height:18px;margin:0;accent-color:#e7806b;flex:none} .idr .ilsg{background:var(--grad)}
@@ -1923,6 +1924,7 @@
     <div class="sub">الرسائل التي تصل اللاعبين حين تتغيّر سيادة العائلات والممالك ومقاعد المجلس المصغر، كما تظهر في صناديقهم.</div><div id="lordList"></div></div>
    <div class="apane" data-p="idle"><h3 class="aph">اللاعبون الخاملون</h3>
     <div class="sub">من لم يدخل اللعبة منذ عدد من الأيام. حدّد من تريد حذفه، فيُحذف حسابه نهائياً.</div>
+    <div class="idbar"><input id="idQ" class="idq" placeholder="ابحث باسم لاعب أو عائلة…" oninput="renderIdle()"><label class="idnv"><input type="checkbox" id="idNever" onchange="renderIdle()"> لم يدخلوا منذ التسجيل فقط</label></div>
     <div class="idbar"><label>لم يدخلوا منذ <input id="idDays" type="number" min="1" max="365" value="4" onchange="loadIdle()"> أيام فأكثر</label>
       <span class="sp"></span><button type="button" class="btn small ghost" onclick="idleAll(true)">تحديد الكل</button><button type="button" class="btn small ghost" onclick="idleAll(false)">إلغاء التحديد</button>
       <button type="button" class="btn small danger" onclick="idleDelete()">حذف المحددين (<span id="idN">٠</span>)</button></div>
@@ -4388,11 +4390,15 @@ async function loadIdle(){
   $('idList').innerHTML = '<div class="empty">…</div>';
   const [{ data, error }] = await Promise.all([sb.rpc('admin_inactive', { p_days: d }), sigilColors()]);
   if(error){ $('idList').innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
-  IDLE = data || [];
-  $('idList').innerHTML = IDLE.length ? `<div class="idcount">${arN(IDLE.length)} لاعباً لم يدخلوا منذ ${arN(d)} أيام فأكثر</div><div class="idl">${IDLE.map(p => `<label class="idr">
+  IDLE = data || []; renderIdle();
+}
+function renderIdle(){
+  const d = Math.max(1, Number($('idDays').value) || 4), q = ($('idQ').value || '').trim(), never = $('idNever').checked;
+  const rows = IDLE.filter(p => (!never || !p.last_seen) && (!q || (p.username || '').includes(q) || (p.family || '').includes(q)));
+  $('idList').innerHTML = rows.length ? `<div class="idcount">${arN(rows.length)} لاعباً ${never ? 'لم يدخلوا منذ التسجيل' : 'لم يدخلوا منذ ' + arN(d) + ' أيام فأكثر'}${q ? ' · نتائج البحث' : ''}</div><div class="idl">${rows.map(p => `<label class="idr">
       <input type="checkbox" value="${p.id}" onchange="idleN()"><span class="ilsg" style="--grad:${gradFor(p.family_code)}">${p.family_code ? `<img src="sigils/${p.family_code}.webp" alt="" onerror="this.remove()">` : ''}</span>
       <span class="idt"><b>${esc(p.username)}</b><small>${esc(p.family || 'بلا عائلة')} · ${arN(p.articles)} مقال · انضم ${fmtDate(p.created_at)}${p.banned ? ' · موقوف' : ''}</small></span>
-      <span class="idseen">آخر ظهور<b>${seenTxt(p.last_seen)}</b></span></label>`).join('')}</div>` : '<div class="empty">لا يوجد لاعبون خاملون بهذه المدة</div>';
+      <span class="idseen">آخر ظهور<b>${seenTxt(p.last_seen)}</b></span></label>`).join('')}</div>` : '<div class="empty">لا يوجد لاعبون بهذا الشرط</div>';
   idleN();
 }
 function idleN(){ const e = $('idN'); if(e) e.textContent = arN(document.querySelectorAll('.idr input:checked').length); }
@@ -4403,7 +4409,12 @@ async function idleDelete(){
   if(!(await uiConfirm('سيُحذف ' + arN(ids.length) + ' لاعباً نهائياً مع حساباتهم وكل ما يملكون. لا يمكن التراجع عن هذا.', 'حذف اللاعبين الخاملين', 'حذف نهائي', true))) return;
   const { data, error } = await sb.rpc('admin_delete_players', { p_ids: ids });
   if(error){ uiAlert(cleanErr(error), 'تعذر الحذف'); return; }
-  toast('حُذف ' + arN(data || 0) + ' لاعباً'); loadIdle();
+  loadIdle();
+  const msg = 'تنظيف سجلات الممالك\n\nحرصاً على أن تبقى العائلات لمن يحضر ويكتب ويقاتل، حُذفت الحسابات التي سُجّلت ثم غاب أصحابها طويلاً عن الممالك، ففُتحت مقاعدها في العائلات لمن يريد الانضمام إليها.\n\nومن طال غيابه بعد اليوم، فقد يُحذف حسابه بما فيه. فاحفظوا مقاعدكم بحضوركم.';
+  uiModal({ title: 'حُذف ' + arN(data || 0) + ' لاعباً', sub: 'رسالة جاهزة لإبلاغ الجميع، انسخها وأرسلها من «رسالة للجميع» أو «العباءات الذهبية»', iconName: 'mail', wide: true,
+    html: `<textarea id="idMsg" rows="9" style="min-height:0;height:220px;line-height:1.9">${esc(msg)}</textarea>`,
+    buttons: [{ label: 'إغلاق', value: false, kind: 'ghost' }, { label: 'نسخ الرسالة', value: 'copy' }] }).then(v => {
+      if(v === 'copy'){ const t = msg; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('نُسخت الرسالة')).catch(() => uiAlert(t, 'انسخ الرسالة')); } });
 }
 // ===== إدارة سيادة العائلات =====
 async function setHead(fam, uid, name){
