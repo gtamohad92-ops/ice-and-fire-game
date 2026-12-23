@@ -694,6 +694,8 @@
   .pinbar{display:flex;align-items:center;gap:7px;padding:7px 12px;background:linear-gradient(90deg,#e8c47e,#c9a45c);color:#2a1d08;font-family:var(--fh);font-size:12.5px;font-weight:700} .pinbar .ic{width:14px;height:14px}
   .bkbox{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:18px 0 10px} .bkbox .btn{width:auto;height:48px;padding:0 28px} .bklast{color:var(--muted);font-size:13.5px} .bklast b{color:var(--text);font-weight:600}
   .mletter.gc .mlh{background:radial-gradient(90% 160% at 95% 0%,rgba(255,214,110,.25),rgba(255,214,110,0) 60%),linear-gradient(135deg,#7a5c16,#1e1505);border-bottom-color:rgba(255,214,110,.3)}
+  #modNewN{background:rgba(127,211,154,.2);color:#7fd39a;border:1px solid rgba(127,211,154,.5)}
+  .mo-cv .rt i.nw{background:rgba(127,211,154,.18);color:#7fd39a;border-color:rgba(127,211,154,.45)} .aalnw{font-style:normal;font-size:11.5px;padding:2px 8px;border-radius:999px;background:rgba(127,211,154,.18);color:#7fd39a;margin-inline-start:6px;font-family:var(--fb, inherit)}
   .lsnd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 6px} .lsnd button{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--text);font:inherit;cursor:pointer;text-align:right}
   .lsnd button.on{border-color:#e8c47e;background:rgba(232,196,126,.1)} .lsnd .av{width:40px;height:40px;flex:none} .lsnd b{display:block;font-family:var(--fh);font-size:14px} .lsnd small{font-size:11.5px;color:var(--muted)}
   @media (max-width:900px){ .lsnd{grid-template-columns:1fr 1fr} }
@@ -1570,7 +1572,7 @@
   <a href="#inbox" data-r="inbox" class="player-only hidden">الرسائل <span id="unread" class="badge pending hidden"></span></a>
   <a href="#admin" data-r="admin" class="admin-only hidden">لوحة المايستر <span id="admTotal" class="badge pending hidden"></span></a>
   <a href="#players" data-r="players" class="admin-only hidden">اللاعبون</a>
-  <a href="#moderation" data-r="moderation" class="admin-only hidden">الرقابة <span id="repCount" class="badge pending hidden"></span></a>
+  <a href="#moderation" data-r="moderation" class="admin-only hidden">الرقابة <span id="repCount" class="badge pending hidden"></span><span id="modNewN" class="badge hidden" title="رسائل جديدة بين اللاعبين"></span></a>
   <a href="#alerts" data-r="alerts" class="admin-only hidden">التنبيهات <span id="alertCount" class="badge pending hidden"></span></a>
 </nav>
 
@@ -1925,7 +1927,7 @@
       <button data-p="reports" onclick="admPane('reports')"><i class="aic" data-ic="swords"></i><span>تقارير القادة</span><em class="anb hidden" id="admRepN"></em></button>
       <button data-p="camps" onclick="admPane('camps')"><i class="aic" data-ic="flag"></i><span>الحملات</span><em class="anb hidden" id="admCampN"></em></button>
       <button data-p="giftall" onclick="admPane('giftall')"><i class="aic" data-ic="crown"></i><span>هدية للجميع</span></button>
-      <button data-p="alliances" onclick="admPane('alliances')"><i class="aic" data-ic="castle"></i><span>التحالفات</span></button>
+      <button data-p="alliances" onclick="admPane('alliances')"><i class="aic" data-ic="castle"></i><span>التحالفات</span><em class="anb hidden" id="admAllyN"></em></button>
       <button data-p="lordl" onclick="admPane('lordl')"><i class="aic" data-ic="crown"></i><span>رسائل السيادة</span></button>
       <button data-p="bank" onclick="admPane('bank')"><i class="aic" data-ic="coin"></i><span>البنك الحديدي</span></button>
       <button data-p="tourney" onclick="admPane('tourney')"><i class="aic" data-ic="trophy"></i><span>البطولة</span></button>
@@ -3895,6 +3897,9 @@ async function loadInfLog(more){
 
 // ===== تنبيهات لوحة المايستر =====
 let ADM_CNT = null;
+let CHATN = { threads: [], allies: [] }, CHAT_PREV = null;
+function chatNew(a, b){ const t = CHATN.threads.find(x => (x.a === a && x.b === b) || (x.a === b && x.b === a)); return t ? Number(t.n) : 0; }
+function allyNew(f){ const t = CHATN.allies.find(x => x.family_code === f); return t ? Number(t.n) : 0; }
 async function updateAdmBadges(){
   if(!me || !me.is_admin) return;
   const { data } = await sb.rpc('admin_report_counts'); if(!data) return;
@@ -3903,7 +3908,14 @@ async function updateAdmBadges(){
   const rep = Number(data.b) + Number(data.t) + Number(data.s);
   set('admRepN', rep); set('admMailN', data.mail); set('admCampN', data.camps); set('arNB', data.b); set('arNT', data.t); set('arNS', data.s);
   set('admCmtN', data.cmts || 0);
-  set('admTotal', rep + Number(data.mail) + Number(data.cmts || 0));
+  const { data: cn } = await sb.rpc('admin_chat_new'); CHATN = cn || { threads: [], allies: [] };
+  const dmN = CHATN.threads.reduce((a, t) => a + Number(t.n), 0), alN = CHATN.allies.reduce((a, t) => a + Number(t.n), 0);
+  set('modNewN', dmN); set('admAllyN', alN);
+  set('admTotal', rep + Number(data.mail) + Number(data.cmts || 0) + dmN + alN);
+  if(CHAT_PREV && (dmN > CHAT_PREV.dm || alN > CHAT_PREV.al)) toast(dmN > CHAT_PREV.dm ? 'رسائل جديدة بين اللاعبين' : 'رسائل جديدة في التحالفات');
+  CHAT_PREV = { dm: dmN, al: alN };
+  if($('moList') && MOD.tab === 'threads') renderModList();
+  if($('aalList') && document.querySelector('.apane[data-p="alliances"].on')) loadAdminAlliances();
   const items = [];
   if(Number(data.mail)) items.push(['mail', 'mail', `${arN(data.mail)} ${Number(data.mail) === 1 ? 'رسالة جديدة' : 'رسائل جديدة'} من اللاعبين`]);
   const { data: pend } = await sb.rpc('admin_pending_count');
@@ -3912,11 +3924,13 @@ async function updateAdmBadges(){
   if(Number(data.b)) items.push(['reports', 'swords', `${arN(data.b)} ${Number(data.b) === 1 ? 'معركة جديدة' : 'معارك جديدة'}`, 'b']);
   if(Number(data.t)) items.push(['reports', 'tower', `${arN(data.t)} ${Number(data.t) === 1 ? 'رسالة تهديد جديدة' : 'رسائل تهديد جديدة'}`, 't']);
   if(Number(data.s)) items.push(['reports', 'spies', `${arN(data.s)} ${Number(data.s) === 1 ? 'مهمة تجسس جديدة' : 'مهام تجسس جديدة'}`, 's']);
+  if(dmN) items.push(['__mod', 'mail', `${arN(dmN)} ${dmN === 1 ? 'رسالة جديدة' : 'رسائل جديدة'} بين اللاعبين`]);
+  if(alN) items.push(['alliances', 'castle', `${arN(alN)} ${alN === 1 ? 'رسالة جديدة' : 'رسائل جديدة'} في التحالفات`]);
   if(Number(data.camps)) items.push(['camps', 'flag', `${arN(data.camps)} ${Number(data.camps) === 1 ? 'حملة تُحشد الآن' : 'حملات تُحشد الآن'}`]);
   const box = $('admAlerts');
-  if(box) box.innerHTML = items.length ? `<div class="admal">${items.map(([p, ic, t, tab]) => `<button type="button" onclick="${p === '__new' ? 'openNewArticles()' : `${tab ? `AR_TAB='${tab}';` : ''}admPane('${p}')${p === 'mail' ? ';loadAdminMail()' : ''}`}"><i>${icon(ic)}</i>${t}</button>`).join('')}</div>` : '';
+  if(box) box.innerHTML = items.length ? `<div class="admal">${items.map(([p, ic, t, tab]) => `<button type="button" onclick="${p === '__mod' ? "location.hash='#moderation'" : p === '__new' ? 'openNewArticles()' : `${tab ? `AR_TAB='${tab}';` : ''}admPane('${p}')${p === 'mail' ? ';loadAdminMail()' : ''}`}"><i>${icon(ic)}</i>${t}</button>`).join('')}</div>` : '';
 }
-setInterval(() => { if(me && me.is_admin && !document.hidden) updateAdmBadges(); }, 60000);
+setInterval(() => { if(me && me.is_admin && !document.hidden) updateAdmBadges(); }, 30000);
 
 // ===== أكثر الكتّاب (المايستر) =====
 let TW_DAYS = 0;
@@ -4800,11 +4814,12 @@ async function loadAdminAlliances(){
   if(error){ $('aalList').innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
   const rows = data || [];
   $('aalList').innerHTML = rows.length ? `<div class="aal">${rows.map(a => `<button type="button" class="aalr" style="--grad:${gradFor(a.family_code)}" onclick="openAdminAlliance('${a.family_code}', '${esc(a.name).replace(/'/g, '')}')">
-      <span class="ilsg"><img src="sigils/${a.family_code}.webp" alt="" onerror="this.remove()"></span><span class="aalt"><b>${esc(a.name)}</b><small>${esc(a.family_name)} · ${arN(a.members)} فرداً · ${arN(a.messages)} رسالة${a.last_at ? ' · آخر نشاط ' + agoAr(a.last_at) : ''}</small></span></button>`).join('')}</div>`
+      <span class="ilsg"><img src="sigils/${a.family_code}.webp" alt="" onerror="this.remove()"></span><span class="aalt"><b>${esc(a.name)}${allyNew(a.family_code) ? ` <em class="aalnw">${arN(allyNew(a.family_code))} جديدة</em>` : ''}</b><small>${esc(a.family_name)} · ${arN(a.members)} فرداً · ${arN(a.messages)} رسالة${a.last_at ? ' · آخر نشاط ' + agoAr(a.last_at) : ''}</small></span></button>`).join('')}</div>`
     : '<div class="empty">لم يُفتتح أي تحالف بعد</div>';
 }
 let AAL_T = null;
 async function openAdminAlliance(fam, name){
+  if(allyNew(fam)){ CHATN.allies = CHATN.allies.filter(x => x.family_code !== fam); sb.rpc('admin_chat_seen', { p_kind: 'ally', p_a: fam }).then(() => updateAdmBadges()); }
   const [{ data: feed }, { data: mem }] = await Promise.all([sb.rpc('alliance_feed', { p_family: fam, p_before: null }), sb.rpc('admin_alliance_members', { p_family: fam }), sigilColors()]);
   const list = mem || [], onl = list.filter(m => m.online), off = list.filter(m => !m.online);
   const mrow = m => `<div class="mbr ${m.online ? '' : 'off'}">${alAv(m, !!m.online)}<div><b>${esc(m.name)}</b><small>${m.castle ? 'يحمي ' + esc(m.castle) : m.online ? 'متصل الآن' : m.seen ? 'آخر ظهور ' + agoAr(m.seen) : 'لم يظهر بعد'}</small></div>${m.head ? `<em>${m.gender === 'f' ? 'السيدة' : 'السيد'}</em>` : ''}</div>`;
@@ -4819,7 +4834,7 @@ async function openAdminAlliance(fam, name){
   const cv = $('aalConv'); requestAnimationFrame(() => { cv.scrollTop = cv.scrollHeight; });
   clearInterval(AAL_T); AAL_T = setInterval(async () => { const c = $('aalConv'); if(!c){ clearInterval(AAL_T); return; }
     const { data } = await sb.rpc('alliance_feed', { p_family: fam, p_before: null }); const bottom = c.scrollHeight - c.scrollTop - c.clientHeight < 80;
-    c.innerHTML = alliMsgsHtml(data || [], null); if(bottom) c.scrollTop = c.scrollHeight; }, 20000);
+    c.innerHTML = alliMsgsHtml(data || [], null); if(bottom) c.scrollTop = c.scrollHeight; sb.rpc('admin_chat_seen', { p_kind: 'ally', p_a: fam }); }, 20000);
 }
 function closeAdminAlliance(){ clearInterval(AAL_T); const ov = $('aalOv'); if(ov) ov.remove(); document.body.classList.remove('alx-open'); }
 
@@ -4998,12 +5013,13 @@ function renderModList(){
   const rows = MOD.threads.filter(t => !q || (t.a_name + ' ' + t.b_name).includes(q));
   box.innerHTML = rows.map(t => `<button type="button" class="mo-cv ${MOD.cur && MOD.cur.a === t.a && MOD.cur.b === t.b ? 'on' : ''}" onclick="openModThread('${t.a}','${t.b}')">
       <span class="pr">${modAv(t.a_name)}${modAv(t.b_name)}</span><span class="tx"><b>${esc(t.a_name)} · ${esc(t.b_name)}</b><small>${esc(dmPreview(t.last_body || '').slice(0, 70))}</small></span>
-      <span class="rt"><time>${agoAr(t.last_at)}</time>${hasRep(t) ? '<i>بلاغ</i>' : ''}</span></button>`).join('') || '<div class="empty">لا توجد محادثات</div>';
+      <span class="rt"><time>${agoAr(t.last_at)}</time>${chatNew(t.a, t.b) ? `<i class="nw">${arN(chatNew(t.a, t.b))} جديدة</i>` : ''}${hasRep(t) ? '<i>بلاغ</i>' : ''}</span></button>`).join('') || '<div class="empty">لا توجد محادثات</div>';
 }
 function modSwitch(t){ MOD.tab = t; MOD.cur = null; renderMod(); if(t === 'reports' && MOD.reports[0]){ const x = modThreadOfReport(MOD.reports[0]); if(x) openModThread(x.a, x.b, MOD.reports[0].message_id); } if(t === 'threads' && MOD.threads[0]) openModThread(MOD.threads[0].a, MOD.threads[0].b); }
 async function openModThread(a, b, hl){
   const t = MOD.threads.find(x => x.a === a && x.b === b) || {};
   MOD.cur = { a, b, an: t.a_name, bn: t.b_name };
+  if(chatNew(a, b)){ CHATN.threads = CHATN.threads.filter(x => !((x.a === a && x.b === b) || (x.a === b && x.b === a))); sb.rpc('admin_chat_seen', { p_kind: 'dm', p_a: a, p_b: b }).then(() => updateAdmBadges()); }
   renderModList();
   const main = $('moMain'); if(!main) return;
   const { data } = await sb.rpc('admin_thread', { p_a: a, p_b: b });
