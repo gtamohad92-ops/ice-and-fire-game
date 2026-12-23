@@ -697,7 +697,7 @@
   .lsnd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 6px} .lsnd button{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--text);font:inherit;cursor:pointer;text-align:right}
   .lsnd button.on{border-color:#e8c47e;background:rgba(232,196,126,.1)} .lsnd .av{width:40px;height:40px;flex:none} .lsnd b{display:block;font-family:var(--fh);font-size:14px} .lsnd small{font-size:11.5px;color:var(--muted)}
   @media (max-width:900px){ .lsnd{grid-template-columns:1fr 1fr} }
-  .mletter.tql .mlh.mimg.tqimg{background:linear-gradient(to left,rgba(14,17,24,.75) 0%,rgba(14,17,24,.2) 45%,rgba(14,17,24,0) 60%),url(art/tourney_herald.webp?v=1) left 18%/cover no-repeat,url(art/tourney.webp?v=1) left 25%/cover no-repeat,#16110a!important}
+  .mletter.tql .mlh.mimg.tqimg{background:linear-gradient(to left,rgba(14,17,24,.75) 0%,rgba(14,17,24,.2) 45%,rgba(14,17,24,0) 60%),url(art/tourney_herald.webp?v=1) left 22%/cover no-repeat,#0f1420!important}
   .mletter.bkl2 .mlh.mimg.bkimg{background:linear-gradient(to left,rgba(14,17,24,.75) 0%,rgba(14,17,24,.2) 45%,rgba(14,17,24,0) 60%),url(art/ironbank.webp?v=1) left 12%/cover no-repeat,#16110a!important}
   .bkcrest{background:rgba(10,8,4,.6)!important;border-color:rgba(232,196,126,.5)!important} .bkcrest img{width:72%;height:auto}
   .bkmsg{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)} .bkmsg h3{font-family:var(--fh);margin:0 0 4px}
@@ -5288,7 +5288,7 @@ function avatar(kind, code){
   if(kind === 'watch') return `<div class="av" style="--grad:linear-gradient(135deg,#1c2733,#06090d);color:#cfe3f3">${icon('tower')}</div>`;
   if(kind === 'merchant') return `<div class="av" style="--grad:linear-gradient(135deg,#3b2350,#170c22);color:#d9b8f0">${icon('ship')}</div>`;
   if(kind === 'artrw') return `<div class="av" style="--grad:linear-gradient(135deg,#3d6aa8,#141d2b);color:#ffe8a3">${icon('pen')}</div>`;
-  if(kind === 'tourney') return `<div class="av tnav" style="--grad:linear-gradient(135deg,#6b4c12,#1a1207);color:#ffe8a3">${icon('trophy')}</div>`;
+  if(kind === 'tourney') return `<div class="av tnav" style="--grad:linear-gradient(135deg,#3a2c1a,#120d08);padding:0;overflow:hidden"><img src="art/tourney_herald_av.webp" alt="" style="width:100%;height:100%;object-fit:cover"></div>`;
   if(kind === 'bank') return `<div class="av" style="--grad:linear-gradient(135deg,#3a2c12,#100c06)"><img src="art/ironbank_logo.webp" alt="" style="width:70%;height:auto"></div>`;
   if(kind === 'gold') return `<div class="av" style="--grad:linear-gradient(135deg,#8a6a1c,#2a1e06);color:#ffe8a3">${icon('shield')}</div>`;
   if(kind === 'treasury') return `<div class="av" style="--grad:linear-gradient(135deg,#5a1414,#2a0b0b);color:#e8c47e">${TR_ICON}</div>`;
