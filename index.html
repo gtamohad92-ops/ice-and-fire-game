@@ -801,6 +801,15 @@
   .parts-r .n{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(232,196,126,.1);color:#e8c47e;font-family:var(--fh);font-size:12px;flex:none}
   .parts-r .t{flex:1;min-width:0} .parts-r b{display:block;font-family:var(--fh);font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .parts-r small{font-size:11.5px;color:var(--muted)}
   .parts-r .s{display:flex;gap:10px;font-size:12px;color:var(--muted);flex:none} .parts-r .s span{display:inline-flex;align-items:center;gap:3px} .parts-r .s .ic{width:12px;height:12px}
+  .idbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 10px} .idbar label{display:flex;align-items:center;gap:8px;font-size:14px} .idbar input{width:80px;margin:0;height:38px;text-align:center} .idbar .sp{flex:1} .idbar .btn{width:auto}
+  .idcount{font-size:13px;color:#f0dcae;margin-bottom:8px} .idl{display:flex;flex-direction:column;gap:6px}
+  .idr{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer} .idr:has(input:checked){border-color:#e7806b;background:rgba(231,128,107,.07)}
+  .idr input{width:18px;height:18px;margin:0;accent-color:#e7806b;flex:none} .idr .ilsg{background:var(--grad)}
+  .idt{flex:1;min-width:0} .idt b{display:block;font-family:var(--fh)} .idt small{font-size:12px;color:var(--muted)}
+  .idseen{font-size:11.5px;color:var(--muted);text-align:left;flex:none} .idseen b{display:block;font-family:var(--fh);font-size:13px;color:#e7a08f}
+  .hseen{color:var(--muted) !important;font-family:var(--fb) !important;font-size:11px !important}
+  .hhead,.hban{font-style:normal;font-size:10px;padding:0 7px;border-radius:999px;background:#e8c47e;color:#2a1d08;vertical-align:middle} .hban{background:#c0392b;color:#fff}
+  .hmadm{display:flex;align-items:center;gap:8px} .hmadm .hm{flex:1;min-width:0} .hmact .btn{width:auto;white-space:nowrap}
   .alpw{display:grid;grid-template-columns:repeat(3,1fr);gap:6px} .alpw span{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:12px;border:1px solid var(--line);font-size:12px;color:var(--muted)} .alpw b{font-family:var(--fh);font-size:16px;color:#f0dcae}
   .alcamp{margin:0 0 14px;padding:12px 14px;border-radius:14px;border:1px dashed rgba(232,196,126,.4)} .alcamp.on{border-style:solid;background:rgba(232,196,126,.06)}
   .alch{display:flex;align-items:center;gap:12px} .alch>.ic{width:22px;height:22px;color:#e8c47e;flex:none} .alch>div{flex:1} .alch b{display:block;font-family:var(--fh)} .alch small{color:var(--muted);font-size:12.5px} .alch .btn{width:auto}
@@ -1835,6 +1844,7 @@
       <button data-p="giftall" onclick="admPane('giftall')"><i class="aic" data-ic="crown"></i><span>هدية للجميع</span></button>
       <button data-p="alliances" onclick="admPane('alliances')"><i class="aic" data-ic="castle"></i><span>التحالفات</span></button>
       <button data-p="lordl" onclick="admPane('lordl')"><i class="aic" data-ic="crown"></i><span>رسائل السيادة</span></button>
+      <button data-p="idle" onclick="admPane('idle')"><i class="aic" data-ic="user"></i><span>اللاعبون الخاملون</span></button>
       <button data-p="gold" onclick="admPane('gold')"><i class="aic" data-ic="shield"></i><span>العباءات الذهبية</span></button>
       <button data-p="broadcast" onclick="admPane('broadcast')"><i class="aic" data-ic="mail"></i><span>رسالة جماعية</span></button>
       <button data-p="news" onclick="admPane('news')"><i class="aic" data-ic="map"></i><span>المغدفة وموضوع الأسبوع</span></button>
@@ -1911,6 +1921,12 @@
     <div class="sub">التحالفات المفتوحة، ومحادثات أبناء كل عائلة.</div><div id="aalList"></div></div>
    <div class="apane" data-p="lordl"><h3 class="aph">رسائل السيادة</h3>
     <div class="sub">الرسائل التي تصل اللاعبين حين تتغيّر سيادة العائلات والممالك ومقاعد المجلس المصغر، كما تظهر في صناديقهم.</div><div id="lordList"></div></div>
+   <div class="apane" data-p="idle"><h3 class="aph">اللاعبون الخاملون</h3>
+    <div class="sub">من لم يدخل اللعبة منذ عدد من الأيام. حدّد من تريد حذفه، فيُحذف حسابه نهائياً.</div>
+    <div class="idbar"><label>لم يدخلوا منذ <input id="idDays" type="number" min="1" max="365" value="4" onchange="loadIdle()"> أيام فأكثر</label>
+      <span class="sp"></span><button type="button" class="btn small ghost" onclick="idleAll(true)">تحديد الكل</button><button type="button" class="btn small ghost" onclick="idleAll(false)">إلغاء التحديد</button>
+      <button type="button" class="btn small danger" onclick="idleDelete()">حذف المحددين (<span id="idN">٠</span>)</button></div>
+    <div id="idList"></div></div>
    <div class="apane" data-p="gold">
   <h3>رسالة من قائد العباءات الذهبية</h3>
   <div class="sub">تصل إلى صناديق كل اللاعبين باسم قائد العباءات الذهبية، حرس كينجزلاندينج، لا باسمك.</div>
@@ -3011,6 +3027,7 @@ function admPane(p){
   if(p === 'gender') loadGender();
   if(p === 'alliances') loadAdminAlliances();
   if(p === 'lordl') loadLordLetters();
+  if(p === 'idle') loadIdle();
   if(p === 'gold') loadGold();
   if(p === 'backup') bkShowLast();
   if(p === 'giftall') loadGiftAll();
@@ -4364,6 +4381,48 @@ async function updateAlliN(){
   const { data } = await sb.rpc('alliance_unread'); const n = Number(data || 0);
   b.textContent = n > 99 ? '99+' : n.toLocaleString('ar'); b.classList.toggle('hidden', !n || location.hash === '#alliance');
 }
+function seenTxt(t){ return t ? agoAr(t) : 'لم يدخل بعد التسجيل'; }
+let IDLE = [];
+async function loadIdle(){
+  const d = Math.max(1, Number($('idDays').value) || 4);
+  $('idList').innerHTML = '<div class="empty">…</div>';
+  const [{ data, error }] = await Promise.all([sb.rpc('admin_inactive', { p_days: d }), sigilColors()]);
+  if(error){ $('idList').innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
+  IDLE = data || [];
+  $('idList').innerHTML = IDLE.length ? `<div class="idcount">${arN(IDLE.length)} لاعباً لم يدخلوا منذ ${arN(d)} أيام فأكثر</div><div class="idl">${IDLE.map(p => `<label class="idr">
+      <input type="checkbox" value="${p.id}" onchange="idleN()"><span class="ilsg" style="--grad:${gradFor(p.family_code)}">${p.family_code ? `<img src="sigils/${p.family_code}.webp" alt="" onerror="this.remove()">` : ''}</span>
+      <span class="idt"><b>${esc(p.username)}</b><small>${esc(p.family || 'بلا عائلة')} · ${arN(p.articles)} مقال · انضم ${fmtDate(p.created_at)}${p.banned ? ' · موقوف' : ''}</small></span>
+      <span class="idseen">آخر ظهور<b>${seenTxt(p.last_seen)}</b></span></label>`).join('')}</div>` : '<div class="empty">لا يوجد لاعبون خاملون بهذه المدة</div>';
+  idleN();
+}
+function idleN(){ const e = $('idN'); if(e) e.textContent = arN(document.querySelectorAll('.idr input:checked').length); }
+function idleAll(v){ document.querySelectorAll('.idr input').forEach(x => x.checked = v); idleN(); }
+async function idleDelete(){
+  const ids = [...document.querySelectorAll('.idr input:checked')].map(x => x.value);
+  if(!ids.length){ uiAlert('حدّد لاعباً واحداً على الأقل.', 'حذف الخاملين'); return; }
+  if(!(await uiConfirm('سيُحذف ' + arN(ids.length) + ' لاعباً نهائياً مع حساباتهم وكل ما يملكون. لا يمكن التراجع عن هذا.', 'حذف اللاعبين الخاملين', 'حذف نهائي', true))) return;
+  const { data, error } = await sb.rpc('admin_delete_players', { p_ids: ids });
+  if(error){ uiAlert(cleanErr(error), 'تعذر الحذف'); return; }
+  toast('حُذف ' + arN(data || 0) + ' لاعباً'); loadIdle();
+}
+// ===== إدارة سيادة العائلات =====
+async function setHead(fam, uid, name){
+  if(!(await uiConfirm('تعيين ' + name + ' سيداً للعائلة؟ تصله رسالة بذلك، ويبقى سيدها حتى تعزله.', 'تعيين سيد العائلة', 'تعيين'))) return;
+  const { error } = await sb.rpc('admin_set_family_head', { p_family: fam, p_user: uid });
+  if(error){ uiAlert(cleanErr(error), 'تعذر التعيين'); return; }
+  closeModal(false); toast('عُيّن سيداً للعائلة'); await loadHouses(); openHouse(fam);
+}
+async function deposeHead(fam, name){
+  if(!(await uiConfirm('عزل ' + name + ' عن سيادة العائلة؟ تصله رسالة بذلك، ولا يعود سيداً حتى ترفع العزل، وتنتقل السيادة إلى الأعلى نفوذاً بعده.', 'عزل سيد العائلة', 'عزل', true))) return;
+  const { error } = await sb.rpc('admin_depose_family_head', { p_family: fam });
+  if(error){ uiAlert(cleanErr(error), 'تعذر العزل'); return; }
+  closeModal(false); toast('عُزل عن السيادة'); await loadHouses(); openHouse(fam);
+}
+async function unbanHead(fam, uid){
+  const { error } = await sb.rpc('admin_unban_family_head', { p_user: uid });
+  if(error){ uiAlert(cleanErr(error), 'تعذر رفع العزل'); return; }
+  closeModal(false); toast('رُفع العزل'); await loadHouses(); openHouse(fam);
+}
 let LORD_DATA = [], LORD_TAB = 'head';
 async function loadLordLetters(){
   const [{ data, error }] = await Promise.all([sb.rpc('admin_lord_letters'), sigilColors()]);
@@ -4458,7 +4517,7 @@ function hsMember(m, k, showInf){
   const king = ts.length && ts[0][0] === 'court' && /^ملك/.test(ts[0][1]);
   return `<button type="button" class="hm" onclick="playerCard('${m.id}')">
     <span class="hk ${k < 3 ? 'top' : ''}">${arN(k + 1)}</span>
-    <span class="hn2"><b>${esc(m.name)}</b>${ts.length ? `<small class="${king ? 'king' : ''}">${ts.map(t => esc(t[1])).join('<i></i>')}</small>` : ''}</span>
+    <span class="hn2"><b>${esc(m.name)}${showInf && m.head ? ' <em class="hhead">سيد العائلة</em>' : ''}${showInf && m.banned_head ? ' <em class="hban">معزول</em>' : ''}</b>${ts.length ? `<small class="${king ? 'king' : ''}">${ts.map(t => esc(t[1])).join('<i></i>')}</small>` : ''}${showInf ? `<small class="hseen">آخر ظهور ${seenTxt(m.seen)}</small>` : ''}</span>
     ${showInf && m.influence != null ? `<span class="hi" title="النفوذ">${arN(m.influence)}</span>` : ''}</button>`;
 }
 function renderHouses(){
@@ -4486,7 +4545,11 @@ function openHouse(code){
   const f = HOUSES.find(x => x.code === code); if(!f) return;
   const adm = me && me.is_admin;
   uiModal({ title: f.name_ar, sub: `${f.region || ''} · ${arN(f.members)} ${Number(f.members) === 1 ? 'فرد' : 'أفراد'} · ${arN(f.castles)} ${Number(f.castles) === 1 ? 'قلعة' : 'قلاع'}`, fam: f.code, wide: true,
-    html: `<div class="hml full">${f.list.map((m, k) => hsMember(m, k, adm)).join('')}</div>`, buttons:[{ label:'إغلاق', value:false }] });
+    html: adm ? `<div class="hml full">${f.list.map((m, k) => `<div class="hmadm">${hsMember(m, k, adm)}<span class="hmact">${m.head
+        ? `<button type="button" class="btn small danger" onclick="deposeHead('${f.code}','${esc(m.name)}')">عزل عن السيادة</button>`
+        : m.banned_head ? `<button type="button" class="btn small ghost" onclick="unbanHead('${f.code}','${m.id}')">رفع العزل</button>`
+        : `<button type="button" class="btn small ghost" onclick="setHead('${f.code}','${m.id}','${esc(m.name)}')">تعيين سيداً</button>`}</span></div>`).join('')}</div>`
+      : `<div class="hml full">${f.list.map((m, k) => hsMember(m, k, adm)).join('')}</div>`, buttons:[{ label:'إغلاق', value:false }] });
 }
 
 // ===== سادة القلاع =====
@@ -4696,7 +4759,7 @@ function renderPlayers(){
     <div class="plc" id="pl-${p.id}" style="--grad:${gradFor(fc)}">
       <div class="ph">${fc ? `<img src="sigils/${fc}.webp" alt="" loading="lazy" onerror="this.remove()">` : ''}<div><div class="nm">${esc(p.username)}</div><div class="fm">${esc(p.family||'')} · ${esc(p.region||'')} · ${p.gender==='f'?'أنثى':'ذكر'}</div></div>
         ${p.banned ? '<span class="tchip" style="margin-inline-start:auto;background:rgba(160,30,20,.6)">موقوف</span>' : ''}</div>
-      <div class="pb"><span><span dir="ltr">${esc(p.login_code||'')}</span> · ${p.articles} مقال · النفوذ ${Number(p.influence).toLocaleString('ar')} · ${coinsHtml(p.treasury_stars)} · انضم ${fmtDate(p.created_at)}</span>
+      <div class="pb"><span><span dir="ltr">${esc(p.login_code||'')}</span> · ${p.articles} مقال · النفوذ ${Number(p.influence).toLocaleString('ar')} · ${coinsHtml(p.treasury_stars)} · انضم ${fmtDate(p.created_at)} · آخر ظهور ${seenTxt(p.last_seen)}</span>
         <span class="actions" style="margin:0"><button class="btn small" onclick="managePlayer('${p.id}')">إدارة</button><button class="btn small ghost" onclick="renamePlayer('${p.id}')">تعديل الاسم</button><button class="btn small ghost" onclick="resetPassword('${p.id}')">كلمة مرور مؤقتة</button><button class="btn small red" onclick="deletePlayer('${p.id}')">حذف</button></span></div>
     </div>`; }).join('') : '<div class="empty">لا يوجد لاعبون</div>';
 }
