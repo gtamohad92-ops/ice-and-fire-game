@@ -694,6 +694,10 @@
   .pinbar{display:flex;align-items:center;gap:7px;padding:7px 12px;background:linear-gradient(90deg,#e8c47e,#c9a45c);color:#2a1d08;font-family:var(--fh);font-size:12.5px;font-weight:700} .pinbar .ic{width:14px;height:14px}
   .bkbox{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:18px 0 10px} .bkbox .btn{width:auto;height:48px;padding:0 28px} .bklast{color:var(--muted);font-size:13.5px} .bklast b{color:var(--text);font-weight:600}
   .mletter.gc .mlh{background:radial-gradient(90% 160% at 95% 0%,rgba(255,214,110,.25),rgba(255,214,110,0) 60%),linear-gradient(135deg,#7a5c16,#1e1505);border-bottom-color:rgba(255,214,110,.3)}
+  .lsnd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 6px} .lsnd button{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--text);font:inherit;cursor:pointer;text-align:right}
+  .lsnd button.on{border-color:#e8c47e;background:rgba(232,196,126,.1)} .lsnd .av{width:40px;height:40px;flex:none} .lsnd b{display:block;font-family:var(--fh);font-size:14px} .lsnd small{font-size:11.5px;color:var(--muted)}
+  @media (max-width:900px){ .lsnd{grid-template-columns:1fr 1fr} }
+  .mletter.tql .mlh.mimg.tqimg{background:linear-gradient(to left,rgba(14,17,24,.75) 0%,rgba(14,17,24,.2) 45%,rgba(14,17,24,0) 60%),url(art/tourney_herald.webp?v=1) left 18%/cover no-repeat,url(art/tourney.webp?v=1) left 25%/cover no-repeat,#16110a!important}
   .mletter.bkl2 .mlh.mimg.bkimg{background:linear-gradient(to left,rgba(14,17,24,.75) 0%,rgba(14,17,24,.2) 45%,rgba(14,17,24,0) 60%),url(art/ironbank.webp?v=1) left 12%/cover no-repeat,#16110a!important}
   .bkcrest{background:rgba(10,8,4,.6)!important;border-color:rgba(232,196,126,.5)!important} .bkcrest img{width:72%;height:auto}
   .bkmsg{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)} .bkmsg h3{font-family:var(--fh);margin:0 0 4px}
@@ -1927,8 +1931,7 @@
       <button data-p="tourney" onclick="admPane('tourney')"><i class="aic" data-ic="trophy"></i><span>البطولة</span></button>
       <button data-p="pub" onclick="admPane('pub')"><i class="aic" data-ic="book"></i><span>المقالات المنشورة</span></button>
       <button data-p="idle" onclick="admPane('idle')"><i class="aic" data-ic="user"></i><span>اللاعبون الخاملون</span></button>
-      <button data-p="gold" onclick="admPane('gold')"><i class="aic" data-ic="shield"></i><span>العباءات الذهبية</span></button>
-      <button data-p="broadcast" onclick="admPane('broadcast')"><i class="aic" data-ic="mail"></i><span>رسالة جماعية</span></button>
+      <button data-p="letters" onclick="admPane('letters')"><i class="aic" data-ic="mail"></i><span>الرسائل الجماعية</span></button>
       <button data-p="news" onclick="admPane('news')"><i class="aic" data-ic="map"></i><span>المغدفة وموضوع الأسبوع</span></button>
       <button data-p="influence" onclick="admPane('influence')"><i class="aic" data-ic="crown"></i><span>النفوذ والترتيب</span></button>
       <button data-p="world" onclick="admPane('world')"><i class="aic" data-ic="castle"></i><span>قلاع وعائلات</span></button>
@@ -2005,9 +2008,7 @@
     <div class="sub">الرسائل التي تصل اللاعبين حين تتغيّر سيادة العائلات والممالك ومقاعد المجلس المصغر، كما تظهر في صناديقهم.</div><div id="lordList"></div></div>
    <div class="apane" data-p="tourney"><h3 class="aph">بطولة الفرسان</h3><div class="sub">البطولة الأسبوعية، مشاركوها ومبارزاتها وسجلها</div><div id="tnaBox"></div></div>
    <div class="apane" data-p="bank"><h3 class="aph">البنك الحديدي</h3><div class="sub">ودائع اللاعبين وأرباحها</div><div id="bkaBox"></div>
-    <div class="bkmsg"><h3>رسالة من البنك الحديدي</h3><div class="sub">تصل إلى صناديق كل اللاعبين باسم البنك الحديدي في براڤوس، بشعاره وصورته.</div>
-      <label>العنوان</label><input id="bmTitle" maxlength="150"><label>نص الرسالة</label><textarea id="bmBody" style="min-height:140px"></textarea>
-      <button class="btn full" onclick="sendBankMsg()">إرسال إلى صناديق اللاعبين</button><div class="msg" id="bmMsg"></div><div id="bmList"></div></div></div>
+</div>
    <div class="apane" data-p="pub"><h3 class="aph">المقالات المنشورة</h3>
     <div class="sub">تُنشر المقالات تلقائياً. راجعها هنا متى شئت، واحذف منها ما لا يليق، فتُسحب مكافأته ويُبلَّغ صاحبه بالسبب.</div>
     <div class="idbar"><input id="pbQ" class="idq" placeholder="ابحث بالعنوان أو الكاتب…" oninput="renderPub()"><label class="idnv"><input type="checkbox" id="pbNew" onchange="renderPub()"> لم أقرأها فقط</label>
@@ -2020,25 +2021,18 @@
       <span class="sp"></span><button type="button" class="btn small ghost" onclick="idleAll(true)">تحديد الكل</button><button type="button" class="btn small ghost" onclick="idleAll(false)">إلغاء التحديد</button>
       <button type="button" class="btn small danger" onclick="idleDelete()">حذف المحددين (<span id="idN">٠</span>)</button></div>
     <div id="idList"></div></div>
-   <div class="apane" data-p="gold">
-  <h3>رسالة من قائد العباءات الذهبية</h3>
-  <div class="sub">تصل إلى صناديق كل اللاعبين باسم قائد العباءات الذهبية، حرس كينجزلاندينج، لا باسمك.</div>
-  <label>العنوان</label>
-  <input id="gcTitle" maxlength="150">
-  <label>نص الرسالة</label>
-  <textarea id="gcBody" style="min-height:140px"></textarea>
-  <button class="btn full" onclick="sendGold()">إرسال إلى صناديق اللاعبين</button>
-  <div class="msg" id="gcMsg"></div>
-  <div id="gcList"></div></div>
-   <div class="apane" data-p="broadcast">
+   <div class="apane" data-p="letters">
   <h3>رسالة جماعية إلى كل اللاعبين</h3>
+  <div class="sub">اختر المرسل، فتصل الرسالة إلى صناديق كل اللاعبين باسمه وصورته.</div>
+  <div class="lsnd" id="lsSnd"></div>
   <label>العنوان</label>
-  <input id="bcTitle" maxlength="150">
+  <input id="lsTitle" maxlength="150">
   <label>نص الرسالة</label>
-  <textarea id="bcBody" style="min-height:140px"></textarea>
-  <button class="btn full" onclick="sendBroadcast()">إرسال إلى صناديق اللاعبين</button>
-  <div class="msg" id="bcMsg"></div>
-  <div id="bcList"></div></div>
+  <textarea id="lsBody" style="min-height:160px"></textarea>
+  <button class="btn full" onclick="sendLetters()">إرسال إلى صناديق اللاعبين</button>
+  <div class="msg" id="lsMsg"></div>
+  <div id="lsList"></div></div>
+
    <div class="apane" data-p="news">
   <h3>المغدفة (شريط الأخبار)</h3>
   <label>خبر جديد</label>
@@ -3120,9 +3114,9 @@ function admPane(p){
   if(p === 'lordl') loadLordLetters();
   if(p === 'idle') loadIdle();
   if(p === 'pub') loadPub();
-  if(p === 'bank'){ loadAdminBank(); loadBankMsgs(); }
+  if(p === 'bank') loadAdminBank();
+  if(p === 'letters') loadLetters();
   if(p === 'tourney') loadAdminTourney();
-  if(p === 'gold') loadGold();
   if(p === 'backup') bkShowLast();
   if(p === 'giftall') loadGiftAll();
   if(p === 'best') loadBestTop();
@@ -3289,7 +3283,7 @@ async function loadAdmin(){
   document.querySelectorAll('#admNav .aic').forEach(e => { if(!e.innerHTML) e.innerHTML = icon(e.dataset.ic); });
   let p0 = 'overview'; try { p0 = sessionStorage.getItem('admPane') || 'overview'; } catch(e){}
   admPane(p0); renderNext(); if(p0 !== 'camps') loadAdminCamps();
-  loadRegions(); loadAdminMail(); loadSettings(); loadLog(); loadBroadcasts(); loadBoard(); showCurTopic(); loadNewsAdmin(); renderOverview(); loadInfluence(); renderDecreesAdmin(); renderTreasury(); renderMerchant(); renderWatch(); renderThreats();
+  loadRegions(); loadAdminMail(); loadSettings(); loadLog(); loadBoard(); showCurTopic(); loadNewsAdmin(); renderOverview(); loadInfluence(); renderDecreesAdmin(); renderTreasury(); renderMerchant(); renderWatch(); renderThreats();
   const box = $('adminList');
   box.innerHTML = '<div class="empty">...</div>';
   await sigilColors();
@@ -5294,6 +5288,7 @@ function avatar(kind, code){
   if(kind === 'watch') return `<div class="av" style="--grad:linear-gradient(135deg,#1c2733,#06090d);color:#cfe3f3">${icon('tower')}</div>`;
   if(kind === 'merchant') return `<div class="av" style="--grad:linear-gradient(135deg,#3b2350,#170c22);color:#d9b8f0">${icon('ship')}</div>`;
   if(kind === 'artrw') return `<div class="av" style="--grad:linear-gradient(135deg,#3d6aa8,#141d2b);color:#ffe8a3">${icon('pen')}</div>`;
+  if(kind === 'tourney') return `<div class="av tnav" style="--grad:linear-gradient(135deg,#6b4c12,#1a1207);color:#ffe8a3">${icon('trophy')}</div>`;
   if(kind === 'bank') return `<div class="av" style="--grad:linear-gradient(135deg,#3a2c12,#100c06)"><img src="art/ironbank_logo.webp" alt="" style="width:70%;height:auto"></div>`;
   if(kind === 'gold') return `<div class="av" style="--grad:linear-gradient(135deg,#8a6a1c,#2a1e06);color:#ffe8a3">${icon('shield')}</div>`;
   if(kind === 'treasury') return `<div class="av" style="--grad:linear-gradient(135deg,#5a1414,#2a0b0b);color:#e8c47e">${TR_ICON}</div>`;
@@ -5317,7 +5312,7 @@ async function loadChats(){
   const { data: sp } = await sb.rpc('my_spy_reports');
   const items = [];
   { const readSet = new Set((br||[]).map(x => x.message_id));
-    [['maester','المايستر الأكبر'], ['gold','قائد العباءات الذهبية'], ['bank','البنك الحديدي'], ['treasury','الخزانة الملكية'], ['merchant','التاجر اللايسيني'], ['watch','حرس الليل']].forEach(([k, n]) => {
+    [['maester','المايستر الأكبر'], ['gold','قائد العباءات الذهبية'], ['bank','البنك الحديدي'], ['tourney','قيّم المباريات'], ['treasury','الخزانة الملكية'], ['merchant','التاجر اللايسيني'], ['watch','حرس الليل']].forEach(([k, n]) => {
       const list = (bc||[]).filter(m => (m.sender || 'maester') === k);
       if(list.length && k !== 'maester') items.push({ kind:k, name:n, last:list[0].title, at:list[0].created_at, unread:list.filter(m => !readSet.has(m.id)).length });
       if(k === 'maester') MS_LIST = { list, unread: list.filter(m => !readSet.has(m.id)).length };
@@ -5544,9 +5539,9 @@ async function openSpecial(kind){
     sb.rpc('mark_article_notifs').then(() => { ART_N.forEach(x => x.seen = true); updateUnread(); });
     return;
   }
-  if(kind === 'maester' || kind === 'treasury' || kind === 'merchant' || kind === 'watch' || kind === 'gold' || kind === 'bank'){
-    const tr = kind === 'treasury', mc = kind === 'merchant', wt = kind === 'watch', gc = kind === 'gold', bk = kind === 'bank';
-    $('thHead').innerHTML = avatar(kind) + `<b>${bk ? 'البنك الحديدي في براڤوس' : gc ? 'قائد العباءات الذهبية' : wt ? 'حرس الليل' : mc ? 'التاجر اللايسيني' : tr ? 'الخزانة الملكية' : 'المايستر الأكبر'}</b>`;
+  if(kind === 'maester' || kind === 'treasury' || kind === 'merchant' || kind === 'watch' || kind === 'gold' || kind === 'bank' || kind === 'tourney'){
+    const tr = kind === 'treasury', mc = kind === 'merchant', wt = kind === 'watch', gc = kind === 'gold', bk = kind === 'bank', tq = kind === 'tourney';
+    $('thHead').innerHTML = avatar(kind) + `<b>${tq ? 'قيّم المباريات' : bk ? 'البنك الحديدي في براڤوس' : gc ? 'قائد العباءات الذهبية' : wt ? 'حرس الليل' : mc ? 'التاجر اللايسيني' : tr ? 'الخزانة الملكية' : 'المايستر الأكبر'}</b>`;
     const [{ data: all }, { data: reads }] = await Promise.all([
       sb.from('messages').select('*').order('created_at').limit(300),
       sb.from('message_reads').select('message_id').eq('user_id', me.id)]);
@@ -5555,6 +5550,7 @@ async function openSpecial(kind){
     else if(mc) $('thMsgs').innerHTML = await merchantLetters(msgs||[]);
     else if(gc) $('thMsgs').innerHTML = (msgs||[]).slice().reverse().map(goldLetter).join('') || '<div class="empty">لا رسائل</div>';
     else if(bk) $('thMsgs').innerHTML = (msgs||[]).slice().reverse().map(bankLetter).join('') || '<div class="empty">لا رسائل</div>';
+    else if(tq) $('thMsgs').innerHTML = (msgs||[]).slice().reverse().map(tourneyLetter).join('') || '<div class="empty">لا رسائل</div>';
     else $('thMsgs').innerHTML = (msgs||[]).slice().reverse().map(m => `<article class="mletter ${tr ? 'tr' : ''}">
       ${tr ? `<div class="mhero mlh mimg trimg"><div class="crest">${TR_ICON}</div><div><b>الخزانة الملكية</b><div class="msub">من كينجزلاندينج</div></div></div>`
         : `<div class="mhero mlh mimg ${m.title === 'مقال الأسبوع' ? 'award' : ''}"><div class="crest">${maesterMark()}</div><div><b>${m.title === 'مقال الأسبوع' ? 'مقال الأسبوع' : 'المايستر الأكبر'}</b><div class="msub">${m.title === 'مقال الأسبوع' ? 'بختم المايستر الأكبر' : 'من القلعة في البلدة القديمة'}</div></div></div>`}
@@ -5679,6 +5675,36 @@ function messageAuthor(id, name){ location.hash = '#inbox'; setTimeout(() => { i
 async function loadInbox(){ inboxTab(inboxCurrent === 'thread' || inboxCurrent === 'new' ? 'msgs' : inboxCurrent); }
 
 // ===== رسائل وترتيب (المايستر) =====
+function tourneyLetter(m){
+  return `<article class="mletter tql"><div class="mhero mlh mimg tqimg"><div class="crest">${icon('trophy')}</div><div><b>قيّم المباريات</b><div class="msub">بطولة الفرسان في كينجزلاندينج</div></div></div>
+    <div class="mlb"><h4>${esc(m.title)}</h4><div class="mtx">${esc(m.body)}</div><div class="mdt">${new Date(m.created_at).toLocaleDateString('ar', { day:'numeric', month:'long', year:'numeric' })}</div></div></article>`;
+}
+function maesterBcLetter(m){
+  return `<article class="mletter"><div class="mhero mlh mimg ${m.title === 'مقال الأسبوع' ? 'award' : ''}"><div class="crest">${maesterMark()}</div><div><b>${m.title === 'مقال الأسبوع' ? 'مقال الأسبوع' : 'المايستر الأكبر'}</b><div class="msub">من القلعة في البلدة القديمة</div></div></div>
+    <div class="mlb"><h4>${esc(m.title)}</h4><div class="mtx">${esc(m.body)}</div><div class="mdt">${new Date(m.created_at).toLocaleDateString('ar', { day:'numeric', month:'long', year:'numeric' })}</div></div></article>`;
+}
+const LS_SENDERS = [['maester', 'المايستر الأكبر', 'باسمك'], ['gold', 'قائد العباءات الذهبية', 'حرس كينجزلاندينج'], ['bank', 'البنك الحديدي', 'براڤوس'], ['tourney', 'قيّم المباريات', 'بطولة الفرسان']];
+let LS_SND = 'maester';
+function lsLetter(m){ const k = m.sender || 'maester'; return k === 'gold' ? goldLetter(m) : k === 'bank' ? bankLetter(m) : k === 'tourney' ? tourneyLetter(m) : maesterBcLetter(m); }
+async function loadLetters(){
+  $('lsSnd').innerHTML = LS_SENDERS.map(([k, n, d]) => `<button type="button" class="${LS_SND === k ? 'on' : ''}" onclick="LS_SND='${k}';loadLetters()">${avatar(k)}<span><b>${n}</b><small>${d}</small></span></button>`).join('');
+  const { data } = await sb.from('messages').select('*').order('created_at', { ascending:false }).limit(200);
+  const rows = (data || []).filter(m => (m.sender || 'maester') === LS_SND).slice(0, 60), nm = LS_SENDERS.find(x => x[0] === LS_SND)[1];
+  $('lsList').innerHTML = `<h3 style="margin-top:22px">رسائل ${nm} المرسلة ${rows.length ? `<span class="badge">${rows.length.toLocaleString('ar')}</span>` : ''}</h3>` + (rows.length ? rows.map(m => `
+    <details class="bcl"><summary><span class="bct">${esc(m.title)}</span><time>${new Date(m.created_at).toLocaleString('ar', { day:'numeric', month:'long', hour:'numeric', minute:'2-digit' })}</time>
+      <button type="button" class="btn small ghost" onclick="event.preventDefault();delLetter(${m.id})">حذف</button></summary><div style="margin-top:10px">${lsLetter(m)}</div></details>`).join('') : `<div class="hint">لم ترسل رسائل باسم ${nm} بعد</div>`);
+}
+async function sendLetters(){
+  const m = $('lsMsg'), t = $('lsTitle').value, b = $('lsBody').value, nm = LS_SENDERS.find(x => x[0] === LS_SND)[1];
+  if(!(await uiConfirm('تُرسل الرسالة إلى صناديق كل اللاعبين باسم ' + nm + '.', 'رسالة جماعية', 'إرسال'))) return;
+  const { error } = LS_SND === 'maester' ? await sb.rpc('send_broadcast', { p_title: t, p_body: b }) : await sb.rpc('admin_send_as', { p_sender: LS_SND, p_title: t, p_body: b });
+  if(error){ m.textContent = cleanErr(error); m.className = 'msg err'; return; }
+  $('lsTitle').value = ''; $('lsBody').value = ''; m.textContent = 'وصلت الرسالة إلى صناديق كل اللاعبين'; m.className = 'msg ok'; loadLetters();
+}
+async function delLetter(id){
+  if(!(await uiConfirm('حذف هذه الرسالة من صناديق كل اللاعبين؟'))) return;
+  await sb.rpc('delete_broadcast', { p_id: id }); loadLetters();
+}
 async function sendBroadcast(){
   const m = $('bcMsg');
   if(!(await uiConfirm('إرسال هذه الرسالة إلى كل اللاعبين؟'))) return;
@@ -5689,6 +5715,7 @@ async function sendBroadcast(){
   loadBroadcasts();
 }
 async function loadBroadcasts(){
+  if(!$('bcList')) return loadLetters();
   const { data } = await sb.from('messages').select('*').order('created_at', { ascending:false }).limit(60);
   const mine = (data||[]).filter(m => (m.sender || 'maester') === 'maester');
   $('bcList').innerHTML = `<h3 style="margin-top:22px">رسائلك المرسلة ${mine.length ? `<span class="badge">${mine.length.toLocaleString('ar')}</span>` : ''}</h3>` + (mine.length ? mine.map(m => `
