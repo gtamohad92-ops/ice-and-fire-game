@@ -713,6 +713,8 @@
   .lordl .lordh b{font-family:var(--fh);font-size:28px;font-weight:700;color:#ffe3a3;text-shadow:0 2px 10px rgba(0,0,0,.5)}
   .lordl.lost .lordh{filter:saturate(.35)} .lordl.lost .lordh b{color:#fff} .lordl .mdt{font-family:var(--fh);color:#c9ab72}
   .lordtabs{display:flex;gap:8px;margin:14px 0 12px;flex-wrap:wrap} .lordtabs button{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--text);font:inherit;font-family:var(--fh);cursor:pointer} .lordtabs button span{font-size:11.5px;padding:0 8px;border-radius:999px;background:rgba(255,255,255,.08)} .lordtabs button.on{background:#e8c47e;color:#2a1d08;border-color:#e8c47e} .lordtabs button.on span{background:rgba(0,0,0,.15)}
+  .rjl{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:right} .rjr{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:14px} .rjr input{width:18px;height:18px;margin:0;accent-color:#e7806b} .rjr:has(input:checked){border-color:#e7806b;background:rgba(231,128,107,.08)}
+  @media (max-width:640px){ .rjl{grid-template-columns:1fr} }
   .dmcw{width:100%;max-width:560px;margin:4px auto 10px} .dmcw .mletter{margin:0}
   .rvdel{display:block;margin:14px auto 0;padding:6px 14px;border:0;background:none;color:#e7806b;font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:4px} .rvdel:hover{color:#ff9b85}
   .alpw{display:grid;grid-template-columns:repeat(3,1fr);gap:6px} .alpw span{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:12px;border:1px solid var(--line);font-size:12px;color:var(--muted)} .alpw b{font-family:var(--fh);font-size:16px;color:#f0dcae}
@@ -4068,18 +4070,23 @@ async function delGold(id){
 // ===== مراجعة المقالات (المايستر) =====
 let RV = null;
 const RV_F = [['stars','نجوم'],['inf','نفوذ'],['wood','خشب'],['iron','حديد'],['grain','حبوب'],['horses','خيل']];
+function stdReward(words, topic){
+  const h = Math.floor(Math.max(0, Number(words) || 0) / 100);
+  const v = { stars: h * 10, inf: Math.max(0, h - 2), wood: h * 2, iron: h, grain: h * 2, horses: h >= 10 ? 1 : 0 };
+  if(topic && h > 0){ v.stars += 49; v.wood *= 2; v.iron *= 2; v.grain *= 2; v.horses *= 2; }
+  return v;
+}
 function reviewPanel(a){
-  const r = a.prop_res || {};
-  RV = { id: a.id, base: { stars: Number(a.reward_stars || 0), inf: Number(a.influence_total || 0), wood: Number(r.wood || 0), iron: Number(r.iron || 0), grain: Number(r.grain || 0), horses: Number(r.horses || 0) } };
+  RV = { id: a.id, base: stdReward(a.word_count, a.topic_id) };
   RV.cur = Object.assign({}, RV.base);
   const chips = RV_F.map(([k, n]) => `<span><b>${arN(RV.base[k])}</b>${n}</span>`).join('');
   return `<div class="rvp" id="rvp">
     <div class="rvh">${icon('pen')} مراجعة المقال · ${arN(a.word_count || 0)} كلمة</div>
     <div class="rvl">المكافأة المعتادة لهذا المقال:</div><div class="rvchips">${chips}</div>
-    ${RV.base.stars === 0 && RV.base.inf === 0 ? '<div class="rvl">لا مكافأة معتادة لهذا المقال: أقل من الحد الأدنى للكلمات، أو تجاوز صاحبه عدد المقالات المكافأة اليوم.</div>' : ''}
-    <div class="rvbtns"><button type="button" class="btn" onclick="approveArticle(false)">اعتماده بالمكافأة المعتادة</button><button type="button" class="btn ghost" onclick="rvCustom()">تخصيص المكافأة</button></div>
-    <div class="rvc hidden" id="rvc"></div>
-    <button type="button" class="rvdel" onclick="rejectPending()">حذف المقال دون نشره</button></div>`;
+    ${RV.base.stars === 0 ? '<div class="rvl">المقال أقل من 100 كلمة، فلا مكافأة له.</div>' : ''}
+    <div class="rvbtns"><button type="button" class="btn" onclick="approveArticle(false)">قبول المقال</button><button type="button" class="btn danger" onclick="rejectPending()">رفض المقال</button></div>
+    <button type="button" class="rvdel" style="color:var(--muted)" onclick="rvCustom()">تخصيص المكافأة</button>
+    <div class="rvc hidden" id="rvc"></div></div>`;
 }
 function rvCustom(){
   const c = $('rvc'); c.classList.remove('hidden');
@@ -4097,12 +4104,30 @@ async function approveArticle(custom){
   toast('اعتُمد المقال ونُشر، ووصلت صاحبه مكافأته'); updateNewArts(); loadArticle(RV.id);
 }
 
+const RJ_REASONS = [
+  ['بسيط يفتقر إلى التحليل', 'جاء المقال بسيطاً يفتقر إلى التحليل والتعمق.'],
+  ['قصير', 'جاء المقال قصيراً لا يفي موضوعه حقه.'],
+  ['عشوائي غير مترابط', 'جاء المقال عشوائياً تفتقر أفكاره إلى الترابط.'],
+  ['منسوخ أو بالذكاء الاصطناعي', 'بدا المقال منسوخاً أو مكتوباً بالذكاء الاصطناعي، لا بقلم صاحبه.'],
+  ['معلومات غير صحيحة', 'تضمّن المقال معلومات غير صحيحة عن عالم الرواية.'],
+  ['لا صلة له بعالم الرواية', 'لا صلة للمقال بعالم أغنية الجليد والنار.'],
+  ['مكرر لمقال سابق', 'جاء المقال مكرراً لمقال منشور سابقاً.'],
+  ['أخطاء لغوية كثيرة', 'كثرت في المقال الأخطاء اللغوية والإملائية.'],
+  ['لا صلة له بموضوع الأسبوع', 'لا صلة للمقال بموضوع الأسبوع.']];
 async function rejectPending(){
-  if(!(await uiConfirm('يُحذف المقال دون أن يُنشر، وتصل صاحبه رسالة بأنه لم يُعتمد، ويُدعى إلى كتابة مقال أفضل.', 'حذف المقال', 'حذف'))) return;
-  const { error } = await sb.rpc('admin_reject_pending', { p_id: RV.id });
-  if(error){ uiAlert(cleanErr(error), 'تعذّر الحذف'); return; }
-  toast('حُذف المقال، وأُبلغ صاحبه'); updateNewArts(); location.hash = '#articles';
+  RJ_PICK = []; RJ_NOTE = '';
+  const ok = await uiModal({ title: 'رفض المقال', sub: 'اختر سبباً أو أكثر، فتصل صاحبه في رسالة الرفض', iconName: 'pen', wide: true,
+    html: `<div class="rjl">${RJ_REASONS.map(([t], k) => `<label class="rjr"><input type="checkbox" value="${k}"><span>${t}</span></label>`).join('')}</div>
+      <textarea id="rjNote" rows="2" maxlength="600" placeholder="ملاحظة إضافية لصاحب المقال (اختيارية)" style="margin-top:12px;min-height:0;height:72px"></textarea>`,
+    buttons: [{ label: 'إلغاء', value: false, kind: 'ghost' }, { label: 'رفض المقال', value: true, kind: 'danger' }] });
+  if(!ok) return;
+  const { error } = await sb.rpc('admin_reject_pending', { p_id: RV.id, p_reasons: RJ_PICK.map(k => RJ_REASONS[k][1]), p_note: RJ_NOTE || null });
+  if(error){ uiAlert(cleanErr(error), 'تعذّر الرفض'); return; }
+  toast('رُفض المقال، وأُبلغ صاحبه بالأسباب'); updateNewArts(); location.hash = '#articles';
 }
+let RJ_PICK = [], RJ_NOTE = '';
+document.addEventListener('change', e => { if(e.target.closest && e.target.closest('.rjr')) RJ_PICK = [...document.querySelectorAll('.rjr input:checked')].map(x => Number(x.value)); });
+document.addEventListener('input', e => { if(e.target.id === 'rjNote') RJ_NOTE = e.target.value.trim(); });
 
 // ===== تحالف العائلة =====
 function fallOf(b){ if(typeof b !== 'string' || !b.startsWith('§fall:')) return null; try { return JSON.parse(b.slice(6)); } catch(e){ return null; } }
@@ -5128,7 +5153,7 @@ function giftBubble(g, mine){
   const st = Number(g.stars || 0) > 0 ? `<span class="gfst">${coinsHtml(g.stars)}</span>` : '';
   const un = Object.entries(g.units || {}).map(([k, n]) => `<span>${Number(n).toLocaleString('ar')} ${esc(unitName(k))}</span>`).join('');
   const t = g.maester ? (mine ? (g.all ? 'أرسلتَ هدية لكل اللاعبين' : 'أرسلتَ هدية') : (g.all ? 'هدية من المايستر الأكبر إلى أهل الممالك' : 'هدية من المايستر الأكبر')) : (mine ? 'أرسلتَ موارد' : 'وصلتك موارد');
-  const inf = Number(g.inf || 0) > 0 ? `<span class="gfinf">${icon('crown')}${mine ? Number(g.inf).toLocaleString('ar') + ' نفوذ' : 'نفوذ في الممالك'}</span>` : '';
+  const inf = Number(g.inf || 0) > 0 ? `<span class="gfinf">${icon('crown')}${mine ? Number(g.inf).toLocaleString('ar') + ' نفوذ' : 'وزاد نفوذك'}</span>` : '';
   return `<div class="gfb ${g.maester ? 'mg' : ''}"><b>${t}</b><div class="gfl">${st}${RES.filter(r => g[r.k] > 0).map(r => `<span>${resImg(r.k)}${Number(g[r.k]).toLocaleString('ar')} ${r.n}</span>`).join('')}${un}${inf}</div>${g.note ? `<div class="gfn">${esc(g.note)}</div>` : ''}</div>`;
 }
 function giftWords(g){ const p = []; if(Number(g.stars)) p.push(formatCoins(g.stars)); RES.forEach(r => { if(g[r.k] > 0) p.push(g[r.k] + ' ' + r.n); }); Object.entries(g.units || {}).forEach(([k, n]) => p.push(n + ' ' + unitName(k))); if(Number(g.inf)) p.push('نفوذ'); return p.join('، '); }
