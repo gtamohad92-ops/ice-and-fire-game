@@ -841,6 +841,13 @@
   .acc-tr .s{font-size:12px} .acc-tr.joined .s{color:#7fd39a} .acc-tr.declined .s{color:#e7806b} .acc-tr.invited .s{color:#e8c47e}
   .acc-n{padding:10px 16px;font-size:13px;color:#d3dbe3;border-top:1px solid rgba(255,255,255,.06)} .acc .cact{padding:0 16px 14px}
   @media (max-width:760px){ .acc-g{grid-template-columns:1fr 1fr} .acc-tr{grid-template-columns:1.3fr 1fr .9fr .8fr;font-size:12.5px} .acc-tr span:nth-child(5){display:none} }
+  .pbl{display:flex;flex-direction:column;gap:8px}
+  .pbr{display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px} .pbr.new{border-color:rgba(232,196,126,.5);background:rgba(232,196,126,.05)}
+  .pbr .ilsg{background:var(--grad)} .pbt{min-width:0} .pbt a{color:var(--text);text-decoration:none} .pbt b{display:block;font-family:var(--fh);font-size:15.5px} .pbt b em{font-style:normal;font-size:10.5px;padding:1px 8px;border-radius:999px;background:#e8c47e;color:#2a1d08;margin-inline-end:8px;vertical-align:middle}
+  .pbt small{font-size:12px;color:var(--muted)} .pbt small a{color:#e8c47e} .pbt p{margin:4px 0 0;font-size:13px;color:#a9b4bf;line-height:1.7;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .pbs{display:flex;gap:10px;font-size:12px;color:var(--muted)} .pbs span{display:inline-flex;align-items:center;gap:3px} .pbs .ic{width:12px;height:12px}
+  .pba{display:flex;gap:6px} .pba .btn{width:auto}
+  @media (max-width:900px){ .pbr{grid-template-columns:auto 1fr} .pbs,.pba{grid-column:2} }
   .alpw{display:grid;grid-template-columns:repeat(3,1fr);gap:6px} .alpw span{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:12px;border:1px solid var(--line);font-size:12px;color:var(--muted)} .alpw b{font-family:var(--fh);font-size:16px;color:#f0dcae}
   .alcamp{margin:0 0 14px;padding:12px 14px;border-radius:14px;border:1px dashed rgba(232,196,126,.4)} .alcamp.on{border-style:solid;background:rgba(232,196,126,.06)}
   .alch{display:flex;align-items:center;gap:12px} .alch>.ic{width:22px;height:22px;color:#e8c47e;flex:none} .alch>div{flex:1} .alch b{display:block;font-family:var(--fh)} .alch small{color:var(--muted);font-size:12.5px} .alch .btn{width:auto}
@@ -1875,6 +1882,7 @@
       <button data-p="giftall" onclick="admPane('giftall')"><i class="aic" data-ic="crown"></i><span>هدية للجميع</span></button>
       <button data-p="alliances" onclick="admPane('alliances')"><i class="aic" data-ic="castle"></i><span>التحالفات</span></button>
       <button data-p="lordl" onclick="admPane('lordl')"><i class="aic" data-ic="crown"></i><span>رسائل السيادة</span></button>
+      <button data-p="pub" onclick="admPane('pub')"><i class="aic" data-ic="book"></i><span>المقالات المنشورة</span></button>
       <button data-p="idle" onclick="admPane('idle')"><i class="aic" data-ic="user"></i><span>اللاعبون الخاملون</span></button>
       <button data-p="gold" onclick="admPane('gold')"><i class="aic" data-ic="shield"></i><span>العباءات الذهبية</span></button>
       <button data-p="broadcast" onclick="admPane('broadcast')"><i class="aic" data-ic="mail"></i><span>رسالة جماعية</span></button>
@@ -1952,6 +1960,11 @@
     <div class="sub">التحالفات المفتوحة، ومحادثات أبناء كل عائلة.</div><div id="aalList"></div></div>
    <div class="apane" data-p="lordl"><h3 class="aph">رسائل السيادة</h3>
     <div class="sub">الرسائل التي تصل اللاعبين حين تتغيّر سيادة العائلات والممالك ومقاعد المجلس المصغر، كما تظهر في صناديقهم.</div><div id="lordList"></div></div>
+   <div class="apane" data-p="pub"><h3 class="aph">المقالات المنشورة</h3>
+    <div class="sub">تُنشر المقالات تلقائياً. راجعها هنا متى شئت، واحذف منها ما لا يليق، فتُسحب مكافأته ويُبلَّغ صاحبه بالسبب.</div>
+    <div class="idbar"><input id="pbQ" class="idq" placeholder="ابحث بالعنوان أو الكاتب…" oninput="renderPub()"><label class="idnv"><input type="checkbox" id="pbNew" onchange="renderPub()"> لم أقرأها فقط</label>
+      <select id="pbDays" onchange="loadPub()" style="width:auto;min-width:170px;margin:0;height:40px"><option value="1">اليوم</option><option value="7" selected>آخر 7 أيام</option><option value="30">آخر 30 يوماً</option><option value="365">كل المقالات</option></select></div>
+    <div id="pbList"></div></div>
    <div class="apane" data-p="idle"><h3 class="aph">اللاعبون الخاملون</h3>
     <div class="sub">من لم يدخل اللعبة منذ عدد من الأيام. حدّد من تريد حذفه، فيُحذف حسابه نهائياً.</div>
     <div class="idbar"><input id="idQ" class="idq" placeholder="ابحث باسم لاعب أو عائلة…" oninput="renderIdle()"><label class="idnv"><input type="checkbox" id="idNever" onchange="renderIdle()"> لم يدخلوا منذ التسجيل فقط</label></div>
@@ -2868,7 +2881,7 @@ async function submitArticle(){
   const m = $('wMsg');
   if(!wCat){ pickCategory(); return; }
   if(title.length < 3){ m.textContent='اكتب عنواناً (3 أحرف على الأقل)'; m.className='msg err'; return; }
-  if(countWords(body) < 20){ m.textContent='المقال قصير جداً'; m.className='msg err'; return; }
+  if(countWords(body) < 100 && !me.is_admin){ m.textContent='المقال أقل من 100 كلمة، فلا يُنشر. عدد كلماته الآن ' + countWords(body).toLocaleString('ar'); m.className='msg err'; return; }
   $('wBtn').disabled = true; m.textContent='...'; m.className='msg';
   const before = me.treasury_stars;
   await loadRes(); const resBefore = Object.assign({}, MYRES || {});
@@ -2882,14 +2895,9 @@ async function submitArticle(){
   await Promise.all([refreshMe(), loadRes()]);
   const gained = (me?.treasury_stars || 0) - before;
   const got = RES.map(r => [r, Number((MYRES || {})[r.k] || 0) - Number(resBefore[r.k] || 0)]).filter(([, n]) => n > 0);
-  if(!me.is_admin){
-    m.textContent = 'أُرسل المقال إلى المايستر الأكبر.'; m.className = 'msg ok';
-    uiModal({ title: 'أُرسل مقالك', iconName: 'pen', html: `<div class="pubrw"><p style="margin:0;color:var(--text);line-height:1.9">وصل مقالك إلى المايستر الأكبر، ويُنشر في صفحة المقالات بعد اعتماده، وتصلك مكافأته في صندوقك حينها.</p></div>`, buttons: [{ label: 'حسناً', value: false }] });
-    return;
-  }
   m.textContent = 'نُشر المقال.'; m.className = 'msg ok';
-  if(gained > 0 || got.length) uiModal({ title: 'نُشر مقالك', iconName: 'pen',
-    html: `<div class="pubrw"><p>أُضيف إلى خزائنك:</p><div class="gfl">${gained > 0 ? `<span class="gfst">${coinsHtml(gained)}</span>` : ''}${got.map(([r, n]) => `<span>${resImg(r.k)}${n.toLocaleString('ar')} ${r.n}</span>`).join('')}</div></div>`,
+  uiModal({ title: 'نُشر مقالك', iconName: 'pen',
+    html: `<div class="pubrw"><p>${gained > 0 || got.length ? 'نُشر مقالك في صفحة المقالات، وأُضيف إلى خزائنك:' : 'نُشر مقالك في صفحة المقالات.'}</p><div class="gfl">${gained > 0 ? `<span class="gfst">${coinsHtml(gained)}</span>` : ''}${got.map(([r, n]) => `<span>${resImg(r.k)}${n.toLocaleString('ar')} ${r.n}</span>`).join('')}</div></div>`,
     buttons: [{ label: 'حسناً', value: false }] });
 }
 
@@ -3060,6 +3068,7 @@ function admPane(p){
   if(p === 'alliances') loadAdminAlliances();
   if(p === 'lordl') loadLordLetters();
   if(p === 'idle') loadIdle();
+  if(p === 'pub') loadPub();
   if(p === 'gold') loadGold();
   if(p === 'backup') bkShowLast();
   if(p === 'giftall') loadGiftAll();
@@ -3328,11 +3337,9 @@ async function addFamily(){
   $('nfAr').value=''; $('nfEn').value='';
 }
 async function removeArticle(id){
-  if(!(await uiConfirm('يُحذف المقال من الموقع دون خبر في المغدفة، وتُسحب مكافآته، وتصل صاحبه رسالة منك توضّح أن الحذف للارتقاء بمستوى ما يُنشر.', 'حذف المقال؟', 'حذف', true))) return;
-  const { error } = await sb.rpc('remove_article', { p_id: id });
-  if(error){ uiAlert(cleanErr(error), 'تعذر الحذف'); return; }
-  toast('حُذف المقال، وأُبلغ صاحبه');
-  if(location.hash.startsWith('#article/')) location.hash = '#articles'; else loadAdmin();
+  if(!PUB.some(x => x.id === id)){ const t = ($('aTitle') || {}).textContent || ''; PUB.push({ id, title: t }); }
+  const was = location.hash; await removePub(id);
+  if(was.startsWith('#article/') && !PUB.some(x => x.id === id && x._kept)) { const { data } = await sb.from('articles').select('status').eq('id', id).maybeSingle(); if(data && data.status !== 'approved') location.hash = '#articles'; }
 }
 
 // زر جائزة أفضل مقال يظهر للمشرف داخل صفحة المقال
@@ -4425,6 +4432,37 @@ async function updateAlliN(){
   const b = $('alN'); if(!b || !me || me.is_admin) return;
   const { data } = await sb.rpc('alliance_unread'); const n = Number(data || 0);
   b.textContent = n > 99 ? '99+' : n.toLocaleString('ar'); b.classList.toggle('hidden', !n || location.hash === '#alliance');
+}
+let PUB = [];
+async function loadPub(){
+  $('pbList').innerHTML = '<div class="empty">…</div>';
+  const [{ data, error }] = await Promise.all([sb.rpc('admin_published', { p_days: Number($('pbDays').value) || 7 }), sigilColors()]);
+  if(error){ $('pbList').innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
+  PUB = data || []; renderPub();
+}
+function renderPub(){
+  const q = ($('pbQ').value || '').trim(), nw = $('pbNew').checked;
+  const rows = PUB.filter(a => (!nw || !a.seen) && (!q || (a.title || '').includes(q) || (a.author || '').includes(q)));
+  $('pbList').innerHTML = rows.length ? `<div class="idcount">${arN(rows.length)} مقالاً${nw ? ' لم تقرأها' : ''}</div><div class="pbl">${rows.map(a => `<div class="pbr ${a.seen ? '' : 'new'}">
+      <span class="ilsg" style="--grad:${gradFor(a.family_code)}">${a.family_code ? `<img src="sigils/${a.family_code}.webp" alt="" onerror="this.remove()">` : ''}</span>
+      <div class="pbt"><a href="#article/${a.id}"><b>${a.seen ? '' : '<em>جديد</em>'}${esc(a.title)}</b></a>
+        <small><a href="#" onclick="playerCard('${a.author_id}');return false">${esc(a.author)}</a> · ${[CATS[a.category] ? CATS[a.category][0] : '', a.topic ? 'موضوع الأسبوع' : ''].filter(Boolean).join(' · ')} · ${arN(a.word_count)} كلمة · ${agoAr(a.approved_at)}</small>
+        <p>${esc(a.excerpt || '')}…</p></div>
+      <div class="pbs"><span>${icon('heart')}${arN(a.likes)}</span><span>${icon('eye')}${arN(a.view_count)}</span><span>${icon('mail')}${arN(a.comments)}</span><span class="gfst">${coinsHtml(a.reward_stars)}</span></div>
+      <div class="pba"><a class="btn small ghost" href="#article/${a.id}">قراءة</a><button type="button" class="btn small danger" onclick="removePub(${a.id})">حذف</button></div></div>`).join('')}</div>`
+    : '<div class="empty">لا مقالات بهذا الشرط</div>';
+}
+async function removePub(id){
+  RJ_PICK = []; RJ_NOTE = '';
+  const a = PUB.find(x => x.id === id) || {};
+  const ok = await uiModal({ title: 'حذف المقال المنشور', sub: '«' + (a.title || '') + '» · تُسحب مكافأته، وتصل صاحبه الأسباب التي تختارها', iconName: 'pen', wide: true,
+    html: `<div class="rjl">${RJ_REASONS.map(([t], k) => `<label class="rjr"><input type="checkbox" value="${k}"><span>${t}</span></label>`).join('')}</div>
+      <textarea id="rjNote" rows="2" maxlength="600" placeholder="ملاحظة إضافية لصاحب المقال (اختيارية)" style="margin-top:12px;min-height:0;height:72px"></textarea>`,
+    buttons: [{ label: 'إلغاء', value: false, kind: 'ghost' }, { label: 'حذف المقال', value: true, kind: 'danger' }] });
+  if(!ok) return;
+  const { error } = await sb.rpc('admin_remove_article', { p_id: id, p_reasons: RJ_PICK.map(k => RJ_REASONS[k][1]), p_note: RJ_NOTE || null });
+  if(error){ uiAlert(cleanErr(error), 'تعذّر الحذف'); return; }
+  toast('حُذف المقال، وسُحبت مكافأته، وأُبلغ صاحبه'); if($('pbList') && $('pbList').offsetParent) loadPub();
 }
 function seenTxt(t){ return t ? agoAr(t) : 'لم يدخل بعد التسجيل'; }
 let IDLE = [];
