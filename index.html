@@ -103,7 +103,7 @@
   .mepanel .lnk:hover{background:rgba(255,255,255,.05)} .mepanel .lnk.out{color:var(--red)}
   .mepanel .code{direction:ltr;text-align:center;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted);padding:6px 0 2px}
   /* النوافذ المنبثقة */
-  .modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(6,10,15,.62);backdrop-filter:blur(5px);animation:mfade .18s ease}
+  .modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(6,10,15,.62);backdrop-filter:blur(5px);animation:mfade .18s ease}
   .mbox{width:min(440px,100%);border-radius:22px;overflow:hidden;background:var(--panel);border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.55);animation:mpop .22s cubic-bezier(.2,.9,.3,1.2)}
   .mhead{position:relative;padding:26px 24px 20px;text-align:center;color:#fff;background:linear-gradient(180deg,rgba(8,12,18,.15),rgba(8,12,18,.55)),var(--grad,linear-gradient(135deg,#2f4a5e,#1a2430))}
   .mhead .crest{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.4)}
@@ -588,9 +588,9 @@
   .gnlh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap} .gnlh .gnh{margin-bottom:0} .gnlh .ilper{margin-top:20px}
   .gnl{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
   .mw{text-align:right;white-space:normal} .mw textarea{width:100%;margin:0;min-height:120px} .mwprev{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto;margin-bottom:12px;padding:10px;border-radius:12px;background:rgba(0,0,0,.18)}
-  .aplov{position:fixed;inset:0;z-index:90;background:rgba(4,7,11,.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:2vh 2vw}
+  .aplov{position:fixed;inset:0;z-index:970;background:rgba(4,7,11,.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:2vh 2vw}
   body.noscroll{overflow:hidden}
-  .aplbox{width:min(1240px,100%);height:min(900px,96vh);display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--panel);border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6);text-align:right}
+  .aplbox{width:100%;height:100%;display:flex;flex-direction:column;border-radius:0;overflow:hidden;background:var(--panel);border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6);text-align:right}
   .aplhd{position:relative;flex:none;display:flex;align-items:center;gap:16px;padding:16px 22px;background:linear-gradient(90deg,rgba(0,0,0,.1),rgba(0,0,0,.6)),var(--grad)}
   .aplhd>img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
   .aplhn{flex:1;min-width:0;color:#fff} .aplhn b{display:block;font-family:var(--fh);font-size:24px;text-shadow:0 2px 6px rgba(0,0,0,.5)} .aplhn>span{font-size:13.5px;color:rgba(255,255,255,.85)}
@@ -811,6 +811,36 @@
   .hseen{color:var(--muted) !important;font-family:var(--fb) !important;font-size:11px !important}
   .hhead,.hban{font-style:normal;font-size:10px;padding:0 7px;border-radius:999px;background:#e8c47e;color:#2a1d08;vertical-align:middle} .hban{background:#c0392b;color:#fff}
   .hmadm{display:flex;align-items:center;gap:8px} .hmadm .hm{flex:1;min-width:0} .hmact .btn{width:auto;white-space:nowrap}
+  .card.bare{padding:0;background:none;border:0;box-shadow:none;margin:0}
+  .ppx{position:fixed;inset:0;z-index:950;display:flex;flex-direction:column;background:#121821;color:var(--text);direction:rtl;overflow:hidden}
+  .ppx-h{position:relative;flex:none;padding:28px 32px 22px;background:linear-gradient(90deg,rgba(0,0,0,.15),rgba(0,0,0,.72)),var(--grad);border-bottom:1px solid rgba(232,196,126,.35);overflow:hidden;display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap}
+  .ppx-wm{position:absolute;left:-40px;top:-30px;opacity:.16;pointer-events:none} .ppx-wm img{width:330px;height:330px;object-fit:contain}
+  .ppx-x{position:absolute;top:16px;left:16px;z-index:2}
+  .ppx-id{position:relative;display:flex;align-items:center;gap:18px;flex:1;min-width:260px} .ppx-id > img{width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+  .ppx-id h2{margin:0;font-family:var(--fh);font-size:32px;color:#fff} .ppx-id span{color:rgba(255,255,255,.8);font-size:14px} .ppx-id .tchips{margin-top:10px;justify-content:flex-start}
+  .ppx-act{position:relative;display:flex;gap:8px;flex-wrap:wrap} .ppx-act .btn{width:auto}
+  .ppx-b{flex:1;min-height:0;display:grid;grid-template-columns:360px 1fr}
+  .ppx-s{border-left:1px solid #263140;background:#161e29;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px}
+  .ppx-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px} .ppx-st div{padding:14px 8px;border-radius:12px;border:1px solid var(--line);text-align:center} .ppx-st b{display:block;font-family:var(--fh);font-size:17px;color:#f0dcae;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .ppx-st span{font-size:11.5px;color:var(--muted)}
+  .ppx-inf{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:12px;border:1px solid rgba(232,196,126,.4);background:rgba(232,196,126,.06)} .ppx-inf span{color:#e8c47e;font-family:var(--fh)} .ppx-inf b{font-family:var(--fh);font-size:24px} .ppx-inf small{color:var(--muted);font-size:11px;flex:1} .ppx-inf .btn{width:auto}
+  .ppx-fc h4{display:flex;align-items:center;gap:7px;margin:0 0 6px;font-family:var(--fh);color:#f0dcae;font-size:15px} .ppx-fc h4 .ic{width:16px;height:16px;color:#e8c47e}
+  .ppx-fr{display:flex;justify-content:space-between;gap:8px;padding:9px 4px;border-bottom:1px solid rgba(255,255,255,.06)} .ppx-fr b{font-family:var(--fh);font-size:14px} .ppx-fr span{font-size:12px;color:var(--muted)}
+  .ppx-m{overflow-y:auto;padding:22px 5%} .ppx-m h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-family:var(--fh);font-size:20px} .ppx-m h3 .ic{width:20px;height:20px;color:#e8c47e} .ppx-m h3 span{font-size:13px;padding:1px 10px;border-radius:999px;background:rgba(232,196,126,.14);color:#e8c47e}
+  .ppx-ar{display:flex;align-items:center;gap:14px;padding:14px 6px;border-bottom:1px solid rgba(255,255,255,.07);color:var(--text);text-decoration:none} .ppx-ar:hover b{color:#ffe3a3}
+  .ppx-ar .n{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(232,196,126,.1);color:#e8c47e;font-family:var(--fh);font-size:13px;flex:none}
+  .ppx-ar .t{flex:1;min-width:0} .ppx-ar b{display:block;font-family:var(--fh);font-size:16px;margin-bottom:3px} .ppx-ar small{font-size:12px;color:var(--muted)}
+  .ppx-ar .s{display:flex;gap:12px;font-size:12.5px;color:var(--muted);flex:none} .ppx-ar .s span{display:inline-flex;align-items:center;gap:4px} .ppx-ar .s .ic{width:13px;height:13px}
+  @media (max-width:860px){ .ppx{overflow-y:auto} .ppx-b{display:block} .ppx-s{border-left:0} .ppx-h{padding:56px 18px 18px} .ppx-id > img{width:64px;height:64px} .ppx-id h2{font-size:24px} .ppx-m{overflow:visible} }
+  .acx{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+  .acc{border-radius:16px;border:1px solid var(--line);overflow:hidden;background:rgba(0,0,0,.15)} .acc.on{border-color:rgba(232,196,126,.45)}
+  .acc-h{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(90deg,rgba(0,0,0,.2),rgba(0,0,0,.65)),var(--grad)} .acc-h img{width:40px;height:40px;object-fit:contain} .acc-h b{display:block;font-family:var(--fh);font-size:18px;color:#fff} .acc-h small{color:rgba(255,255,255,.8);font-size:12.5px} .acc-h .sp{flex:1}
+  .acc-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06)} .acc-g > div{padding:12px 14px;background:#18212d} .acc-g span{display:block;font-size:11.5px;color:var(--muted);margin-bottom:3px} .acc-g b{font-family:var(--fh);font-size:15px} .acc-g b a{color:#e8c47e;text-decoration:none} .acc-g small{display:block;font-size:11.5px;color:var(--muted)}
+  .acc-p{padding:10px 16px;font-size:13.5px;border-top:1px solid rgba(255,255,255,.06)} .acw{color:#7fd39a} .acl{color:#e7806b}
+  .acc-t{padding:6px 16px 10px} .acc-tr{display:grid;grid-template-columns:1.4fr 1.2fr 1fr .8fr 1fr;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13.5px;align-items:center}
+  .acc-tr.hd{font-size:11.5px;color:var(--muted)} .acc-tr a{color:var(--text);font-family:var(--fh);text-decoration:none} .acc-tr a:hover{color:#ffe3a3}
+  .acc-tr .s{font-size:12px} .acc-tr.joined .s{color:#7fd39a} .acc-tr.declined .s{color:#e7806b} .acc-tr.invited .s{color:#e8c47e}
+  .acc-n{padding:10px 16px;font-size:13px;color:#d3dbe3;border-top:1px solid rgba(255,255,255,.06)} .acc .cact{padding:0 16px 14px}
+  @media (max-width:760px){ .acc-g{grid-template-columns:1fr 1fr} .acc-tr{grid-template-columns:1.3fr 1fr .9fr .8fr;font-size:12.5px} .acc-tr span:nth-child(5){display:none} }
   .alpw{display:grid;grid-template-columns:repeat(3,1fr);gap:6px} .alpw span{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:12px;border:1px solid var(--line);font-size:12px;color:var(--muted)} .alpw b{font-family:var(--fh);font-size:16px;color:#f0dcae}
   .alcamp{margin:0 0 14px;padding:12px 14px;border-radius:14px;border:1px dashed rgba(232,196,126,.4)} .alcamp.on{border-style:solid;background:rgba(232,196,126,.06)}
   .alch{display:flex;align-items:center;gap:12px} .alch>.ic{width:22px;height:22px;color:#e8c47e;flex:none} .alch>div{flex:1} .alch b{display:block;font-family:var(--fh)} .alch small{color:var(--muted);font-size:12.5px} .alch .btn{width:auto}
@@ -912,7 +942,7 @@
   .title-badge{color:var(--royal);font-family:var(--fh);font-size:.92em}
   .gender{display:flex;gap:12px} .gender label{flex:1;margin:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border:1px solid var(--border);border-radius:4px;background:var(--field);color:var(--text);cursor:pointer;font-size:17px}
   .gender label:has(input:checked){border-color:var(--gold);color:var(--gold2)} .gender input{width:auto;accent-color:var(--gold)}
-  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--gold);color:var(--gold2);padding:12px 22px;border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.6);z-index:99;font-size:17px}
+  .toast{z-index:1100;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--gold);color:var(--gold2);padding:12px 22px;border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.6);font-size:17px}
   .mkhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
   .mkhead h2{margin:0}
   .mktr{display:flex;flex-direction:column;align-items:flex-start;padding:8px 16px;border-radius:12px;background:rgba(232,196,126,.08);border:1px solid rgba(232,196,126,.3)}
@@ -1778,7 +1808,7 @@
 </section>
 
 <!-- الرقابة على الرسائل (المايستر) -->
-<section id="v-moderation" class="hidden"><div id="moRoot"></div></section>
+<section id="v-moderation" class="card bare hidden"><div id="moRoot"></div></section>
 
 <!-- قائمة اللاعبين (المايستر) -->
 <section id="v-players" class="card hidden">
@@ -3732,17 +3762,30 @@ async function loadAdminCamps(){
   if(b){ b.textContent = live; b.classList.toggle('hidden', !live); }
   if(!rows.length){ $('acList').innerHTML = '<div class="empty">لم تُعلن أي حملة بعد</div>'; return; }
   const pen = CAMPR ? Number(CAMPR.penalty) : 10;
-  $('acList').innerHTML = `<div class="camps">${rows.map(c => {
-    const g = c.status === 'gathering', mem = c.members || [], joined = mem.filter(m => m.status === 'joined');
-    const sum = joined.reduce((a, m) => a + Number(m.atk || 0), 0), eff = Math.max(0.1, 1 - pen / 100 * (joined.length - 1));
+  const stTxt = m => m.leader ? 'القائد' : m.status === 'joined' ? 'انضم' : m.status === 'declined' ? 'اعتذر' : m.status === 'invited' ? 'مدعو لم يرد' : m.status;
+  const tm = t => t ? new Date(t).toLocaleString('ar', { day:'numeric', month:'long', hour:'numeric', minute:'2-digit' }) : '—';
+  $('acList').innerHTML = `<div class="acx">${rows.map(c => {
+    const g = c.status === 'gathering', mem = c.members || [], joined = mem.filter(m => m.status === 'joined' || m.leader);
+    const sum = joined.reduce((a, m) => a + Number(m.atk || 0), 0), eff = c.alliance ? 1 : Math.max(0.1, 1 - pen / 100 * (joined.length - 1)), exp = Math.round(sum * eff);
     const st = g ? `<span class="cst g">${icon('flag')} تزحف بعد ${campLeft(c.strikes_at)}</span>`
-      : c.status === 'won' ? '<span class="cst w">انتصرت</span>' : c.status === 'lost' ? '<span class="cst l">هُزمت</span>' : '<span class="cst c">تفرّقت</span>';
-    return `<div class="camp ${g ? 'on' : ''}" style="--grad:${gradFor(c.owner_family)}">
-      <div class="chd"><img src="sigils/${c.owner_family}.webp" alt="" onerror="this.remove()"><div><b>${esc(c.castle)}</b><small>${esc(c.owner_name||'')} · ${esc(c.region)} · ${c.holder_name ? 'الحامي: ' + esc(c.holder_name) : 'بلا سيد'} · أُعلنت ${agoAr(c.created_at)}</small></div>${st}</div>
-      <div class="cmem">${mem.map(m => `<button type="button" class="cm ${m.status}" onclick="playerCard('${m.id}')"><img src="sigils/${m.family}.webp" alt="" onerror="this.remove()">${esc(m.name)}<i>${m.leader ? 'القائد' : m.status === 'joined' ? 'انضم' : m.status === 'declined' ? 'اعتذر' : 'مدعو'}${m.status === 'joined' ? ' · هجوم ' + arN(m.atk) : ''}</i></button>`).join('')}</div>
-      <div class="cres">${g ? `قوة الحملة المتوقعة: ${arN(Math.round(sum * eff))} (${arN(sum)} قبل نقص الكفاءة)` : c.attack ? `قوة الحملة ${arN(c.attack)} مقابل دفاع ${arN(c.defense)}` : esc(c.note || '')}</div>
+      : c.status === 'won' ? '<span class="cst w">انتصرت</span>' : c.status === 'lost' ? '<span class="cst l">هُزمت</span>' : '<span class="cst c">تفرّقت أو أُلغيت</span>';
+    const pred = g && c.def_now != null ? (exp > Number(c.def_now) ? '<b class="acw">الحملة أقوى من دفاع القلعة الآن</b>' : '<b class="acl">دفاع القلعة أقوى من الحملة الآن</b>') : '';
+    return `<article class="acc ${g ? 'on' : ''}" style="--grad:${gradFor(c.owner_family)}">
+      <div class="acc-h"><img src="sigils/${c.owner_family}.webp" alt="" onerror="this.remove()"><div><b>${esc(c.castle)}</b><small>${esc(c.owner_name || '')} · ${esc(c.region)} · ${c.holder_name ? 'الحامي: ' + esc(c.holder_name) : 'بلا حامٍ'}</small></div><span class="sp"></span>${st}</div>
+      <div class="acc-g">
+        <div><span>النوع</span><b>${c.alliance ? 'حملة تحالف «' + esc(c.alliance_name || '') + '»' : 'حملة مشتركة'}</b></div>
+        <div><span>القائد</span><b><a href="#" onclick="playerCard('${c.leader_id}');return false">${esc(c.leader_name)}</a></b><small>${esc(c.leader_family || '')}</small></div>
+        <div><span>أُعلنت</span><b>${tm(c.created_at)}</b><small>${agoAr(c.created_at)}</small></div>
+        <div><span>${g ? 'تزحف' : 'حُسمت'}</span><b>${tm(g ? c.strikes_at : c.resolved_at)}</b></div>
+        <div><span>${g ? 'قوة الحملة المتوقعة' : 'قوة الحملة'}</span><b>${arN(g ? exp : c.attack || 0)}</b><small>${g ? (c.alliance ? 'بكامل القوة' : 'قبل النقص ' + arN(sum) + ' · الكفاءة ' + arN(Math.round(eff * 100)) + '%') : ''}</small></div>
+        <div><span>${g ? 'دفاع القلعة الآن' : 'دفاع القلعة'}</span><b>${arN(g ? c.def_now || 0 : c.defense || 0)}</b></div>
+      </div>
+      ${pred ? `<div class="acc-p">${pred}</div>` : ''}
+      <div class="acc-t"><div class="acc-tr hd"><span>المشارك</span><span>العائلة</span><span>الحالة</span><span>الهجوم</span><span>${g ? 'وقت الانضمام' : 'الخسائر'}</span></div>
+        ${mem.map(m => `<div class="acc-tr ${m.status}"><span><a href="#" onclick="playerCard('${m.id}');return false">${esc(m.name)}</a></span><span>${esc(m.fname || '')}</span><span class="s">${stTxt(m)}</span><span>${arN(m.atk || 0)}</span><span>${g ? (m.joined_at ? agoAr(m.joined_at) : '—') : (m.losses ? arN(m.losses) : '—')}</span></div>`).join('')}</div>
+      ${!g && c.note ? `<div class="acc-n">${esc(c.note)}</div>` : ''}
       ${g ? `<div class="cact"><button class="btn small ghost" onclick="cancelCamp(${c.id})">إلغاء الحملة</button></div>` : ''}
-    </div>`; }).join('')}</div>`;
+    </article>`; }).join('')}</div>`;
 }
 async function cancelCamp(id){
   const v = await uiModal({ title: 'إلغاء الحملة', text: 'تُلغى الحملة ويُبلَّغ أعضاؤها. هل يُردّ إليهم ما دفعوا؟', iconName: 'flag',
@@ -4310,7 +4353,7 @@ async function loadAlliance(){
   await loadAlliMsgs(true);
   clearInterval(AL_T); AL_T = setInterval(() => { if(location.hash === '#alliance' && !document.hidden) loadAlliMsgs(false); else clearInterval(AL_T); }, 20000);
 }
-function closeAlliance(){ document.body.classList.remove('alx-open'); location.hash = '#articles'; }
+function closeAlliance(){ document.body.classList.remove('alx-open'); clearInterval(AL_T); $('alBox').innerHTML = ''; location.hash = '#articles'; }
 window.addEventListener('hashchange', () => { if(location.hash !== '#alliance' && location.hash !== '#moderation') document.body.classList.remove('alx-open'); });
 const AL_COL = ['#7a4fb0','#2f7d5d','#a3533a','#3d6aa8','#8a7a2e','#9a3f6f','#4b7f8f','#6f6f6f'];
 function alAv(m, online){ const n = (m.name || '?').trim(), k = [...n].reduce((s, c) => s + c.charCodeAt(0), 0);
@@ -4693,7 +4736,7 @@ async function renderModWords(){
     <div id="wordList" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>`;
   loadWords();
 }
-function closeMod(){ document.body.classList.remove('alx-open'); MOD.cur = null; location.hash = '#admin'; }
+function closeMod(){ document.body.classList.remove('alx-open'); MOD.cur = null; $('moRoot').innerHTML = ''; $('v-moderation').classList.add('hidden'); location.hash = '#admin'; }
 async function loadReports(){
   const { data, error } = await sb.rpc('admin_reports');
   if(error){ $('modReports').innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
@@ -5398,25 +5441,34 @@ async function playerCard(id, pub){
   if(me && me.is_admin && !pub) return adminPlayer(id);
   const [{ data: p }, arts] = await Promise.all([sb.rpc('public_profile', { p_id: id }), approvedArts(id), loadTitles(), sigilColors()]);
   if(!p){ uiAlert('لم يُعثر على هذا اللاعب.', 'بطاقة اللاعب'); return; }
-  const hs = honorList(id);
-  uiModal({ title: p.name, sub: [p.family, p.region].filter(Boolean).join(' · '), cover: p.family_code,
-    html:`<div class="pcrd">
-      ${hs.length ? `<div class="tchips">${hs.map(t => titleChip(t)).join('')}</div>` : ''}
-      ${p.influence != null ? `<div class="infbig"><span>النفوذ</span><b>${Number(p.influence).toLocaleString('ar')}</b><small>يراه المايستر فقط</small><button type="button" class="btn small ghost" onclick="closeModal(false);openInfLog('${p.id}','${esc(p.name).replace(/'/g, '')}')">سجل نفوذه</button></div>` : ''}
-      <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-        <div><b>${p.castle ? esc(p.castle) : '—'}</b><span>${p.castle ? (p.gender === 'f' ? 'حامية القلعة' : 'حامي القلعة') : 'بلا قلعة'}</span></div>
-        <div><b>${Number((p.family_castles||[]).length).toLocaleString('ar')}</b><span>قلاع العائلة</span></div>
-        <div><b>${Number(p.articles||0).toLocaleString('ar')}</b><span>مقال منشور</span></div></div>
-      ${(p.family_castles||[]).length ? `<div class="fcl"><div class="fcl-h">قلاع ${esc(p.family || 'العائلة')}</div>${p.family_castles.map(c => `<div class="fcl-r">${icon('castle')}<b>${esc(c.name)}</b><span>${c.holder ? 'الحامي: ' + esc(c.holder) : 'بلا سيد'}${c.home ? '' : ' · مُستولى عليها'}</span></div>`).join('')}</div>` : ''}
-      ${approvedArtsHtml(arts)}
-    </div>`,
-    buttons: me && !me.is_admin && me.id !== id ? [{ label:'إغلاق', value:false, kind:'ghost' }, { label:'مراسلة', value:'msg' }]
-      : me && me.is_admin ? [{ label:'إغلاق', value:false, kind:'ghost' }, { label:'تعديل الاسم', value:'rename', kind:'ghost' }, { label:'مراسلة', value:'amsg' }] : [{ label:'إغلاق', value:false }] }).then(v => {
-      if(v === 'msg') messageAuthor(id, p.name);
-      if(v === 'amsg') maesterWrite(id);
-      if(v === 'rename') renamePlayer(id);
-    });
+  closeModal(false);
+  const hs = honorList(id), fc = p.family_code, adm = me && me.is_admin;
+  let ov = $('ppOv'); if(!ov){ ov = document.createElement('div'); ov.id = 'ppOv'; document.body.appendChild(ov); }
+  document.body.classList.add('alx-open');
+  const fcs = p.family_castles || [];
+  ov.innerHTML = `<div class="ppx" style="--grad:${gradFor(fc)}">
+    <div class="ppx-h"><div class="ppx-wm">${fc ? `<img src="sigils/${fc}.webp" alt="" onerror="this.remove()">` : ''}</div>
+      <button type="button" class="alx-x ppx-x" onclick="closePP()" aria-label="إغلاق">✕</button>
+      <div class="ppx-id">${fc ? `<img src="sigils/${fc}.webp" alt="" onerror="this.remove()">` : ''}<div><h2>${esc(p.name)}</h2><span>${[p.family, p.region].filter(Boolean).map(esc).join(' · ')}</span>
+        ${hs.length ? `<div class="tchips">${hs.map(t => titleChip(t)).join('')}</div>` : ''}</div></div>
+      <div class="ppx-act">${me && !me.is_admin && me.id !== id ? `<button type="button" class="btn" onclick="closePP();messageAuthor('${id}', '${esc(p.name)}')">مراسلة</button>` : ''}
+        ${adm ? `<button type="button" class="btn" onclick="closePP();adminPlayer('${id}')">لوحة اللاعب</button><button type="button" class="btn ghost" onclick="closePP();maesterWrite('${id}')">مراسلة</button><button type="button" class="btn ghost" onclick="closePP();renamePlayer('${id}')">تعديل الاسم</button>` : ''}</div>
+    </div>
+    <div class="ppx-b">
+      <aside class="ppx-s">
+        <div class="ppx-st"><div><b>${p.castle ? esc(p.castle) : '—'}</b><span>${p.castle ? (p.gender === 'f' ? 'حامية القلعة' : 'حامي القلعة') : 'لا يحمي قلعة'}</span></div>
+          <div><b>${arN(fcs.length)}</b><span>قلاع العائلة</span></div><div><b>${arN(arts.length)}</b><span>مقال معتمد</span></div></div>
+        ${p.influence != null ? `<div class="ppx-inf"><span>النفوذ</span><b>${arN(p.influence)}</b><small>يراه المايستر فقط</small><button type="button" class="btn small ghost" onclick="closePP();openInfLog('${id}', '${esc(p.name)}')">سجل نفوذه</button></div>` : ''}
+        ${fcs.length ? `<div class="ppx-fc"><h4>${icon('castle')} قلاع ${esc(p.family || 'العائلة')}</h4>${fcs.map(c => `<div class="ppx-fr"><b>${esc(c.name)}</b><span>${c.holder ? 'الحامي: ' + esc(c.holder) : 'بلا حامٍ'}</span></div>`).join('')}</div>` : ''}
+      </aside>
+      <main class="ppx-m"><h3>${icon('book')} المقالات المعتمدة <span>${arN(arts.length)}</span></h3>
+        ${arts.length ? `<div class="ppx-al">${arts.map((a, k) => `<a class="ppx-ar" href="#article/${a.id}" onclick="closePP()"><span class="n">${arN(k + 1)}</span>
+          <span class="t"><b>${esc(a.title)}</b><small>${[CATS[a.category] ? CATS[a.category][0] : '', a.topic_id ? 'موضوع الأسبوع' : '', a.best_award ? 'أفضل مقال' : '', fmtDate(a.approved_at)].filter(Boolean).join(' · ')}</small></span>
+          <span class="s"><span>${icon('heart')}${arN(a.likes?.[0]?.count || 0)}</span><span>${icon('eye')}${arN(a.view_count || 0)}</span></span></a>`).join('')}</div>` : '<div class="empty">لا مقالات معتمدة بعد</div>'}
+      </main></div></div>`;
 }
+function closePP(){ const ov = $('ppOv'); if(ov) ov.remove(); if(!$('aalOv') && location.hash !== '#alliance' && location.hash !== '#moderation') document.body.classList.remove('alx-open'); }
+window.addEventListener('hashchange', () => { const ov = $('ppOv'); if(ov) closePP(); });
 async function loadBoard(target='board'){
   await Promise.all([loadFamilyMap(), sigilColors(), loadTitles()]);
   const { data, error } = await sb.rpc('writers_leaderboard');
