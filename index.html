@@ -1553,8 +1553,8 @@
   @media (max-width:1100px){ .ttg.houses{grid-template-columns:repeat(4,minmax(0,1fr))} .ttg.realms{grid-template-columns:repeat(3,minmax(0,1fr))} }
   @media (max-width:820px){ .ttx-h{padding:56px 16px 0} .ttx-ht h2{font-size:30px} .ttx-in{padding:20px 16px 30px} .ttfeat{grid-template-columns:1fr} .ttg,.ttg.realms,.ttg.houses{grid-template-columns:repeat(2,minmax(0,1fr))} .ttx-tabs button{padding:10px 12px 12px;font-size:14.5px} }
   /* ===== شريط الأدوات تحت الرأس ===== */
-  .hbar{width:min(1100px,94vw);display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 0;padding:7px 10px 7px 7px;background:rgba(14,18,26,.82);border:1px solid rgba(232,196,126,.2);border-radius:14px;position:relative;z-index:30}
-  .hbgrp{display:flex;align-items:center;gap:8px}
+  .hbar{width:min(1100px,94vw);display:flex;flex-wrap:wrap;row-gap:6px;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 0;padding:7px 10px 7px 7px;background:rgba(14,18,26,.82);border:1px solid rgba(232,196,126,.2);border-radius:14px;position:relative;z-index:30}
+  .hbgrp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;row-gap:6px;margin-inline-start:auto}
   .hbseg{display:flex;align-items:stretch;height:38px;border:1px solid rgba(232,196,126,.22);border-radius:10px;overflow:hidden;background:rgba(255,255,255,.02)} .hbseg.hidden{display:none}
   .hbar .htool{position:relative;display:inline-flex;align-items:center;gap:7px;height:auto;padding:0 14px;border:0;border-radius:0;background:none;color:#dcd2bd;font-family:var(--fh);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap;filter:none;margin:0}
   .hbar .htool + .htool{border-inline-start:1px solid rgba(232,196,126,.16)}
@@ -4184,7 +4184,7 @@ function bestLeft(){
   if(!BCY) return null;
   const ms = new Date(BCY.ends_at) - Date.now(); if(ms <= 0) return { done: true, txt: 'حان الاختيار' };
   const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
-  return { done: false, d, h, m, txt: d ? `${arN(d)} يوم${h ? ' و' + arN(h) + ' س' : ''}` : h ? `${arN(h)} س${m ? ' و' + arN(m) + ' د' : ''}` : `${arN(m)} د` };
+  return { done: false, d, h, m, txt: d ? `${arN(d)} يوم` : h ? `${arN(h)} ساعة` : `${arN(m)} دقيقة` };
 }
 function tickBest(){
   if($('bcdSeal') && !$('bcdSeal').innerHTML) $('bcdSeal').innerHTML = icon('trophy');
