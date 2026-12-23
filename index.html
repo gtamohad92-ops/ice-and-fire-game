@@ -868,6 +868,11 @@
   .bkd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:12px} .bkd.ready{border-color:rgba(127,211,154,.5);background:rgba(127,211,154,.06)}
   .bkd b{font-family:var(--fh);font-size:17px} .bkd small{display:block;font-size:12px;color:var(--muted)} .bkdr{display:flex;align-items:center;gap:10px;flex-wrap:wrap} .bkdr span{font-size:12.5px;color:var(--muted)} .bkdr .ok{color:#7fd39a} .bkdr .btn{width:auto} .bkd.done{opacity:.75} .bkdt{font-size:12px;color:var(--muted)}
   @media (max-width:640px){ .bkhero{background:linear-gradient(180deg,rgba(14,17,24,.4),rgba(14,17,24,.95) 70%),url(art/ironbank.webp) center/cover} .bkopts{grid-template-columns:1fr} }
+  .mvfx .alx-top small{display:block;max-width:760px;line-height:1.7} .mvfb{padding:18px 22px;overflow-y:auto;flex:1} .mvfb h4{margin:16px 0 8px;font-family:var(--fh);color:var(--muted);font-size:14px}
+  .mvfg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px} .mvf{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,.05)),var(--grad);color:var(--text);font:inherit;cursor:pointer;text-align:right}
+  .mvf:hover:not(:disabled){border-color:#e8c47e} .mvf img{width:34px;height:34px;object-fit:contain} .mvf span{flex:1} .mvf b{display:block;font-family:var(--fh)} .mvf small{font-size:12px;color:#d8dee5} .mvf em{font-style:normal;font-size:12px;color:#f0dcae}
+  .mvf.full,.mvf.cur{opacity:.45;cursor:not-allowed} .mvf.cur{opacity:.7;border-style:dashed}
+  .alx.mvfx{z-index:975;display:flex;flex-direction:column} .alx.mvfx .alx-top{flex:none;padding:14px 22px;height:auto;min-height:78px;align-items:center}
   .capl{border:1px solid rgba(231,128,107,.3)} .caph{display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:120px;background:linear-gradient(to left,rgba(14,17,24,.85) 0%,rgba(14,17,24,.35) 45%,rgba(14,17,24,0) 65%),url(art/prison.webp?v=1) left 6%/cover no-repeat,#10141d;border-bottom:1px solid rgba(255,255,255,.06)}
   .caph b{display:block;font-family:var(--fh);font-size:16px;color:#f0dcae} .caph small{color:var(--muted);font-size:12.5px}
   .capic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:rgba(232,196,126,.12);border:1px solid rgba(232,196,126,.4);color:#e8c47e;flex:none} .capic .ic{width:20px;height:20px} .capic.big{width:64px;height:64px} .capic.big .ic{width:32px;height:32px}
@@ -4067,7 +4072,7 @@ async function adminPlayer(id){
     <div class="aplhd" style="--grad:${gradFor(p.family_code)}">
       <img src="sigils/${p.family_code}.webp" alt="" onerror="this.remove()">
       <div class="aplhn"><b>${esc(p.name)}</b><span>${esc(p.family || '')}${p.region ? ' · ' + esc(p.region) : ''}${p.castle ? ' · ' + (p.gender === 'f' ? 'سيدة ' : 'سيد ') + esc(p.castle) : ''}</span>${hs.length ? `<div class="aplt">${hs.map(titleChip).join('')}</div>` : ''}</div>
-      <div class="aplhb"><button type="button" class="btn small ghost" onclick="closeApl();managePlayer('${id}')">إدارة كاملة</button><button type="button" class="btn small ghost" onclick="closeApl();renamePlayer('${id}')">تعديل الاسم</button><button type="button" class="btn small ghost" onclick="closeApl();openInfLog('${id}','${esc(p.name).replace(/'/g, '')}')">سجل النفوذ</button><button type="button" class="btn small ghost" onclick="closeApl();playerCard('${id}',true)">البطاقة العامة</button>
+      <div class="aplhb"><button type="button" class="btn small ghost" onclick="closeApl();managePlayer('${id}')">إدارة كاملة</button><button type="button" class="btn small ghost" onclick="closeApl();renamePlayer('${id}')">تعديل الاسم</button><button type="button" class="btn small ghost" onclick="openMoveFamily('${id}','${esc(p.name).replace(/'/g, '')}','${p.family_code || ''}')">تغيير العائلة</button><button type="button" class="btn small ghost" onclick="closeApl();openInfLog('${id}','${esc(p.name).replace(/'/g, '')}')">سجل النفوذ</button><button type="button" class="btn small ghost" onclick="closeApl();playerCard('${id}',true)">البطاقة العامة</button>
         <button type="button" class="aplx" onclick="closeApl()" aria-label="إغلاق">×</button></div>
     </div>
     <div class="aplgrid">
@@ -4631,6 +4636,36 @@ async function toggleBank(open){
 }
 
 
+
+// ===== نقل لاعب إلى عائلة أخرى (المايستر) =====
+let MVF = null;
+async function openMoveFamily(id, name, cur){
+  const [{ data, error }] = await Promise.all([sb.rpc('admin_family_slots'), sigilColors()]);
+  if(error){ uiAlert(cleanErr(error), 'تعذر التحميل'); return; }
+  MVF = { id, name, cur, list: data || [], q: '' };
+  let ov = $('mvfOv'); if(!ov){ ov = document.createElement('div'); ov.id = 'mvfOv'; document.body.appendChild(ov); }
+  renderMoveFamily();
+}
+function renderMoveFamily(){
+  const ov = $('mvfOv'); if(!ov || !MVF) return;
+  const q = MVF.q.trim(), regions = [...new Set(MVF.list.map(f => f.region))];
+  const card = f => { const full = f.active >= f.mx, me = f.code === MVF.cur, free = Math.max(0, f.mx - f.active);
+    return `<button type="button" class="mvf ${me ? 'cur' : ''} ${full ? 'full' : ''}" ${me || full ? 'disabled' : ''} onclick="moveFamily('${f.code}','${esc(f.name_ar)}')" style="--grad:${gradFor(f.code)}">
+      <img src="sigils/${f.code}.webp" alt="" onerror="this.remove()"><span><b>${esc(f.name_ar)}</b><small>${me ? 'عائلته الآن' : full ? 'ممتلئة' : 'مقاعد شاغرة: ' + arN(free)}</small></span><em>${arN(f.active)} / ${arN(f.mx)}</em></button>`; };
+  ov.innerHTML = `<div class="alx mvfx"><div class="alx-top"><div><b>نقل ${esc(MVF.name)} إلى عائلة أخرى</b><small>اختر عائلة فيها مقعد شاغر. يتغير لقب عائلته في اسمه، ويخرج من تحالف عائلته القديمة ويترك حماية قلاعها، وتصله رسالة بذلك.</small></div><span class="sp"></span>
+      <button type="button" class="alx-x" onclick="closeMoveFamily()" aria-label="إغلاق">✕</button></div>
+    <div class="mvfb"><input class="bk-q" placeholder="ابحث باسم عائلة…" value="${esc(MVF.q)}" oninput="MVF.q=this.value;clearTimeout(MVF.t);MVF.t=setTimeout(renderMoveFamily,200)">
+      ${regions.map(r => { const fs = MVF.list.filter(f => f.region === r && (!q || f.name_ar.includes(q))); return fs.length ? `<h4>${esc(r)}</h4><div class="mvfg">${fs.map(card).join('')}</div>` : ''; }).join('') || '<div class="empty">لا عائلة بهذا الاسم</div>'}</div></div>`;
+  document.body.classList.add('alx-open');
+}
+function closeMoveFamily(){ const ov = $('mvfOv'); if(ov) ov.remove(); MVF = null; if(!$('aplOv') || $('aplOv').classList.contains('hidden')) document.body.classList.remove('alx-open'); }
+async function moveFamily(code, fname){
+  if(!(await uiConfirm('يُنقل ' + MVF.name + ' إلى ' + fname + '، ويتغير لقب عائلته في اسمه، ويخرج من تحالف عائلته القديمة ويترك حماية قلاعها. وتصله رسالة بذلك.', 'تغيير العائلة', 'انقله'))) return;
+  const { data, error } = await sb.rpc('admin_change_family', { p_user: MVF.id, p_family: code });
+  if(error){ uiAlert(cleanErr(error), 'تعذر النقل'); return; }
+  const id = MVF.id; closeMoveFamily(); toast('نُقل إلى ' + fname + (data ? ' · اسمه الآن ' + data : ''));
+  allPlayers = []; adminPlayer(id);
+}
 // ===== الأسرى والفدية =====
 const CAP_UN = { peasants:'الفلاحون المسلحون', spearmen:'حملة الرماح', archers:'الرماة بالأقواس', swordsmen:'المشاة بالسيوف والدروع', crossbowmen:'رماة النشاب', light_cavalry:'الخيالة الخفيفة', knights:'الفرسان المدرعون', kingsguard:'الحرس الشخصي' };
 const capUnits = u => Object.entries(u || {}).map(([k, n]) => `<span>${arN(n)} من ${esc(CAP_UN[k] || unitName(k))}</span>`).join('');
