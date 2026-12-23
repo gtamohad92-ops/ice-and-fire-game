@@ -1526,19 +1526,22 @@
   .empty{color:var(--muted);text-align:center;padding:24px 0}
 
   /* ===== شريط الأدوات تحت الرأس ===== */
-  .hbar{width:min(1100px,94vw);display:flex;align-items:center;gap:6px;margin:4px 0 0;padding:6px 8px;background:rgba(14,18,26,.78);border:1px solid rgba(232,196,126,.22);border-radius:14px;backdrop-filter:blur(6px);flex-wrap:wrap;row-gap:4px;position:relative;z-index:30}
-  .hbar::-webkit-scrollbar{display:none} .hbsp{flex:1;min-width:8px}
-  .hbg{display:flex;align-items:center;gap:2px;padding-inline-start:6px;margin-inline-start:4px;border-inline-start:1px solid rgba(232,196,126,.18)} .hbg.hidden{display:none}
-  .hbar .htool{position:relative;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:0;border-radius:10px;background:none;color:#e9dcc0;font-family:var(--fh);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap;filter:none}
-  .hbar .htool:hover,.hbar .htool:focus-visible{background:rgba(232,196,126,.1);color:#f6e7c4;outline:none} .hbar .htool.on{background:rgba(232,196,126,.14)}
-  .hbar .htool > span:first-child{display:inline-flex;width:auto;height:auto;border:0;background:none;color:#e8c47e} .hbar .htool .ti{font-size:19px;line-height:1}
-  .hbar .htool > span:first-child svg{width:20px;height:20px;stroke-width:1.6}
-  .hbar .hl{display:inline!important} .hbar .hlx{display:inline-flex!important;flex-direction:column;align-items:flex-start;line-height:1.15} .hbar .hlx small{font-size:10.5px;color:rgba(233,220,192,.65);font-family:var(--fb);font-weight:400} .hbar .hlx b{font-size:13.5px}
-  .hbar .bestcd.due span:first-child{color:#ffd27a} .hbar .nabn{position:absolute;top:2px;inset-inline-start:4px}
-  .hbar .wclock{display:inline-flex!important;align-items:center;gap:10px;height:40px;padding:0 10px;border:0;background:none;border-radius:10px;color:#e9dcc0;filter:none}
-  .hbar .wclock .wi svg{width:18px;height:18px} .hbar .wclock .wtime,.hbar .wclock .wdate{display:flex!important;flex-direction:column;line-height:1.15} .hbar .wclock .wsep{display:block!important;width:1px;height:24px;background:rgba(232,196,126,.25)}
-  .hbar .wclock b{font-family:var(--fh);font-size:14px;color:#f0e2c2} .hbar .wclock small{font-size:11px;color:rgba(233,220,192,.65)} .hbar .wclock .wtime b{font-size:16px;font-variant-numeric:tabular-nums}
-  @media (max-width:640px){ .hbar{border-radius:12px;padding:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none} .hbg{flex:none} .hbar .htool{height:38px;padding:0 9px;font-size:13px} .hbar .wclock .wdate small{display:none} }
+  .hbar{width:min(1100px,94vw);display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 0;padding:7px 10px 7px 7px;background:rgba(14,18,26,.82);border:1px solid rgba(232,196,126,.2);border-radius:14px;position:relative;z-index:30}
+  .hbgrp{display:flex;align-items:center;gap:8px}
+  .hbseg{display:flex;align-items:stretch;height:38px;border:1px solid rgba(232,196,126,.22);border-radius:10px;overflow:hidden;background:rgba(255,255,255,.02)} .hbseg.hidden{display:none}
+  .hbar .htool{position:relative;display:inline-flex;align-items:center;gap:7px;height:auto;padding:0 14px;border:0;border-radius:0;background:none;color:#dcd2bd;font-family:var(--fh);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap;filter:none;margin:0}
+  .hbar .htool + .htool{border-inline-start:1px solid rgba(232,196,126,.16)}
+  .hbar .htool:hover,.hbar .htool:focus-visible{background:rgba(232,196,126,.09);color:#f6e7c4;outline:none} .hbar .htool.on{background:rgba(232,196,126,.14);color:#f6e7c4}
+  .hbar .hbv{font-family:var(--fb);font-weight:500;font-size:12px;color:#14100a;background:#d9b86f;padding:1px 8px;border-radius:999px} .hbar .bestcd.due .hbv{background:#f0a35a}
+  .hbar .nabn{display:none!important}
+  .hbar .wclock{display:inline-flex!important;align-items:baseline;gap:10px;height:auto;padding:0 8px;border:0;background:none;color:#e9dcc0;filter:none;white-space:nowrap}
+  .hbar .wclock .wi,.hbar .wclock .wsep{display:none!important}
+  .hbar .wclock .wtime{display:inline-flex!important;flex-direction:row;align-items:baseline;gap:5px} .hbar .wclock .wtime b{font-family:var(--fh);font-size:19px;color:#f3e6c8;font-variant-numeric:tabular-nums} .hbar .wclock .wtime small{font-size:12px;color:rgba(233,220,192,.7)}
+  .hbar .wclock .wdate{display:inline-flex!important;flex-direction:row;align-items:baseline;gap:6px;padding-inline-start:10px;border-inline-start:1px solid rgba(232,196,126,.2)} .hbar .wclock .wdate b{font-family:var(--fh);font-size:14px;font-weight:600;color:#dcd2bd} .hbar .wclock .wdate small{font-size:12px;color:#d9b86f}
+  body.is-mst .hbar .htool{padding:0 9px;font-size:13px} body.is-mst .hbgrp{gap:5px} body.is-mst .hbar{gap:8px;padding-inline-end:6px} body.is-mst .hbar .wclock .wtime b{font-size:17px} body.is-mst .hbar .wclock .wdate b{font-size:13px} body.is-mst .hbar .wclock .wtime small{display:none}
+  @media (max-width:1160px){ body.is-mst .hbar{flex-wrap:wrap;justify-content:center} body.is-mst .hbar .wclock{width:100%;justify-content:center} }
+  @media (max-width:1000px){ .hbar{flex-wrap:wrap;justify-content:center} .hbar .wclock{width:100%;justify-content:center} }
+  @media (max-width:640px){ .hbar{padding:6px} .hbgrp{width:100%;overflow-x:auto;scrollbar-width:none;justify-content:flex-start} .hbgrp::-webkit-scrollbar{display:none} .hbseg{flex:none;height:36px} .hbar .htool{padding:0 11px;font-size:13px} }
 </style>
 </head>
 <body>
@@ -1591,10 +1594,11 @@
 </header>
 <div class="hbar" id="hbar">
   <span class="wclock" id="wClock" tabindex="0"></span>
-  <span class="hbsp"></span>
-  <div class="hbg"><a class="htool howbtn" href="#howto"><span id="howSeal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12z" /> <path d="M19 16h-12a2 2 0 0 0 -2 2" /> <path d="M9 8h6" /> </svg></span><span class="hl">كيف تلعب</span></a><button class="htool coinbtn" type="button" onclick="coinGuide()"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M9 14c0 1.657 2.686 3 6 3s6 -1.343 6 -3s-2.686 -3 -6 -3s-6 1.343 -6 3z" /> <path d="M9 14v4c0 1.656 2.686 3 6 3s6 -1.344 6 -3v-4" /> <path d="M3 6c0 1.072 1.144 2.062 3 2.598s4.144 .536 6 0c1.856 -.536 3 -1.526 3 -2.598c0 -1.072 -1.144 -2.062 -3 -2.598s-4.144 -.536 -6 0c-1.856 .536 -3 1.526 -3 2.598z" /> <path d="M3 6v10c0 .888 .772 1.45 2 2" /> <path d="M3 11c0 .888 .772 1.45 2 2" /> </svg></span><span class="hl">دليل الممالك</span></button></div>
-  <div class="hbg crtools"><button type="button" class="htool" onclick="openCouncil()"><span id="scSeal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M12 6l4 6l5 -4l-2 10h-14l-2 -10l5 4z" /> </svg></span><span class="hl">المجلس المصغر</span></button><button type="button" class="htool" onclick="openRealms()"><span id="rlSeal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M12 18.5l-3 -1.5l-6 3v-13l6 -3l6 3l6 -3v7.5" /> <path d="M9 4v13" /> <path d="M15 7v5.5" /> <path d="M21.121 20.121a3 3 0 1 0 -4.242 0c.418 .419 1.125 1.045 2.121 1.879c1.051 -.89 1.759 -1.516 2.121 -1.879z" /> <path d="M19 18v.01" /> </svg></span><span class="hl">سادة الممالك</span></button><button type="button" class="htool" onclick="openHouseLords()"><span id="hlSeal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M15 19v-2a3 3 0 0 0 -6 0v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-14h4v3h3v-3h4v3h3v-3h4v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" /> <path d="M3 11l18 0" /> </svg></span><span class="hl">سادة العائلات</span></button></div>
-  <div class="hbg admin-only hidden"><button type="button" class="htool bestcd" onclick="openBestWeek()"><span id="bcdSeal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M12 9m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0" /> <path d="M12 15l3.4 5.89l1.598 -3.233l3.598 .232l-3.4 -5.889" /> <path d="M6.802 12l-3.4 5.89l3.598 -.233l1.598 3.232l3.4 -5.889" /> </svg></span><span class="hl hlx"><small>مقال الأسبوع</small><b id="bcdT">…</b></span></button><button type="button" class="htool" onclick="openNewArticles()"><span id="nabSeal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M14 3v4a1 1 0 0 0 1 1h4" /> <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" /> <path d="M9 9l1 0" /> <path d="M9 13l6 0" /> <path d="M9 17l6 0" /> </svg></span><span class="hl hlx"><small>مقالات جديدة</small><b id="newArtC">لا جديد</b></span><em class="nabn hidden" id="newArtN"></em></button></div>
+  <div class="hbgrp">
+    <div class="hbseg"><a class="htool howbtn" href="#howto">كيف تلعب</a><button class="htool" type="button" onclick="coinGuide()">دليل الممالك</button></div>
+    <div class="hbseg crtools"><button type="button" class="htool" onclick="openCouncil()">المجلس المصغر</button><button type="button" class="htool" onclick="openRealms()">سادة الممالك</button><button type="button" class="htool" onclick="openHouseLords()">سادة العائلات</button></div>
+    <div class="hbseg admin-only hidden"><button type="button" class="htool bestcd" onclick="openBestWeek()">مقال الأسبوع<span class="hbv" id="bcdT">…</span></button><button type="button" class="htool" onclick="openNewArticles()">مقالات جديدة<span class="hbv" id="newArtC">لا جديد</span><em class="nabn hidden" id="newArtN"></em></button></div>
+  </div>
 </div>
 
 <nav id="nav">
@@ -4153,7 +4157,7 @@ function bestLeft(){
   if(!BCY) return null;
   const ms = new Date(BCY.ends_at) - Date.now(); if(ms <= 0) return { done: true, txt: 'حان الاختيار' };
   const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
-  return { done: false, d, h, m, txt: d ? `${arN(d)}ي ${arN(h)}س` : h ? `${arN(h)}س ${arN(m)}د` : `${arN(m)} د` };
+  return { done: false, d, h, m, txt: d ? `${arN(d)} يوم${h ? ' و' + arN(h) + ' س' : ''}` : h ? `${arN(h)} س${m ? ' و' + arN(m) + ' د' : ''}` : `${arN(m)} د` };
 }
 function tickBest(){
   if($('bcdSeal') && !$('bcdSeal').innerHTML) $('bcdSeal').innerHTML = icon('trophy');
@@ -5022,7 +5026,7 @@ async function updateNewArts(){
   if(!me || !me.is_admin){ b.classList.add('hidden'); return; }
   const { data } = await sb.rpc('admin_new_articles_count');
   const n = Number(data || 0); b.textContent = n > 99 ? '99+' : n.toLocaleString('ar'); b.classList.toggle('hidden', !n);
-  if($('newArtC')) $('newArtC').textContent = n ? n.toLocaleString('ar') + ' ' + (n === 1 ? 'مقال' : n <= 10 ? 'مقالات' : 'مقالاً') : 'لا جديد';
+  if($('newArtC')) $('newArtC').textContent = n ? n.toLocaleString('ar') : 'لا جديد';
 }
 function agoAr(d){
   const m = Math.max(0, Math.round((Date.now() - new Date(d)) / 6e4));
