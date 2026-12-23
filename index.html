@@ -883,6 +883,7 @@
   .prd .tm{color:#e8a35a} .prcap{font-size:12px;color:var(--muted);font-family:var(--fb, inherit);margin-inline-start:8px}
   .prwarn{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid rgba(232,163,90,.5);background:rgba(232,163,90,.08);color:#f0c08a;margin-bottom:10px;font-size:13.5px} .prwarn .ic{width:16px;height:16px}
   .bk-k .cn b,.tnch .cn b{display:inline;font-size:inherit} .bk-k .cns{display:inline-flex;flex-wrap:wrap;gap:2px 8px;font-size:19px}
+  .prls{display:flex;flex-direction:column;gap:12px} .prli.new .capl{border-color:rgba(232,196,126,.6)}
   .lordls{display:flex;flex-direction:column;gap:12px} .lordli .meta{margin-bottom:4px}
   .prtops{display:grid;grid-template-columns:1fr 1fr;gap:14px} .prtops h4{margin:0 0 8px;font-family:var(--fh)} .bk-r.prr{grid-template-columns:.3fr 1.6fr 1fr .8fr 1fr} @media (max-width:900px){ .prtops{grid-template-columns:1fr} }
   .tnhero{position:relative;min-height:260px;margin:-6px -6px 18px;border-radius:18px;overflow:hidden;background:linear-gradient(270deg,rgba(14,17,24,.96) 0%,rgba(14,17,24,.8) 38%,rgba(14,17,24,0) 62%),url(art/tourney.webp) left 25%/cover no-repeat,#14110b;display:flex;align-items:center}
@@ -4700,9 +4701,10 @@ let PR = null;
 async function loadPrison(){
   const box = $('prBox'); if(!box) return;
   if(!me || me.is_admin){ box.innerHTML = '<div class="empty">هذه الصفحة للاعبين</div>'; return; }
-  const { data, error } = await sb.rpc('prison_info');
+  const [{ data, error }, { data: lt }] = await Promise.all([sb.rpc('prison_info'), sb.rpc('prison_letters')]);
   if(error || !data){ box.innerHTML = `<div class="empty">${esc(error ? cleanErr(error) : 'تعذر فتح السجن')}</div>`; return; }
-  PR = data;
+  PR = data; const letters = (lt && lt.list) || [];
+  if(lt && lt.unread) sb.rpc('prison_letters_seen').then(() => updatePrisonN());
   const st = s => ({ ransomed:'فُديت', released:'أُطلق سراحهم', watch:'أُرسلوا إلى حرس الليل', freed:'بأمر المايستر' }[s] || s);
   box.innerHTML = `<div class="prhero"><div class="bkhero-tx"><span class="capic big">${icon('key')}</span><h2>السجن</h2><p>من انتصر في معركة أسر بعض رجال خصمه. يستردّهم صاحبهم بالفدية خلال المهلة، وإلا صار أمرهم بيد آسرهم.</p></div></div>
     <h3 class="bkh">رجالي في الأسر</h3>
@@ -4716,6 +4718,7 @@ async function loadPrison(){
         <button type="button" class="btn small ghost" onclick="capDecide(${c.id}, true)">أرسلهم إلى حرس الليل</button>`
         : `<span>الفدية ${coinsHtml(c.ransom)} · بانتظار الدفع · بقي ${bkLeft(c.deadline)}</span>`}</div></div>`).join('')}</div>`
       : '<div class="hint">سجنك خالٍ. حين تنتصر في معركة قد تأسر بعض رجال خصمك.</div>'}
+    ${letters.length ? `<h3 class="bkh">رسائل السجن</h3><div class="prls">${letters.slice(0, 10).map(l => { const c = capOf(l.body); return c ? `<div class="prli ${l.seen ? '' : 'new'}"><div class="meta">${agoAr(l.at)}${l.seen ? '' : ' · جديدة'}</div>${capLetter(c)}</div>` : ''; }).join('')}</div>` : ''}
     ${data.past.length ? `<h3 class="bkh">آخر الأحداث</h3><div class="bkl">${data.past.map(c => `<div class="bkd done"><div><b>${c.captor ? 'أسرى ' + esc(c.other) : 'رجالي عند ' + esc(c.other)}</b><small>${arN(c.n)} أسيراً · ${st(c.status)}${c.paid ? ' · ' + formatCoins(c.paid) : ''}</small></div><span class="bkdt">${agoAr(c.closed_at)}</span></div>`).join('')}</div>` : ''}`;
 }
 async function capPay(id, r){
@@ -4738,8 +4741,8 @@ async function capDecide(id, watch){
 }
 async function updatePrisonN(){
   const b = $('prisonN'); if(!b || !me || me.is_admin) return;
-  const { data } = await sb.rpc('prison_info'); if(!data) return;
-  const n = data.mine.length + data.jail.filter(c => c.expired).length;
+  const [{ data }, { data: lt }] = await Promise.all([sb.rpc('prison_info'), sb.rpc('prison_letters')]); if(!data) return;
+  const n = Math.max(data.mine.length + data.jail.filter(c => c.expired).length, Number((lt && lt.unread) || 0));
   b.textContent = arN(n); b.classList.toggle('hidden', !n);
 }
 const PRA = { tab: 'held', q: '' };
