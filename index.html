@@ -717,6 +717,42 @@
   @media (max-width:640px){ .rjl{grid-template-columns:1fr} }
   .dmcw{width:100%;max-width:560px;margin:4px auto 10px} .dmcw .mletter{margin:0}
   .rvdel{display:block;margin:14px auto 0;padding:6px 14px;border:0;background:none;color:#e7806b;font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:4px} .rvdel:hover{color:#ff9b85}
+  body.alx-open{overflow:hidden}
+  .alx{position:fixed;inset:0;z-index:900;display:grid;grid-template-columns:310px 1fr;grid-template-rows:64px minmax(0,1fr);background:#121821;color:var(--text);direction:rtl}
+  .alx-top{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:0 20px;background:linear-gradient(90deg,rgba(0,0,0,.2),rgba(0,0,0,.7)),var(--grad);border-bottom:1px solid rgba(232,196,126,.35)}
+  .alx-top img{width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))} .alx-top b{font-family:var(--fh);font-size:19px;color:#ffe3a3;display:block} .alx-top small{font-size:12.5px;color:rgba(255,255,255,.75)}
+  .alx-top .sp{flex:1} .alx-x{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.2);color:#fff;font-size:18px;cursor:pointer}
+  .alx-side{border-left:1px solid #263140;background:#161e29;overflow-y:auto;padding:14px}
+  .alx-side h5{margin:16px 4px 8px;font-family:var(--fh);font-size:13px;font-weight:600;color:#c9ab72;display:flex;justify-content:space-between} .alx-side .alcamp{margin:0 0 4px}
+  .mbr{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:10px} .mbr:hover{background:rgba(255,255,255,.04)}
+  .mbr b{font-family:var(--fh);font-size:14px;font-weight:600;display:block} .mbr small{font-size:11.5px;color:var(--muted)} .mbr > div{flex:1;min-width:0}
+  .mbr em{font-style:normal;font-size:10.5px;padding:1px 8px;border-radius:999px;background:#e8c47e;color:#2a1d08} .mbr.off b{color:#9aa5b1}
+  .mbx{width:24px;height:24px;border:0;border-radius:6px;background:none;color:var(--muted);font-size:16px;cursor:pointer;opacity:0} .mbr:hover .mbx{opacity:1} .mbx:hover{color:#e7806b;background:rgba(231,128,107,.12)}
+  .alav{position:relative;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--fh);font-size:14px;color:#fff;flex:none}
+  .alav i{position:absolute;bottom:-1px;left:-1px;width:11px;height:11px;border-radius:50%;border:2px solid #161e29;background:#5f6b78} .alav i.on{background:#4cd07d}
+  .addm{width:100%;margin-top:8px;padding:9px;border:1px dashed rgba(232,196,126,.5);border-radius:10px;background:none;color:#e8c47e;font-family:var(--fh);font-size:13.5px;cursor:pointer}
+  .alx-main{display:flex;flex-direction:column;min-height:0;background:radial-gradient(circle at 50% 0,rgba(232,196,126,.05),transparent 60%),#121821}
+  .alx-main .feed{flex:1;overflow-y:auto;padding:22px 7%;display:flex;flex-direction:column;gap:4px}
+  .alday{align-self:center;margin:14px 0 8px;font-size:12px;color:var(--muted);padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.05)}
+  .alsys2{align-self:center;max-width:85%;text-align:center;margin:6px 0;font-size:12.5px;color:#f0dcae;padding:5px 14px;border-radius:999px;background:rgba(232,196,126,.1);border:1px solid rgba(232,196,126,.25)}
+  .amr{display:flex;align-items:flex-end;gap:8px;max-width:72%} .amr.me{align-self:flex-start;flex-direction:row-reverse} .amr.them{align-self:flex-end}
+  .amr .alav{width:30px;height:30px;font-size:12px} .amr.cont .alav{visibility:hidden} .amr.cont{margin-top:-1px}
+  .amr .bub{padding:8px 13px 5px;border-radius:16px;line-height:1.7;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
+  .amr.them .bub{background:#1f2a37;border-bottom-left-radius:5px} .amr.me .bub{background:#2f5d8a;border-bottom-right-radius:5px}
+  .amr .who{display:block;font-family:var(--fh);font-size:12.5px;color:#e8c47e} .amr .who em{font-style:normal;font-size:10px;padding:0 6px;border-radius:999px;background:#e8c47e;color:#2a1d08;margin-inline-start:6px}
+  .amr time{display:block;text-align:left;font-size:10.5px;color:rgba(255,255,255,.5);margin-top:1px}
+  .alx-main .comp{display:flex;align-items:flex-end;gap:10px;padding:12px 7% 16px;border-top:1px solid #263140;background:#161e29}
+  .alx-main .comp textarea{flex:1;resize:none;height:46px;min-height:0;max-height:140px;margin:0;padding:12px 16px;border-radius:23px;border:1px solid #2c3949;background:#0f141c;color:var(--text);font:inherit}
+  .alx .ibtn{width:46px;height:46px;border-radius:50%;border:1px solid #2c3949;background:#1b2430;color:#e8c47e;display:grid;place-items:center;flex:none;cursor:pointer} .alx .ibtn img,.alx .ibtn .ic{width:20px;height:20px}
+  .alx .send{width:46px;height:46px;border-radius:50%;border:0;background:#e8c47e;color:#2a1d08;display:grid;place-items:center;flex:none;cursor:pointer} .alx .send .ic{width:18px;height:18px;transform:scaleX(-1)}
+  .alx-shut{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:50px 20px;overflow-y:auto}
+  .alx-shut > .ic{width:44px;height:44px;color:#e8c47e;opacity:.8} .alx-shut h3{margin:6px 0 0;font-family:var(--fh)} .alx-shut p{max-width:560px;line-height:1.9;color:#d3dbe3;margin:0} .alx-shut .alwhy{color:#f0dcae}
+  .alpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;width:min(760px,100%);margin:10px 0;text-align:right} .alx-shut .btn{width:auto}
+  @media (max-width:860px){ .alx{grid-template-columns:1fr;grid-template-rows:64px minmax(0,1fr)} .alx-side{display:none} .amr{max-width:88%} }
+  .artn{display:flex;flex-direction:column;gap:8px}
+  .artnr{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);color:var(--text);text-decoration:none} .artnr.new{border-color:rgba(232,196,126,.5);background:rgba(232,196,126,.06)}
+  .artni{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(232,196,126,.12);color:#e8c47e;flex:none} .artni .ic{width:16px;height:16px}
+  .artnt{flex:1;min-width:0} .artnt b{display:block;font-family:var(--fh);font-weight:600;font-size:14px;margin-bottom:4px} .artnr time{font-size:11.5px;color:var(--muted);flex:none}
   .alpw{display:grid;grid-template-columns:repeat(3,1fr);gap:6px} .alpw span{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:12px;border:1px solid var(--line);font-size:12px;color:var(--muted)} .alpw b{font-family:var(--fh);font-size:16px;color:#f0dcae}
   .alcamp{margin:0 0 14px;padding:12px 14px;border-radius:14px;border:1px dashed rgba(232,196,126,.4)} .alcamp.on{border-style:solid;background:rgba(232,196,126,.06)}
   .alch{display:flex;align-items:center;gap:12px} .alch>.ic{width:22px;height:22px;color:#e8c47e;flex:none} .alch>div{flex:1} .alch b{display:block;font-family:var(--fh)} .alch small{color:var(--muted);font-size:12.5px} .alch .btn{width:auto}
@@ -4154,7 +4190,7 @@ function alCampHtml(c, pc){
   return `<div class="alcamp on"><div class="alch">${icon('flag')}<div><b>حملة التحالف على ${esc(c.castle)}</b><small>${esc(c.owner_name || '')} · تزحف بعد ${campLeft(c.strikes_at)}</small></div></div>
     <div class="cmem">${mem.map(m => `<span class="cm ${m.status}">${esc(m.name)}<i>${m.leader ? 'القائد' : m.status === 'joined' ? 'انضم' : 'مدعو'}</i></span>`).join('')}</div>
     ${c.my_status === 'invited' ? `<div class="cact"><button class="btn small" onclick="respondCamp(${c.id},true)">انضم إلى الحملة (${formatCoins(aMove())})</button><button class="btn small ghost" onclick="respondCamp(${c.id},false)">اعتذر</button></div>` : ''}
-    ${inv.length ? `<div class="alinv"><span>ادعُ من أبناء العائلة:</span>${inv.map(m => `<button type="button" class="cm" onclick="inviteCamp(${c.id},'${m.id}')">${esc(m.name)} +</button>`).join('')}</div>` : ''}</div>`;
+    ${inv.length ? `<div class="alinv"><span>ادعُ من أعضاء التحالف:</span>${inv.map(m => `<button type="button" class="cm" onclick="inviteCamp(${c.id},'${m.id}')">${esc(m.name)} +</button>`).join('')}</div>` : ''}</div>`;
 }
 async function allianceCampaign(){
   const r = CAMPR || {}, [{ data: cs }] = await Promise.all([sb.rpc('castles_list')]);
@@ -4180,62 +4216,114 @@ async function loadAlliance(){
   if(error || !data){ box.innerHTML = `<div class="empty">${esc(error ? cleanErr(error) : 'تعذر تحميل التحالف')}</div>`; return; }
   AL = data; CAMPR = cr || CAMPR; AL.ncastles = pw ? Number(pw.castles) : (data.castles || []).length;
   const acamp = (camps || []).find(c => c.alliance && c.status === 'gathering');
-  const head = data.head ? `${data.head.gender === 'f' ? 'سيدة العائلة' : 'سيد العائلة'}: <b>${esc(data.head.name)}</b>` : '';
-  const top = `<div class="alhd" style="--grad:${gradFor(data.family_code)}"><img src="sigils/${data.family_code}.webp" alt="" onerror="this.remove()">
-      <div><h2>${esc(data.name)}</h2><span>${esc(data.family_name)} · ${arN(data.members)} ${Number(data.members) <= 10 ? 'أفراد' : 'فرداً'}${head ? ' · ' + head : ''}</span></div></div>`;
-  if(!data.opened){
-    const need = Number(data.min) + 1, enough = Number(data.members) >= need;
-    let why = '';
-    if(!data.seat_owned) why = `لا يُفتتح التحالف إلا والعائلة تملك مقرّها الرئيسي${data.seat ? ' «' + esc(data.seat) + '»' : ''}.`;
-    else if(!enough) why = `يُفتتح التحالف حين يبلغ أفراد العائلة ${arN(need)}، وعددهم الآن ${arN(data.members)}.`;
-    else if(!data.am_head) why = `اكتمل عدد العائلة، وينتظر التحالف أن يفتتحه ${data.head && data.head.gender === 'f' ? 'سيدة العائلة' : 'سيد العائلة'}.`;
-    box.innerHTML = top + `<div class="alshut">${icon('castle')}<h3>التحالف لم يُفتتح بعد</h3><p>تحالف العائلة مجلس يجتمع فيه أبناؤها، يتشاورون فيما ينفع العائلة، ويعيّن فيه سيدها حماة قلاعها.</p>
-      ${why ? `<p class="alwhy">${why}</p>` : ''}${data.am_head && data.seat_owned && enough ? `<button class="btn" onclick="openAlliance()">افتتاح تحالف «${esc(data.name)}»</button>` : ''}</div>`;
+  const list = data.list || [], on = list.filter(m => m.online && m.id !== me.id).length + (data.member ? 1 : 0);
+  const top = `<div class="alx-top" style="--grad:${gradFor(data.family_code)}"><img src="sigils/${data.family_code}.webp" alt="" onerror="this.remove()">
+      <div><b>${esc(data.name)}</b><small>${esc(data.family_name)}${data.opened ? ` · ${arN(data.members)} عضواً · ${arN(on)} متصلون الآن` : ''}</small></div><span class="sp"></span>
+      <button type="button" class="alx-x" onclick="closeAlliance()" aria-label="إغلاق">✕</button></div>`;
+  document.body.classList.add('alx-open');
+  if(!data.opened || !data.member){
+    let txt = '', act = '';
+    const hn = data.head ? esc(data.head.name) : '', hs = data.head && data.head.gender === 'f' ? 'سيدة العائلة' : 'سيد العائلة';
+    if(data.opened) txt = `<h3>لست عضواً في تحالف «${esc(data.name)}»</h3><p>يضم ${hs} ${hn} إلى التحالف من يشاء من أبناء العائلة. فإن ضمّك، صار لك مقعد في مجلسهم ومحادثتهم.</p>`;
+    else if(!data.seat_owned) txt = `<h3>التحالف لم يُفتتح بعد</h3><p>لا يُفتتح التحالف إلا والعائلة تملك مقرّها الرئيسي${data.seat ? ' «' + esc(data.seat) + '»' : ''}.</p>`;
+    else if(!data.am_head) txt = `<h3>التحالف لم يُفتتح بعد</h3><p>يفتتح ${hs} ${hn} التحالف، ويختار من أبناء العائلة من يضمّه إليه.</p>`;
+    else {
+      const need = Number(data.min) - 1, others = data.others || [];
+      txt = `<h3>افتتاح تحالف «${esc(data.name)}»</h3><p>اختر من أبناء العائلة ${arN(need)} على الأقل ليكونوا معك في التحالف، ولك أن تضم غيرهم لاحقاً.</p>`;
+      act = others.length >= need ? `<div class="alpick">${others.map(m => `<label class="rjr"><input type="checkbox" value="${m.id}" onchange="alPickN()"><span>${esc(m.name)}</span></label>`).join('')}</div>
+        <button class="btn" id="alOpenBtn" disabled onclick="openAlliance()">افتتاح التحالف (<span id="alPickN">٠</span> مختارين)</button>`
+        : `<p class="alwhy">لا يكفي عدد أبناء العائلة بعد، فالتحالف لا يقل عن ${arN(data.min)} أعضاء مع السيد.</p>`;
+    }
+    box.innerHTML = `<div class="alx">${top}<div class="alx-shut">${icon('castle')}${txt}${act}</div></div>`;
     return;
   }
+  const mrow = m => `<div class="mbr ${m.online || m.id === me.id ? '' : 'off'}">${alAv(m, m.online || m.id === me.id)}<div><b>${esc(m.name)}${m.id === me.id ? ' (أنت)' : ''}</b><small>${m.castle ? 'يحمي ' + esc(m.castle) : (m.online || m.id === me.id) ? 'متصل الآن' : m.seen ? 'آخر ظهور ' + agoAr(m.seen) : 'لم يظهر بعد'}</small></div>${m.head ? `<em>${m.gender === 'f' ? 'السيدة' : 'السيد'}</em>` : data.am_head ? `<button type="button" class="mbx" title="إخراج من التحالف" onclick="alRemove('${m.id}','${esc(m.name)}')">×</button>` : ''}</div>`;
+  const onl = list.filter(m => m.online || m.id === me.id), off = list.filter(m => !(m.online || m.id === me.id));
   const castles = (data.castles || []).map(c => `<div class="alc"><div><b>${esc(c.name)}</b>${c.seat ? '<em>المقر</em>' : ''}<small>${c.holder ? 'الحامي: ' + esc(c.holder) : 'بلا حامٍ'}</small></div>
-      ${data.am_head ? `<select onchange="assignHolder(${c.id}, this.value)" aria-label="حامي ${esc(c.name)}"><option value="">${c.holder ? 'إزالة الحامي' : 'اختر حامياً'}</option>${(data.list || []).map(m => `<option value="${m.id}" ${m.id === c.holder_id ? 'selected' : ''}>${esc(m.name)}${m.castle && m.id !== c.holder_id ? ' (يحمي ' + esc(m.castle) + ')' : ''}</option>`).join('')}</select>` : ''}</div>`).join('') || '<div class="meta">لا تملك العائلة قلاعاً الآن</div>';
-  const members = (data.list || []).map((m, k) => `<button type="button" class="alm" onclick="playerCard('${m.id}')"><span class="hk ${k < 3 ? 'top' : ''}">${arN(k + 1)}</span><b>${esc(m.name)}</b>${m.head ? `<em>${m.gender === 'f' ? 'سيدة العائلة' : 'سيد العائلة'}</em>` : m.castle ? `<small>يحمي ${esc(m.castle)}</small>` : ''}</button>`).join('');
+      ${data.am_head ? `<select onchange="assignHolder(${c.id}, this.value)" aria-label="حامي ${esc(c.name)}"><option value="">${c.holder ? 'إزالة الحامي' : 'اختر حامياً'}</option>${list.map(m => `<option value="${m.id}" ${m.id === c.holder_id ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select>` : ''}</div>`).join('') || '<div class="meta">لا تملك العائلة قلاعاً الآن</div>';
   const power = pw ? `<div class="alpw"><span><b>${arN(pw.atk)}</b>هجوم</span><span><b>${arN(pw.def)}</b>دفاع</span><span><b>${arN(pw.castles)}</b>قلاع</span></div>` : '';
-  box.innerHTML = top + alCampHtml(acamp, pw && pw.camp) + `<div class="algrid">
-    <section class="alchat"><div class="alconv" id="alConv"><div class="empty">…</div></div>
-      <div class="alsend"><textarea id="alBody" maxlength="1000" rows="2" placeholder="اكتب لأبناء عائلتك…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAlliance()}"></textarea><button class="btn" onclick="sendAlliance()">إرسال</button></div></section>
-    <aside class="alside"><h4>${icon('swords')} قوة العائلة</h4>${power}<h4>${icon('castle')} قلاع العائلة</h4>${castles}${data.am_head ? '<div class="meta">بصفتك سيد العائلة، تعيّن حامي كل قلعة من القائمة.</div>' : ''}
-      <h4>${icon('crown')} أبناء العائلة</h4><div class="alml">${members}</div></aside></div>`;
+  box.innerHTML = `<div class="alx">${top}
+    <aside class="alx-side">${alCampHtml(acamp, pw && pw.camp)}
+      <h5><span>متصلون الآن</span><span>${arN(onl.length)}</span></h5>${onl.map(mrow).join('')}
+      <h5><span>غير متصلين</span><span>${arN(off.length)}</span></h5>${off.map(mrow).join('') || '<div class="meta">—</div>'}
+      ${data.am_head ? `<button type="button" class="addm" onclick="alAdd()">+ إضافة عضو من العائلة</button>` : ''}
+      <h5><span>قوة العائلة</span></h5>${power}
+      <h5><span>قلاع العائلة</span></h5>${castles}
+    </aside>
+    <main class="alx-main"><div class="feed" id="alConv"><div class="empty">…</div></div>
+      <div class="comp"><button type="button" class="ibtn" title="إرسال موارد لعضو" onclick="alGive()">${icon('wood')}</button>
+        <textarea id="alBody" maxlength="1000" rows="1" placeholder="اكتب رسالة لأعضاء التحالف…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAlliance()}"></textarea>
+        <button type="button" class="send" onclick="sendAlliance()" aria-label="إرسال"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" style="transform:scaleX(-1)"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10.2 15 12 3.4 13.8z"/></svg></button></div></main></div>`;
   await loadAlliMsgs(true);
-  clearInterval(AL_T); AL_T = setInterval(() => { if(location.hash === '#alliance' && !document.hidden) loadAlliMsgs(false); else clearInterval(AL_T); }, 30000);
+  clearInterval(AL_T); AL_T = setInterval(() => { if(location.hash === '#alliance' && !document.hidden) loadAlliMsgs(false); else clearInterval(AL_T); }, 20000);
 }
+function closeAlliance(){ document.body.classList.remove('alx-open'); location.hash = '#articles'; }
+window.addEventListener('hashchange', () => { if(location.hash !== '#alliance') document.body.classList.remove('alx-open'); });
+const AL_COL = ['#7a4fb0','#2f7d5d','#a3533a','#3d6aa8','#8a7a2e','#9a3f6f','#4b7f8f','#6f6f6f'];
+function alAv(m, online){ const n = (m.name || '?').trim(), k = [...n].reduce((s, c) => s + c.charCodeAt(0), 0);
+  return `<span class="alav" style="background:${AL_COL[k % AL_COL.length]}">${esc(n[0] || '?')}${online === undefined ? '' : `<i class="${online ? 'on' : ''}"></i>`}</span>`; }
 async function loadAlliMsgs(scroll){
   const { data } = await sb.rpc('alliance_feed', { p_family: null, p_before: null });
   const cv = $('alConv'); if(!cv) return;
-  const atBottom = cv.scrollHeight - cv.scrollTop - cv.clientHeight < 60;
+  const atBottom = cv.scrollHeight - cv.scrollTop - cv.clientHeight < 80;
   cv.innerHTML = alliMsgsHtml(data || [], me && me.id);
-  if(scroll || atBottom) cv.scrollTop = 1e9;
+  if(scroll || atBottom) requestAnimationFrame(() => { cv.scrollTop = cv.scrollHeight; });
   const b = $('alN'); if(b) b.classList.add('hidden');
 }
 function alliMsgsHtml(rows, myId){
-  let day = '';
-  return rows.map(m => { const d = amDay(m.created_at), sep = d !== day ? `<div class="amday"><span>${d}</span></div>` : ''; day = d;
-    if(!m.user_id) return sep + `<div class="alsys">${esc(m.body)}</div>`;
-    return sep + `<div class="ambub ${m.user_id === myId ? 'me' : 'them'}">${m.user_id === myId ? '' : `<span class="alwho">${esc(m.name || '')}${m.is_head ? ` <em>${m.gender === 'f' ? 'سيدة العائلة' : 'سيد العائلة'}</em>` : ''}</span>`}<div class="ambody">${esc(m.body)}</div><time>${new Date(m.created_at).toLocaleTimeString('ar', { hour:'numeric', minute:'2-digit' })}</time></div>`; }).join('')
+  let day = '', prev = null;
+  return rows.map(m => { const d = amDay(m.created_at); let sep = ''; if(d !== day){ sep = `<div class="alday">${d}</div>`; prev = null; } day = d;
+    if(!m.user_id){ prev = null; return sep + `<div class="alsys2">${esc(m.body)}</div>`; }
+    const mine = m.user_id === myId, cont = prev === m.user_id; prev = m.user_id;
+    return sep + `<div class="amr ${mine ? 'me' : 'them'} ${cont ? 'cont' : ''}">${alAv({ name: m.name })}<div class="bub">${!mine && !cont ? `<span class="who">${esc(m.name || '')}${m.is_head ? `<em>${m.gender === 'f' ? 'سيدة العائلة' : 'سيد العائلة'}</em>` : ''}</span>` : ''}${esc(m.body)}<time>${new Date(m.created_at).toLocaleTimeString('ar', { hour:'numeric', minute:'2-digit' })}</time></div></div>`; }).join('')
     || '<div class="aplnone">لا رسائل بعد. ابدأ الحديث.</div>';
 }
 async function sendAlliance(){
   const t = $('alBody'), body = (t.value || '').trim(); if(!body) return;
+  t.value = '';
   const { error } = await sb.rpc('alliance_send', { p_body: body });
-  if(error){ uiAlert(cleanErr(error), 'تعذر الإرسال'); return; }
-  t.value = ''; loadAlliMsgs(true);
+  if(error){ t.value = body; uiAlert(cleanErr(error), 'تعذر الإرسال'); return; }
+  loadAlliMsgs(true);
 }
+function alPickN(){ const n = document.querySelectorAll('.alpick input:checked').length; $('alPickN').textContent = arN(n); $('alOpenBtn').disabled = n < Number(AL.min) - 1; }
 async function openAlliance(){
-  if(!(await uiConfirm('افتتاح تحالف «' + AL.name + '» لأبناء العائلة؟', 'تحالف العائلة', 'افتتاح'))) return;
-  const { error } = await sb.rpc('alliance_open');
+  const ids = [...document.querySelectorAll('.alpick input:checked')].map(x => x.value);
+  const { error } = await sb.rpc('alliance_open', { p_members: ids });
   if(error){ uiAlert(cleanErr(error), 'تعذر الافتتاح'); return; }
   loadAlliance();
 }
-async function assignHolder(cid, uid){
-  const { error } = await sb.rpc('alliance_assign', { p_castle: cid, p_user: uid || null });
-  if(error){ uiAlert(cleanErr(error), 'تعذر التعيين'); }
+async function alAdd(){
+  const others = AL.others || [];
+  if(!others.length){ uiAlert('كل أبناء العائلة أعضاء في التحالف.', 'إضافة عضو'); return; }
+  uiModal({ title: 'إضافة عضو إلى التحالف', iconName: 'castle', html: `<div class="alpick" style="max-height:55vh;overflow-y:auto">${others.map(m => `<button type="button" class="rjr" onclick="alAddOne('${m.id}')"><span>${esc(m.name)}</span><b style="margin-inline-start:auto;color:#e8c47e">+ ضم</b></button>`).join('')}</div>`, buttons: [{ label: 'إغلاق', value: false }] });
+}
+async function alAddOne(id){
+  const { error } = await sb.rpc('alliance_add', { p_user: id });
+  if(error){ uiAlert(cleanErr(error), 'تعذرت الإضافة'); return; }
+  closeModal(false); toast('ضُمّ إلى التحالف'); loadAlliance();
+}
+async function alRemove(id, name){
+  if(!(await uiConfirm('إخراج ' + name + ' من التحالف؟', 'إخراج عضو', 'إخراج', true))) return;
+  const { error } = await sb.rpc('alliance_remove', { p_user: id });
+  if(error){ uiAlert(cleanErr(error), 'تعذر الإخراج'); return; }
   loadAlliance();
+}
+let ALG = { to: null };
+async function alGive(){
+  const others = (AL.list || []).filter(m => m.id !== me.id);
+  if(!others.length) return;
+  const { data: r } = await sb.from('player_resources').select('wood,iron,grain,horses').eq('user_id', me.id).maybeSingle();
+  const have = r || { wood:0, iron:0, grain:0, horses:0 };
+  ALG.to = others[0].id;
+  const ok = await uiModal({ title: 'إرسال موارد لعضو في التحالف', iconName: 'wood', html: `<div style="text-align:right">
+      <label class="meta">إلى</label><select style="margin:6px 0 12px" onchange="ALG.to=this.value">${others.map(m => `<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select>
+      ${RES.map(x => `<div class="gfrow">${resImg(x.k)}<div><b>${x.n}</b><small>تملك ${Number(have[x.k] || 0).toLocaleString('ar')}</small></div><input id="alg_${x.k}" type="number" min="0" max="${have[x.k] || 0}" value="0" oninput="ALG['${x.k}']=Number(this.value)||0"></div>`).join('')}</div>`,
+    buttons: [{ label: 'إلغاء', value: false, kind: 'ghost' }, { label: 'إرسال', value: true }] });
+  if(!ok) return;
+  const { error } = await sb.rpc('alliance_give', { p_to: ALG.to, p_wood: ALG.wood || 0, p_iron: ALG.iron || 0, p_grain: ALG.grain || 0, p_horses: ALG.horses || 0 });
+  ALG = { to: null };
+  if(error){ uiAlert(cleanErr(error), 'تعذر الإرسال'); return; }
+  toast('أُرسلت الموارد'); loadAlliMsgs(true);
 }
 async function updateAlliN(){
   const b = $('alN'); if(!b || !me || me.is_admin) return;
@@ -4618,8 +4706,8 @@ async function updateUnread(){
     sb.from('battle_reads').select('battle_id', { count:'exact', head:true }).eq('user_id', me.id)
   ]);
   const [{ data: sp }, { data: th }] = await Promise.all([sb.rpc('my_spy_reports'), sb.rpc('my_threat_letters')]);
-  const [{ data: dcu }, { data: mmu }, { data: cnu }] = await Promise.all([sb.rpc('decrees_for_me'), sb.rpc('maester_mail_unread'), sb.rpc('comment_notifs_unread')]);
-  const sU = (mmu||0) + (cnu||0) + (sp||[]).filter(x => !x.seen).length + (th||[]).filter(x => !x.seen).length + (dcu||[]).filter(d => d.status === 'pending' && !d.mine && d.my_vote == null).length;
+  const [{ data: dcu }, { data: mmu }, { data: cnu }, { data: anu }] = await Promise.all([sb.rpc('decrees_for_me'), sb.rpc('maester_mail_unread'), sb.rpc('comment_notifs_unread'), sb.rpc('article_notifs_unread')]);
+  const sU = (mmu||0) + (cnu||0) + (anu||0) + (sp||[]).filter(x => !x.seen).length + (th||[]).filter(x => !x.seen).length + (dcu||[]).filter(d => d.status === 'pending' && !d.mine && d.my_vote == null).length;
   const b = Math.max(0, (total||0) - (read||0));
   const c = (threads||[]).reduce((n,t) => n + (t.unread||0), 0);
   const w = Math.max(0, (bTotal||0) - (bRead||0));
@@ -4646,6 +4734,7 @@ function avatar(kind, code){
   if(kind === 'maester') return `<div class="av" style="--grad:linear-gradient(135deg,#3a3122,#16120b)">${maesterMark()}</div>`;
   if(kind === 'watch') return `<div class="av" style="--grad:linear-gradient(135deg,#1c2733,#06090d);color:#cfe3f3">${icon('tower')}</div>`;
   if(kind === 'merchant') return `<div class="av" style="--grad:linear-gradient(135deg,#3b2350,#170c22);color:#d9b8f0">${icon('ship')}</div>`;
+  if(kind === 'artrw') return `<div class="av" style="--grad:linear-gradient(135deg,#3d6aa8,#141d2b);color:#ffe8a3">${icon('pen')}</div>`;
   if(kind === 'gold') return `<div class="av" style="--grad:linear-gradient(135deg,#8a6a1c,#2a1e06);color:#ffe8a3">${icon('shield')}</div>`;
   if(kind === 'treasury') return `<div class="av" style="--grad:linear-gradient(135deg,#5a1414,#2a0b0b);color:#e8c47e">${TR_ICON}</div>`;
   if(kind === 'spies') return `<div class="av" style="--grad:linear-gradient(135deg,#1c2a22,#0d1410);color:#b9dca9">${icon('spies')}</div>`;
@@ -4653,6 +4742,9 @@ function avatar(kind, code){
   if(kind === 'replies') return `<div class="av" style="--grad:linear-gradient(135deg,#3a3020,#14100a);color:#e8c47e">${icon('pen')}</div>`;
   return `<div class="av" style="--grad:${gradFor(code)}">${code ? `<img src="sigils/${code}.webp" alt="" onerror="this.remove()">` : ''}</div>`;
 }
+let ART_N = [];
+function artNText(n){ const t = '«' + (n.title || '') + '»', a = n.actor || 'أحدهم';
+  return n.kind === 'like' ? 'أعجب ' + a + ' بمقالك ' + t : n.kind === 'read' ? 'قرأ ' + a + ' مقالك ' + t : 'علّق ' + a + ' على مقالك ' + t; }
 async function loadChats(){
   await Promise.all([loadFamilyMap(), sigilColors()]);
   const [{ data: threads }, { data: bc }, { data: br }, { data: rd }, { data: bt }] = await Promise.all([
@@ -4679,6 +4771,8 @@ async function loadChats(){
     const pend = DECREES.filter(d => d.status === 'pending' && !d.mine && d.my_vote == null).length;
     if(list.length || pend || (ct && ct.king) || DECREES.length)
       items.push({ kind:'king', name:'البلاط الملكي', last: pend ? 'مرسوم ينتظر تصويتك' : list.length ? 'مرسوم ملكي' : (ct && ct.king ? 'لك أن تصدر مرسوماً' : ''), at: list[0] ? list[0].created_at : (DECREES[0] || {}).created_at, unread: list.filter(m => !readSet.has(m.id)).length + pend }); }
+  { const { data: an } = await sb.rpc('my_article_notifs'); ART_N = an || [];
+    if(ART_N.length) items.push({ kind:'artrw', name:'مكافآت مقالاتك', last: artNText(ART_N[0]), at: ART_N[0].created_at, unread: ART_N.filter(x => !x.seen).length }); }
   { const { data: cn } = await sb.rpc('my_comment_notifs');
     if((cn||[]).length){ const c0 = cn[0]; items.push({ kind:'replies', name:'الردود', last: (c0.is_admin ? 'المايستر الأكبر' : c0.name) + (c0.kind === 'reply' ? ' ردّ على ردّك في «' : ' ردّ على «') + c0.title + '»', at: c0.created_at, unread: cn.filter(x => !x.seen).length }); } }
   const { data: thl } = await sb.rpc('my_threat_letters');
@@ -4881,6 +4975,15 @@ async function openSpecial(kind){
   threadWith = null; inboxTab('thread'); $('thReply').classList.add('hidden'); $('thMsgs').style.maxHeight = 'none'; $('giftBtn').classList.remove('hidden');
   if(kind === 'maester') return openMaester();
   if(kind === 'replies') return openReplies();
+  if(kind === 'artrw'){
+    $('thHead').innerHTML = avatar('artrw') + '<b>مكافآت مقالاتك</b>'; $('giftBtn').classList.add('hidden');
+    $('thMsgs').innerHTML = ART_N.length ? `<div class="artn">${ART_N.map(n => `<a class="artnr ${n.seen ? '' : 'new'}" href="#article/${n.article_id}">
+        <span class="artni">${icon(n.kind === 'like' ? 'heart' : n.kind === 'read' ? 'eye' : 'pen')}</span>
+        <span class="artnt"><b>${esc(artNText(n))}</b><span class="gfl">${Number(n.reward.stars) ? `<span class="gfst">${coinsHtml(n.reward.stars)}</span>` : ''}${RES.filter(r => Number(n.reward[r.k]) > 0).map(r => `<span>${resImg(r.k)}${arN(n.reward[r.k])} ${r.n}</span>`).join('')}</span></span>
+        <time>${agoAr(n.created_at)}</time></a>`).join('')}</div>` : '<div class="empty">لا مكافآت بعد</div>';
+    sb.rpc('mark_article_notifs').then(() => { ART_N.forEach(x => x.seen = true); updateUnread(); });
+    return;
+  }
   if(kind === 'maester' || kind === 'treasury' || kind === 'merchant' || kind === 'watch' || kind === 'gold'){
     const tr = kind === 'treasury', mc = kind === 'merchant', wt = kind === 'watch', gc = kind === 'gold';
     $('thHead').innerHTML = avatar(kind) + `<b>${gc ? 'قائد العباءات الذهبية' : wt ? 'حرس الليل' : mc ? 'التاجر اللايسيني' : tr ? 'الخزانة الملكية' : 'المايستر الأكبر'}</b>`;
