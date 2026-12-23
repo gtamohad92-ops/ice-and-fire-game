@@ -848,6 +848,26 @@
   .pbs{display:flex;gap:10px;font-size:12px;color:var(--muted)} .pbs span{display:inline-flex;align-items:center;gap:3px} .pbs .ic{width:12px;height:12px}
   .pba{display:flex;gap:6px} .pba .btn{width:auto}
   @media (max-width:900px){ .pbr{grid-template-columns:auto 1fr} .pbs,.pba{grid-column:2} }
+  .bkhero{position:relative;min-height:300px;margin:-6px -6px 18px;border-radius:18px;overflow:hidden;background:linear-gradient(270deg,rgba(14,17,24,.96) 0%,rgba(14,17,24,.8) 38%,rgba(14,17,24,0) 62%),url(art/ironbank.webp) left 12%/cover no-repeat;display:flex;align-items:center}
+  .bkhero-tx{padding:28px 32px;max-width:460px} .bklogo{width:84px;height:auto;filter:drop-shadow(0 4px 12px rgba(0,0,0,.6))} .bkhero h2{margin:10px 0 8px;font-family:var(--fh);font-size:28px;color:#e8c47e} .bkhero p{margin:0;color:#d3dbe3;line-height:1.9}
+  .bkform{padding:18px;border-radius:16px;border:1px solid rgba(232,196,126,.35);background:rgba(232,196,126,.04);margin-bottom:18px}
+  .bkrow label{display:block;font-family:var(--fh);margin-bottom:6px} .bkamt{display:flex;align-items:center;gap:12px} .bkamt input{max-width:220px;margin:0;height:46px;font-size:18px;text-align:center} .bkrow small{display:block;margin-top:8px;color:var(--muted);font-size:12.5px}
+  .bkopts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0} .bkopt{padding:14px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--text);font:inherit;cursor:pointer;text-align:center}
+  .bkopt.on{border-color:#e8c47e;background:rgba(232,196,126,.1)} .bkopt b{display:block;font-family:var(--fh);font-size:16px} .bkopt span{display:block;color:#e8c47e;font-size:13px;margin:2px 0} .bkopt small{font-size:12px;color:var(--muted)}
+  .bkclosed{padding:16px;border-radius:14px;border:1px solid rgba(231,128,107,.4);color:#e7a08f;margin-bottom:16px}
+  .bkh{font-family:var(--fh);font-size:17px;margin:18px 0 8px} .bkl{display:flex;flex-direction:column;gap:8px}
+  .bkd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:12px} .bkd.ready{border-color:rgba(127,211,154,.5);background:rgba(127,211,154,.06)}
+  .bkd b{font-family:var(--fh);font-size:17px} .bkd small{display:block;font-size:12px;color:var(--muted)} .bkdr{display:flex;align-items:center;gap:10px;flex-wrap:wrap} .bkdr span{font-size:12.5px;color:var(--muted)} .bkdr .ok{color:#7fd39a} .bkdr .btn{width:auto} .bkd.done{opacity:.75} .bkdt{font-size:12px;color:var(--muted)}
+  @media (max-width:640px){ .bkhero{background:linear-gradient(180deg,rgba(14,17,24,.4),rgba(14,17,24,.95) 70%),url(art/ironbank.webp) center/cover} .bkopts{grid-template-columns:1fr} }
+  .bk-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0} .bk-top .sp{flex:1} .bk-top .btn{width:auto} .bk-top .tg{padding:6px 14px;border-radius:999px;background:rgba(127,211,154,.15);color:#7fd39a;font-size:13px;border:1px solid rgba(127,211,154,.4)} .bk-top .tg.off{background:rgba(231,128,107,.12);color:#e7806b;border-color:rgba(231,128,107,.4)}
+  .bk-k{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px} .bk-k div{padding:14px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.15)} .bk-k span{display:block;font-size:12px;color:var(--muted)} .bk-k b{font-family:var(--fh);font-size:22px;color:#f0dcae}
+  .bk-tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap} .bk-tabs button{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--text);font:inherit;font-size:13px;cursor:pointer} .bk-tabs button.on{background:#e8c47e;color:#2a1d08;border-color:#e8c47e}
+  .bk-q{margin:0 0 10px;height:40px}
+  .bk-t{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .bk-r{display:grid;grid-template-columns:1.6fr 1fr .8fr 1fr .9fr 1.2fr;gap:10px;align-items:center;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.06);font-size:13.5px}
+  .bk-r.hd{background:rgba(255,255,255,.04);font-size:12px;color:var(--muted)} .bk-r .nm{display:flex;align-items:center;gap:9px;font-family:var(--fh)} .bk-r .nm img{width:24px;height:24px;object-fit:contain}
+  .bk-r .g{color:#7fd39a} .bk-r .bt{display:flex;gap:6px;flex-wrap:wrap} .bk-r .bt button{padding:3px 10px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--text);font:inherit;font-size:12px;cursor:pointer} .bk-r .bt button.red{color:#e7806b;border-color:rgba(231,128,107,.5)}
+  @media (max-width:900px){ .bk-k{grid-template-columns:1fr 1fr} .bk-r{grid-template-columns:1.4fr 1fr 1fr;font-size:12.5px} .bk-r > span:nth-child(n+4){display:none} .bk-r > span.bt{display:flex;grid-column:1/-1} }
   .alpw{display:grid;grid-template-columns:repeat(3,1fr);gap:6px} .alpw span{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:12px;border:1px solid var(--line);font-size:12px;color:var(--muted)} .alpw b{font-family:var(--fh);font-size:16px;color:#f0dcae}
   .alcamp{margin:0 0 14px;padding:12px 14px;border-radius:14px;border:1px dashed rgba(232,196,126,.4)} .alcamp.on{border-style:solid;background:rgba(232,196,126,.06)}
   .alch{display:flex;align-items:center;gap:12px} .alch>.ic{width:22px;height:22px;color:#e8c47e;flex:none} .alch>div{flex:1} .alch b{display:block;font-family:var(--fh)} .alch small{color:var(--muted);font-size:12.5px} .alch .btn{width:auto}
@@ -1521,6 +1541,7 @@
   <a href="#market" data-r="market" class="auth-only hidden">السوق</a>
   <a href="#war" data-r="war" class="player-only hidden">المعارك</a>
   <a href="#castles" data-r="castles" class="auth-only">القلاع</a>
+  <a href="#bank" data-r="bank" class="player-only hidden">البنك</a>
   <a href="#alliance" data-r="alliance" class="player-only hidden">التحالف <span id="alN" class="badge hidden"></span></a>
   <a href="#houses" data-r="houses" class="admin-only hidden">العائلات</a>
   <a href="#lords" data-r="lords" class="admin-only hidden">حماة القلاع</a>
@@ -1800,6 +1821,7 @@
 
 <!-- تحالف العائلة -->
 <section id="v-alliance" class="card hidden"><div id="alBox"></div></section>
+<section id="v-bank" class="card hidden"><div id="bkBox"></div></section>
 
 <!-- العائلات وأفرادها -->
 <section id="v-houses" class="card hidden">
@@ -1882,6 +1904,7 @@
       <button data-p="giftall" onclick="admPane('giftall')"><i class="aic" data-ic="crown"></i><span>هدية للجميع</span></button>
       <button data-p="alliances" onclick="admPane('alliances')"><i class="aic" data-ic="castle"></i><span>التحالفات</span></button>
       <button data-p="lordl" onclick="admPane('lordl')"><i class="aic" data-ic="crown"></i><span>رسائل السيادة</span></button>
+      <button data-p="bank" onclick="admPane('bank')"><i class="aic" data-ic="coin"></i><span>البنك الحديدي</span></button>
       <button data-p="pub" onclick="admPane('pub')"><i class="aic" data-ic="book"></i><span>المقالات المنشورة</span></button>
       <button data-p="idle" onclick="admPane('idle')"><i class="aic" data-ic="user"></i><span>اللاعبون الخاملون</span></button>
       <button data-p="gold" onclick="admPane('gold')"><i class="aic" data-ic="shield"></i><span>العباءات الذهبية</span></button>
@@ -1960,6 +1983,7 @@
     <div class="sub">التحالفات المفتوحة، ومحادثات أبناء كل عائلة.</div><div id="aalList"></div></div>
    <div class="apane" data-p="lordl"><h3 class="aph">رسائل السيادة</h3>
     <div class="sub">الرسائل التي تصل اللاعبين حين تتغيّر سيادة العائلات والممالك ومقاعد المجلس المصغر، كما تظهر في صناديقهم.</div><div id="lordList"></div></div>
+   <div class="apane" data-p="bank"><h3 class="aph">البنك الحديدي</h3><div class="sub">ودائع اللاعبين وأرباحها</div><div id="bkaBox"></div></div>
    <div class="apane" data-p="pub"><h3 class="aph">المقالات المنشورة</h3>
     <div class="sub">تُنشر المقالات تلقائياً. راجعها هنا متى شئت، واحذف منها ما لا يليق، فتُسحب مكافأته ويُبلَّغ صاحبه بالسبب.</div>
     <div class="idbar"><input id="pbQ" class="idq" placeholder="ابحث بالعنوان أو الكاتب…" oninput="renderPub()"><label class="idnv"><input type="checkbox" id="pbNew" onchange="renderPub()"> لم أقرأها فقط</label>
@@ -2091,7 +2115,7 @@ async function route(){
   let r = (location.hash || '#articles').slice(1);
   let id = null;
   if(r.startsWith('article/')){ id = r.split('/')[1]; r = 'article'; }
-  if(['write','me','admin','inbox','alerts','players','market','war','castles','board','moderation','houses','lords','alliance'].includes(r) && !me){ location.hash = '#login'; return; }
+  if(['write','me','admin','inbox','alerts','players','market','war','castles','board','moderation','houses','lords','alliance','bank'].includes(r) && !me){ location.hash = '#login'; return; }
   if(['admin','alerts','players','moderation','houses','lords'].includes(r) && !me.is_admin){ location.hash = '#articles'; return; }
   if(r === 'login' && me && $('doneBox').classList.contains('hidden')){ location.hash = '#articles'; return; }
   if(r === 'login' && !me) showTab($('tabSignup').classList.contains('active') ? 'signup' : 'login');
@@ -2127,6 +2151,7 @@ async function route(){
   if(r === 'castles')  loadCastles();
   if(r === 'houses')   loadHouses();
   if(r === 'alliance') loadAlliance();
+  if(r === 'bank') loadBank();
   if(r === 'lords')    loadLords();
 }
 window.addEventListener('hashchange', route);
@@ -3069,12 +3094,13 @@ function admPane(p){
   if(p === 'lordl') loadLordLetters();
   if(p === 'idle') loadIdle();
   if(p === 'pub') loadPub();
+  if(p === 'bank') loadAdminBank();
   if(p === 'gold') loadGold();
   if(p === 'backup') bkShowLast();
   if(p === 'giftall') loadGiftAll();
   if(p === 'best') loadBestTop();
 }
-const SET_GROUPS = { economy:'الاقتصاد والمكافآت', articles:'المقالات والقراءة', war:'المعارك والتجسس', threats:'التهديدات', gifts:'الموارد والرسائل وحرس الليل', families:'العائلات' };
+const SET_GROUPS = { economy:'الاقتصاد والمكافآت', articles:'المقالات والقراءة', war:'المعارك والتجسس', threats:'التهديدات', gifts:'الموارد والرسائل وحرس الليل', families:'العائلات', bank:'البنك الحديدي' };
 let SETTINGS = [];
 async function loadSettings(){
   const { data, error } = await sb.rpc('admin_settings');
@@ -4432,6 +4458,96 @@ async function updateAlliN(){
   const b = $('alN'); if(!b || !me || me.is_admin) return;
   const { data } = await sb.rpc('alliance_unread'); const n = Number(data || 0);
   b.textContent = n > 99 ? '99+' : n.toLocaleString('ar'); b.classList.toggle('hidden', !n || location.hash === '#alliance');
+}
+// ===== البنك الحديدي =====
+const BANK_LOGO = '<img src="art/ironbank_logo.webp" alt="" class="bklogo">';
+let BANK = null, BK_DAYS = 3;
+function bkLeft(t){ const ms = Math.max(0, new Date(t) - Date.now()), d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+  if(d) return arN(d) + (d === 1 ? ' يوم' : d === 2 ? ' يومين' : ' أيام') + (h ? ' و' + arN(h) + ' ساعة' : ''); if(h) return arN(h) + ' ساعة' + (m ? ' و' + arN(m) + ' دقيقة' : ''); return arN(Math.max(1, m)) + ' دقيقة'; }
+async function loadBank(){
+  const box = $('bkBox'); if(!box) return;
+  if(!me || me.is_admin){ box.innerHTML = '<div class="empty">هذه الصفحة للاعبين</div>'; return; }
+  const { data, error } = await sb.rpc('bank_info');
+  if(error || !data){ box.innerHTML = `<div class="empty">${esc(error ? cleanErr(error) : 'تعذر فتح البنك')}</div>`; return; }
+  BANK = data;
+  const act = (data.list || []).filter(d => d.status === 'active'), done = (data.list || []).filter(d => d.status !== 'active').slice(0, 10);
+  const opt = d => { const r = Number(data.rates[d]); return `<button type="button" class="bkopt ${BK_DAYS === d ? 'on' : ''}" onclick="BK_DAYS=${d};loadBankOpts()"><b>${d === 1 ? 'يوم واحد' : arN(d) + ' أيام'}</b><span>ربح ${arN(r)}%</span><small id="bkx${d}"></small></button>`; };
+  box.innerHTML = `<div class="bkhero"><div class="bkhero-tx">${BANK_LOGO}<h2>البنك الحديدي في براڤوس</h2><p>أودِع نجومك مدة تختارها، واستردّها مع ربحها حين تنقضي. فإن استرددتها قبل موعدها، أخذت أصلها دون ربح.</p></div></div>
+    ${data.open ? `<div class="bkform">
+      <div class="bkrow"><label for="bkAmt">مبلغ الوديعة</label><div class="bkamt"><input id="bkAmt" type="number" min="${data.min}" max="${Math.min(data.max, data.treasury)}" value="${Math.min(Math.max(data.min, 49), data.treasury) || data.min}" oninput="loadBankOpts()" dir="ltr"><span id="bkAmtW"></span></div>
+        <small>في خزينتك ${coinsHtml(data.treasury)} · أقل وديعة ${coinsHtml(data.min)} · أكثرها ${coinsHtml(data.max)} · ودائعك القائمة ${arN(act.length)} من ${arN(data.max_active)}</small></div>
+      <div class="bkopts">${[1, 3, 7].map(opt).join('')}</div>
+      <button type="button" class="btn full" onclick="bankDeposit()">إيداع</button></div>`
+      : '<div class="bkclosed">أبواب البنك الحديدي مغلقة الآن. ويبقى لك أن تستردّ ودائعك.</div>'}
+    <h3 class="bkh">ودائعك القائمة</h3>
+    ${act.length ? `<div class="bkl">${act.map(d => `<div class="bkd ${d.ready ? 'ready' : ''}"><div><b>${coinsHtml(d.amount)}</b><small>${d.days === 1 ? 'يوم واحد' : arN(d.days) + ' أيام'} · ربح ${arN(d.rate)}% · أُودعت ${agoAr(d.created_at)}</small></div>
+        <div class="bkdr">${d.ready ? `<span class="ok">حان موعدها · ربحها ${coinsHtml(d.expected)}</span><button type="button" class="btn small" onclick="bankClaim(${d.id},false)">استرداد مع الربح</button>`
+          : `<span>تنقضي بعد ${bkLeft(d.matures_at)} · ربحها ${coinsHtml(d.expected)}</span><button type="button" class="btn small ghost" onclick="bankClaim(${d.id},true)">سحب مبكر</button>`}</div></div>`).join('')}</div>` : '<div class="empty">لا ودائع قائمة لك</div>'}
+    ${done.length ? `<h3 class="bkh">آخر ودائعك</h3><div class="bkl">${done.map(d => `<div class="bkd done"><div><b>${coinsHtml(d.amount)}</b><small>${d.days === 1 ? 'يوم واحد' : arN(d.days) + ' أيام'} · ${d.status === 'claimed' ? 'استُردّت مع ربح ' : d.status === 'withdrawn' ? 'سُحبت مبكراً دون ربح' : 'أُلغيت ورُدّ أصلها'}${d.status === 'claimed' ? coinsHtml(d.profit) : ''}</small></div><span class="bkdt">${fmtDate(d.closed_at)}</span></div>`).join('')}</div>` : ''}`;
+  loadBankOpts();
+}
+function loadBankOpts(){
+  if(!BANK) return;
+  const v = Math.max(0, Number(($('bkAmt') || {}).value) || 0);
+  [1, 3, 7].forEach(d => { const e = $('bkx' + d); if(e) e.innerHTML = 'تربح ' + coinsHtml(Math.floor(v * Number(BANK.rates[d]) / 100)); });
+  document.querySelectorAll('.bkopt').forEach((b, k) => b.classList.toggle('on', [1, 3, 7][k] === BK_DAYS));
+  const w = $('bkAmtW'); if(w) w.innerHTML = v ? coinsHtml(v) : '';
+}
+async function bankDeposit(){
+  const v = Math.floor(Number($('bkAmt').value) || 0), r = Number(BANK.rates[BK_DAYS]);
+  if(!(await uiConfirm(`إيداع ${formatCoins(v)} مدة ${BK_DAYS === 1 ? 'يوم واحد' : BK_DAYS + ' أيام'}؟ تستردّها بعد انقضائها مع ربح ${formatCoins(Math.floor(v * r / 100))}.`, 'البنك الحديدي', 'إيداع'))) return;
+  const { error } = await sb.rpc('bank_deposit', { p_amount: v, p_days: BK_DAYS });
+  if(error){ uiAlert(cleanErr(error), 'تعذر الإيداع'); return; }
+  toast('أُودعت نجومك في البنك الحديدي'); await refreshMe(); loadBank();
+}
+async function bankClaim(id, early){
+  if(early && !(await uiConfirm('إن سحبت وديعتك قبل موعدها، أخذت أصلها فقط وخسرت ربحها.', 'سحب مبكر', 'سحب دون ربح', true))) return;
+  const { data, error } = await sb.rpc('bank_claim', { p_id: id });
+  if(error){ uiAlert(cleanErr(error), 'تعذر الاسترداد'); return; }
+  toast(data && data.profit ? 'استرددت وديعتك مع ربحها' : 'استرددت أصل وديعتك'); await refreshMe(); loadBank();
+}
+// ===== البنك الحديدي (المايستر) =====
+let BKA = { tab: 'players', players: [], deps: [], q: '' };
+async function loadAdminBank(){
+  const [{ data: ov }, { data: pl }, { data: dp }] = await Promise.all([sb.rpc('admin_bank_overview'), sb.rpc('admin_bank_players'), sb.rpc('admin_bank_deposits', { p_user: null }), sigilColors()]);
+  if(!ov){ $('bkaBox').innerHTML = '<div class="hint">تعذر تحميل البنك</div>'; return; }
+  BKA.ov = ov; BKA.players = pl || []; BKA.deps = dp || [];
+  renderAdminBank();
+}
+function renderAdminBank(){
+  const ov = BKA.ov, c = v => `<span class="gfst">${coinsHtml(v)}</span>`;
+  const tabs = [['players', 'اللاعبون ومجموع ودائعهم'], ['deps', 'الودائع القائمة'], ['log', 'السجل']];
+  const q = (BKA.q || '').trim(), stx = d => d.status === 'active' ? (new Date(d.matures_at) <= new Date() ? 'حان موعدها' : 'قائمة') : d.status === 'claimed' ? 'استُردّت مع الربح' : d.status === 'withdrawn' ? 'سُحبت مبكراً' : 'أُلغيت';
+  let body = '';
+  if(BKA.tab === 'players'){
+    const rows = BKA.players.filter(p => !q || (p.username || '').includes(q));
+    body = `<div class="bk-t"><div class="bk-r hd"><span>اللاعب</span><span>مجموع ودائعه الآن</span><span>ودائع قائمة</span><span>أرباحه حتى الآن</span><span>أقرب انتهاء</span><span></span></div>
+      ${rows.map(p => `<div class="bk-r"><span class="nm">${p.family_code ? `<img src="sigils/${p.family_code}.webp" alt="" onerror="this.remove()">` : ''}${esc(p.username)}</span><span>${c(p.active_sum)}</span><span>${arN(p.active_n)}</span><span class="g">+${c(p.profit_sum)}</span><span>${p.nearest ? (new Date(p.nearest) <= new Date() ? 'حان موعدها' : 'بعد ' + bkLeft(p.nearest)) : '—'}</span>
+        <span class="bt"><button type="button" onclick="BKA.tab='deps';BKA.q='${esc(p.username)}';renderAdminBank()">ودائعه</button><button type="button" onclick="playerCard('${p.user_id}')">بطاقته</button></span></div>`).join('') || '<div class="empty">لا مودعين بعد</div>'}</div>`;
+  } else {
+    const rows = BKA.deps.filter(d => (BKA.tab === 'deps' ? d.status === 'active' : true) && (!q || (d.username || '').includes(q)));
+    body = `<div class="bk-t"><div class="bk-r hd bk6"><span>اللاعب</span><span>المبلغ</span><span>المدة والربح</span><span>${BKA.tab === 'deps' ? 'تنقضي' : 'الحالة'}</span><span>${BKA.tab === 'deps' ? 'أُودعت' : 'الوقت'}</span><span></span></div>
+      ${rows.map(d => `<div class="bk-r bk6"><span class="nm">${d.family_code ? `<img src="sigils/${d.family_code}.webp" alt="" onerror="this.remove()">` : ''}${esc(d.username)}</span><span>${c(d.amount)}</span><span>${d.days === 1 ? 'يوم' : arN(d.days) + ' أيام'} · ${arN(d.rate)}%</span>
+        <span>${BKA.tab === 'deps' ? (new Date(d.matures_at) <= new Date() ? 'حان موعدها' : 'بعد ' + bkLeft(d.matures_at)) : stx(d) + (d.status === 'claimed' ? ' · +' + formatCoins(d.profit) : '')}</span>
+        <span>${BKA.tab === 'deps' ? agoAr(d.created_at) : agoAr(d.closed_at || d.created_at)}</span>
+        <span class="bt">${d.status === 'active' ? `<button type="button" class="red" onclick="cancelDeposit(${d.id})">إلغاء وردّ الأصل</button>` : ''}</span></div>`).join('') || '<div class="empty">لا ودائع</div>'}</div>`;
+  }
+  $('bkaBox').innerHTML = `<div class="bk-top"><span class="tg ${ov.open ? '' : 'off'}">${ov.open ? 'البنك مفتوح' : 'البنك مغلق'}</span><button type="button" class="btn small ghost" onclick="toggleBank(${ov.open ? 'false' : 'true'})">${ov.open ? 'إغلاق البنك مؤقتاً' : 'فتح البنك'}</button>
+      <span class="sp"></span><span class="meta">الأرباح: يوم ${arN(ov.rates['1'])}% · 3 أيام ${arN(ov.rates['3'])}% · 7 أيام ${arN(ov.rates['7'])}% · تُعدّل من إعدادات اللعبة، قسم «البنك الحديدي»</span></div>
+    <div class="bk-k"><div><span>النجوم المودعة الآن</span><b>${c(ov.active_sum)}</b></div><div><span>الأرباح التي دُفعت</span><b>${c(ov.profit_paid)}</b></div><div><span>المودعون الآن</span><b>${arN(ov.depositors)}</b></div><div><span>ودائع تنقضي خلال يوم</span><b>${arN(ov.today)}</b></div></div>
+    <div class="bk-tabs">${tabs.map(([k, n]) => `<button type="button" class="${BKA.tab === k ? 'on' : ''}" onclick="BKA.tab='${k}';renderAdminBank()">${n}</button>`).join('')}</div>
+    <input class="bk-q" placeholder="ابحث باسم لاعب…" value="${esc(BKA.q)}" oninput="BKA.q=this.value;clearTimeout(BKA.t);BKA.t=setTimeout(renderAdminBank,250)">${body}`;
+}
+async function cancelDeposit(id){
+  if(!(await uiConfirm('تُلغى الوديعة ويُرد أصلها إلى خزينة صاحبها دون ربح، وتصله رسالة بذلك.', 'إلغاء الوديعة', 'إلغاء الوديعة', true))) return;
+  const { error } = await sb.rpc('admin_bank_cancel', { p_id: id });
+  if(error){ uiAlert(cleanErr(error), 'تعذر الإلغاء'); return; }
+  toast('أُلغيت الوديعة ورُدّ أصلها'); loadAdminBank();
+}
+async function toggleBank(open){
+  const { error } = await sb.rpc('admin_bank_toggle', { p_open: open });
+  if(error){ uiAlert(cleanErr(error), 'تعذر ذلك'); return; }
+  loadAdminBank();
 }
 let PUB = [];
 async function loadPub(){
