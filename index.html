@@ -1523,6 +1523,21 @@
   .badge.cat{color:var(--gold);border-color:rgba(142,197,232,.35)}
   .counter{display:flex;justify-content:space-between;color:var(--muted);font-size:15px;margin-top:6px}
   .empty{color:var(--muted);text-align:center;padding:24px 0}
+
+  /* ===== شريط الأدوات تحت الرأس ===== */
+  .hbar{width:min(1100px,94vw);display:flex;align-items:center;gap:6px;margin:4px 0 0;padding:6px 8px;background:rgba(14,18,26,.78);border:1px solid rgba(232,196,126,.22);border-radius:14px;backdrop-filter:blur(6px);overflow-x:auto;scrollbar-width:none;position:relative;z-index:30}
+  .hbar::-webkit-scrollbar{display:none} .hbsp{flex:1;min-width:8px}
+  .hbg{display:flex;align-items:center;gap:2px;padding-inline-start:6px;margin-inline-start:4px;border-inline-start:1px solid rgba(232,196,126,.18)} .hbg.hidden{display:none}
+  .hbar .htool{position:relative;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:0;border-radius:10px;background:none;color:#e9dcc0;font-family:var(--fh);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap;filter:none}
+  .hbar .htool:hover,.hbar .htool:focus-visible{background:rgba(232,196,126,.1);color:#f6e7c4;outline:none} .hbar .htool.on{background:rgba(232,196,126,.14)}
+  .hbar .htool > span:first-child{display:inline-flex;width:auto;height:auto;border:0;background:none;color:#e8c47e} .hbar .htool .ti{font-size:19px;line-height:1}
+  .hbar .htool > span:first-child svg{width:20px;height:20px;stroke-width:1.6}
+  .hbar .hl{display:inline!important} .hbar .hlx{display:inline-flex!important;flex-direction:column;align-items:flex-start;line-height:1.15} .hbar .hlx small{font-size:10.5px;color:rgba(233,220,192,.65);font-family:var(--fb);font-weight:400} .hbar .hlx b{font-size:13.5px}
+  .hbar .bestcd.due span:first-child{color:#ffd27a} .hbar .nabn{position:absolute;top:2px;inset-inline-start:4px}
+  .hbar .wclock{display:inline-flex!important;align-items:center;gap:10px;height:40px;padding:0 10px;border:0;background:none;border-radius:10px;color:#e9dcc0;filter:none}
+  .hbar .wclock .wi svg{width:18px;height:18px} .hbar .wclock .wtime,.hbar .wclock .wdate{display:flex!important;flex-direction:column;line-height:1.15} .hbar .wclock .wsep{display:block!important;width:1px;height:24px;background:rgba(232,196,126,.25)}
+  .hbar .wclock b{font-family:var(--fh);font-size:14px;color:#f0e2c2} .hbar .wclock small{font-size:11px;color:rgba(233,220,192,.65)} .hbar .wclock .wtime b{font-size:16px;font-variant-numeric:tabular-nums}
+  @media (max-width:640px){ .hbar{border-radius:12px;padding:4px} .hbar .htool{height:38px;padding:0 9px;font-size:13px} .hbar .wclock .wdate small{display:none} }
 </style>
 </head>
 <body>
@@ -1570,9 +1585,16 @@
   <div class="tk-view"><div class="tk-track" id="tkTrack"></div></div>
 </div>
 <header>
-  <div class="hdrside"><div class="hdrme" id="hdrMe"></div><div class="admtools admin-only hidden"><button type="button" class="atool bestcd" onclick="openBestWeek()" title="مقال الأسبوع"><span class="atic" id="bcdSeal"></span><span class="atx"><small>مقال الأسبوع</small><b id="bcdT">…</b></span></button><span class="atsep"></span><button type="button" class="atool" onclick="openNewArticles()" title="مقالات جديدة"><span class="atic" id="nabSeal"></span><span class="atx"><small>مقالات جديدة</small><b id="newArtC">لا جديد</b></span><em class="nabn hidden" id="newArtN"></em></button></div><div class="admtools crtools"><button type="button" class="atool" onclick="openCouncil()" title="المجلس المصغر"><span class="atic" id="scSeal"></span><span class="atl">المجلس المصغر</span></button><span class="atsep"></span><button type="button" class="atool" onclick="openRealms()" title="سادة الممالك"><span class="atic" id="rlSeal"></span><span class="atl">سادة الممالك</span></button><span class="atsep"></span><button type="button" class="atool" onclick="openHouseLords()" title="سادة العائلات"><span class="atic" id="hlSeal"></span><span class="atl">سادة العائلات</span></button></div><a class="howbtn hide-adm" href="#howto" title="كيف تلعب"><span class="hb-seal" id="howSeal"></span><span>كيف تلعب</span></a><span class="wclock" id="wClock" tabindex="0"></span><button class="howbtn coinbtn" type="button" onclick="coinGuide()" aria-label="دليل الممالك"><span class="hb-seal gseal"></span><span>دليل الممالك</span></button></div>
+  <div class="hdrside"><div class="hdrme" id="hdrMe"></div></div>
   <a class="brand" href="#articles"><h1 class="wordmark">عالم الجليد والنار</h1></a>
 </header>
+<div class="hbar" id="hbar">
+  <span class="wclock" id="wClock" tabindex="0"></span>
+  <span class="hbsp"></span>
+  <div class="hbg hide-adm"><a class="htool howbtn" href="#howto"><span id="howSeal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12z" /> <path d="M19 16h-12a2 2 0 0 0 -2 2" /> <path d="M9 8h6" /> </svg></span><span class="hl">كيف تلعب</span></a><button class="htool coinbtn" type="button" onclick="coinGuide()"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M9 14c0 1.657 2.686 3 6 3s6 -1.343 6 -3s-2.686 -3 -6 -3s-6 1.343 -6 3z" /> <path d="M9 14v4c0 1.656 2.686 3 6 3s6 -1.344 6 -3v-4" /> <path d="M3 6c0 1.072 1.144 2.062 3 2.598s4.144 .536 6 0c1.856 -.536 3 -1.526 3 -2.598c0 -1.072 -1.144 -2.062 -3 -2.598s-4.144 -.536 -6 0c-1.856 .536 -3 1.526 -3 2.598z" /> <path d="M3 6v10c0 .888 .772 1.45 2 2" /> <path d="M3 11c0 .888 .772 1.45 2 2" /> </svg></span><span class="hl">دليل الممالك</span></button></div>
+  <div class="hbg crtools"><button type="button" class="htool" onclick="openCouncil()"><span id="scSeal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M12 6l4 6l5 -4l-2 10h-14l-2 -10l5 4z" /> </svg></span><span class="hl">المجلس المصغر</span></button><button type="button" class="htool" onclick="openRealms()"><span id="rlSeal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M12 18.5l-3 -1.5l-6 3v-13l6 -3l6 3l6 -3v7.5" /> <path d="M9 4v13" /> <path d="M15 7v5.5" /> <path d="M21.121 20.121a3 3 0 1 0 -4.242 0c.418 .419 1.125 1.045 2.121 1.879c1.051 -.89 1.759 -1.516 2.121 -1.879z" /> <path d="M19 18v.01" /> </svg></span><span class="hl">سادة الممالك</span></button><button type="button" class="htool" onclick="openHouseLords()"><span id="hlSeal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M15 19v-2a3 3 0 0 0 -6 0v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-14h4v3h3v-3h4v3h3v-3h4v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" /> <path d="M3 11l18 0" /> </svg></span><span class="hl">سادة العائلات</span></button></div>
+  <div class="hbg admin-only hidden"><button type="button" class="htool bestcd" onclick="openBestWeek()"><span id="bcdSeal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M12 9m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0" /> <path d="M12 15l3.4 5.89l1.598 -3.233l3.598 .232l-3.4 -5.889" /> <path d="M6.802 12l-3.4 5.89l3.598 -.233l1.598 3.232l3.4 -5.889" /> </svg></span><span class="hl hlx"><small>مقال الأسبوع</small><b id="bcdT">…</b></span></button><button type="button" class="htool" onclick="openNewArticles()"><span id="nabSeal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M14 3v4a1 1 0 0 0 1 1h4" /> <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" /> <path d="M9 9l1 0" /> <path d="M9 13l6 0" /> <path d="M9 17l6 0" /> </svg></span><span class="hl hlx"><small>مقالات جديدة</small><b id="newArtC">لا جديد</b></span><em class="nabn hidden" id="newArtN"></em></button></div>
+</div>
 
 <nav id="nav">
   <a href="#articles" data-r="articles">المقالات</a>
@@ -3042,11 +3064,11 @@ function renderClock(){
     <span class="wtime"><b>${w.tm}</b><small>${w.part}</small></span>
     <span class="wsep" aria-hidden="true"></span>
     <span class="wdate"><b>${w.d.toLocaleString('ar')} من القمر ${ordinal(w.mo)}</b>${w.name ? `<small>${w.name}</small>` : ''}</span>
-    <span class="tip">${w.name ? w.name + ' · ' : ''}اليوم ${ordinal(w.d)} من القمر ${ordinal(w.mo)} من العام</span>`;
+    `;
   el.setAttribute('aria-label', `${w.name ? w.name + '، ' : ''}الساعة ${w.tm} ${w.part}، اليوم ${ordinal(w.d)} من القمر ${ordinal(w.mo)} من العام`);
 }
 renderClock(); setInterval(renderClock, 20000);
-document.querySelectorAll('.gseal').forEach(e => e.innerHTML = guideIcon());
+
 let CG_TAB = 'coins';
 function guideIcon(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="#e8c47e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6"/><path d="M6 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2"/><circle cx="12.5" cy="11" r="3.6"/><path d="M12.5 7.4V5.6M12.5 16.4v-1.8M8.9 11H7.1M17.9 11h-1.8"/><path d="M12.5 11l1.6-1.2"/></svg>'; }
 const WH_INFO = [
@@ -4204,10 +4226,8 @@ async function giftAll(){
 
 // ===== المجلس المصغر =====
 const SC_IC = { 2:'crown', 3:'book', 5:'spies', 6:'key', 7:'coin', 8:'ship', 9:'shield' };
-document.addEventListener('DOMContentLoaded', () => { if($('scSeal')) $('scSeal').innerHTML = icon('crown'); });
-if($('scSeal')) $('scSeal').innerHTML = icon('crown');
-if($('rlSeal')) $('rlSeal').innerHTML = icon('map');
-if($('hlSeal')) $('hlSeal').innerHTML = icon('castle');
+
+
 async function openCouncil(){
   const [{ data, error }] = await Promise.all([sb.rpc('small_council'), sigilColors()]);
   if(error){ uiAlert(cleanErr(error), 'المجلس المصغر'); return; }
