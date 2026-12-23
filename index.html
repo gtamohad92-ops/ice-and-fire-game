@@ -868,12 +868,13 @@
   .bkd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:12px} .bkd.ready{border-color:rgba(127,211,154,.5);background:rgba(127,211,154,.06)}
   .bkd b{font-family:var(--fh);font-size:17px} .bkd small{display:block;font-size:12px;color:var(--muted)} .bkdr{display:flex;align-items:center;gap:10px;flex-wrap:wrap} .bkdr span{font-size:12.5px;color:var(--muted)} .bkdr .ok{color:#7fd39a} .bkdr .btn{width:auto} .bkd.done{opacity:.75} .bkdt{font-size:12px;color:var(--muted)}
   @media (max-width:640px){ .bkhero{background:linear-gradient(180deg,rgba(14,17,24,.4),rgba(14,17,24,.95) 70%),url(art/ironbank.webp) center/cover} .bkopts{grid-template-columns:1fr} }
-  .capl{border:1px solid rgba(231,128,107,.3)} .caph{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(90deg,rgba(20,16,12,.9),rgba(40,28,18,.9));border-bottom:1px solid rgba(255,255,255,.06)}
+  .capl{border:1px solid rgba(231,128,107,.3)} .caph{display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:120px;background:linear-gradient(to left,rgba(14,17,24,.85) 0%,rgba(14,17,24,.35) 45%,rgba(14,17,24,0) 65%),url(art/prison.webp?v=1) left 6%/cover no-repeat,#10141d;border-bottom:1px solid rgba(255,255,255,.06)}
   .caph b{display:block;font-family:var(--fh);font-size:16px;color:#f0dcae} .caph small{color:var(--muted);font-size:12.5px}
   .capic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:rgba(232,196,126,.12);border:1px solid rgba(232,196,126,.4);color:#e8c47e;flex:none} .capic .ic{width:20px;height:20px} .capic.big{width:64px;height:64px} .capic.big .ic{width:32px;height:32px}
   .capu{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0} .capu span{padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.06);font-size:12.5px} .capu.sm{margin:0} .capu.sm span{font-size:11.5px;padding:2px 7px}
   .capb{margin-top:12px} .capb .btn{width:auto;display:inline-flex}
-  .prhero{display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:18px;border:1px solid rgba(232,196,126,.3);background:linear-gradient(135deg,rgba(40,28,18,.7),rgba(14,17,24,.9));margin-bottom:12px} .prhero h2{margin:0 0 4px;font-family:var(--fh);color:#e8c47e} .prhero p{margin:0;color:#c9d2db;line-height:1.8}
+  .prhero{position:relative;min-height:260px;margin:-6px -6px 14px;border-radius:18px;overflow:hidden;background:linear-gradient(270deg,rgba(14,17,24,.96) 0%,rgba(14,17,24,.8) 38%,rgba(14,17,24,0) 62%),url(art/prison.webp) left 15%/cover no-repeat,#10141d;display:flex;align-items:center} .prhero h2{margin:10px 0 8px;font-family:var(--fh);font-size:28px;color:#e8c47e}
+  @media (max-width:640px){ .prhero{background:linear-gradient(180deg,rgba(14,17,24,.4),rgba(14,17,24,.95) 70%),url(art/prison.webp) center/cover} } .prhero p{margin:0;color:#c9d2db;line-height:1.8}
   .prd .tm{color:#e8a35a} .prcap{font-size:12px;color:var(--muted);font-family:var(--fb, inherit);margin-inline-start:8px}
   .prwarn{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid rgba(232,163,90,.5);background:rgba(232,163,90,.08);color:#f0c08a;margin-bottom:10px;font-size:13.5px} .prwarn .ic{width:16px;height:16px}
   .bk-k .cn b,.tnch .cn b{display:inline;font-size:inherit} .bk-k .cns{display:inline-flex;flex-wrap:wrap;gap:2px 8px;font-size:19px}
@@ -4647,7 +4648,7 @@ async function loadPrison(){
   if(error || !data){ box.innerHTML = `<div class="empty">${esc(error ? cleanErr(error) : 'تعذر فتح السجن')}</div>`; return; }
   PR = data;
   const st = s => ({ ransomed:'فُديت', released:'أُطلق سراحهم', watch:'أُرسلوا إلى حرس الليل', freed:'بأمر المايستر' }[s] || s);
-  box.innerHTML = `<div class="prhero"><span class="capic big">${icon('key')}</span><div><h2>السجن</h2><p>من انتصر في معركة أسر بعض رجال خصمه. يستردّهم صاحبهم بالفدية خلال المهلة، وإلا صار أمرهم بيد آسرهم.</p></div></div>
+  box.innerHTML = `<div class="prhero"><div class="bkhero-tx"><span class="capic big">${icon('key')}</span><h2>السجن</h2><p>من انتصر في معركة أسر بعض رجال خصمه. يستردّهم صاحبهم بالفدية خلال المهلة، وإلا صار أمرهم بيد آسرهم.</p></div></div>
     <h3 class="bkh">رجالي في الأسر</h3>
     ${data.mine.length ? `<div class="bkl">${data.mine.map(c => `<div class="bkd prd"><div><b>عند ${esc(c.by)}</b><div class="capu">${capUnits(c.units)}</div></div>
       <div class="bkdr"><span class="tm">بقي ${bkLeft(c.deadline)}</span><span>الفدية ${coinsHtml(c.ransom)}</span><button type="button" class="btn small" onclick="capPay(${c.id}, ${c.ransom})">ادفع الفدية</button><button type="button" class="btn small ghost" onclick="capLeave(${c.id})">اتركهم</button></div></div>`).join('')}</div>`
