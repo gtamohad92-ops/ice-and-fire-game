@@ -1929,8 +1929,8 @@
       <button data-p="giftall" onclick="admPane('giftall')"><i class="aic" data-ic="crown"></i><span>هدية للجميع</span></button>
       <button data-p="alliances" onclick="admPane('alliances')"><i class="aic" data-ic="castle"></i><span>التحالفات</span><em class="anb hidden" id="admAllyN"></em></button>
       <button data-p="lordl" onclick="admPane('lordl')"><i class="aic" data-ic="crown"></i><span>رسائل السيادة</span></button>
-      <button data-p="bank" onclick="admPane('bank')"><i class="aic" data-ic="coin"></i><span>البنك الحديدي</span></button>
-      <button data-p="tourney" onclick="admPane('tourney')"><i class="aic" data-ic="trophy"></i><span>البطولة</span></button>
+      <button data-p="bank" onclick="admPane('bank')"><i class="aic" data-ic="coin"></i><span>البنك الحديدي</span><em class="anb hidden" id="admBankN"></em></button>
+      <button data-p="tourney" onclick="admPane('tourney')"><i class="aic" data-ic="trophy"></i><span>البطولة</span><em class="anb hidden" id="admTnN"></em></button>
       <button data-p="pub" onclick="admPane('pub')"><i class="aic" data-ic="book"></i><span>المقالات المنشورة</span></button>
       <button data-p="idle" onclick="admPane('idle')"><i class="aic" data-ic="user"></i><span>اللاعبون الخاملون</span></button>
       <button data-p="letters" onclick="admPane('letters')"><i class="aic" data-ic="mail"></i><span>الرسائل الجماعية</span></button>
@@ -3116,9 +3116,9 @@ function admPane(p){
   if(p === 'lordl') loadLordLetters();
   if(p === 'idle') loadIdle();
   if(p === 'pub') loadPub();
-  if(p === 'bank') loadAdminBank();
+  if(p === 'bank'){ loadAdminBank(); if(CHATN.bank){ CHATN.bank = 0; sb.rpc('admin_chat_seen', { p_kind: 'bank', p_a: null }).then(() => updateAdmBadges()); } }
   if(p === 'letters') loadLetters();
-  if(p === 'tourney') loadAdminTourney();
+  if(p === 'tourney'){ loadAdminTourney(); if(CHATN.tourney){ CHATN.tourney = 0; sb.rpc('admin_chat_seen', { p_kind: 'tourney', p_a: null }).then(() => updateAdmBadges()); } }
   if(p === 'backup') bkShowLast();
   if(p === 'giftall') loadGiftAll();
   if(p === 'best') loadBestTop();
@@ -3910,10 +3910,11 @@ async function updateAdmBadges(){
   set('admCmtN', data.cmts || 0);
   const { data: cn } = await sb.rpc('admin_chat_new'); CHATN = cn || { threads: [], allies: [] };
   const dmN = CHATN.threads.reduce((a, t) => a + Number(t.n), 0), alN = CHATN.allies.reduce((a, t) => a + Number(t.n), 0);
-  set('modNewN', dmN); set('admAllyN', alN);
-  set('admTotal', rep + Number(data.mail) + Number(data.cmts || 0) + dmN + alN);
-  if(CHAT_PREV && (dmN > CHAT_PREV.dm || alN > CHAT_PREV.al)) toast(dmN > CHAT_PREV.dm ? 'رسائل جديدة بين اللاعبين' : 'رسائل جديدة في التحالفات');
-  CHAT_PREV = { dm: dmN, al: alN };
+  const tnN = Number(CHATN.tourney || 0), bkN = Number(CHATN.bank || 0);
+  set('modNewN', dmN); set('admAllyN', alN); set('admTnN', tnN); set('admBankN', bkN);
+  set('admTotal', rep + Number(data.mail) + Number(data.cmts || 0) + dmN + alN + tnN + bkN);
+  if(CHAT_PREV){ const tw = [dmN > CHAT_PREV.dm && 'رسائل جديدة بين اللاعبين', alN > CHAT_PREV.al && 'رسائل جديدة في التحالفات', tnN > CHAT_PREV.tn && 'مشاركون جدد في البطولة', bkN > CHAT_PREV.bk && 'حركة جديدة في البنك الحديدي'].filter(Boolean); if(tw.length) toast(tw.join(' · ')); }
+  CHAT_PREV = { dm: dmN, al: alN, tn: tnN, bk: bkN };
   if($('moList') && MOD.tab === 'threads') renderModList();
   if($('aalList') && document.querySelector('.apane[data-p="alliances"].on')) loadAdminAlliances();
   const items = [];
@@ -3925,6 +3926,8 @@ async function updateAdmBadges(){
   if(Number(data.t)) items.push(['reports', 'tower', `${arN(data.t)} ${Number(data.t) === 1 ? 'رسالة تهديد جديدة' : 'رسائل تهديد جديدة'}`, 't']);
   if(Number(data.s)) items.push(['reports', 'spies', `${arN(data.s)} ${Number(data.s) === 1 ? 'مهمة تجسس جديدة' : 'مهام تجسس جديدة'}`, 's']);
   if(dmN) items.push(['__mod', 'mail', `${arN(dmN)} ${dmN === 1 ? 'رسالة جديدة' : 'رسائل جديدة'} بين اللاعبين`]);
+  if(tnN) items.push(['tourney', 'trophy', `${arN(tnN)} ${tnN === 1 ? 'مشارك جديد' : 'مشاركين جدد'} في بطولة الفرسان`]);
+  if(bkN) items.push(['bank', 'coin', `${arN(bkN)} ${bkN === 1 ? 'حركة جديدة' : 'حركات جديدة'} في البنك الحديدي`]);
   if(alN) items.push(['alliances', 'castle', `${arN(alN)} ${alN === 1 ? 'رسالة جديدة' : 'رسائل جديدة'} في التحالفات`]);
   if(Number(data.camps)) items.push(['camps', 'flag', `${arN(data.camps)} ${Number(data.camps) === 1 ? 'حملة تُحشد الآن' : 'حملات تُحشد الآن'}`]);
   const box = $('admAlerts');

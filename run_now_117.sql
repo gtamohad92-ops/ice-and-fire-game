@@ -6,7 +6,7 @@ create policy "players read messages" on messages for select using (
     or coalesce(sender, 'maester') not in ('maester', 'gold', 'bank', 'tourney')
     or created_at >= (select p.created_at - interval '5 minutes' from profiles p where p.id = auth.uid())));
 
--- 2) تنبيهات المايستر بالمحادثات الجديدة بين اللاعبين ورسائل التحالفات
+-- 2) تنبيهات المايستر: المحادثات بين اللاعبين، رسائل التحالفات، المشاركون في البطولة، ودائع البنك
 insert into admin_seen (k, seen_at) values ('chat_base', now()) on conflict (k) do nothing;
 create index if not exists dm_created on direct_messages (created_at desc);
 create index if not exists am_created on alliance_messages (created_at desc);
@@ -27,7 +27,10 @@ begin
     'allies', (select coalesce(json_agg(json_build_object('family_code', y.f, 'n', y.n)), '[]'::json) from (
       select a.family_code f, count(*) n from alliance_messages a left join admin_seen s on s.k = 'ally:' || a.family_code
       where a.created_at > base and a.created_at > coalesce(s.seen_at, base) and a.user_id is not null
-      group by 1) y));
+      group by 1) y),
+    'tourney', (select count(*) from tourney_entries e where e.created_at > greatest(base, coalesce((select seen_at from admin_seen where k = 'tourney'), base))),
+    'bank', (select count(*) from bank_deposits d, lateral (select greatest(base, coalesce((select seen_at from admin_seen where k = 'bank'), base)) t) z
+      where d.created_at > z.t or (d.closed_at > z.t and d.status in ('claimed', 'withdrawn'))));
 end $$;
 
 create or replace function admin_chat_seen(p_kind text, p_a text, p_b text default null) returns void
@@ -37,9 +40,10 @@ begin
   if not is_admin() then raise exception 'غير مصرح'; end if;
   if p_kind = 'dm' then v_k := 'dm:' || least(p_a::uuid, p_b::uuid) || ':' || greatest(p_a::uuid, p_b::uuid);
   elsif p_kind = 'ally' then v_k := 'ally:' || p_a;
+  elsif p_kind in ('tourney', 'bank') then v_k := p_kind;
   elsif p_kind = 'all' then
     insert into admin_seen (k, seen_at) values ('chat_base', now()) on conflict (k) do update set seen_at = now();
-    delete from admin_seen where k like 'dm:%' or k like 'ally:%';
+    delete from admin_seen where k like 'dm:%' or k like 'ally:%' or k in ('tourney', 'bank');
     return;
   else raise exception 'غير معروف'; end if;
   insert into admin_seen (k, seen_at) values (v_k, now()) on conflict (k) do update set seen_at = now();
