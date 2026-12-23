@@ -868,6 +868,17 @@
   .bkd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:12px} .bkd.ready{border-color:rgba(127,211,154,.5);background:rgba(127,211,154,.06)}
   .bkd b{font-family:var(--fh);font-size:17px} .bkd small{display:block;font-size:12px;color:var(--muted)} .bkdr{display:flex;align-items:center;gap:10px;flex-wrap:wrap} .bkdr span{font-size:12.5px;color:var(--muted)} .bkdr .ok{color:#7fd39a} .bkdr .btn{width:auto} .bkd.done{opacity:.75} .bkdt{font-size:12px;color:var(--muted)}
   @media (max-width:640px){ .bkhero{background:linear-gradient(180deg,rgba(14,17,24,.4),rgba(14,17,24,.95) 70%),url(art/ironbank.webp) center/cover} .bkopts{grid-template-columns:1fr} }
+  .capl{border:1px solid rgba(231,128,107,.3)} .caph{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(90deg,rgba(20,16,12,.9),rgba(40,28,18,.9));border-bottom:1px solid rgba(255,255,255,.06)}
+  .caph b{display:block;font-family:var(--fh);font-size:16px;color:#f0dcae} .caph small{color:var(--muted);font-size:12.5px}
+  .capic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:rgba(232,196,126,.12);border:1px solid rgba(232,196,126,.4);color:#e8c47e;flex:none} .capic .ic{width:20px;height:20px} .capic.big{width:64px;height:64px} .capic.big .ic{width:32px;height:32px}
+  .capu{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0} .capu span{padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.06);font-size:12.5px} .capu.sm{margin:0} .capu.sm span{font-size:11.5px;padding:2px 7px}
+  .capb{margin-top:12px} .capb .btn{width:auto;display:inline-flex}
+  .prhero{display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:18px;border:1px solid rgba(232,196,126,.3);background:linear-gradient(135deg,rgba(40,28,18,.7),rgba(14,17,24,.9));margin-bottom:12px} .prhero h2{margin:0 0 4px;font-family:var(--fh);color:#e8c47e} .prhero p{margin:0;color:#c9d2db;line-height:1.8}
+  .prd .tm{color:#e8a35a} .prcap{font-size:12px;color:var(--muted);font-family:var(--fb, inherit);margin-inline-start:8px}
+  .prwarn{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid rgba(232,163,90,.5);background:rgba(232,163,90,.08);color:#f0c08a;margin-bottom:10px;font-size:13.5px} .prwarn .ic{width:16px;height:16px}
+  .bk-k .cn b,.tnch .cn b{display:inline;font-size:inherit} .bk-k .cns{display:inline-flex;flex-wrap:wrap;gap:2px 8px;font-size:19px}
+  .lordls{display:flex;flex-direction:column;gap:12px} .lordli .meta{margin-bottom:4px}
+  .prtops{display:grid;grid-template-columns:1fr 1fr;gap:14px} .prtops h4{margin:0 0 8px;font-family:var(--fh)} .bk-r.prr{grid-template-columns:.3fr 1.6fr 1fr .8fr 1fr} @media (max-width:900px){ .prtops{grid-template-columns:1fr} }
   .tnhero{position:relative;min-height:260px;margin:-6px -6px 18px;border-radius:18px;overflow:hidden;background:linear-gradient(270deg,rgba(14,17,24,.96) 0%,rgba(14,17,24,.8) 38%,rgba(14,17,24,0) 62%),url(art/tourney.webp) left 25%/cover no-repeat,#14110b;display:flex;align-items:center}
   .tnhero h2{margin:10px 0 8px;font-family:var(--fh);font-size:28px;color:#e8c47e} .tnhero p{margin:0;color:#d3dbe3;line-height:1.9} .tnic .ic{width:46px;height:46px;color:#e8c47e}
   .tnk{grid-template-columns:repeat(3,1fr)} .tnk b{font-size:20px}
@@ -1566,6 +1577,7 @@
   <a href="#castles" data-r="castles" class="auth-only">القلاع</a>
   <a href="#bank" data-r="bank" class="player-only hidden">البنك</a>
   <a href="#tourney" data-r="tourney" class="player-only hidden">البطولة</a>
+  <a href="#prison" data-r="prison" class="player-only hidden">السجن <span id="prisonN" class="badge pending hidden"></span></a>
   <a href="#alliance" data-r="alliance" class="player-only hidden">التحالف <span id="alN" class="badge hidden"></span></a>
   <a href="#houses" data-r="houses" class="admin-only hidden">العائلات</a>
   <a href="#lords" data-r="lords" class="admin-only hidden">حماة القلاع</a>
@@ -1847,6 +1859,7 @@
 <section id="v-alliance" class="card hidden"><div id="alBox"></div></section>
 <section id="v-bank" class="card hidden"><div id="bkBox"></div></section>
 <section id="v-tourney" class="card hidden"><div id="tnBox"></div></section>
+<section id="v-prison" class="card hidden"><div id="prBox"></div></section>
 
 <!-- العائلات وأفرادها -->
 <section id="v-houses" class="card hidden">
@@ -1931,6 +1944,7 @@
       <button data-p="lordl" onclick="admPane('lordl')"><i class="aic" data-ic="crown"></i><span>رسائل السيادة</span></button>
       <button data-p="bank" onclick="admPane('bank')"><i class="aic" data-ic="coin"></i><span>البنك الحديدي</span><em class="anb hidden" id="admBankN"></em></button>
       <button data-p="tourney" onclick="admPane('tourney')"><i class="aic" data-ic="trophy"></i><span>البطولة</span><em class="anb hidden" id="admTnN"></em></button>
+      <button data-p="prison" onclick="admPane('prison')"><i class="aic" data-ic="key"></i><span>السجون</span><em class="anb hidden" id="admPrN"></em></button>
       <button data-p="pub" onclick="admPane('pub')"><i class="aic" data-ic="book"></i><span>المقالات المنشورة</span></button>
       <button data-p="idle" onclick="admPane('idle')"><i class="aic" data-ic="user"></i><span>اللاعبون الخاملون</span></button>
       <button data-p="letters" onclick="admPane('letters')"><i class="aic" data-ic="mail"></i><span>الرسائل الجماعية</span></button>
@@ -2008,6 +2022,7 @@
     <div class="sub">التحالفات المفتوحة، ومحادثات أبناء كل عائلة.</div><div id="aalList"></div></div>
    <div class="apane" data-p="lordl"><h3 class="aph">رسائل السيادة</h3>
     <div class="sub">الرسائل التي تصل اللاعبين حين تتغيّر سيادة العائلات والممالك ومقاعد المجلس المصغر، كما تظهر في صناديقهم.</div><div id="lordList"></div></div>
+   <div class="apane" data-p="prison"><h3 class="aph">السجون</h3><div class="sub">الأسرى في سجون اللاعبين، والفديات، وسجلها ورسائلها</div><div id="praBox"></div></div>
    <div class="apane" data-p="tourney"><h3 class="aph">بطولة الفرسان</h3><div class="sub">البطولة الأسبوعية، مشاركوها ومبارزاتها وسجلها</div><div id="tnaBox"></div></div>
    <div class="apane" data-p="bank"><h3 class="aph">البنك الحديدي</h3><div class="sub">ودائع اللاعبين وأرباحها</div><div id="bkaBox"></div>
 </div>
@@ -2135,7 +2150,7 @@ async function route(){
   let r = (location.hash || '#articles').slice(1);
   let id = null;
   if(r.startsWith('article/')){ id = r.split('/')[1]; r = 'article'; }
-  if(['write','me','admin','inbox','alerts','players','market','war','castles','board','moderation','houses','lords','alliance','bank','tourney'].includes(r) && !me){ location.hash = '#login'; return; }
+  if(['write','me','admin','inbox','alerts','players','market','war','castles','board','moderation','houses','lords','alliance','bank','tourney','prison'].includes(r) && !me){ location.hash = '#login'; return; }
   if(['admin','alerts','players','moderation','houses','lords'].includes(r) && !me.is_admin){ location.hash = '#articles'; return; }
   if(r === 'login' && me && $('doneBox').classList.contains('hidden')){ location.hash = '#articles'; return; }
   if(r === 'login' && !me) showTab($('tabSignup').classList.contains('active') ? 'signup' : 'login');
@@ -2173,6 +2188,7 @@ async function route(){
   if(r === 'alliance') loadAlliance();
   if(r === 'bank') loadBank();
   if(r === 'tourney') loadTourney();
+  if(r === 'prison') loadPrison();
   if(r === 'lords')    loadLords();
 }
 window.addEventListener('hashchange', route);
@@ -2196,7 +2212,7 @@ function updateNav(){
   document.querySelectorAll('.admin-only').forEach(e => e.classList.toggle('hidden', !(me && me.is_admin)));
   document.body.classList.toggle('is-mst', !!(me && me.is_admin));
   document.querySelectorAll('.player-only').forEach(e => e.classList.toggle('hidden', !(me && !me.is_admin)));
-  updateUnread(); updateAlertCount(); updateNewArts(); updateAdmBadges(); loadBestCycle(); updateAlliN(); claimDaily(); renderHeaderMe(); updateRepCount(); loadNews(); loadWatch(); runAutoEvents(); if(me && !me.is_admin) sb.rpc('touch_seen').then(() => {});
+  updateUnread(); updateAlertCount(); updateNewArts(); updateAdmBadges(); loadBestCycle(); updateAlliN(); updatePrisonN(); claimDaily(); renderHeaderMe(); updateRepCount(); loadNews(); loadWatch(); runAutoEvents(); if(me && !me.is_admin) sb.rpc('touch_seen').then(() => {});
   if(me && !me.is_admin){ let seen = true; try { seen = !!localStorage.getItem('tut_seen_' + me.id); } catch(e){}
     if(!seen) location.hash = '#howto'; }
 }
@@ -3118,12 +3134,13 @@ function admPane(p){
   if(p === 'pub') loadPub();
   if(p === 'bank'){ loadAdminBank(); if(CHATN.bank){ CHATN.bank = 0; sb.rpc('admin_chat_seen', { p_kind: 'bank', p_a: null }).then(() => updateAdmBadges()); } }
   if(p === 'letters') loadLetters();
+  if(p === 'prison'){ loadAdminPrison(); if(CHATN.prison){ CHATN.prison = 0; sb.rpc('admin_chat_seen', { p_kind: 'prison', p_a: null }).then(() => updateAdmBadges()); } }
   if(p === 'tourney'){ loadAdminTourney(); if(CHATN.tourney){ CHATN.tourney = 0; sb.rpc('admin_chat_seen', { p_kind: 'tourney', p_a: null }).then(() => updateAdmBadges()); } }
   if(p === 'backup') bkShowLast();
   if(p === 'giftall') loadGiftAll();
   if(p === 'best') loadBestTop();
 }
-const SET_GROUPS = { economy:'الاقتصاد والمكافآت', articles:'المقالات والقراءة', war:'المعارك والتجسس', threats:'التهديدات', gifts:'الموارد والرسائل وحرس الليل', families:'العائلات', bank:'البنك الحديدي', tourney:'بطولة الفرسان' };
+const SET_GROUPS = { economy:'الاقتصاد والمكافآت', articles:'المقالات والقراءة', war:'المعارك والتجسس', threats:'التهديدات', gifts:'الموارد والرسائل وحرس الليل', families:'العائلات', bank:'البنك الحديدي', tourney:'بطولة الفرسان', prison:'الأسرى والفدية' };
 let SETTINGS = [];
 async function loadSettings(){
   const { data, error } = await sb.rpc('admin_settings');
@@ -3910,11 +3927,11 @@ async function updateAdmBadges(){
   set('admCmtN', data.cmts || 0);
   const { data: cn } = await sb.rpc('admin_chat_new'); CHATN = cn || { threads: [], allies: [] };
   const dmN = CHATN.threads.reduce((a, t) => a + Number(t.n), 0), alN = CHATN.allies.reduce((a, t) => a + Number(t.n), 0);
-  const tnN = Number(CHATN.tourney || 0), bkN = Number(CHATN.bank || 0);
-  set('modNewN', dmN); set('admAllyN', alN); set('admTnN', tnN); set('admBankN', bkN);
-  set('admTotal', rep + Number(data.mail) + Number(data.cmts || 0) + dmN + alN + tnN + bkN);
-  if(CHAT_PREV){ const tw = [dmN > CHAT_PREV.dm && 'رسائل جديدة بين اللاعبين', alN > CHAT_PREV.al && 'رسائل جديدة في التحالفات', tnN > CHAT_PREV.tn && 'مشاركون جدد في البطولة', bkN > CHAT_PREV.bk && 'حركة جديدة في البنك الحديدي'].filter(Boolean); if(tw.length) toast(tw.join(' · ')); }
-  CHAT_PREV = { dm: dmN, al: alN, tn: tnN, bk: bkN };
+  const tnN = Number(CHATN.tourney || 0), bkN = Number(CHATN.bank || 0), prN = Number(CHATN.prison || 0);
+  set('modNewN', dmN); set('admAllyN', alN); set('admTnN', tnN); set('admBankN', bkN); set('admPrN', prN);
+  set('admTotal', rep + Number(data.mail) + Number(data.cmts || 0) + dmN + alN + tnN + bkN + prN);
+  if(CHAT_PREV){ const tw = [dmN > CHAT_PREV.dm && 'رسائل جديدة بين اللاعبين', alN > CHAT_PREV.al && 'رسائل جديدة في التحالفات', tnN > CHAT_PREV.tn && 'مشاركون جدد في البطولة', bkN > CHAT_PREV.bk && 'حركة جديدة في البنك الحديدي', prN > CHAT_PREV.pr && 'أسرى أو فديات جديدة'].filter(Boolean); if(tw.length) toast(tw.join(' · ')); }
+  CHAT_PREV = { dm: dmN, al: alN, tn: tnN, bk: bkN, pr: prN };
   if($('moList') && MOD.tab === 'threads') renderModList();
   if($('aalList') && document.querySelector('.apane[data-p="alliances"].on')) loadAdminAlliances();
   const items = [];
@@ -3927,6 +3944,7 @@ async function updateAdmBadges(){
   if(Number(data.s)) items.push(['reports', 'spies', `${arN(data.s)} ${Number(data.s) === 1 ? 'مهمة تجسس جديدة' : 'مهام تجسس جديدة'}`, 's']);
   if(dmN) items.push(['__mod', 'mail', `${arN(dmN)} ${dmN === 1 ? 'رسالة جديدة' : 'رسائل جديدة'} بين اللاعبين`]);
   if(tnN) items.push(['tourney', 'trophy', `${arN(tnN)} ${tnN === 1 ? 'مشارك جديد' : 'مشاركين جدد'} في بطولة الفرسان`]);
+  if(prN) items.push(['prison', 'key', `${arN(prN)} ${prN === 1 ? 'حالة أسر أو فدية جديدة' : 'حالات أسر وفدية جديدة'} في السجون`]);
   if(bkN) items.push(['bank', 'coin', `${arN(bkN)} ${bkN === 1 ? 'حركة جديدة' : 'حركات جديدة'} في البنك الحديدي`]);
   if(alN) items.push(['alliances', 'castle', `${arN(alN)} ${alN === 1 ? 'رسالة جديدة' : 'رسائل جديدة'} في التحالفات`]);
   if(Number(data.camps)) items.push(['camps', 'flag', `${arN(data.camps)} ${Number(data.camps) === 1 ? 'حملة تُحشد الآن' : 'حملات تُحشد الآن'}`]);
@@ -4362,7 +4380,7 @@ function lordLetter(f){
     <div class="lordh"><img src="sigils/${f.family}.webp" alt="" onerror="this.remove()"><div><span>${f.k === 'court' ? (f.gain ? 'المجلس المصغر' : 'الخروج من المجلس') : f.gain ? (f.k === 'realm' ? 'سيادة المملكة' : 'سيادة العائلة') : 'انتقال السيادة'}</span><b>${esc(f.gain ? f.title : f.fam)}</b></div></div>
     <div class="mlb"><div class="mtx">${esc(f.text)}</div><div class="mdt">بختم المايستر الأكبر</div></div></article>`;
 }
-function dmCard(b, mine){ const g = giftOf(b); if(g) return giftBubble(g, mine); const f = fallOf(b); if(f) return fallLetter(f); const l = lordOf(b); if(l) return lordLetter(l); return esc(b); }
+function dmCard(b, mine){ const cp = capOf(b); if(cp) return capLetter(cp); const g = giftOf(b); if(g) return giftBubble(g, mine); const f = fallOf(b); if(f) return fallLetter(f); const l = lordOf(b); if(l) return lordLetter(l); return esc(b); }
 function fallLetter(f){
   return `<article class="mletter fall" style="--grad:${gradFor(f.family)};--fallimg:url(art/fall/${f.family}.webp)"><div class="mhero mlh mimg fallimg"><div class="crest"><img src="sigils/${f.family}.webp" alt="" onerror="this.remove()"></div><div><b>انهار التحالف</b><div class="msub">${esc(f.name)}</div></div></div>
     <div class="mlb"><h4>سقطت ${esc(f.castle)}</h4><div class="mtx">سقط مقرّ العائلة ${esc(f.castle)}${f.by ? ' بيد ' + esc(f.by) : ''}، فانهار معه تحالف «${esc(f.name)}».\n\nولا يقوم التحالف من جديد إلا إذا استعادت العائلة مقرّها، وافتتحه سيدها مرة أخرى.</div></div></article>`;
@@ -4610,6 +4628,102 @@ async function toggleBank(open){
   loadAdminBank();
 }
 
+
+// ===== الأسرى والفدية =====
+const CAP_UN = { peasants:'الفلاحون المسلحون', spearmen:'حملة الرماح', archers:'الرماة بالأقواس', swordsmen:'المشاة بالسيوف والدروع', crossbowmen:'رماة النشاب', light_cavalry:'الخيالة الخفيفة', knights:'الفرسان المدرعون', kingsguard:'الحرس الشخصي' };
+const capUnits = u => Object.entries(u || {}).map(([k, n]) => `<span>${arN(n)} من ${esc(CAP_UN[k] || unitName(k))}</span>`).join('');
+function capOf(b){ if(typeof b !== 'string' || !b.startsWith('§cap:')) return null; try { return JSON.parse(b.slice(5)); } catch(e){ return null; } }
+const CAP_T = { taken:'وقع رجالك في الأسر', held:'أسرى جدد في سجنك', warn:'مهلة الفدية توشك أن تنتهي', paid:'دُفعت الفدية', left:'رُفضت الفدية', watch:'أُرسل الأسرى إلى حرس الليل', lost:'لن يعود رجالك', released:'أطلقت سراح الأسرى', back:'عاد رجالك', freed:'أمر من المايستر الأكبر' };
+function capLetter(c){
+  const act = (c.k === 'taken' || c.k === 'warn' || c.k === 'held' || c.k === 'left') ? `<div class="capb"><a class="btn small" href="#prison">${c.k === 'held' || c.k === 'left' ? 'افتح سجنك' : 'افتح السجن وادفع الفدية'}</a></div>` : '';
+  return `<article class="mletter capl ${['lost'].includes(c.k) ? 'lost' : ''}" style="--grad:${gradFor(c.family)}"><div class="caph"><span class="capic">${icon('key')}</span><div><b>${esc(c.prison || 'السجن')}</b><small>${esc(CAP_T[c.k] || '')}</small></div></div>
+    <div class="mlb"><div class="mtx">${esc(c.text)}</div>${c.units ? `<div class="capu">${capUnits(c.units)}</div>` : ''}${act}</div></article>`;
+}
+let PR = null;
+async function loadPrison(){
+  const box = $('prBox'); if(!box) return;
+  if(!me || me.is_admin){ box.innerHTML = '<div class="empty">هذه الصفحة للاعبين</div>'; return; }
+  const { data, error } = await sb.rpc('prison_info');
+  if(error || !data){ box.innerHTML = `<div class="empty">${esc(error ? cleanErr(error) : 'تعذر فتح السجن')}</div>`; return; }
+  PR = data;
+  const st = s => ({ ransomed:'فُديت', released:'أُطلق سراحهم', watch:'أُرسلوا إلى حرس الليل', freed:'بأمر المايستر' }[s] || s);
+  box.innerHTML = `<div class="prhero"><span class="capic big">${icon('key')}</span><div><h2>السجن</h2><p>من انتصر في معركة أسر بعض رجال خصمه. يستردّهم صاحبهم بالفدية خلال المهلة، وإلا صار أمرهم بيد آسرهم.</p></div></div>
+    <h3 class="bkh">رجالي في الأسر</h3>
+    ${data.mine.length ? `<div class="bkl">${data.mine.map(c => `<div class="bkd prd"><div><b>عند ${esc(c.by)}</b><div class="capu">${capUnits(c.units)}</div></div>
+      <div class="bkdr"><span class="tm">بقي ${bkLeft(c.deadline)}</span><span>الفدية ${coinsHtml(c.ransom)}</span><button type="button" class="btn small" onclick="capPay(${c.id}, ${c.ransom})">ادفع الفدية</button><button type="button" class="btn small ghost" onclick="capLeave(${c.id})">اتركهم</button></div></div>`).join('')}</div>`
+      : '<div class="hint">لا أحد من رجالك في الأسر.</div>'}
+    <h3 class="bkh">أسرى في سجني <small class="prcap">${arN(data.held_n)} من ${arN(data.cap)}</small></h3>
+    ${data.jail.length ? `<div class="bkl">${data.jail.map(c => `<div class="bkd prd ${c.expired ? 'ready' : ''}"><div><b>رجال ${esc(c.of)}</b><div class="capu">${capUnits(c.units)}</div></div>
+      <div class="bkdr">${c.expired ? `<span class="tm">انتهت مهلة الفدية · قرّر قبل ${bkLeft(c.decide_until)}</span>
+        <span>إن أطلقت سراحهم دفع لك التاج ${coinsHtml(Math.floor(c.value * data.release_pct / 100))}</span><button type="button" class="btn small" onclick="capDecide(${c.id}, false)">أطلق سراحهم</button>
+        <button type="button" class="btn small ghost" onclick="capDecide(${c.id}, true)">أرسلهم إلى حرس الليل</button>`
+        : `<span>الفدية ${coinsHtml(c.ransom)} · بانتظار الدفع · بقي ${bkLeft(c.deadline)}</span>`}</div></div>`).join('')}</div>`
+      : '<div class="hint">سجنك خالٍ. حين تنتصر في معركة قد تأسر بعض رجال خصمك.</div>'}
+    ${data.past.length ? `<h3 class="bkh">آخر الأحداث</h3><div class="bkl">${data.past.map(c => `<div class="bkd done"><div><b>${c.captor ? 'أسرى ' + esc(c.other) : 'رجالي عند ' + esc(c.other)}</b><small>${arN(c.n)} أسيراً · ${st(c.status)}${c.paid ? ' · ' + formatCoins(c.paid) : ''}</small></div><span class="bkdt">${agoAr(c.closed_at)}</span></div>`).join('')}</div>` : ''}`;
+}
+async function capPay(id, r){
+  if(!(await uiConfirm('تدفع الفدية ' + formatCoins(r) + '، فيعود رجالك إلى جيشك.', 'دفع الفدية', 'ادفع'))) return;
+  const { error } = await sb.rpc('capture_pay', { p_id: id });
+  if(error){ uiAlert(cleanErr(error), 'تعذر الدفع'); return; }
+  toast('دُفعت الفدية وعاد رجالك'); renderHeaderMe && renderHeaderMe(); loadPrison(); updatePrisonN();
+}
+async function capLeave(id){
+  if(!(await uiConfirm('لن تدفع الفدية، فيصير أمر رجالك بيد آسرهم: يطلق سراحهم أو يرسلهم إلى حرس الليل.', 'ترك الأسرى', 'اتركهم', true))) return;
+  const { error } = await sb.rpc('capture_leave', { p_id: id });
+  if(error){ uiAlert(cleanErr(error), 'تعذر ذلك'); return; }
+  loadPrison(); updatePrisonN();
+}
+async function capDecide(id, watch){
+  if(!(await uiConfirm(watch ? 'يُرسل الأسرى إلى حرس الليل ولا يعودون إلى صاحبهم، ويبعث إليك الحرس خشباً وحبوباً.' : 'يعود الأسرى إلى صاحبهم، ويدفع لك التاج مبلغاً.', watch ? 'حرس الليل' : 'إطلاق السراح', 'تأكيد'))) return;
+  const { error } = await sb.rpc('capture_decide', { p_id: id, p_watch: watch, p_auto: false });
+  if(error){ uiAlert(cleanErr(error), 'تعذر ذلك'); return; }
+  toast(watch ? 'أُرسل الأسرى إلى حرس الليل' : 'أُطلق سراح الأسرى'); renderHeaderMe && renderHeaderMe(); loadPrison(); updatePrisonN();
+}
+async function updatePrisonN(){
+  const b = $('prisonN'); if(!b || !me || me.is_admin) return;
+  const { data } = await sb.rpc('prison_info'); if(!data) return;
+  const n = data.mine.length + data.jail.filter(c => c.expired).length;
+  b.textContent = arN(n); b.classList.toggle('hidden', !n);
+}
+const PRA = { tab: 'held', q: '' };
+async function loadAdminPrison(){
+  const { data, error } = await sb.rpc('admin_prisons');
+  if(error || !data){ $('praBox').innerHTML = `<div class="hint">${esc(error ? cleanErr(error) : 'تعذر التحميل')}</div>`; return; }
+  PRA.d = data; renderAdminPrison();
+}
+function renderAdminPrison(){
+  const d = PRA.d, cs = v => `<span class="gfst">${coinsHtml(v)}</span>`, q = PRA.q.trim();
+  const st = c => ({ held: c.deadline && new Date(c.deadline) > new Date() ? 'بانتظار الفدية' : 'بيد الآسر', ransomed:'فُديت', released:'أطلقها الآسر', watch:'إلى حرس الليل' + (c.note ? ' (' + c.note + ')' : ''), freed:'أطلقها المايستر' }[c.status] || c.status);
+  const nm = (n, f) => `<span class="nm">${f ? `<img src="sigils/${f}.webp" alt="" onerror="this.remove()">` : ''}${esc(n)}</span>`;
+  const tabs = [['held', 'الأسرى الآن'], ['log', 'السجل'], ['letters', 'الرسائل'], ['top', 'الأكثر أسراً']];
+  let body = '';
+  const match = c => !q || (c.captor_name + ' ' + c.owner_name).includes(q);
+  if(PRA.tab === 'held' || PRA.tab === 'log'){
+    const rows = d.rows.filter(c => (PRA.tab === 'held' ? c.status === 'held' : c.status !== 'held') && match(c));
+    body = `<input class="bk-q" placeholder="ابحث باسم لاعب…" value="${esc(PRA.q)}" oninput="PRA.q=this.value;clearTimeout(PRA.t);PRA.t=setTimeout(renderAdminPrison,250)">
+      <div class="bk-t"><div class="bk-r hd"><span>الآسر</span><span>صاحب الأسرى</span><span>الأسرى</span><span>${PRA.tab === 'held' ? 'الفدية' : 'المبلغ'}</span><span>${PRA.tab === 'held' ? 'المتبقي' : 'النهاية'}</span><span></span></div>
+      ${rows.map(c => `<div class="bk-r">${nm(c.captor_name, c.captor_family)}${nm(c.owner_name, c.owner_family)}<span class="capu sm">${capUnits(c.units)}</span>
+        <span>${cs(PRA.tab === 'held' ? c.ransom : c.paid)}</span><span>${PRA.tab === 'held' ? (new Date(c.deadline) > new Date() ? 'بعد ' + bkLeft(c.deadline) : 'انتهت · يُحسم بعد ' + bkLeft(c.decide_until)) : st(c) + ' · ' + agoAr(c.closed_at)}</span>
+        <span class="bt">${c.status === 'held' ? `<button type="button" onclick="praAct(${c.id},'free')">إطلاق سراحهم</button><button type="button" class="red" onclick="praAct(${c.id},'watch')">إلى حرس الليل</button>` : ''}</span></div>`).join('') || '<div class="empty">لا شيء هنا</div>'}</div>`;
+  } else if(PRA.tab === 'letters'){
+    body = `<div class="lordls">${(d.letters || []).map(l => { const c = capOf(l.body); return c ? `<div class="lordli"><div class="meta">إلى ${esc(l.to_name)} · ${agoAr(l.at)}</div>${capLetter(c)}</div>` : ''; }).join('') || '<div class="empty">لا رسائل بعد</div>'}</div>`;
+  } else {
+    body = `<div class="prtops"><div><h4>أكثر اللاعبين أسراً</h4><div class="bk-t">${(d.top || []).map((t, i) => `<div class="bk-r prr"><span>${arN(i + 1)}</span>${nm(t.username, t.family_code)}<span>${arN(t.n)} أسيراً</span><span>${arN(t.times)} مرة</span><span>فديات ${cs(t.earned)}</span></div>`).join('') || '<div class="empty">لا أحد بعد</div>'}</div></div>
+      <div><h4>أكثر اللاعبين دفعاً للفدية</h4><div class="bk-t">${(d.payers || []).map((t, i) => `<div class="bk-r prr"><span>${arN(i + 1)}</span>${nm(t.username, t.family_code)}<span>${cs(t.paid)}</span><span>${arN(t.times)} مرة</span><span></span></div>`).join('') || '<div class="empty">لا أحد بعد</div>'}</div></div></div>`;
+  }
+  $('praBox').innerHTML = `<div class="bk-top"><span class="tg ${d.on ? '' : 'off'}">${d.on ? 'الأسر يعمل' : 'الأسر موقوف'}</span><button type="button" class="btn small ghost" onclick="praAct(0,'${d.on ? 'off' : 'on'}')">${d.on ? 'إيقاف الأسر' : 'تشغيل الأسر'}</button>
+      <span class="sp"></span><span class="meta">النسب والمهل من إعدادات اللعبة، قسم «الأسرى والفدية»</span></div>
+    ${(d.pairs || []).map(p => `<div class="prwarn">${icon('swords')} تكررت المعارك بين ${esc(p.a)} و${esc(p.b)} ${arN(p.n)} مرات في آخر يوم، فتوقف الأسر بينهما. راجع أمرهما.</div>`).join('')}
+    <div class="bk-k"><div><span>أسرى الآن</span><b>${arN(d.held_n)}</b></div><div><span>فديات قائمة</span><b>${cs(d.held_value)}</b></div><div><span>فديات دُفعت</span><b>${cs(d.ransom_paid)}</b></div><div><span>دفع التاج</span><b>${cs(d.crown_paid)}</b></div></div>
+    <div class="bk-tabs">${tabs.map(([k, n]) => `<button type="button" class="${PRA.tab === k ? 'on' : ''}" onclick="PRA.tab='${k}';renderAdminPrison()">${n}</button>`).join('')}</div>${body}`;
+}
+async function praAct(id, a){
+  if(a === 'free' && !(await uiConfirm('يعود الأسرى إلى صاحبهم دون فدية، وتصل الطرفين رسالة بذلك.', 'إطلاق السراح', 'أطلقهم'))) return;
+  if(a === 'watch' && !(await uiConfirm('يُرسل الأسرى إلى حرس الليل ولا يعودون، ولا يأخذ الآسر شيئاً. وتصل الطرفين رسالة.', 'حرس الليل', 'أرسلهم', true))) return;
+  const { error } = await sb.rpc('admin_capture_action', { p_id: id, p_action: a });
+  if(error){ uiAlert(cleanErr(error), 'تعذر ذلك'); return; }
+  loadAdminPrison();
+}
 // ===== بطولة الفرسان =====
 const TN_UNITS = [['light_cavalry', 'الخيالة الخفيفة'], ['knights', 'الفرسان المدرعون'], ['kingsguard', 'الحرس الشخصي']];
 const tnUnit = c => (TN_UNITS.find(u => u[0] === c) || [c, c])[1];
@@ -5877,7 +5991,7 @@ function resImg(k){ return `<img class="rimg" src="resources/${k}.webp?v=1" alt=
 async function loadRes(){ if(!me || me.is_admin) return; const { data } = await sb.rpc('my_resources'); if(data) MYRES = data; }
 function resChips(o, short){ return RES.filter(r => (o[r.k]||0) > 0).map(r => `<span class="rchip ${short && short[r.k] ? 'short' : ''}">${resImg(r.k)}${Number(o[r.k]).toLocaleString('ar')} ${r.n}</span>`).join(''); }
 function giftOf(b){ if(!b || !b.startsWith('§gift:')) return null; try { return JSON.parse(b.slice(6)); } catch(e){ return null; } }
-function dmPreview(b){ const l = lordOf(b); if(l) return l.gain ? 'صرت ' + l.title : 'انتقال سيادة ' + l.fam; const f = fallOf(b); if(f) return 'انهار تحالف «' + f.name + '»'; const g = giftOf(b); return g ? (g.maester ? 'هدية: ' + giftWords(g) : 'موارد: ' + resWords(g)) : (b || ''); }
+function dmPreview(b){ const cp = capOf(b); if(cp) return cp.text.slice(0, 80); const l = lordOf(b); if(l) return l.gain ? 'صرت ' + l.title : 'انتقال سيادة ' + l.fam; const f = fallOf(b); if(f) return 'انهار تحالف «' + f.name + '»'; const g = giftOf(b); return g ? (g.maester ? 'هدية: ' + giftWords(g) : 'موارد: ' + resWords(g)) : (b || ''); }
 function giftBubble(g, mine){
   const st = Number(g.stars || 0) > 0 ? `<span class="gfst">${coinsHtml(g.stars)}</span>` : '';
   const un = Object.entries(g.units || {}).map(([k, n]) => `<span>${Number(n).toLocaleString('ar')} ${esc(unitName(k))}</span>`).join('');
@@ -6153,7 +6267,7 @@ async function launchSale(){
   renderTreasury();
 }
 setInterval(() => { if(me && me.is_admin && location.hash === '#admin'){ renderOverview(); renderNext(); renderTreasury(); renderMerchant(); renderWatch(); renderThreats(); } }, 60000);
-setInterval(() => { if(me && !me.is_admin && !document.hidden) sb.rpc('touch_seen').then(() => {}); }, 240000);
+setInterval(() => { if(me && !me.is_admin && !document.hidden){ sb.rpc('touch_seen').then(() => {}); updatePrisonN(); } }, 240000);
 setInterval(() => { if(me && me.is_admin && location.hash === '#admin' && ADM_PANE === 'overview' && !document.hidden) renderOverview(); }, 60000);
 
 // ===== نافذة التعليم =====
