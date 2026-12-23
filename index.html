@@ -4353,10 +4353,25 @@ async function loadAdminAlliances(){
       <span class="ilsg"><img src="sigils/${a.family_code}.webp" alt="" onerror="this.remove()"></span><span class="aalt"><b>${esc(a.name)}</b><small>${esc(a.family_name)} · ${arN(a.members)} فرداً · ${arN(a.messages)} رسالة${a.last_at ? ' · آخر نشاط ' + agoAr(a.last_at) : ''}</small></span></button>`).join('')}</div>`
     : '<div class="empty">لم يُفتتح أي تحالف بعد</div>';
 }
+let AAL_T = null;
 async function openAdminAlliance(fam, name){
-  const { data } = await sb.rpc('alliance_feed', { p_family: fam, p_before: null });
-  uiModal({ title: name, sub: 'محادثة التحالف كما يراها أبناء العائلة', fam, wide: true, html: `<div class="aplconv" style="max-height:60vh;text-align:right">${alliMsgsHtml(data || [], null)}</div>`, buttons: [{ label: 'إغلاق', value: false }] });
+  const [{ data: feed }, { data: mem }] = await Promise.all([sb.rpc('alliance_feed', { p_family: fam, p_before: null }), sb.rpc('admin_alliance_members', { p_family: fam }), sigilColors()]);
+  const list = mem || [], onl = list.filter(m => m.online), off = list.filter(m => !m.online);
+  const mrow = m => `<div class="mbr ${m.online ? '' : 'off'}">${alAv(m, !!m.online)}<div><b>${esc(m.name)}</b><small>${m.castle ? 'يحمي ' + esc(m.castle) : m.online ? 'متصل الآن' : m.seen ? 'آخر ظهور ' + agoAr(m.seen) : 'لم يظهر بعد'}</small></div>${m.head ? `<em>${m.gender === 'f' ? 'السيدة' : 'السيد'}</em>` : ''}</div>`;
+  let ov = $('aalOv'); if(!ov){ ov = document.createElement('div'); ov.id = 'aalOv'; document.body.appendChild(ov); }
+  document.body.classList.add('alx-open');
+  ov.innerHTML = `<div class="alx"><div class="alx-top" style="--grad:${gradFor(fam)}"><img src="sigils/${fam}.webp" alt="" onerror="this.remove()">
+      <div><b>${esc(name)}</b><small>${arN(list.length)} عضواً · ${arN(onl.length)} متصلون الآن · تقرأ المحادثة كما يراها أعضاؤها</small></div><span class="sp"></span>
+      <button type="button" class="alx-x" onclick="closeAdminAlliance()" aria-label="إغلاق">✕</button></div>
+    <aside class="alx-side"><h5><span>متصلون الآن</span><span>${arN(onl.length)}</span></h5>${onl.map(mrow).join('') || '<div class="meta">—</div>'}
+      <h5><span>غير متصلين</span><span>${arN(off.length)}</span></h5>${off.map(mrow).join('') || '<div class="meta">—</div>'}</aside>
+    <main class="alx-main"><div class="feed" id="aalConv">${alliMsgsHtml(feed || [], null)}</div></main></div>`;
+  const cv = $('aalConv'); requestAnimationFrame(() => { cv.scrollTop = cv.scrollHeight; });
+  clearInterval(AAL_T); AAL_T = setInterval(async () => { const c = $('aalConv'); if(!c){ clearInterval(AAL_T); return; }
+    const { data } = await sb.rpc('alliance_feed', { p_family: fam, p_before: null }); const bottom = c.scrollHeight - c.scrollTop - c.clientHeight < 80;
+    c.innerHTML = alliMsgsHtml(data || [], null); if(bottom) c.scrollTop = c.scrollHeight; }, 20000);
 }
+function closeAdminAlliance(){ clearInterval(AAL_T); const ov = $('aalOv'); if(ov) ov.remove(); document.body.classList.remove('alx-open'); }
 
 // ===== المقالات الجديدة (المايستر الأكبر) =====
 async function updateNewArts(){
