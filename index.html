@@ -3123,6 +3123,7 @@ function admPane(p){
   ADM_PANE = p; try { sessionStorage.setItem('admPane', p); } catch(e){}
   document.querySelectorAll('#admNav button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
   document.querySelectorAll('#v-admin .apane').forEach(d => d.classList.toggle('on', d.dataset.p === p));
+  { const pn = document.querySelector('#v-admin .apane.on'); if(pn){ const y = pn.getBoundingClientRect().top + window.scrollY - 110; if(window.scrollY > y) window.scrollTo({ top: Math.max(0, y), behavior: 'instant' }); } }
   if(p === 'camps') loadAdminCamps();
   if(p === 'reports') loadAdminReports();
   if(p === 'cmts') loadAdminCmts();
