@@ -899,7 +899,7 @@
   .tkst{display:flex;gap:16px;flex-wrap:wrap} .tkst span{font-size:12.5px;color:#aeb7c2} .tkst b{display:block;font-family:var(--fh);font-size:18px;color:#f3e6c8}
   .tkm,.tkp{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;border:1px solid rgba(232,196,126,.3);background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,.65)),var(--grad);margin-bottom:14px} .tkm > div:nth-child(2){flex:1} .tkm b,.tkp b{display:block;font-family:var(--fh);color:#f3e6c8} .tkm small,.tkp span,.tkp small{font-size:12.5px;color:#cfd6dd;display:block}
   .tkp{margin:12px 0 0}
-  .tnkn{color:#d9b86f!important}
+  .tnkn{color:#e8c47e!important;font-weight:700} .tnsig{width:18px;height:18px;object-fit:contain;vertical-align:-4px;margin-inline-start:4px} .tkown{font-size:.62em;color:#cfd6dd;font-weight:600;white-space:nowrap} .tkown img{width:1.4em;height:1.4em;object-fit:contain;vertical-align:-.35em}
   .tkxr{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0 22px} .tkxr span{padding:6px 14px;border-radius:999px;border:1px solid rgba(232,196,126,.3);font-size:13.5px;color:#d4dbe2} .tkxr b{color:#e8c47e}
   .tkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
   .tkgc{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:linear-gradient(160deg,rgba(0,0,0,.3),rgba(0,0,0,.7)),var(--grad)} .tkgc .tkimg{min-height:170px} .tkgc .tkimg em{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.6);border:1px solid #e8c47e;color:#f3e6c8;font-style:normal;font-family:var(--fh)}
@@ -4890,7 +4890,7 @@ function tkSection(tk){
   const cur = tkLv(k.level), nx = tkLv(k.level + 1), max = k.level >= 7;
   const pct = max ? 100 : Math.min(100, Math.round((k.xp - cur.xp) / Math.max(1, nx.xp - cur.xp) * 100)), canUp = !max && k.xp >= nx.xp;
   return `<div class="tkc mine" style="--grad:${gradFor(fc)}"><div class="tkimg" style="background-image:url(${tkImg(k.level)})">${fc ? `<img class="tksig" src="sigils/${fc}.webp" alt="" onerror="this.remove()">` : ''}</div><div class="tkb">
-    <span class="tkk">فارسي · المستوى ${arN(k.level)} من ٧</span><h3>${esc(k.name)}</h3><div class="tkt">${esc(cur.title)}</div>
+    <span class="tkk">فارسي · المستوى ${arN(k.level)} من ٧</span><h3>${esc(k.name)} <span class="tkown">- ${esc(me && me.username || '')}${fc ? ` <img src="sigils/${fc}.webp" alt="" onerror="this.remove()">` : ''}</span></h3><div class="tkt">${esc(cur.title)}</div>
     <div class="tkxp"><div class="tkxb"><i style="width:${pct}%"></i></div><small>${max ? 'بلغ أعلى المراتب' : `الخبرة ${arN(k.xp)} من ${arN(nx.xp)} حتى «${esc(nx.title)}»`}</small></div>
     <div class="tkst"><span><b>${arN(k.tourneys)}</b>بطولة</span><span><b>${arN(k.wins)}</b>مبارزة فاز بها</span><span><b>${arN(k.titles)}</b>لقب بطولة</span></div>
     <div class="tkact">${canUp ? `<button type="button" class="btn" onclick="tkUpgrade()">ارتقِ إلى «${esc(nx.title)}» · ${tkCost(nx)}</button>` : !max ? `<span class="tknext">الترقية القادمة: ${tkCost(nx)}</span>` : ''}
@@ -4901,7 +4901,7 @@ async function loadTkMarket(){
   const { data: tk } = await sb.rpc('tknight_info'); TK = tk; if(!tk){ el.innerHTML = ''; return; }
   if(me.is_admin){ tk.knight = null; tk.days = 99; tk.articles = 99; }
   const fc = me.family_code;
-  if(tk.knight){ el.innerHTML = `<div class="tkm" style="--grad:${gradFor(fc)}"><div class="tkimg sm" style="background-image:url(${tkImg(tk.knight.level)})"></div><div><b>فارسك «${esc(tk.knight.name)}»</b><small>${esc(tkLv(tk.knight.level).title)} · تجده في صفحة البطولة</small></div><a class="btn small ghost" href="#tourney">صفحة البطولة</a></div>`; return; }
+  if(tk.knight){ el.innerHTML = `<div class="tkm" style="--grad:${gradFor(fc)}"><div class="tkimg sm" style="background-image:url(${tkImg(tk.knight.level)})"></div><div><b>${esc(tk.knight.name)} <span class="tkown">- ${esc(me.username)}${fc ? ` <img src="sigils/${fc}.webp" alt="" onerror="this.remove()">` : ''}</span></b><small>${esc(tkLv(tk.knight.level).title)} · تجده في صفحة البطولة</small></div><a class="btn small ghost" href="#tourney">صفحة البطولة</a></div>`; return; }
   const okD = tk.days >= tk.min_days, okA = tk.articles >= tk.min_articles, ok = okD && okA;
   el.innerHTML = `<div class="tkc" style="--grad:${gradFor(fc)}"><div class="tkimg" style="background-image:url(${tkImg(1)})"></div><div class="tkb">
     <span class="tkk">جديد في السوق</span><h3>فارس البطولات</h3>
@@ -4952,7 +4952,7 @@ async function ppKnight(id, fc){
   const el = $('ppTk'); if(!el) return;
   const { data: k } = await sb.rpc('tknight_public', { p_id: id });
   if(!k || !$('ppTk')) return;
-  $('ppTk').innerHTML = `<div class="tkp" style="--grad:${gradFor(fc)}"><div class="tkimg sm" style="background-image:url(${tkImg(k.level)})"></div><div><small>فارس البطولات</small><b>${esc(k.name)}</b><span>${esc(k.title)} · ${arN(k.tourneys)} بطولة · ${arN(k.titles)} لقب</span></div></div>`;
+  $('ppTk').innerHTML = `<div class="tkp" style="--grad:${gradFor(fc)}"><div class="tkimg sm" style="background-image:url(${tkImg(k.level)})"></div><div><small>فارس البطولات</small><b>${esc(k.name)} <span class="tkown">- ${esc(($('ppOv') && $('ppOv').querySelector('.ppx-id h2') || {}).textContent || '')}${fc ? ` <img src="sigils/${fc}.webp" alt="" onerror="this.remove()">` : ''}</span></b><span>${esc(k.title)} · ${arN(k.tourneys)} بطولة · ${arN(k.titles)} لقب</span></div></div>`;
 }
 function tkAdminHtml(){
   const t = TNA.tk || { list: [], log: [] }, q = (TNA.q || '').trim();
@@ -4963,7 +4963,7 @@ function tkAdminHtml(){
       <div class="tkadm"><button type="button" class="btn small" onclick="tkAdminGuide()">كيف يرتقي الفارس؟ (كما يراها اللاعبون)</button><a class="btn small ghost" href="#market">بطاقة الفارس في السوق</a><button type="button" class="btn small ghost" onclick="tkAdminPreview()">معاينة قسم «فارسي»</button></div>
       <div class="meta" style="margin-bottom:8px">${arN(t.list.length)} فارس · الثمن وشرطا الشراء ونقاط الخبرة في إعدادات «بطولة الفرسان»</div>
       <div class="bk-t"><div class="bk-r hd tkr"><span>اللاعب</span><span>الفارس</span><span>المستوى</span><span>الخبرة</span><span>بطولات · فوز · ألقاب</span><span>منذ</span><span></span></div>
-      ${rows.map(k => `<div class="bk-r tkr">${nm(k.username, k.family_code)}<span><b>${esc(k.name)}</b></span><span>${arN(k.level)} · ${esc(k.title)}</span><span>${arN(k.xp)}</span><span>${arN(k.tourneys)} · ${arN(k.wins)} · ${arN(k.titles)}</span><span>${agoAr(k.since)}</span>
+      ${rows.map(k => `<div class="bk-r tkr">${nm(k.username, k.family_code)}<span><b>${esc(k.name)}</b> <small style="color:var(--muted)">- ${esc(k.username)}</small></span><span>${arN(k.level)} · ${esc(k.title)}</span><span>${arN(k.xp)}</span><span>${arN(k.tourneys)} · ${arN(k.wins)} · ${arN(k.titles)}</span><span>${agoAr(k.since)}</span>
         <span class="bt"><button type="button" onclick="playerCard('${k.user_id}')">بطاقته</button><button type="button" class="red" onclick="tkAdminRename('${k.user_id}','${esc(k.name).replace(/'/g, '')}')">تعديل الاسم</button></span></div>`).join('') || '<div class="empty">لم يشترِ أحد فارساً بعد</div>'}</div>`;
   }
   const K = { buy: ['شراء', 'tg'], rename: ['تغيير اسم', 'tg off'], upgrade: ['ترقية', 'tg'], admin_rename: ['تعديل المايستر', 'tg off'] };
@@ -4998,8 +4998,8 @@ function tnBracket(list, full, meId){
   for(let r = 1; r <= max; r++) cols.push(list.filter(m => m.round === r));
   const row = (m, side) => { const id = m[side], nm = m[side + 'n'], sc = side === 'a' ? m.sa : m.sb, bye = m.a === null || m.b === null;
     if(!id) return `<p class="bye"><span>استراحة</span></p>`;
-    const kn = m[side + 'k'];
-    return `<p class="${m.winner === id ? 'w' : ''} ${meId === id ? 'me' : ''}"><span>${esc(nm || '—')}${kn ? ` <small class="tnkn">${esc(kn)}</small>` : ''}${full && m['p' + side] != null ? ` <small>قوة ${arN(m['p' + side])}</small>` : ''}</span><b>${bye ? '' : arN(sc)}</b></p>`; };
+    const kn = m[side + 'k'], fcode = m[side + 'f'];
+    return `<p class="${m.winner === id ? 'w' : ''} ${meId === id ? 'me' : ''}"><span>${kn ? `<b class="tnkn">${esc(kn)}</b> - ` : ''}${esc(nm || '—')}${fcode ? ` <img class="tnsig" src="sigils/${fcode}.webp" alt="" onerror="this.remove()">` : ''}${full && m['p' + side] != null ? ` <small>قوة ${arN(m['p' + side])}</small>` : ''}</span><b>${bye ? '' : arN(sc)}</b></p>`; };
   return `<div class="tnb">${cols.map((c, k) => `<div class="tnc"><h5>${tnRoundName(k + 1, max)}</h5><div class="tncm">${c.map(m => `<div class="tnm">${row(m, 'a')}${row(m, 'b')}
     ${full && m.rolls && m.rolls.length ? `<div class="tnr">${m.rolls.map((x, i) => `<span>الجولة ${arN(i + 1)}: <bdi dir="ltr">${x.a} + ${m.pa} = ${x.ta}</bdi> ضد <bdi dir="ltr">${x.b} + ${m.pb} = ${x.tb}</bdi></span>`).join('')}</div>` : ''}</div>`).join('')}</div></div>`).join('')}</div>`;
 }
