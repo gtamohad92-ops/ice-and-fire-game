@@ -961,6 +961,9 @@
   .tnaf-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px} .tnaf-g label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#cfd6dd} .tnaf-g .w2{grid-column:1/-1}
   .tnaf-g input{margin:0} .tnaf-g small{color:var(--muted);font-size:12px}
   .tnaf-b{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px} .tnaf-b .btn{width:auto;padding-inline:26px} .tnaf-ck{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#cfd6dd;cursor:pointer} .tnaf-ck input{width:auto;margin:0}
+  .tnaf-n{display:flex;flex-direction:column;gap:8px;font-size:13px;color:#cfd6dd}
+  .tnaf-k{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;width:max-content} .tnaf-k button{padding:7px 18px;background:none;border:0;color:var(--muted);font:inherit;cursor:pointer} .tnaf-k button.on{background:rgba(232,196,126,.16);color:#f0dcae}
+  .tnaf-nm{display:flex;align-items:center;gap:10px} .tnaf-nm b{font-family:var(--fh);font-size:16px;color:#e8c47e;white-space:nowrap} .tnaf-nm input{margin:0;flex:1}
   .tna-t{font-family:var(--fh);font-size:16px;color:#f0dcae}
   @media (max-width:640px){ .tnaf-g{grid-template-columns:1fr} }
   .tnpp{display:inline-flex;gap:6px;align-items:center} .tnpp input{margin:0;height:34px;width:auto;font-size:13px}
@@ -5079,11 +5082,11 @@ async function loadTourney(){
       <div class="tnpn">${sig(x.family_code)}<div>${who(x)}</div></div><em>${lbl}</em>${x.prize > 0 ? `<small>${coinsHtml(x.prize)}</small>` : ''}</div>` : '';
   box.innerHTML = `<div class="tnh2 ${c ? '' : 'idle'}">
       <div class="tnh2-tx">
-        <span class="tnh2-k">ساحة البطولة في كينجزلاندينج</span>
-        <h2>${esc(c ? c.title : 'بطولة الفرسان')}</h2>
+        <span class="tnh2-k">${c && c.place ? 'تُقام في ' + esc(c.place) : 'ساحة البطولة في كينجزلاندينج'}</span>
+        <h2>${esc(c ? c.title : 'دورة المباريات')}</h2>
         ${c ? `<div class="tnh2-when"><b>${dayTx(c.starts_at)}</b><span>الساعة ${hrTx(c.starts_at)}</span></div>
           <div class="tnh2-cd"><small>${c.reg ? 'يُغلق التسجيل بعد' : 'تبدأ المبارزات بعد'}</small><div class="tncd" data-to="${cdTo}">${tnCd(cdTo)}</div></div>`
-        : `<p>لم يُعلَن عن بطولة بعد. يحدد المايستر الأكبر موعد كل بطولة، ويصلك الإعلان من قيّم المباريات.</p>`}
+        : `<p>لم يُعلَن عن دورة مباريات بعد. يحدد المايستر الأكبر موعد كل دورة، ويصلك الإعلان من قيّم المباريات. ولا تُقام الدورة إلا إذا سجّل فيها ${arN(4)} فرسان على الأقل.</p>`}
       </div></div>
     ${c ? `<div class="tnst">
       <div><i>${icon('trophy')}</i><span>الجائزة</span><b>${coinsHtml(c.pot)}</b></div>
@@ -5154,18 +5157,22 @@ function renderAdminTourney(){
         <span class="tntop">${(h.top || []).map(t => `<em>${arN(t.place)}. ${esc(t.username)} · ${formatCoins(t.prize)}</em>`).join('')}</span><span>${h.status === 'done' ? cs(h.crown) : '—'}</span></div>`).join('') || '<div class="empty">لا بطولات سابقة</div>'}</div>`;
   }
   const dl = x => { const d = new Date(x), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`; };
-  const f = c ? { title: c.title, s: dl(c.starts_at), cl: dl(c.close_at), fee: c.fee, add: c.add } : { title: 'بطولة الفرسان', s: '', cl: '', fee: d.dfee, add: d.dadd };
+  const f = c ? { kind: c.place ? 'place' : 'occasion', name: c.place || String(c.title || '').replace(/^دورة مباريات\s*/, '').replace(/^بطولة الفرسان$/, ''), s: dl(c.starts_at), cl: dl(c.close_at), fee: c.fee, add: c.add } : { kind: TNA.fk || 'occasion', name: '', s: '', cl: '', fee: d.dfee, add: d.dadd };
+  TNA.fk = f.kind;
   const form = `<div class="tnaf ${c ? '' : 'new'}">
-      <div class="tnaf-h"><b>${c ? 'تعديل البطولة المعلنة' : 'إعلان بطولة جديدة'}</b><small>${c ? 'غيّر الاسم أو الموعد أو الجائزة. ولا تتغير رسوم الدخول بعد أن يسجّل فيها أحد.' : 'لا تقام أي بطولة إلا بإعلانك. اختر اسمها وموعدها، وموعد إغلاق التسجيل.'}</small></div>
+      <div class="tnaf-h"><b>${c ? 'تعديل الدورة المعلنة' : 'إعلان دورة مباريات جديدة'}</b><small>${c ? 'غيّر الاسم أو الموعد أو الجائزة. ولا تتغير رسوم الدخول بعد أن يسجّل فيها أحد.' : 'لا تقام أي دورة إلا بإعلانك. وتُلغى إن لم يسجّل فيها ' + arN(d.min || 4) + ' فرسان، وتصل رسالة الإلغاء لكل اللاعبين.'}</small></div>
       <div class="tnaf-g">
-        <label class="w2">اسم البطولة<input id="tnfT" maxlength="60" value="${esc(f.title || '')}"></label>
+        <div class="w2 tnaf-n"><span>اسم الدورة</span>
+          <div class="tnaf-k"><button type="button" class="${f.kind === 'occasion' ? 'on' : ''}" onclick="tnfKind('occasion')">مناسبة</button><button type="button" class="${f.kind === 'place' ? 'on' : ''}" onclick="tnfKind('place')">مكان</button></div>
+          <div class="tnaf-nm"><b>دورة مباريات</b><input id="tnfT" maxlength="40" value="${esc(f.name || '')}" placeholder="${f.kind === 'place' ? 'البلدة القديمة' : 'ميلاد الملك'}" oninput="$('tnfPv').textContent='دورة مباريات '+this.value.trim()"></div>
+          <small>تُعلن باسم: «<span id="tnfPv">دورة مباريات ${esc(f.name || '')}</span>»${f.kind === 'place' ? '، وتُقام في المكان الذي تكتبه' : ''}</small></div>
         <label>موعد البطولة<input type="datetime-local" id="tnfS" value="${f.s}" onchange="tnfAuto()"></label>
         <label>إغلاق التسجيل<input type="datetime-local" id="tnfC" value="${f.cl}"></label>
         <label>رسوم الدخول (نجوم)<input type="number" min="0" id="tnfF" value="${Number(f.fee)}" oninput="$('tnfFv').innerHTML=coinsHtml(Number(this.value)||0)"><small id="tnfFv">${coinsHtml(Number(f.fee))}</small></label>
         <label>تضيفه الخزينة إلى الجائزة (نجوم)<input type="number" min="0" id="tnfA" value="${Number(f.add)}" oninput="$('tnfAv').innerHTML=coinsHtml(Number(this.value)||0)"><small id="tnfAv">${coinsHtml(Number(f.add))}</small></label>
       </div>
       <div class="tnaf-b"><label class="tnaf-ck"><input type="checkbox" id="tnfN" ${c ? '' : 'checked'}> ${c ? 'أعلن الموعد الجديد للاعبين برسالة من قيّم المباريات' : 'أعلنها للاعبين برسالة من قيّم المباريات وخبر في المغدفة'}</label>
-        <button type="button" class="btn" onclick="tnSave()">${c ? 'حفظ التعديل' : 'أعلن البطولة'}</button></div></div>`;
+        <button type="button" class="btn" onclick="tnSave()">${c ? 'حفظ التعديل' : 'أعلن الدورة'}</button></div></div>`;
   $('tnaBox').innerHTML = `<div class="bk-top"><span class="tg ${st[1]}">${st[0]}</span>${c ? `<b class="tna-t">${esc(c.title)}</b>` : ''}
       ${c ? `<button type="button" class="btn small ghost" onclick="tnAct('${c.reg_open ? 'reg_close' : 'reg_open'}')">${c.reg_open ? 'إغلاق التسجيل' : 'فتح التسجيل'}</button>
       <button type="button" class="btn small ghost" onclick="tnStart()">بدء البطولة الآن</button>
@@ -5185,14 +5192,16 @@ async function tnAct(a, at, user){
 }
 async function tnStart(){ if(!(await uiConfirm('تُقام البطولة الآن بمن سجّل فيها، وتُوزّع الجوائز، وتصل النتائج إلى المشاركين.', 'بدء البطولة', 'ابدأ الآن'))) return; TNA.brId = null; if(await tnAct('start')) toast('أُقيمت البطولة'); }
 async function tnCancel(){ if(!(await uiConfirm('تُلغى البطولة، وتُرد الرسوم لكل المشاركين وتصلهم رسالة بذلك.', 'إلغاء البطولة', 'إلغاء البطولة', true))) return; if(await tnAct('cancel')) toast('أُلغيت البطولة ورُدّت الرسوم'); }
+function tnfKind(k){ TNA.fk = k; document.querySelectorAll('.tnaf-k button').forEach((b, i) => b.classList.toggle('on', ['occasion', 'place'][i] === k)); $('tnfT').placeholder = k === 'place' ? 'البلدة القديمة' : 'ميلاد الملك'; $('tnfT').focus(); }
 function tnfAuto(){ const s = $('tnfS').value; if(!s || $('tnfC').value) return; const d = new Date(new Date(s).getTime() - Number(TNA.d.dclose || 24) * 36e5), z = n => String(n).padStart(2, '0');
   $('tnfC').value = `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`; }
 async function tnSave(){
   const s = $('tnfS').value, cl = $('tnfC').value;
-  if(!s || !cl){ uiAlert('اختر موعد البطولة وموعد إغلاق التسجيل.', 'البطولة'); return; }
+  if($('tnfT').value.trim().length < 2){ uiAlert('اكتب ما يكمل اسم الدورة، مثل: ميلاد الملك أو البلدة القديمة.', 'اسم الدورة'); return; }
+  if(!s || !cl){ uiAlert('اختر موعد الدورة وموعد إغلاق التسجيل.', 'الدورة'); return; }
   const isNew = !TNA.d.cur, ann = $('tnfN').checked;
   if(!(await uiConfirm((isNew ? 'تُعلَن البطولة ويُفتح التسجيل فيها الآن.' : 'تُحفظ التعديلات على البطولة.') + (ann ? ' وتصل اللاعبين رسالة من قيّم المباريات.' : ''), isNew ? 'إعلان البطولة' : 'تعديل البطولة', isNew ? 'أعلنها' : 'احفظ'))) return;
-  const { error } = await sb.rpc('admin_tourney_save', { p_title: $('tnfT').value, p_starts: new Date(s).toISOString(), p_close: new Date(cl).toISOString(), p_fee: Number($('tnfF').value) || 0, p_add: Number($('tnfA').value) || 0, p_announce: ann });
+  const { error } = await sb.rpc('admin_tourney_save', { p_kind: TNA.fk || 'occasion', p_name: $('tnfT').value, p_starts: new Date(s).toISOString(), p_close: new Date(cl).toISOString(), p_fee: Number($('tnfF').value) || 0, p_add: Number($('tnfA').value) || 0, p_announce: ann });
   if(error){ uiAlert(cleanErr(error), 'تعذر الحفظ'); return; }
   toast(isNew ? 'أُعلنت البطولة' : 'حُفظت التعديلات'); loadAdminTourney();
 }
