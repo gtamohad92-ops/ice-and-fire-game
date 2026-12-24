@@ -887,6 +887,7 @@
   .prls{display:flex;flex-direction:column;gap:12px} .prli.new .capl{border-color:rgba(232,196,126,.6)}
   .lordls{display:flex;flex-direction:column;gap:12px} .lordli .meta{margin-bottom:4px}
   .prtops{display:grid;grid-template-columns:1fr 1fr;gap:14px} .prtops h4{margin:0 0 8px;font-family:var(--fh)} .bk-r.prr{grid-template-columns:.3fr 1.6fr 1fr .8fr 1fr} @media (max-width:900px){ .prtops{grid-template-columns:1fr} }
+  .tkadm{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px} .tkadm .btn{width:auto}
   .tkc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;border-radius:18px;overflow:hidden;border:1px solid rgba(232,196,126,.35);background:linear-gradient(150deg,rgba(0,0,0,.35),rgba(0,0,0,.75)),var(--grad);margin-bottom:18px}
   .tkimg{position:relative;min-height:240px;background-size:cover;background-position:left 30%;background-color:#10141d} .tkimg.sm{min-height:0;width:84px;height:56px;border-radius:10px;flex:none;background-position:left 20%}
   .tksig{position:absolute;top:12px;left:12px;width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
@@ -3553,7 +3554,7 @@ function unitArt(code, fam, nameHtml, ownHtml){
 }
 async function loadMarket(){
   const adm = me && me.is_admin;
-  if(!adm) loadTkMarket(); else if($('tkMarket')) $('tkMarket').innerHTML = '';
+  loadTkMarket();
   await Promise.all([loadUnits(), refreshMe(), sigilColors(), loadSale(), adm ? null : loadRes(), loadWatch()]);
   document.querySelector('#v-market .mktr').classList.toggle('hidden', !!adm);
   $('resBar').innerHTML = adm ? '<div class="mkfam"><span class="hint" style="margin:0">هذا ما يراه اللاعبون في السوق. تحت كل وحدة: كم يملك منها اللاعبون جميعاً.</span><label>اعرض بألوان<select id="mkFam" onchange="try{localStorage.setItem(\'mkFam\',this.value)}catch(e){};loadMarket()"></select></label></div>' : resBarHtml();
@@ -4896,8 +4897,9 @@ function tkSection(tk){
       <button type="button" class="btn ghost small" onclick="tkGuide()">كيف يرتقي الفارس؟</button><button type="button" class="btn ghost small" onclick="tkRename()">تغيير الاسم · ${formatCoins(tk.rename)}</button></div></div></div>`;
 }
 async function loadTkMarket(){
-  const el = $('tkMarket'); if(!el || !me || me.is_admin) return;
+  const el = $('tkMarket'); if(!el || !me) return;
   const { data: tk } = await sb.rpc('tknight_info'); TK = tk; if(!tk){ el.innerHTML = ''; return; }
+  if(me.is_admin){ tk.knight = null; tk.days = 99; tk.articles = 99; }
   const fc = me.family_code;
   if(tk.knight){ el.innerHTML = `<div class="tkm" style="--grad:${gradFor(fc)}"><div class="tkimg sm" style="background-image:url(${tkImg(tk.knight.level)})"></div><div><b>فارسك «${esc(tk.knight.name)}»</b><small>${esc(tkLv(tk.knight.level).title)} · تجده في صفحة البطولة</small></div><a class="btn small ghost" href="#tourney">صفحة البطولة</a></div>`; return; }
   const okD = tk.days >= tk.min_days, okA = tk.articles >= tk.min_articles, ok = okD && okA;
@@ -4905,7 +4907,8 @@ async function loadTkMarket(){
     <span class="tkk">جديد في السوق</span><h3>فارس البطولات</h3>
     <p>فارس خاص بك لساحة البطولات وحدها${tk.only ? '، ولا تُدخل البطولة إلا به' : ''}. تسمّيه بنفسك، ويكبر بالخبرة التي يكسبها في البطولات، ويرتقي في سبعة مستويات من مرافق إلى أسطورة الممالك. لا يدخل المعارك ولا يموت.</p>
     <div class="tkreq"><span class="${okD ? 'ok' : ''}">${okD ? '✓' : '•'} مضى على حسابك ${arN(tk.min_days)} أيام${okD ? '' : ' (بقي ' + arN(tk.min_days - tk.days) + ')'}</span><span class="${okA ? 'ok' : ''}">${okA ? '✓' : '•'} نشرت ${arN(tk.min_articles)} مقالات${okA ? '' : ' (بقي ' + arN(tk.min_articles - tk.articles) + ')'}</span></div>
-    <div class="tkact"><button type="button" class="btn" ${ok ? '' : 'disabled'} onclick="tkBuy()">اشترِ الفارس · ${formatCoins(tk.price)}</button><button type="button" class="btn ghost" onclick="tkGuide()">المستويات السبعة</button></div></div></div>`;
+    <div class="tkact"><button type="button" class="btn" ${ok && !me.is_admin ? '' : 'disabled'} onclick="tkBuy()">اشترِ الفارس · ${formatCoins(tk.price)}</button><button type="button" class="btn ghost" onclick="tkGuide()">المستويات السبعة</button></div>
+    ${me.is_admin ? '<div class="hint" style="margin:6px 0 0">هكذا يرى اللاعبون الفارس في السوق. وتجد كل الفرسان في لوحتك ← البطولة ← الفرسان.</div>' : ''}</div></div>`;
 }
 async function tkBuy(){
   TKN = '';
@@ -4957,7 +4960,8 @@ function tkAdminHtml(){
   if(TNA.tab === 'knights'){
     const rows = t.list.filter(k => !q || (k.username + ' ' + k.name).includes(q));
     return `<input class="bk-q" placeholder="ابحث باسم لاعب أو فارس…" value="${esc(TNA.q || '')}" oninput="TNA.q=this.value;clearTimeout(TNA.t);TNA.t=setTimeout(renderAdminTourney,250)">
-      <div class="meta" style="margin-bottom:8px">${arN(t.list.length)} فارس · المستويات وتكلفتها في جدول المستويات، والثمن والشروط ونقاط الخبرة في إعدادات «بطولة الفرسان»</div>
+      <div class="tkadm"><button type="button" class="btn small" onclick="tkAdminGuide()">كيف يرتقي الفارس؟ (كما يراها اللاعبون)</button><a class="btn small ghost" href="#market">بطاقة الفارس في السوق</a><button type="button" class="btn small ghost" onclick="tkAdminPreview()">معاينة قسم «فارسي»</button></div>
+      <div class="meta" style="margin-bottom:8px">${arN(t.list.length)} فارس · الثمن وشرطا الشراء ونقاط الخبرة في إعدادات «بطولة الفرسان»</div>
       <div class="bk-t"><div class="bk-r hd tkr"><span>اللاعب</span><span>الفارس</span><span>المستوى</span><span>الخبرة</span><span>بطولات · فوز · ألقاب</span><span>منذ</span><span></span></div>
       ${rows.map(k => `<div class="bk-r tkr">${nm(k.username, k.family_code)}<span><b>${esc(k.name)}</b></span><span>${arN(k.level)} · ${esc(k.title)}</span><span>${arN(k.xp)}</span><span>${arN(k.tourneys)} · ${arN(k.wins)} · ${arN(k.titles)}</span><span>${agoAr(k.since)}</span>
         <span class="bt"><button type="button" onclick="playerCard('${k.user_id}')">بطاقته</button><button type="button" class="red" onclick="tkAdminRename('${k.user_id}','${esc(k.name).replace(/'/g, '')}')">تعديل الاسم</button></span></div>`).join('') || '<div class="empty">لم يشترِ أحد فارساً بعد</div>'}</div>`;
@@ -4966,6 +4970,14 @@ function tkAdminHtml(){
   return `<div class="bk-t">${t.log.map(l => `<div class="bk-r tklr"><span>${agoAr(l.at)}</span>${nm(l.username, l.family_code)}<span><i class="${(K[l.kind] || ['', 'tg'])[1]}">${(K[l.kind] || [l.kind])[0]}</i></span><span>${esc(l.body)}</span></div>`).join('') || '<div class="empty">لا أحداث بعد</div>'}</div>`;
 }
 let TKAN = '';
+async function tkAdminGuide(){ if(!TK || !TK.levels){ const { data } = await sb.rpc('tknight_info'); TK = data; } if(TK) TK.knight = null; tkGuide(); }
+async function tkAdminPreview(){
+  if(!TK || !TK.levels){ const { data } = await sb.rpc('tknight_info'); TK = data; }
+  if(!TK) return;
+  const demo = Object.assign({}, TK, { knight: { name: 'السير دنكان', level: 3, xp: 120, tourneys: 4, wins: 6, titles: 1 } });
+  const html = tkSection(demo).replace(/onclick="tk(Upgrade|Rename)\(\)"/g, 'disabled');
+  uiModal({ title: 'معاينة قسم «فارسي»', iconName: 'shield', wide: true, html: `<div style="text-align:right">${html}<div class="hint" style="margin:0">مثال لفارس في المستوى الثالث، كما يظهر للاعب في صفحة البطولة.</div></div>`, buttons: [{ label: 'إغلاق', value: false }] });
+}
 async function tkAdminRename(uid, cur){
   TKAN = cur;
   const ok = await uiModal({ title: 'تعديل اسم الفارس', iconName: 'pen', html: `<div style="text-align:right"><input maxlength="20" value="${esc(cur)}" oninput="TKAN=this.value"><div class="meta" style="margin-top:8px">تصل صاحبه رسالة بأن الاسم غُيّر لمخالفته قواعد اللعبة.</div></div>`,
