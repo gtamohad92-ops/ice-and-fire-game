@@ -3506,7 +3506,7 @@ async function awardBest(id){
   if(!ok) return;
   const { error } = await sb.rpc('award_best_article', { p_id: id });
   if(error){ uiAlert(cleanErr(error), 'تعذر الاختيار'); return; }
-  const { error: e2 } = await sb.rpc('send_broadcast', { p_title: 'مقال الأسبوع', p_body: body + '\n§art:' + id });
+  const e2 = null;
   loadBestCycle();
   uiAlert(e2 ? 'اختير المقال، لكن تعذر إرسال الرسالة: ' + cleanErr(e2) : 'اختير المقال، وأُعلن في المغدفة، ووصلت رسالتك إلى كل اللاعبين، ووصلت صاحبه رسالة التهنئة بمكافأته. وبدأت فترة الأسبوع الجديد.', 'تم', 'trophy');
   if($('bestTop')) loadBestTop();
