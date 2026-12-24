@@ -873,6 +873,7 @@
   .mvf:hover:not(:disabled){border-color:#e8c47e} .mvf img{width:34px;height:34px;object-fit:contain} .mvf span{flex:1} .mvf b{display:block;font-family:var(--fh)} .mvf small{font-size:12px;color:#d8dee5} .mvf em{font-style:normal;font-size:12px;color:#f0dcae}
   .mvf.full,.mvf.cur{opacity:.45;cursor:not-allowed} .mvf.cur{opacity:.7;border-style:dashed}
   .alx.mvfx{z-index:975;display:flex;flex-direction:column} .alx.mvfx .alx-top{flex:none;padding:14px 22px;height:auto;min-height:78px;align-items:center}
+  .bcbtn{margin-top:14px} .bcbtn .btn{width:auto;display:inline-flex} .bestl{border:1px solid rgba(232,196,126,.45)} .bestrw{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(232,196,126,.08);border:1px solid rgba(232,196,126,.3)} .bestrw > span{color:var(--muted);font-size:13px} .bestrw em{font-style:normal;color:#e8c47e;font-size:13px}
   .capl{border:1px solid rgba(231,128,107,.3)} .caph{display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:120px;background:linear-gradient(to left,rgba(14,17,24,.85) 0%,rgba(14,17,24,.35) 45%,rgba(14,17,24,0) 65%),url(art/prison.webp?v=1) left 6%/cover no-repeat,#10141d;border-bottom:1px solid rgba(255,255,255,.06)}
   .caph b{display:block;font-family:var(--fh);font-size:16px;color:#f0dcae} .caph small{color:var(--muted);font-size:12.5px}
   .capic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:rgba(232,196,126,.12);border:1px solid rgba(232,196,126,.4);color:#e8c47e;flex:none} .capic .ic{width:20px;height:20px} .capic.big{width:64px;height:64px} .capic.big .ic{width:32px;height:32px}
@@ -3489,23 +3490,23 @@ async function awardBest(id){
   if(!a) return;
   const author = a.profiles?.username || '';
   const f = a.profiles?.gender === 'f';
-  const body = `إلى سادة الممالك السبع وسيداتها،
+  const body = `السيدات والسادة في ممالك وستروس السبع،
 
-بعد أن قرأتُ ما خطّته أقلامكم هذا الأسبوع، وقع اختياري على مقال «${a.title}» ${f ? 'للكاتبة' : 'للكاتب'} ${author}، ليكون مقال الأسبوع.
+وقع اختيار القلعة هذا الأسبوع على مقال «${a.title}» ${f ? 'للكاتبة' : 'للكاتب'} ${author}، ليكون مقال الأسبوع في عالم الجليد والنار.
 
-مقالٌ يستحق أن يُحفظ في مكتبة القلعة، وأن يقرأه كل من في الممالك. فتهانينا ${f ? 'لكاتبته' : 'لكاتبه'}، وليكن هذا المقال حافزاً لكل من يحمل قلماً.
+مقال يستحق أن يُحفظ في مكتبة القلعة، وأن يقرأه أهل الممالك جميعاً. فتهانينا ${f ? 'لكاتبته' : 'لكاتبه'}، وليكن حافزاً لكل من يحمل قلماً.
 
-تجدونه في صفحة المقالات.
+والسباق على مقال الأسبوع القادم بدأ من اليوم.
 
 المايستر الأكبر`;
   const ok = await uiModal({ title:'أفضل مقال للأسبوع', iconName:'trophy',
     html:`<div style="text-align:right"><div class="meta" style="margin-bottom:8px">ستصل هذه الرسالة منك إلى كل اللاعبين:</div>
-      <div style="background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;white-space:pre-line;line-height:1.9">${esc(body)}</div></div>`,
+      <div style="background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;white-space:pre-line;line-height:1.9">${esc(body)}</div><div class="meta" style="margin-top:8px">وتحت الرسالة زر يفتح المقال، وتصل صاحبه رسالة تهنئة خاصة مع مكافأته.</div></div>`,
     buttons:[{ label:'إلغاء', value:false, kind:'ghost' }, { label:'اختيار وإرسال', value:true }] });
   if(!ok) return;
   const { error } = await sb.rpc('award_best_article', { p_id: id });
   if(error){ uiAlert(cleanErr(error), 'تعذر الاختيار'); return; }
-  const { error: e2 } = await sb.rpc('send_broadcast', { p_title: 'مقال الأسبوع', p_body: body });
+  const { error: e2 } = await sb.rpc('send_broadcast', { p_title: 'مقال الأسبوع', p_body: body + '\n§art:' + id });
   loadBestCycle();
   uiAlert(e2 ? 'اختير المقال، لكن تعذر إرسال الرسالة: ' + cleanErr(e2) : 'اختير المقال، وأُعلن في المغدفة، ووصلت رسالتك إلى كل اللاعبين، ووصلت صاحبه رسالة التهنئة بمكافأته. وبدأت فترة الأسبوع الجديد.', 'تم', 'trophy');
   if($('bestTop')) loadBestTop();
@@ -4347,11 +4348,11 @@ async function doBackup(){
 // ===== العباءات الذهبية =====
 function goldLetter(m){
   return `<article class="mletter gc"><div class="mhero mlh mimg gcimg"><div class="crest">${icon('shield')}</div><div><b>قائد العباءات الذهبية</b><div class="msub">حرس مدينة كينجزلاندينج</div></div></div>
-    <div class="mlb"><h4>${esc(m.title)}</h4><div class="mtx">${esc(m.body)}</div><div class="mdt">${new Date(m.created_at).toLocaleDateString('ar', { day:'numeric', month:'long', year:'numeric' })}</div></div></article>`;
+    <div class="mlb"><h4>${esc(m.title)}</h4><div class="mtx">${esc(bcText(m))}</div>${bcBtn(m)}<div class="mdt">${new Date(m.created_at).toLocaleDateString('ar', { day:'numeric', month:'long', year:'numeric' })}</div></div></article>`;
 }
 function bankLetter(m){
   return `<article class="mletter bkl2"><div class="mhero mlh mimg bkimg"><div class="crest bkcrest"><img src="art/ironbank_logo.webp" alt=""></div><div><b>البنك الحديدي</b><div class="msub">براڤوس</div></div></div>
-    <div class="mlb"><h4>${esc(m.title)}</h4><div class="mtx">${esc(m.body)}</div><div class="mdt">${new Date(m.created_at).toLocaleDateString('ar', { day:'numeric', month:'long', year:'numeric' })}</div></div></article>`;
+    <div class="mlb"><h4>${esc(m.title)}</h4><div class="mtx">${esc(bcText(m))}</div>${bcBtn(m)}<div class="mdt">${new Date(m.created_at).toLocaleDateString('ar', { day:'numeric', month:'long', year:'numeric' })}</div></div></article>`;
 }
 async function sendBankMsg(){
   const m = $('bmMsg'), t = $('bmTitle').value, b = $('bmBody').value;
@@ -4460,7 +4461,7 @@ function lordLetter(f){
     <div class="lordh"><img src="sigils/${f.family}.webp" alt="" onerror="this.remove()"><div><span>${f.k === 'court' ? (f.gain ? 'المجلس المصغر' : 'الخروج من المجلس') : f.gain ? (f.k === 'realm' ? 'سيادة المملكة' : 'سيادة العائلة') : 'انتقال السيادة'}</span><b>${esc(f.gain ? f.title : f.fam)}</b></div></div>
     <div class="mlb"><div class="mtx">${esc(f.text)}</div><div class="mdt">بختم المايستر الأكبر</div></div></article>`;
 }
-function dmCard(b, mine){ const cp = capOf(b); if(cp) return capLetter(cp); const g = giftOf(b); if(g) return giftBubble(g, mine); const f = fallOf(b); if(f) return fallLetter(f); const l = lordOf(b); if(l) return lordLetter(l); return esc(b); }
+function dmCard(b, mine){ const cp = capOf(b); if(cp) return capLetter(cp); const g = giftOf(b); if(g && g.best) return bestLetter(g); if(g) return giftBubble(g, mine); const f = fallOf(b); if(f) return fallLetter(f); const l = lordOf(b); if(l) return lordLetter(l); return esc(b); }
 function fallLetter(f){
   return `<article class="mletter fall" style="--grad:${gradFor(f.family)};--fallimg:url(art/fall/${f.family}.webp)"><div class="mhero mlh mimg fallimg"><div class="crest"><img src="sigils/${f.family}.webp" alt="" onerror="this.remove()"></div><div><b>انهار التحالف</b><div class="msub">${esc(f.name)}</div></div></div>
     <div class="mlb"><h4>سقطت ${esc(f.castle)}</h4><div class="mtx">سقط مقرّ العائلة ${esc(f.castle)}${f.by ? ' بيد ' + esc(f.by) : ''}، فانهار معه تحالف «${esc(f.name)}».\n\nولا يقوم التحالف من جديد إلا إذا استعادت العائلة مقرّها، وافتتحه سيدها مرة أخرى.</div></div></article>`;
@@ -4738,6 +4739,16 @@ async function moveFamily(code, fname){
   if(error){ uiAlert(cleanErr(error), 'تعذر النقل'); return; }
   const id = MVF.id; closeMoveFamily(); toast('نُقل إلى ' + fname + (data ? ' · اسمه الآن ' + data : ''));
   allPlayers = []; adminPlayer(id);
+}
+
+// ===== مقال الأسبوع: بطاقة الفائز ورابط المقال في الرسالة الجماعية =====
+const bcText = m => String(m.body || '').replace(/\n?§art:\d+\s*$/, '');
+const bcBtn = m => { const x = String(m.body || '').match(/§art:(\d+)\s*$/); return x ? `<div class="bcbtn"><a class="btn small" href="#article/${x[1]}">اقرأ مقال الأسبوع</a></div>` : ''; };
+function bestLetter(g){
+  return `<article class="mletter bestl"><div class="mhero mlh mimg award"><div class="crest">${icon('trophy')}</div><div><b>مقال الأسبوع</b><div class="msub">من المايستر الأكبر في القلعة</div></div></div>
+    <div class="mlb"><h4>مقالك مقال الأسبوع</h4><div class="mtx">${esc(g.note || '')}</div>
+      <div class="bestrw"><span>المكافأة</span>${coinsHtml(g.stars || 0)}${g.inf ? `<em>${me && me.is_admin ? '+' + arN(g.inf) + ' نفوذ' : 'وزاد نفوذك'}</em>` : ''}</div>
+      ${g.best ? `<div class="bcbtn"><a class="btn small" href="#article/${g.best}">افتح المقال</a></div>` : ''}</div></article>`;
 }
 // ===== الأسرى والفدية =====
 const CAP_UN = { peasants:'الفلاحون المسلحون', spearmen:'حملة الرماح', archers:'الرماة بالأقواس', swordsmen:'المشاة بالسيوف والدروع', crossbowmen:'رماة النشاب', light_cavalry:'الخيالة الخفيفة', knights:'الفرسان المدرعون', kingsguard:'الحرس الشخصي' };
@@ -5741,7 +5752,7 @@ async function openMaester(){
     $('thReply').classList.add('hidden');
     $('thMsgs').innerHTML = tabs + (msgs.slice().reverse().map(m => `<article class="mletter">
       <div class="mhero mlh mimg ${m.title === 'مقال الأسبوع' ? 'award' : ''}"><div class="crest">${maesterMark()}</div><div><b>${m.title === 'مقال الأسبوع' ? 'مقال الأسبوع' : 'المايستر الأكبر'}</b><div class="msub">${m.title === 'مقال الأسبوع' ? 'بختم المايستر الأكبر' : 'من القلعة في البلدة القديمة'}</div></div></div>
-      <div class="mlb"><h4>${esc(m.title)}</h4><div class="mtx">${esc(m.body)}</div><div class="mdt">${new Date(m.created_at).toLocaleDateString('ar', { day:'numeric', month:'long', year:'numeric' })}</div></div>
+      <div class="mlb"><h4>${esc(m.title)}</h4><div class="mtx">${esc(bcText(m))}</div>${bcBtn(m)}<div class="mdt">${new Date(m.created_at).toLocaleDateString('ar', { day:'numeric', month:'long', year:'numeric' })}</div></div>
     </article>`).join('') || '<div class="empty">لم يرسل المايستر الأكبر رسائل إلى الممالك بعد</div>');
     const un = unL.map(m => ({ message_id: m.id, user_id: me.id }));
     if(un.length) await sb.from('message_reads').insert(un);
@@ -5799,7 +5810,7 @@ async function openSpecial(kind){
     else $('thMsgs').innerHTML = (msgs||[]).slice().reverse().map(m => `<article class="mletter ${tr ? 'tr' : ''}">
       ${tr ? `<div class="mhero mlh mimg trimg"><div class="crest">${TR_ICON}</div><div><b>الخزانة الملكية</b><div class="msub">من كينجزلاندينج</div></div></div>`
         : `<div class="mhero mlh mimg ${m.title === 'مقال الأسبوع' ? 'award' : ''}"><div class="crest">${maesterMark()}</div><div><b>${m.title === 'مقال الأسبوع' ? 'مقال الأسبوع' : 'المايستر الأكبر'}</b><div class="msub">${m.title === 'مقال الأسبوع' ? 'بختم المايستر الأكبر' : 'من القلعة في البلدة القديمة'}</div></div></div>`}
-      <div class="mlb"><h4>${esc(m.title)}</h4><div class="mtx">${esc(m.body)}</div><div class="mdt">${new Date(m.created_at).toLocaleDateString('ar', { day:'numeric', month:'long', year:'numeric' })}</div></div>
+      <div class="mlb"><h4>${esc(m.title)}</h4><div class="mtx">${esc(bcText(m))}</div>${bcBtn(m)}<div class="mdt">${new Date(m.created_at).toLocaleDateString('ar', { day:'numeric', month:'long', year:'numeric' })}</div></div>
     </article>`).join('') || '<div class="empty">لا رسائل</div>';
     const readSet = new Set((reads||[]).map(r => r.message_id));
     const un = (msgs||[]).filter(m => !readSet.has(m.id)).map(m => ({ message_id: m.id, user_id: me.id }));
@@ -5922,11 +5933,11 @@ async function loadInbox(){ inboxTab(inboxCurrent === 'thread' || inboxCurrent =
 // ===== رسائل وترتيب (المايستر) =====
 function tourneyLetter(m){
   return `<article class="mletter tql"><div class="mhero mlh mimg tqimg"><div class="crest">${icon('trophy')}</div><div><b>قيّم المباريات</b><div class="msub">بطولة الفرسان في كينجزلاندينج</div></div></div>
-    <div class="mlb"><h4>${esc(m.title)}</h4><div class="mtx">${esc(m.body)}</div><div class="mdt">${new Date(m.created_at).toLocaleDateString('ar', { day:'numeric', month:'long', year:'numeric' })}</div></div></article>`;
+    <div class="mlb"><h4>${esc(m.title)}</h4><div class="mtx">${esc(bcText(m))}</div>${bcBtn(m)}<div class="mdt">${new Date(m.created_at).toLocaleDateString('ar', { day:'numeric', month:'long', year:'numeric' })}</div></div></article>`;
 }
 function maesterBcLetter(m){
   return `<article class="mletter"><div class="mhero mlh mimg ${m.title === 'مقال الأسبوع' ? 'award' : ''}"><div class="crest">${maesterMark()}</div><div><b>${m.title === 'مقال الأسبوع' ? 'مقال الأسبوع' : 'المايستر الأكبر'}</b><div class="msub">من القلعة في البلدة القديمة</div></div></div>
-    <div class="mlb"><h4>${esc(m.title)}</h4><div class="mtx">${esc(m.body)}</div><div class="mdt">${new Date(m.created_at).toLocaleDateString('ar', { day:'numeric', month:'long', year:'numeric' })}</div></div></article>`;
+    <div class="mlb"><h4>${esc(m.title)}</h4><div class="mtx">${esc(bcText(m))}</div>${bcBtn(m)}<div class="mdt">${new Date(m.created_at).toLocaleDateString('ar', { day:'numeric', month:'long', year:'numeric' })}</div></div></article>`;
 }
 const LS_SENDERS = [['maester', 'المايستر الأكبر', 'باسمك'], ['gold', 'قائد العباءات الذهبية', 'حرس كينجزلاندينج'], ['bank', 'البنك الحديدي', 'براڤوس'], ['tourney', 'قيّم المباريات', 'بطولة الفرسان']];
 let LS_SND = 'maester';
@@ -5967,7 +5978,7 @@ async function loadBroadcasts(){
     <details class="bcl"><summary><span class="bct">${esc(m.title)}</span><time>${new Date(m.created_at).toLocaleString('ar', { day:'numeric', month:'long', hour:'numeric', minute:'2-digit' })}</time></summary>
       <article class="mletter" style="margin:10px 0 0">
         <div class="mhero mlh mimg ${m.title === 'مقال الأسبوع' ? 'award' : ''}"><div class="crest">${maesterMark()}</div><div><b>${m.title === 'مقال الأسبوع' ? 'مقال الأسبوع' : 'المايستر الأكبر'}</b><div class="msub">من القلعة في البلدة القديمة</div></div></div>
-        <div class="mlb"><h4>${esc(m.title)}</h4><div class="mtx">${esc(m.body)}</div><div class="mdt">${new Date(m.created_at).toLocaleDateString('ar', { day:'numeric', month:'long', year:'numeric' })}</div></div>
+        <div class="mlb"><h4>${esc(m.title)}</h4><div class="mtx">${esc(bcText(m))}</div>${bcBtn(m)}<div class="mdt">${new Date(m.created_at).toLocaleDateString('ar', { day:'numeric', month:'long', year:'numeric' })}</div></div>
       </article>
       <div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn small red" onclick="deleteBroadcast(${m.id})">حذف من صناديق اللاعبين</button></div>
     </details>`).join('') : '<div class="hint">لم ترسل رسائل جماعية بعد</div>');
@@ -6237,7 +6248,7 @@ async function watchLetters(msgs){
     }
     return `<article class="mletter wt">
       <div class="mhero mlh mimg wtimg" style="--wimg:url(art/${img}.webp?v=1)"><div class="crest" style="color:#cfe3f3;display:grid;place-items:center">${icon('tower')}</div><div><b>حرس الليل</b><div class="msub">من القائد الأعلى، عند الجدار</div></div></div>
-      <div class="mlb"><h4>${esc(m.title)}</h4><div class="mtx">${esc(m.body)}</div>${extra}<div class="mdt">${new Date(m.created_at).toLocaleDateString('ar', { day:'numeric', month:'long', year:'numeric' })}</div></div></article>`;
+      <div class="mlb"><h4>${esc(m.title)}</h4><div class="mtx">${esc(bcText(m))}</div>${bcBtn(m)}${extra}<div class="mdt">${new Date(m.created_at).toLocaleDateString('ar', { day:'numeric', month:'long', year:'numeric' })}</div></div></article>`;
   }).join('') || '<div class="empty">لا رسائل</div>';
 }
 async function donateWatch(){
