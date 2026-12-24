@@ -4002,7 +4002,7 @@ async function loadInfLog(more){
 
 // ===== تنبيهات لوحة المايستر =====
 let ADM_CNT = null;
-let CHATN = { threads: [], allies: [] }, CHAT_PREV = null;
+let CHATN = { threads: [], allies: [] }, CHAT_PREV = null, TN_L = [];
 function chatNew(a, b){ const t = CHATN.threads.find(x => (x.a === a && x.b === b) || (x.a === b && x.b === a)); return t ? Number(t.n) : 0; }
 function allyNew(f){ const t = CHATN.allies.find(x => x.family_code === f); return t ? Number(t.n) : 0; }
 async function updateAdmBadges(){
@@ -4015,7 +4015,7 @@ async function updateAdmBadges(){
   set('admCmtN', data.cmts || 0);
   const { data: cn } = await sb.rpc('admin_chat_new'); CHATN = cn || { threads: [], allies: [] };
   const dmN = CHATN.threads.reduce((a, t) => a + Number(t.n), 0), alN = CHATN.allies.reduce((a, t) => a + Number(t.n), 0);
-  const tnN = Number(CHATN.tourney || 0) + Number(CHATN.tknight || 0), bkN = Number(CHATN.bank || 0), prN = Number(CHATN.prison || 0);
+  const tnN = Number(CHATN.tourney || 0) + Number(CHATN.tknight || 0) + Number(CHATN.tnrep || 0), bkN = Number(CHATN.bank || 0), prN = Number(CHATN.prison || 0);
   set('modNewN', dmN); set('admAllyN', alN); set('admTnN', tnN); set('admBankN', bkN); set('admPrN', prN);
   set('admTotal', rep + Number(data.mail) + Number(data.cmts || 0) + dmN + alN + tnN + bkN + prN);
   if(CHAT_PREV){ const tw = [dmN > CHAT_PREV.dm && 'رسائل جديدة بين اللاعبين', alN > CHAT_PREV.al && 'رسائل جديدة في التحالفات', tnN > CHAT_PREV.tn && 'مشاركون جدد في البطولة', bkN > CHAT_PREV.bk && 'حركة جديدة في البنك الحديدي', prN > CHAT_PREV.pr && 'أسرى أو فديات جديدة'].filter(Boolean); if(tw.length) toast(tw.join(' · ')); }
@@ -4032,6 +4032,7 @@ async function updateAdmBadges(){
   if(Number(data.s)) items.push(['reports', 'spies', `${arN(data.s)} ${Number(data.s) === 1 ? 'مهمة تجسس جديدة' : 'مهام تجسس جديدة'}`, 's']);
   if(dmN) items.push(['__mod', 'mail', `${arN(dmN)} ${dmN === 1 ? 'رسالة جديدة' : 'رسائل جديدة'} بين اللاعبين`]);
   if(Number(CHATN.tourney || 0)) items.push(['tourney', 'trophy', `${arN(CHATN.tourney)} ${Number(CHATN.tourney) === 1 ? 'مشارك جديد' : 'مشاركين جدد'} في بطولة الفرسان`]);
+  if(Number(CHATN.tnrep || 0)) items.push(['tourney', 'trophy', Number(CHATN.tnrep) === 1 ? 'تقرير بطولة جديد' : `${arN(CHATN.tnrep)} تقارير بطولة جديدة`]);
   if(Number(CHATN.tknight || 0)) items.push(['tourney', 'shield', `${arN(CHATN.tknight)} ${Number(CHATN.tknight) === 1 ? 'شراء أو ترقية' : 'عمليات شراء وترقية'} لفرسان البطولات`]);
   if(prN) items.push(['prison', 'key', `${arN(prN)} ${prN === 1 ? 'حالة أسر أو فدية جديدة' : 'حالات أسر وفدية جديدة'} في السجون`]);
   if(bkN) items.push(['bank', 'coin', `${arN(bkN)} ${bkN === 1 ? 'حركة جديدة' : 'حركات جديدة'} في البنك الحديدي`]);
@@ -5050,7 +5051,8 @@ async function loadAdminTourney(){
   const { data, error } = await sb.rpc('admin_tourney');
   if(error || !data){ $('tnaBox').innerHTML = `<div class="hint">${esc(error ? cleanErr(error) : 'تعذر التحميل')}</div>`; return; }
   TNA.d = data;
-  const { data: tkd } = await sb.rpc('admin_tknights'); TNA.tk = tkd || { list: [], log: [] };
+  const [{ data: tkd }, { data: rp }] = await Promise.all([sb.rpc('admin_tknights'), sb.rpc('admin_tourney_reports')]); TNA.tk = tkd || { list: [], log: [] }; TNA.rp = rp || [];
+  if(Number(CHATN.tnrep || 0)) TNA.tab = 'reports';
   const lastDone = (data.history || []).find(h => h.status === 'done');
   if(TNA.brId === null && lastDone) TNA.brId = lastDone.id;
   if(TNA.brId){ const { data: b } = await sb.rpc('admin_tourney_bracket', { p_id: TNA.brId }); TNA.br = b || []; }
@@ -5060,9 +5062,12 @@ function renderAdminTourney(){
   const d = TNA.d, c = d.cur, cs = v => `<span class="gfst">${coinsHtml(v)}</span>`;
   const pot = c ? Number(c.fees) + Number(c.add) : 0, crown = Math.max(0, Math.round(pot * (100 - d.p1 - d.p2 - 2 * d.p3) / 100));
   const now = new Date(), st = !d.on ? ['البطولات موقوفة', 'off'] : !c ? ['لا بطولة', 'off'] : (c.reg_open && now < new Date(c.close_at)) ? ['التسجيل مفتوح', ''] : ['التسجيل مغلق', 'off'];
-  const tabs = [['entries', 'المشاركون'], ['bracket', 'شجرة المبارزات'], ['history', 'السجل'], ['knights', 'الفرسان'], ['tklog', 'سجل الفرسان']];
+  const tabs = [['reports', 'التقارير' + (Number(CHATN.tnrep || 0) ? ` <span class="badge pending">${arN(CHATN.tnrep)}</span>` : '')], ['entries', 'المشاركون'], ['bracket', 'شجرة المبارزات'], ['history', 'السجل'], ['knights', 'الفرسان'], ['tklog', 'سجل الفرسان']];
   let body = '';
-  if(TNA.tab === 'entries'){
+  if(TNA.tab === 'reports'){
+    body = (TNA.rp||[]).map(m => tourneyLetter({ ...m, tnl: true })).join('') || '<div class="hint">لا تقارير بعد. يصلك تقرير هنا بعد كل بطولة.</div>';
+    if(Number(CHATN.tnrep || 0)){ CHATN.tnrep = 0; sb.rpc('admin_chat_seen', { p_kind: 'tnrep', p_a: null }).then(() => updateAdmBadges()); }
+  } else if(TNA.tab === 'entries'){
     const q = TNA.q.trim(), rows = (c ? c.entries : []).filter(e => !q || (e.username || '').includes(q));
     body = `<input class="bk-q" placeholder="ابحث باسم لاعب…" value="${esc(TNA.q)}" oninput="TNA.q=this.value;clearTimeout(TNA.t);TNA.t=setTimeout(renderAdminTourney,250)">
       <div class="bk-t"><div class="bk-r hd"><span>اللاعب</span><span>الفارس</span><span>القوة</span><span>الرسوم</span><span>سجّل</span><span></span></div>
@@ -5662,8 +5667,8 @@ async function updateUnread(){
     sb.from('battle_reads').select('battle_id', { count:'exact', head:true }).eq('user_id', me.id)
   ]);
   const [{ data: sp }, { data: th }] = await Promise.all([sb.rpc('my_spy_reports'), sb.rpc('my_threat_letters')]);
-  const [{ data: dcu }, { data: mmu }, { data: cnu }, { data: anu }] = await Promise.all([sb.rpc('decrees_for_me'), sb.rpc('maester_mail_unread'), sb.rpc('comment_notifs_unread'), sb.rpc('article_notifs_unread')]);
-  const sU = (mmu||0) + (cnu||0) + (anu||0) + (sp||[]).filter(x => !x.seen).length + (th||[]).filter(x => !x.seen).length + (dcu||[]).filter(d => d.status === 'pending' && !d.mine && d.my_vote == null).length;
+  const [{ data: dcu }, { data: mmu }, { data: cnu }, { data: anu }, { data: tnl }] = await Promise.all([sb.rpc('decrees_for_me'), sb.rpc('maester_mail_unread'), sb.rpc('comment_notifs_unread'), sb.rpc('article_notifs_unread'), sb.rpc('my_tourney_letters')]);
+  const sU = (tnl||[]).filter(x => !x.seen).length + (mmu||0) + (cnu||0) + (anu||0) + (sp||[]).filter(x => !x.seen).length + (th||[]).filter(x => !x.seen).length + (dcu||[]).filter(d => d.status === 'pending' && !d.mine && d.my_vote == null).length;
   const b = Math.max(0, (total||0) - (read||0));
   const c = (threads||[]).reduce((n,t) => n + (t.unread||0), 0);
   const w = Math.max(0, (bTotal||0) - (bRead||0));
@@ -5712,12 +5717,14 @@ async function loadChats(){
     sb.from('battle_reads').select('battle_id').eq('user_id', me.id),
     sb.from('battles').select('id,attacker_id,attacker_won,attacker_name,defender_name,created_at').order('created_at', { ascending:false }).limit(100)
   ]);
-  const { data: sp } = await sb.rpc('my_spy_reports');
+  const [{ data: sp }, { data: tnl }] = await Promise.all([sb.rpc('my_spy_reports'), sb.rpc('my_tourney_letters')]); TN_L = tnl || [];
   const items = [];
   { const readSet = new Set((br||[]).map(x => x.message_id));
     [['maester','المايستر الأكبر'], ['gold','قائد العباءات الذهبية'], ['bank','البنك الحديدي'], ['tourney','قيّم المباريات'], ['treasury','الخزانة الملكية'], ['merchant','التاجر اللايسيني'], ['watch','حرس الليل']].forEach(([k, n]) => {
-      const list = (bc||[]).filter(m => (m.sender || 'maester') === k);
-      if(list.length && k !== 'maester') items.push({ kind:k, name:n, last:list[0].title, at:list[0].created_at, unread:list.filter(m => !readSet.has(m.id)).length });
+      let list = (bc||[]).filter(m => (m.sender || 'maester') === k);
+      const ex = k === 'tourney' ? TN_L.filter(x => !x.seen).length : 0;
+      if(k === 'tourney') list = list.concat(TN_L).sort((x, y) => new Date(y.created_at) - new Date(x.created_at));
+      if(list.length && k !== 'maester') items.push({ kind:k, name:n, last:list[0].title, at:list[0].created_at, unread:list.filter(m => m.seen === undefined && !readSet.has(m.id)).length + ex });
       if(k === 'maester') MS_LIST = { list, unread: list.filter(m => !readSet.has(m.id)).length };
     }); }
   { const [{ data: mu }, { data: ml }] = await Promise.all([sb.rpc('maester_mail_unread'), sb.rpc('my_maester_mail_last')]);
@@ -5948,7 +5955,10 @@ async function openSpecial(kind){
     const [{ data: all }, { data: reads }] = await Promise.all([
       (kind === 'maester' ? sb.from('messages').select('*').or('sender.is.null,sender.eq.maester') : sb.from('messages').select('*').eq('sender', kind)).order('created_at', { ascending:false }).limit(200),
       sb.from('message_reads').select('message_id').eq('user_id', me.id)]);
-    const msgs = (all||[]).slice().reverse().filter(m => (m.sender || 'maester') === kind);
+    let msgs = (all||[]).slice().reverse().filter(m => (m.sender || 'maester') === kind);
+    if(tq){ const { data: tl } = await sb.rpc('my_tourney_letters'); TN_L = tl || [];
+      msgs = msgs.concat(TN_L.map(x => ({ ...x, tnl: true }))).sort((x, y) => new Date(x.created_at) - new Date(y.created_at));
+      if(TN_L.some(x => !x.seen)) sb.rpc('mark_tourney_letters_read').then(() => { TN_L.forEach(x => x.seen = true); updateUnread(); }); }
     if(wt) $('thMsgs').innerHTML = await watchLetters(msgs||[]);
     else if(mc) $('thMsgs').innerHTML = await merchantLetters(msgs||[]);
     else if(gc) $('thMsgs').innerHTML = (msgs||[]).slice().reverse().map(goldLetter).join('') || '<div class="empty">لا رسائل</div>';
@@ -5960,7 +5970,7 @@ async function openSpecial(kind){
       <div class="mlb"><h4>${esc(m.title)}</h4><div class="mtx">${esc(bcText(m))}</div>${bcBtn(m)}<div class="mdt">${new Date(m.created_at).toLocaleDateString('ar', { day:'numeric', month:'long', year:'numeric' })}</div></div>
     </article>`).join('') || '<div class="empty">لا رسائل</div>';
     const readSet = new Set((reads||[]).map(r => r.message_id));
-    const un = (msgs||[]).filter(m => !readSet.has(m.id)).map(m => ({ message_id: m.id, user_id: me.id }));
+    const un = (msgs||[]).filter(m => !m.tnl && !readSet.has(m.id)).map(m => ({ message_id: m.id, user_id: me.id }));
     if(un.length) await sb.from('message_reads').insert(un);
   } else if(kind === 'king'){
     $('thHead').innerHTML = avatar('king') + '<b>البلاط الملكي</b>';
