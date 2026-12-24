@@ -887,6 +887,25 @@
   .prls{display:flex;flex-direction:column;gap:12px} .prli.new .capl{border-color:rgba(232,196,126,.6)}
   .lordls{display:flex;flex-direction:column;gap:12px} .lordli .meta{margin-bottom:4px}
   .prtops{display:grid;grid-template-columns:1fr 1fr;gap:14px} .prtops h4{margin:0 0 8px;font-family:var(--fh)} .bk-r.prr{grid-template-columns:.3fr 1.6fr 1fr .8fr 1fr} @media (max-width:900px){ .prtops{grid-template-columns:1fr} }
+  .tkc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;border-radius:18px;overflow:hidden;border:1px solid rgba(232,196,126,.35);background:linear-gradient(150deg,rgba(0,0,0,.35),rgba(0,0,0,.75)),var(--grad);margin-bottom:18px}
+  .tkimg{position:relative;min-height:240px;background-size:cover;background-position:left 30%;background-color:#10141d} .tkimg.sm{min-height:0;width:84px;height:56px;border-radius:10px;flex:none;background-position:left 20%}
+  .tksig{position:absolute;top:12px;left:12px;width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+  .tkb{padding:20px 22px;display:flex;flex-direction:column;gap:8px} .tkk{font-size:12.5px;color:#d9b86f} .tkb h3{margin:0;font-family:var(--fh);font-size:26px;color:#f3e6c8} .tkb p{margin:0;color:#d4dbe2;line-height:1.8;font-size:14.5px}
+  .tkt{font-family:var(--fh);font-size:17px;color:#e8c47e}
+  .tkreq{display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:#aeb7c2} .tkreq .ok{color:#8fd8a5}
+  .tkact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:6px} .tkact .btn{width:auto} .tknext{font-size:13px;color:#aeb7c2}
+  .tkxp small{display:block;margin-top:5px;font-size:12.5px;color:#cfd6dd} .tkxb{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden} .tkxb i{display:block;height:100%;background:linear-gradient(90deg,#c9a55a,#f0d290);border-radius:99px}
+  .tkst{display:flex;gap:16px;flex-wrap:wrap} .tkst span{font-size:12.5px;color:#aeb7c2} .tkst b{display:block;font-family:var(--fh);font-size:18px;color:#f3e6c8}
+  .tkm,.tkp{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;border:1px solid rgba(232,196,126,.3);background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,.65)),var(--grad);margin-bottom:14px} .tkm > div:nth-child(2){flex:1} .tkm b,.tkp b{display:block;font-family:var(--fh);color:#f3e6c8} .tkm small,.tkp span,.tkp small{font-size:12.5px;color:#cfd6dd;display:block}
+  .tkp{margin:12px 0 0}
+  .tnkn{color:#d9b86f!important}
+  .tkxr{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0 22px} .tkxr span{padding:6px 14px;border-radius:999px;border:1px solid rgba(232,196,126,.3);font-size:13.5px;color:#d4dbe2} .tkxr b{color:#e8c47e}
+  .tkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+  .tkgc{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:linear-gradient(160deg,rgba(0,0,0,.3),rgba(0,0,0,.7)),var(--grad)} .tkgc .tkimg{min-height:170px} .tkgc .tkimg em{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.6);border:1px solid #e8c47e;color:#f3e6c8;font-style:normal;font-family:var(--fh)}
+  .tkgc.cur{border-color:#e8c47e;box-shadow:0 0 0 1px #e8c47e} .tkgc.done{opacity:.75}
+  .tkgb{padding:12px 14px;display:flex;flex-direction:column;gap:3px} .tkgb b{font-family:var(--fh);font-size:18px;color:#f3e6c8} .tkgb span{font-size:13px;color:#cfd6dd} .tkgb i{font-style:normal;margin-top:4px;color:#e8c47e;font-size:13px}
+  .bk-r.tkr{grid-template-columns:1.3fr 1.1fr 1.2fr .6fr 1fr .8fr 1.3fr} .bk-r.tklr{grid-template-columns:.8fr 1.2fr .8fr 3fr} .bk-r.tklr i{font-style:normal;font-size:12px}
+  @media (max-width:760px){ .tkc{grid-template-columns:1fr} .tkimg{min-height:200px} }
   .tnhero{position:relative;min-height:260px;margin:-6px -6px 18px;border-radius:18px;overflow:hidden;background:linear-gradient(270deg,rgba(14,17,24,.96) 0%,rgba(14,17,24,.8) 38%,rgba(14,17,24,0) 62%),url(art/tourney.webp) left 25%/cover no-repeat,#14110b;display:flex;align-items:center}
   .tnhero h2{margin:10px 0 8px;font-family:var(--fh);font-size:28px;color:#e8c47e} .tnhero p{margin:0;color:#d3dbe3;line-height:1.9} .tnic .ic{width:46px;height:46px;color:#e8c47e}
   .tnk{grid-template-columns:repeat(3,1fr)} .tnk b{font-size:20px}
@@ -1867,6 +1886,7 @@
   <div class="mkhead"><h2>سوق الجيش</h2><div class="mktr"><span>خزينتك</span><b id="mkTreasury"></b></div></div>
   <div id="resBar"></div>
   <div id="saleBanner"></div>
+  <div id="tkMarket"></div>
   <div id="marketList"></div>
   <div class="msg" id="mkMsg"></div>
 </section>
@@ -3201,7 +3221,7 @@ function admPane(p){
   if(p === 'bank'){ loadAdminBank(); if(CHATN.bank){ CHATN.bank = 0; sb.rpc('admin_chat_seen', { p_kind: 'bank', p_a: null }).then(() => updateAdmBadges()); } }
   if(p === 'letters') loadLetters();
   if(p === 'prison'){ loadAdminPrison(); if(CHATN.prison){ CHATN.prison = 0; sb.rpc('admin_chat_seen', { p_kind: 'prison', p_a: null }).then(() => updateAdmBadges()); } }
-  if(p === 'tourney'){ loadAdminTourney(); if(CHATN.tourney){ CHATN.tourney = 0; sb.rpc('admin_chat_seen', { p_kind: 'tourney', p_a: null }).then(() => updateAdmBadges()); } }
+  if(p === 'tourney'){ loadAdminTourney(); if(CHATN.tourney || CHATN.tknight){ const a = CHATN.tourney, b = CHATN.tknight; CHATN.tourney = 0; CHATN.tknight = 0; Promise.all([a ? sb.rpc('admin_chat_seen', { p_kind: 'tourney', p_a: null }) : null, b ? sb.rpc('admin_chat_seen', { p_kind: 'tknight', p_a: null }) : null]).then(() => updateAdmBadges()); } }
   if(p === 'backup') bkShowLast();
   if(p === 'giftall') loadGiftAll();
   if(p === 'best') loadBestTop();
@@ -3533,6 +3553,7 @@ function unitArt(code, fam, nameHtml, ownHtml){
 }
 async function loadMarket(){
   const adm = me && me.is_admin;
+  if(!adm) loadTkMarket(); else if($('tkMarket')) $('tkMarket').innerHTML = '';
   await Promise.all([loadUnits(), refreshMe(), sigilColors(), loadSale(), adm ? null : loadRes(), loadWatch()]);
   document.querySelector('#v-market .mktr').classList.toggle('hidden', !!adm);
   $('resBar').innerHTML = adm ? '<div class="mkfam"><span class="hint" style="margin:0">هذا ما يراه اللاعبون في السوق. تحت كل وحدة: كم يملك منها اللاعبون جميعاً.</span><label>اعرض بألوان<select id="mkFam" onchange="try{localStorage.setItem(\'mkFam\',this.value)}catch(e){};loadMarket()"></select></label></div>' : resBarHtml();
@@ -3993,7 +4014,7 @@ async function updateAdmBadges(){
   set('admCmtN', data.cmts || 0);
   const { data: cn } = await sb.rpc('admin_chat_new'); CHATN = cn || { threads: [], allies: [] };
   const dmN = CHATN.threads.reduce((a, t) => a + Number(t.n), 0), alN = CHATN.allies.reduce((a, t) => a + Number(t.n), 0);
-  const tnN = Number(CHATN.tourney || 0), bkN = Number(CHATN.bank || 0), prN = Number(CHATN.prison || 0);
+  const tnN = Number(CHATN.tourney || 0) + Number(CHATN.tknight || 0), bkN = Number(CHATN.bank || 0), prN = Number(CHATN.prison || 0);
   set('modNewN', dmN); set('admAllyN', alN); set('admTnN', tnN); set('admBankN', bkN); set('admPrN', prN);
   set('admTotal', rep + Number(data.mail) + Number(data.cmts || 0) + dmN + alN + tnN + bkN + prN);
   if(CHAT_PREV){ const tw = [dmN > CHAT_PREV.dm && 'رسائل جديدة بين اللاعبين', alN > CHAT_PREV.al && 'رسائل جديدة في التحالفات', tnN > CHAT_PREV.tn && 'مشاركون جدد في البطولة', bkN > CHAT_PREV.bk && 'حركة جديدة في البنك الحديدي', prN > CHAT_PREV.pr && 'أسرى أو فديات جديدة'].filter(Boolean); if(tw.length) toast(tw.join(' · ')); }
@@ -4009,7 +4030,8 @@ async function updateAdmBadges(){
   if(Number(data.t)) items.push(['reports', 'tower', `${arN(data.t)} ${Number(data.t) === 1 ? 'رسالة تهديد جديدة' : 'رسائل تهديد جديدة'}`, 't']);
   if(Number(data.s)) items.push(['reports', 'spies', `${arN(data.s)} ${Number(data.s) === 1 ? 'مهمة تجسس جديدة' : 'مهام تجسس جديدة'}`, 's']);
   if(dmN) items.push(['__mod', 'mail', `${arN(dmN)} ${dmN === 1 ? 'رسالة جديدة' : 'رسائل جديدة'} بين اللاعبين`]);
-  if(tnN) items.push(['tourney', 'trophy', `${arN(tnN)} ${tnN === 1 ? 'مشارك جديد' : 'مشاركين جدد'} في بطولة الفرسان`]);
+  if(Number(CHATN.tourney || 0)) items.push(['tourney', 'trophy', `${arN(CHATN.tourney)} ${Number(CHATN.tourney) === 1 ? 'مشارك جديد' : 'مشاركين جدد'} في بطولة الفرسان`]);
+  if(Number(CHATN.tknight || 0)) items.push(['tourney', 'shield', `${arN(CHATN.tknight)} ${Number(CHATN.tknight) === 1 ? 'شراء أو ترقية' : 'عمليات شراء وترقية'} لفرسان البطولات`]);
   if(prN) items.push(['prison', 'key', `${arN(prN)} ${prN === 1 ? 'حالة أسر أو فدية جديدة' : 'حالات أسر وفدية جديدة'} في السجون`]);
   if(bkN) items.push(['bank', 'coin', `${arN(bkN)} ${bkN === 1 ? 'حركة جديدة' : 'حركات جديدة'} في البنك الحديدي`]);
   if(alN) items.push(['alliances', 'castle', `${arN(alN)} ${alN === 1 ? 'رسالة جديدة' : 'رسائل جديدة'} في التحالفات`]);
@@ -4847,6 +4869,112 @@ async function praAct(id, a){
   if(error){ uiAlert(cleanErr(error), 'تعذر ذلك'); return; }
   loadAdminPrison();
 }
+
+// ===== فارس البطولات =====
+let TK = null, TKN = '';
+const tkLv = n => ((TK && TK.levels) || (TNA.tk && TNA.tk.levels) || []).find(l => l.level === n) || { title: '', power: 0, xp: 0 };
+const tkImg = n => `art/tknight/${Math.max(1, Math.min(7, n || 1))}.webp`;
+function tkCost(l){ return [l.stars ? formatCoins(l.stars) : '', l.iron ? arN(l.iron) + ' حديد' : '', l.horses ? arN(l.horses) + ' خيل' : ''].filter(Boolean).join(' · '); }
+function tkSection(tk){
+  if(!tk) return '';
+  const fc = me && me.family_code, k = tk.knight;
+  if(!k){
+    const okD = tk.days >= tk.min_days, okA = tk.articles >= tk.min_articles;
+    return `<div class="tkc" style="--grad:${gradFor(fc)}"><div class="tkimg" style="background-image:url(${tkImg(1)})"></div><div class="tkb">
+      <span class="tkk">${tk.only ? 'البطولة لفرسان البطولات وحدهم' : 'فارس البطولات'}</span><h3>فارسك في الساحة</h3>
+      <p>فارس خاص بك لساحة البطولات وحدها. يكسب الخبرة في كل بطولة، ويرتقي في سبعة مستويات من مرافق إلى أسطورة الممالك.</p>
+      <div class="tkreq"><span class="${okD ? 'ok' : ''}">${okD ? '✓' : '•'} مضى على حسابك ${arN(tk.min_days)} أيام${okD ? '' : ' (بقي ' + arN(tk.min_days - tk.days) + ')'}</span><span class="${okA ? 'ok' : ''}">${okA ? '✓' : '•'} نشرت ${arN(tk.min_articles)} مقالات${okA ? '' : ' (بقي ' + arN(tk.min_articles - tk.articles) + ')'}</span></div>
+      <div class="tkact"><a class="btn" href="#market">اشترِ فارسك من السوق · ${formatCoins(tk.price)}</a><button type="button" class="btn ghost" onclick="tkGuide()">كيف يرتقي الفارس؟</button></div></div></div>`;
+  }
+  const cur = tkLv(k.level), nx = tkLv(k.level + 1), max = k.level >= 7;
+  const pct = max ? 100 : Math.min(100, Math.round((k.xp - cur.xp) / Math.max(1, nx.xp - cur.xp) * 100)), canUp = !max && k.xp >= nx.xp;
+  return `<div class="tkc mine" style="--grad:${gradFor(fc)}"><div class="tkimg" style="background-image:url(${tkImg(k.level)})">${fc ? `<img class="tksig" src="sigils/${fc}.webp" alt="" onerror="this.remove()">` : ''}</div><div class="tkb">
+    <span class="tkk">فارسي · المستوى ${arN(k.level)} من ٧</span><h3>${esc(k.name)}</h3><div class="tkt">${esc(cur.title)}</div>
+    <div class="tkxp"><div class="tkxb"><i style="width:${pct}%"></i></div><small>${max ? 'بلغ أعلى المراتب' : `الخبرة ${arN(k.xp)} من ${arN(nx.xp)} حتى «${esc(nx.title)}»`}</small></div>
+    <div class="tkst"><span><b>${arN(k.tourneys)}</b>بطولة</span><span><b>${arN(k.wins)}</b>مبارزة فاز بها</span><span><b>${arN(k.titles)}</b>لقب بطولة</span></div>
+    <div class="tkact">${canUp ? `<button type="button" class="btn" onclick="tkUpgrade()">ارتقِ إلى «${esc(nx.title)}» · ${tkCost(nx)}</button>` : !max ? `<span class="tknext">الترقية القادمة: ${tkCost(nx)}</span>` : ''}
+      <button type="button" class="btn ghost small" onclick="tkGuide()">كيف يرتقي الفارس؟</button><button type="button" class="btn ghost small" onclick="tkRename()">تغيير الاسم · ${formatCoins(tk.rename)}</button></div></div></div>`;
+}
+async function loadTkMarket(){
+  const el = $('tkMarket'); if(!el || !me || me.is_admin) return;
+  const { data: tk } = await sb.rpc('tknight_info'); TK = tk; if(!tk){ el.innerHTML = ''; return; }
+  const fc = me.family_code;
+  if(tk.knight){ el.innerHTML = `<div class="tkm" style="--grad:${gradFor(fc)}"><div class="tkimg sm" style="background-image:url(${tkImg(tk.knight.level)})"></div><div><b>فارسك «${esc(tk.knight.name)}»</b><small>${esc(tkLv(tk.knight.level).title)} · تجده في صفحة البطولة</small></div><a class="btn small ghost" href="#tourney">صفحة البطولة</a></div>`; return; }
+  const okD = tk.days >= tk.min_days, okA = tk.articles >= tk.min_articles, ok = okD && okA;
+  el.innerHTML = `<div class="tkc" style="--grad:${gradFor(fc)}"><div class="tkimg" style="background-image:url(${tkImg(1)})"></div><div class="tkb">
+    <span class="tkk">جديد في السوق</span><h3>فارس البطولات</h3>
+    <p>فارس خاص بك لساحة البطولات وحدها${tk.only ? '، ولا تُدخل البطولة إلا به' : ''}. تسمّيه بنفسك، ويكبر بالخبرة التي يكسبها في البطولات، ويرتقي في سبعة مستويات من مرافق إلى أسطورة الممالك. لا يدخل المعارك ولا يموت.</p>
+    <div class="tkreq"><span class="${okD ? 'ok' : ''}">${okD ? '✓' : '•'} مضى على حسابك ${arN(tk.min_days)} أيام${okD ? '' : ' (بقي ' + arN(tk.min_days - tk.days) + ')'}</span><span class="${okA ? 'ok' : ''}">${okA ? '✓' : '•'} نشرت ${arN(tk.min_articles)} مقالات${okA ? '' : ' (بقي ' + arN(tk.min_articles - tk.articles) + ')'}</span></div>
+    <div class="tkact"><button type="button" class="btn" ${ok ? '' : 'disabled'} onclick="tkBuy()">اشترِ الفارس · ${formatCoins(tk.price)}</button><button type="button" class="btn ghost" onclick="tkGuide()">المستويات السبعة</button></div></div></div>`;
+}
+async function tkBuy(){
+  TKN = '';
+  const ok = await uiModal({ title: 'سمِّ فارسك', iconName: 'shield', html: `<div style="text-align:right"><p class="hint" style="margin-top:0">اختر اسماً لفارسك يحمله في الساحة وفي شجرة المبارزات، مثل «السير دنكان». حتى 20 حرفاً.</p>
+      <input id="tkNameIn" maxlength="20" placeholder="اسم الفارس" oninput="TKN=this.value" autofocus><div class="meta" style="margin-top:8px">الثمن ${formatCoins(TK.price)}، يُدفع من خزينتك.</div></div>`,
+    buttons: [{ label: 'إلغاء', value: false, kind: 'ghost' }, { label: 'اشترِ الفارس', value: true }] });
+  if(!ok) return;
+  const { error } = await sb.rpc('tknight_buy', { p_name: TKN });
+  if(error){ uiAlert(cleanErr(error), 'تعذر الشراء'); return; }
+  toast('صار لك فارس بطولات: ' + TKN.trim()); renderHeaderMe && renderHeaderMe(); loadTkMarket(); if(location.hash === '#tourney') loadTourney();
+}
+async function tkRename(){
+  TKN = TK.knight.name;
+  const ok = await uiModal({ title: 'تغيير اسم الفارس', iconName: 'pen', html: `<div style="text-align:right"><input id="tkNameIn" maxlength="20" value="${esc(TK.knight.name)}" oninput="TKN=this.value"><div class="meta" style="margin-top:8px">الرسوم ${formatCoins(TK.rename)}.</div></div>`,
+    buttons: [{ label: 'إلغاء', value: false, kind: 'ghost' }, { label: 'غيّر الاسم', value: true }] });
+  if(!ok) return;
+  const { error } = await sb.rpc('tknight_rename', { p_name: TKN });
+  if(error){ uiAlert(cleanErr(error), 'تعذر التغيير'); return; }
+  toast('صار اسم فارسك «' + TKN.trim() + '»'); renderHeaderMe && renderHeaderMe(); loadTourney();
+}
+async function tkUpgrade(){
+  const nx = tkLv(TK.knight.level + 1);
+  if(!(await uiConfirm('يرتقي فارسك إلى مرتبة «' + nx.title + '»، وتزيد قوته في المبارزة. التكلفة: ' + tkCost(nx) + '.', 'ترقية الفارس', 'ارتقِ'))) return;
+  const { error } = await sb.rpc('tknight_upgrade');
+  if(error){ uiAlert(cleanErr(error), 'تعذرت الترقية'); return; }
+  toast('ارتقى فارسك إلى «' + nx.title + '»'); renderHeaderMe && renderHeaderMe(); loadTourney();
+}
+function tkGuide(){
+  const t = TK || {}, L = t.levels || [], x = t.xp_rules || {}, lvl = t.knight ? t.knight.level : 0, fc = me && me.family_code;
+  let ov = $('tkgOv'); if(!ov){ ov = document.createElement('div'); ov.id = 'tkgOv'; document.body.appendChild(ov); }
+  document.body.classList.add('alx-open');
+  ov.innerHTML = `<div class="ttx"><div class="ttx-h"><button type="button" class="alx-x ttx-x" onclick="closeTkGuide()" aria-label="إغلاق">✕</button>
+      <div class="ttx-ht"><span class="ttx-k">بطولة الفرسان</span><h2>كيف يرتقي الفارس؟</h2><p>يكسب فارسك الخبرة في كل بطولة يدخلها. فإذا بلغت خبرته حدّ المرتبة التالية، ارتقى إليها بدفع تكلفتها، فتزيد قوته وتتغير هيئته.</p></div>
+      <div class="tkxr"><span>المشاركة <b>+${arN(x.join || 0)}</b></span><span>كل مبارزة يفوز بها <b>+${arN(x.win || 0)}</b></span><span>بلوغ نصف النهائي <b>+${arN(x.semi || 0)}</b></span><span>الفوز بالبطولة <b>+${arN(x.champ || 0)}</b></span></div></div>
+    <div class="ttx-b"><div class="ttx-in"><div class="tkg">${L.map(l => `<div class="tkgc ${lvl === l.level ? 'cur' : ''} ${lvl > l.level ? 'done' : ''}" style="--grad:${gradFor(fc)}"><div class="tkimg" style="background-image:url(${tkImg(l.level)})"><em>${arN(l.level)}</em></div>
+        <div class="tkgb"><b>${esc(l.title)}</b><span>القوة في المبارزة ${arN(l.power)}</span><span>${l.level === 1 ? 'يبدأ به كل فارس' : 'الخبرة المطلوبة ' + arN(l.xp)}</span><span>${l.level === 1 ? 'الثمن ' + formatCoins(t.price || 0) : 'التكلفة ' + tkCost(l)}</span>${lvl === l.level ? '<i>فارسك الآن</i>' : ''}</div></div>`).join('')}</div>
+      <p class="ttx-ft">للحظ نصيب في كل جولة، فالرمية من ١ إلى ١٠ وتُضاف إليها قوة الفارس.</p></div></div></div>`;
+}
+function closeTkGuide(){ const ov = $('tkgOv'); if(ov) ov.remove(); if(!$('ttlOv') && !$('ppOv')) document.body.classList.remove('alx-open'); }
+async function ppKnight(id, fc){
+  const el = $('ppTk'); if(!el) return;
+  const { data: k } = await sb.rpc('tknight_public', { p_id: id });
+  if(!k || !$('ppTk')) return;
+  $('ppTk').innerHTML = `<div class="tkp" style="--grad:${gradFor(fc)}"><div class="tkimg sm" style="background-image:url(${tkImg(k.level)})"></div><div><small>فارس البطولات</small><b>${esc(k.name)}</b><span>${esc(k.title)} · ${arN(k.tourneys)} بطولة · ${arN(k.titles)} لقب</span></div></div>`;
+}
+function tkAdminHtml(){
+  const t = TNA.tk || { list: [], log: [] }, q = (TNA.q || '').trim();
+  const nm = (n, f) => `<span class="nm">${f ? `<img src="sigils/${f}.webp" alt="" onerror="this.remove()">` : ''}${esc(n || '')}</span>`;
+  if(TNA.tab === 'knights'){
+    const rows = t.list.filter(k => !q || (k.username + ' ' + k.name).includes(q));
+    return `<input class="bk-q" placeholder="ابحث باسم لاعب أو فارس…" value="${esc(TNA.q || '')}" oninput="TNA.q=this.value;clearTimeout(TNA.t);TNA.t=setTimeout(renderAdminTourney,250)">
+      <div class="meta" style="margin-bottom:8px">${arN(t.list.length)} فارس · المستويات وتكلفتها في جدول المستويات، والثمن والشروط ونقاط الخبرة في إعدادات «بطولة الفرسان»</div>
+      <div class="bk-t"><div class="bk-r hd tkr"><span>اللاعب</span><span>الفارس</span><span>المستوى</span><span>الخبرة</span><span>بطولات · فوز · ألقاب</span><span>منذ</span><span></span></div>
+      ${rows.map(k => `<div class="bk-r tkr">${nm(k.username, k.family_code)}<span><b>${esc(k.name)}</b></span><span>${arN(k.level)} · ${esc(k.title)}</span><span>${arN(k.xp)}</span><span>${arN(k.tourneys)} · ${arN(k.wins)} · ${arN(k.titles)}</span><span>${agoAr(k.since)}</span>
+        <span class="bt"><button type="button" onclick="playerCard('${k.user_id}')">بطاقته</button><button type="button" class="red" onclick="tkAdminRename('${k.user_id}','${esc(k.name).replace(/'/g, '')}')">تعديل الاسم</button></span></div>`).join('') || '<div class="empty">لم يشترِ أحد فارساً بعد</div>'}</div>`;
+  }
+  const K = { buy: ['شراء', 'tg'], rename: ['تغيير اسم', 'tg off'], upgrade: ['ترقية', 'tg'], admin_rename: ['تعديل المايستر', 'tg off'] };
+  return `<div class="bk-t">${t.log.map(l => `<div class="bk-r tklr"><span>${agoAr(l.at)}</span>${nm(l.username, l.family_code)}<span><i class="${(K[l.kind] || ['', 'tg'])[1]}">${(K[l.kind] || [l.kind])[0]}</i></span><span>${esc(l.body)}</span></div>`).join('') || '<div class="empty">لا أحداث بعد</div>'}</div>`;
+}
+let TKAN = '';
+async function tkAdminRename(uid, cur){
+  TKAN = cur;
+  const ok = await uiModal({ title: 'تعديل اسم الفارس', iconName: 'pen', html: `<div style="text-align:right"><input maxlength="20" value="${esc(cur)}" oninput="TKAN=this.value"><div class="meta" style="margin-top:8px">تصل صاحبه رسالة بأن الاسم غُيّر لمخالفته قواعد اللعبة.</div></div>`,
+    buttons: [{ label: 'إلغاء', value: false, kind: 'ghost' }, { label: 'حفظ الاسم', value: true }] });
+  if(!ok) return;
+  const { error } = await sb.rpc('admin_tknight_rename', { p_user: uid, p_name: TKAN });
+  if(error){ uiAlert(cleanErr(error), 'تعذر التعديل'); return; }
+  toast('عُدّل اسم الفارس'); loadAdminTourney();
+}
 // ===== بطولة الفرسان =====
 const TN_UNITS = [['light_cavalry', 'الخيالة الخفيفة'], ['knights', 'الفرسان المدرعون'], ['kingsguard', 'الحرس الشخصي']];
 const tnUnit = c => (TN_UNITS.find(u => u[0] === c) || [c, c])[1];
@@ -4858,39 +4986,43 @@ function tnBracket(list, full, meId){
   for(let r = 1; r <= max; r++) cols.push(list.filter(m => m.round === r));
   const row = (m, side) => { const id = m[side], nm = m[side + 'n'], sc = side === 'a' ? m.sa : m.sb, bye = m.a === null || m.b === null;
     if(!id) return `<p class="bye"><span>استراحة</span></p>`;
-    return `<p class="${m.winner === id ? 'w' : ''} ${meId === id ? 'me' : ''}"><span>${esc(nm || '—')}${full && m['p' + side] != null ? ` <small>قوة ${arN(m['p' + side])}</small>` : ''}</span><b>${bye ? '' : arN(sc)}</b></p>`; };
+    const kn = m[side + 'k'];
+    return `<p class="${m.winner === id ? 'w' : ''} ${meId === id ? 'me' : ''}"><span>${esc(nm || '—')}${kn ? ` <small class="tnkn">${esc(kn)}</small>` : ''}${full && m['p' + side] != null ? ` <small>قوة ${arN(m['p' + side])}</small>` : ''}</span><b>${bye ? '' : arN(sc)}</b></p>`; };
   return `<div class="tnb">${cols.map((c, k) => `<div class="tnc"><h5>${tnRoundName(k + 1, max)}</h5><div class="tncm">${c.map(m => `<div class="tnm">${row(m, 'a')}${row(m, 'b')}
     ${full && m.rolls && m.rolls.length ? `<div class="tnr">${m.rolls.map((x, i) => `<span>الجولة ${arN(i + 1)}: <bdi dir="ltr">${x.a} + ${m.pa} = ${x.ta}</bdi> ضد <bdi dir="ltr">${x.b} + ${m.pb} = ${x.tb}</bdi></span>`).join('')}</div>` : ''}</div>`).join('')}</div></div>`).join('')}</div>`;
 }
 async function loadTourney(){
   const box = $('tnBox'); if(!box) return;
   if(!me || me.is_admin){ box.innerHTML = '<div class="empty">هذه الصفحة للاعبين</div>'; return; }
-  const { data, error } = await sb.rpc('tourney_info');
+  const [{ data, error }, { data: tk }] = await Promise.all([sb.rpc('tourney_info'), sb.rpc('tknight_info'), sigilColors()]);
   if(error || !data){ box.innerHTML = `<div class="empty">${esc(error ? cleanErr(error) : 'تعذر فتح البطولة')}</div>`; return; }
-  TN = data; const c = data.cur, u = data.units || {};
-  if(TN_PICK === null || !(u[TN_PICK] > 0)) TN_PICK = (TN_UNITS.slice().reverse().find(x => u[x[0]] > 0) || [null])[0];
+  TN = data; TK = tk; const c = data.cur, u = Object.assign({}, data.units || {});
+  if(tk && tk.knight) u.tknight = 1;
+  const UNITS_OPT = tk && tk.only ? [['tknight', 'فارس البطولات']] : TN_UNITS.concat(tk && tk.knight ? [['tknight', 'فارس البطولات']] : []);
+  if(TN_PICK === null || !(u[TN_PICK] > 0) || !UNITS_OPT.some(x => x[0] === TN_PICK)) TN_PICK = (UNITS_OPT.slice().reverse().find(x => u[x[0]] > 0) || [null])[0];
   const when = d => new Date(d).toLocaleString('ar', { weekday:'long', day:'numeric', month:'long', hour:'numeric', minute:'2-digit' });
   let reg = '';
   if(!data.on || !c) reg = '<div class="bkclosed">البطولات متوقفة الآن، وستعود قريباً.</div>';
-  else if(data.mine) reg = `<div class="tnin"><div><b>أنت مسجل في البطولة</b><small>تدخل بفارس من ${esc(tnUnit(data.mine.unit))}. تصلك نتيجتك في رسالة بعد البطولة.</small></div>${c.reg ? `<button type="button" class="btn small ghost" onclick="tourneyLeave()">الانسحاب وردّ الرسوم</button>` : ''}</div>`;
+  else if(data.mine) reg = `<div class="tnin"><div><b>أنت مسجل في البطولة</b><small>تدخل ${data.mine.unit === 'tknight' && tk && tk.knight ? 'بفارسك «' + esc(tk.knight.name) + '»' : 'بفارس من ' + esc(tnUnit(data.mine.unit))}. تصلك نتيجتك في رسالة بعد البطولة.</small></div>${c.reg ? `<button type="button" class="btn small ghost" onclick="tourneyLeave()">الانسحاب وردّ الرسوم</button>` : ''}</div>`;
   else if(!c.reg) reg = '<div class="bkclosed">أُغلق التسجيل في هذه البطولة. يُفتح التسجيل في البطولة التالية بعد انتهائها.</div>';
   else reg = `<div class="bkform"><div class="bkrow"><label>اختر فارسك</label><small style="margin-top:0">يدخل فارس واحد من جيشك، ولا يخسره في البطولة. رسوم الدخول ${coinsHtml(c.fee)} · في خزينتك ${coinsHtml(data.treasury)}</small></div>
-      <div class="bkopts">${TN_UNITS.map(([k, n]) => `<button type="button" class="bkopt ${TN_PICK === k ? 'on' : ''}" ${u[k] > 0 ? '' : 'disabled'} onclick="TN_PICK='${k}';loadTourneyPick()"><b>${n}</b><small>${u[k] > 0 ? 'تملك ' + arN(u[k]) : 'لا تملك'}</small></button>`).join('')}</div>
-      ${TN_PICK ? `<button type="button" class="btn full" onclick="tourneyJoin()">سجّل في البطولة</button>` : '<div class="hint">لا تملك خيالة ولا فرساناً. اشترِ من السوق وحدة من الخيالة الخفيفة أو الفرسان المدرعين لتشارك.</div>'}</div>`;
+      <div class="bkopts">${UNITS_OPT.map(([k, n]) => `<button type="button" class="bkopt ${TN_PICK === k ? 'on' : ''}" data-k="${k}" ${u[k] > 0 ? '' : 'disabled'} onclick="TN_PICK='${k}';loadTourneyPick()"><b>${k === 'tknight' && tk && tk.knight ? esc(tk.knight.name) : n}</b><small>${k === 'tknight' ? (tk && tk.knight ? esc(tkLv(tk.knight.level).title) : 'لا تملك') : u[k] > 0 ? 'تملك ' + arN(u[k]) : 'لا تملك'}</small></button>`).join('')}</div>
+      ${TN_PICK ? `<button type="button" class="btn full" onclick="tourneyJoin()">سجّل في البطولة</button>` : tk && tk.only ? '<div class="hint">البطولة لفرسان البطولات وحدهم. اشترِ فارسك من السوق لتشارك.</div>' : '<div class="hint">لا تملك خيالة ولا فرساناً. اشترِ من السوق وحدة من الخيالة الخفيفة أو الفرسان المدرعين لتشارك.</div>'}</div>`;
   const L = data.last;
   box.innerHTML = `<div class="tnhero"><div class="bkhero-tx"><span class="tnic">${icon('trophy')}</span><h2>بطولة الفرسان</h2><p>${c ? 'تقام ' + when(c.starts_at) + ' في كينجزلاندينج. يتبارز الفرسان جولة بعد جولة حتى يبقى بطل واحد.' : 'بطولة أسبوعية يتبارز فيها فرسان الممالك.'}</p></div></div>
     ${c ? `<div class="bk-k tnk"><div><span>الجائزة</span><b>${coinsHtml(c.pot)}</b></div><div><span>المشاركون</span><b>${arN(c.count)}</b></div>
       <div><span>${c.reg ? 'يُغلق التسجيل بعد' : 'تبدأ بعد'}</span><b>${bkLeft(c.reg ? c.close_at : c.starts_at)}</b></div></div>` : ''}
+    ${tkSection(tk)}
     ${reg}
     ${L ? `<h3 class="bkh">البطولة الماضية · ${fmtDate(L.at)}</h3>
       <div class="tnch">${icon('trophy')}<div><b>${esc(L.cn || '—')}</b><small>بطل البطولة · الجائزة كانت ${coinsHtml(L.pot)}</small></div>
         ${L.me ? `<span class="tnmy">${L.me.place === 1 ? 'كنت البطل' : L.me.place === 2 ? 'جئت في المركز الثاني' : L.me.place === 3 ? 'بلغت نصف النهائي' : 'خرجت من الجولة ' + arN(L.me.out || 1)}${L.me.prize > 0 ? ' · نلت ' + coinsHtml(L.me.prize) : ''}</span>` : ''}</div>
       ${tnBracket(L.bracket, false, me.id)}` : ''}`;
 }
-function loadTourneyPick(){ document.querySelectorAll('#tnBox .bkopt').forEach((b, k) => b.classList.toggle('on', TN_UNITS[k][0] === TN_PICK)); }
+function loadTourneyPick(){ document.querySelectorAll('#tnBox .bkopt').forEach(b => b.classList.toggle('on', b.dataset.k === TN_PICK)); }
 async function tourneyJoin(){
   if(!TN_PICK) return;
-  if(!(await uiConfirm('تدفع رسوم الدخول ' + formatCoins(TN.cur.fee) + '، وتدخل بفارس من ' + tnUnit(TN_PICK) + '. ولك أن تنسحب وتستردّ الرسوم قبل إغلاق التسجيل.', 'التسجيل في البطولة', 'سجّلني'))) return;
+  if(!(await uiConfirm('تدفع رسوم الدخول ' + formatCoins(TN.cur.fee) + '، وتدخل ' + (TN_PICK === 'tknight' && TK && TK.knight ? 'بفارسك «' + TK.knight.name + '»' : 'بفارس من ' + tnUnit(TN_PICK)) + '. ولك أن تنسحب وتستردّ الرسوم قبل إغلاق التسجيل.', 'التسجيل في البطولة', 'سجّلني'))) return;
   const { error } = await sb.rpc('tourney_join', { p_unit: TN_PICK });
   if(error){ uiAlert(cleanErr(error), 'تعذر التسجيل'); return; }
   toast('سُجّلت في بطولة الفرسان'); renderHeaderMe && renderHeaderMe(); loadTourney();
@@ -4906,6 +5038,7 @@ async function loadAdminTourney(){
   const { data, error } = await sb.rpc('admin_tourney');
   if(error || !data){ $('tnaBox').innerHTML = `<div class="hint">${esc(error ? cleanErr(error) : 'تعذر التحميل')}</div>`; return; }
   TNA.d = data;
+  const { data: tkd } = await sb.rpc('admin_tknights'); TNA.tk = tkd || { list: [], log: [] };
   const lastDone = (data.history || []).find(h => h.status === 'done');
   if(TNA.brId === null && lastDone) TNA.brId = lastDone.id;
   if(TNA.brId){ const { data: b } = await sb.rpc('admin_tourney_bracket', { p_id: TNA.brId }); TNA.br = b || []; }
@@ -4915,7 +5048,7 @@ function renderAdminTourney(){
   const d = TNA.d, c = d.cur, cs = v => `<span class="gfst">${coinsHtml(v)}</span>`;
   const pot = c ? Number(c.fees) + Number(c.add) : 0, crown = Math.max(0, Math.round(pot * (100 - d.p1 - d.p2 - 2 * d.p3) / 100));
   const now = new Date(), st = !d.on ? ['البطولات موقوفة', 'off'] : !c ? ['لا بطولة', 'off'] : (c.reg_open && now < new Date(c.close_at)) ? ['التسجيل مفتوح', ''] : ['التسجيل مغلق', 'off'];
-  const tabs = [['entries', 'المشاركون'], ['bracket', 'شجرة المبارزات'], ['history', 'السجل']];
+  const tabs = [['entries', 'المشاركون'], ['bracket', 'شجرة المبارزات'], ['history', 'السجل'], ['knights', 'الفرسان'], ['tklog', 'سجل الفرسان']];
   let body = '';
   if(TNA.tab === 'entries'){
     const q = TNA.q.trim(), rows = (c ? c.entries : []).filter(e => !q || (e.username || '').includes(q));
@@ -4926,6 +5059,8 @@ function renderAdminTourney(){
   } else if(TNA.tab === 'bracket'){
     const h = (d.history || []).find(x => x.id === TNA.brId);
     body = TNA.br && TNA.br.length ? `<div class="meta" style="margin-bottom:8px">بطولة ${h ? fmtDate(h.at) : ''} · تحت كل مبارزة رميات الحظ لكل جولة: الرقم العشوائي + قوة الفارس</div>${tnBracket(TNA.br, true)}` : '<div class="empty">لم تُقم بطولة بعد</div>';
+  } else if(TNA.tab === 'knights' || TNA.tab === 'tklog'){
+    body = tkAdminHtml();
   } else {
     body = `<div class="bk-t"><div class="bk-r hd"><span>التاريخ</span><span>الحالة</span><span>المشاركون</span><span>الجائزة</span><span>الأوائل</span><span>للتاج</span></div>
       ${(d.history || []).map(h => `<div class="bk-r tnhr" ${h.status === 'done' ? `role="button" tabindex="0" onclick="tnOpen(${h.id})"` : ''}><span>${fmtDate(h.at)}</span><span>${h.status === 'done' ? 'أقيمت' : 'أُلغيت' + (h.note ? ' · ' + esc(h.note) : '')}</span><span>${arN(h.n)}</span><span>${h.status === 'done' ? cs(h.pot) : '—'}</span>
@@ -6040,6 +6175,7 @@ async function playerCard(id, pub){
   let ov = $('ppOv'); if(!ov){ ov = document.createElement('div'); ov.id = 'ppOv'; document.body.appendChild(ov); }
   document.body.classList.add('alx-open');
   const fcs = p.family_castles || [];
+  setTimeout(() => ppKnight(id, fc), 0);
   ov.innerHTML = `<div class="ppx" style="--grad:${gradFor(fc)}">
     <div class="ppx-h"><div class="ppx-wm">${fc ? `<img src="sigils/${fc}.webp" alt="" onerror="this.remove()">` : ''}</div>
       <button type="button" class="alx-x ppx-x" onclick="closePP()" aria-label="إغلاق">✕</button>
@@ -6053,6 +6189,7 @@ async function playerCard(id, pub){
         <div class="ppx-st"><div><b>${p.castle ? esc(p.castle) : '—'}</b><span>${p.castle ? (p.gender === 'f' ? 'حامية القلعة' : 'حامي القلعة') : 'لا يحمي قلعة'}</span></div>
           <div><b>${arN(fcs.length)}</b><span>قلاع العائلة</span></div><div><b>${arN(arts.length)}</b><span>مقال معتمد</span></div></div>
         ${p.influence != null ? `<div class="ppx-inf"><span>النفوذ</span><b>${arN(p.influence)}</b><small>يراه المايستر فقط</small><button type="button" class="btn small ghost" onclick="closePP();openInfLog('${id}', '${esc(p.name)}')">سجل نفوذه</button></div>` : ''}
+        <div id="ppTk"></div>
         ${fcs.length ? `<div class="ppx-fc"><h4>${icon('castle')} قلاع ${esc(p.family || 'العائلة')}</h4>${fcs.map(c => `<div class="ppx-fr"><b>${esc(c.name)}</b><span>${c.holder ? 'الحامي: ' + esc(c.holder) : 'بلا حامٍ'}</span></div>`).join('')}</div>` : ''}
       </aside>
       <main class="ppx-m"><h3>${icon('book')} المقالات المعتمدة <span>${arN(arts.length)}</span></h3>
@@ -6406,7 +6543,7 @@ const TUT = [
   { icon:'flag', t:'التحالف والحملات', b:'صاحب أعلى نفوذ في عائلتك هو سيدها، وله أن يفتتح تحالف العائلة ويضم إليه أفرادها. وفي التحالف محادثة خاصة، وتبادل للموارد، وحملات يقودها السيد على القلاع. والحملة مكلفة، وخسارتها أكلف.', tip:'راجعوا قراركم قبل كل غزو، فالخسارة تطال التحالف كله' },
   { icon:'crown', t:'الألقاب والسيادة', b:'العرش الحديدي لأعلى اللاعبين نفوذاً. ومقاعد المجلس المصغر لأكثر الكتّاب في آخر 30 يوماً. وسيادة كل مملكة لصاحب أقوى جيش فيها. وسيادة كل عائلة لأعلى أفرادها نفوذاً. وتتغير الألقاب كل ليلة بعد منتصف الليل بتوقيت مسقط.', tip:'تجد أصحاب الألقاب في شريط الأدوات أعلى الموقع' },
   { icon:'coin', t:'البنك الحديدي', b:'أودع نجومك في البنك الحديدي في براڤوس يوماً أو ثلاثة أيام أو سبعة، فتعود إليك مع ربحها حين تنقضي المدة، وكلما طالت المدة زاد الربح. ولك أن تستردها قبل موعدها، لكن دون ربح.', tip:'البنك الحديدي يسترد ما له دائماً' },
-  { icon:'trophy', t:'بطولة الفرسان', b:'كل جمعة الساعة التاسعة مساءً تقام بطولة في كينجزلاندينج. تدخلها بفارس واحد من جيشك برسوم دخول، ولا تخسر فارسك. تُحسم كل مبارزة في ثلاث جولات، والبطل يأخذ أكبر الجائزة ولقب «بطل البطولة».', tip:'يُغلق التسجيل قبل البطولة بيوم كامل' },
+  { icon:'trophy', t:'بطولة الفرسان', b:'كل جمعة الساعة التاسعة مساءً تقام بطولة في كينجزلاندينج، لا يدخلها إلا فرسان البطولات. تشتري فارسك من السوق وتسمّيه، فيكسب الخبرة في كل بطولة، ويرتقي في سبعة مستويات من مرافق إلى أسطورة الممالك. والبطل يأخذ أكبر الجائزة ولقب «بطل البطولة».', tip:'يُغلق التسجيل قبل البطولة بيوم كامل' },
   { icon:'mail', t:'صندوق رسائلك', b:'تصلك في صندوق رسائلك أخبار المايستر الأكبر، والعباءات الذهبية، والبنك الحديدي، وقيّم المباريات، وحرس الليل، والتاجر، ومكافآت مقالاتك، ورسائل اللاعبين. ولك أن تراسل المايستر الأكبر متى شئت.', tip:'الكلمة تبني الجيش، والجيش يصنع المجد' }
 ];
 function loadHowto(){
