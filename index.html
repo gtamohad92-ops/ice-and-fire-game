@@ -1561,6 +1561,7 @@
   .hbar .htool:hover,.hbar .htool:focus-visible{background:rgba(232,196,126,.09);color:#f6e7c4;outline:none} .hbar .htool.on{background:rgba(232,196,126,.14);color:#f6e7c4}
   .hbar .hbv{font-family:var(--fb);font-weight:500;font-size:12px;color:#14100a;background:#d9b86f;padding:1px 8px;border-radius:999px} .hbar .bestcd.due .hbv{background:#f0a35a}
   .hbar .nabn{display:none!important}
+  .hbar .htool.dsc{color:#b9c0ff} .hbar .htool.dsc:hover{background:rgba(88,101,242,.18);color:#dfe2ff}
   .hbar .wclock{display:inline-flex!important;align-items:baseline;gap:10px;height:auto;padding:0 8px;border:0;background:none;color:#e9dcc0;filter:none;white-space:nowrap}
   .hbar .wclock .wi,.hbar .wclock .wsep{display:none!important}
   .hbar .wclock .wtime{display:inline-flex!important;flex-direction:row;align-items:baseline;gap:5px} .hbar .wclock .wtime b{font-family:var(--fh);font-size:19px;color:#f3e6c8;font-variant-numeric:tabular-nums} .hbar .wclock .wtime small{font-size:12px;color:rgba(233,220,192,.7)}
@@ -1622,7 +1623,7 @@
 <div class="hbar" id="hbar">
   <span class="wclock" id="wClock" tabindex="0"></span>
   <div class="hbgrp">
-    <div class="hbseg"><a class="htool howbtn" href="#howto">كيف تلعب</a><button class="htool" type="button" onclick="coinGuide()">دليل الممالك</button></div>
+    <div class="hbseg"><a class="htool howbtn" href="#howto">كيف تلعب</a><button class="htool" type="button" onclick="coinGuide()">دليل الممالك</button><a class="htool dsc" href="https://discord.gg/E6tfAeExbJ" target="_blank" rel="noopener">ديسكورد</a></div>
     <div class="hbseg crtools"><button type="button" class="htool" onclick="openCouncil()">المجلس المصغر</button><button type="button" class="htool" onclick="openRealms()">سادة الممالك</button><button type="button" class="htool" onclick="openHouseLords()">سادة العائلات</button></div>
     <div class="hbseg admin-only hidden"><button type="button" class="htool bestcd" onclick="openBestWeek()">مقال الأسبوع<span class="hbv" id="bcdT">…</span></button><button type="button" class="htool" onclick="openNewArticles()">مقالات جديدة<span class="hbv" id="newArtC">لا جديد</span><em class="nabn hidden" id="newArtN"></em></button></div>
   </div>
