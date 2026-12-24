@@ -5082,9 +5082,8 @@ async function loadTourney(){
       <div class="tnpn">${sig(x.family_code)}<div>${who(x)}</div></div><em>${lbl}</em>${x.prize > 0 ? `<small>${coinsHtml(x.prize)}</small>` : ''}</div>` : '';
   box.innerHTML = `<div class="tnh2 ${c ? '' : 'idle'}">
       <div class="tnh2-tx">
-        <span class="tnh2-k">${c && c.place ? 'تُقام في ' + esc(c.place) : 'ساحة البطولة'}</span>
         <h2>${esc(c ? c.title : 'دورة المباريات')}</h2>
-        ${c ? `<div class="tnh2-when"><b>${dayTx(c.starts_at)}</b><span>الساعة ${hrTx(c.starts_at)}</span></div>
+        ${c ? `<div class="tnh2-when"><b>${dayTx(c.starts_at)}</b></div>
           <div class="tnh2-cd"><small>${c.reg ? 'يُغلق التسجيل بعد' : 'تبدأ المبارزات بعد'}</small><div class="tncd" data-to="${cdTo}">${tnCd(cdTo)}</div></div>`
         : `<p>لم يُعلَن عن دورة مباريات بعد. يحدد المايستر الأكبر موعد كل دورة، ويصلك الإعلان من قيّم المباريات. ولا تُقام الدورة إلا إذا سجّل فيها ${arN(4)} فرسان على الأقل.</p>`}
       </div></div>
