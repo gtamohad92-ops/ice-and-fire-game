@@ -1561,6 +1561,8 @@
   .hbar .htool:hover,.hbar .htool:focus-visible{background:rgba(232,196,126,.09);color:#f6e7c4;outline:none} .hbar .htool.on{background:rgba(232,196,126,.14);color:#f6e7c4}
   .hbar .hbv{font-family:var(--fb);font-weight:500;font-size:12px;color:#14100a;background:#d9b86f;padding:1px 8px;border-radius:999px} .hbar .bestcd.due .hbv{background:#f0a35a}
   .hbar .nabn{display:none!important}
+  .hbdsc{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:10px;background:#5865F2;color:#fff;font-family:var(--fh);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 0 0 1px rgba(255,255,255,.08) inset;transition:background .15s} .hbdsc:hover,.hbdsc:focus-visible{background:#4752C4;outline:none} .hbdsc svg{width:20px;height:20px;fill:currentColor}
+  body.is-mst .hbdsc{padding:0 12px;font-size:13px}
   .hbar .htool.dsc{color:#b9c0ff} .hbar .htool.dsc:hover{background:rgba(88,101,242,.18);color:#dfe2ff}
   .hbar .wclock{display:inline-flex!important;align-items:baseline;gap:10px;height:auto;padding:0 8px;border:0;background:none;color:#e9dcc0;filter:none;white-space:nowrap}
   .hbar .wclock .wi,.hbar .wclock .wsep{display:none!important}
@@ -1625,6 +1627,7 @@
   <div class="hbgrp">
     <div class="hbseg"><a class="htool howbtn" href="#howto">كيف تلعب</a><button class="htool" type="button" onclick="coinGuide()">دليل الممالك</button></div>
     <div class="hbseg crtools"><button type="button" class="htool" onclick="openCouncil()">المجلس المصغر</button><button type="button" class="htool" onclick="openRealms()">سادة الممالك</button><button type="button" class="htool" onclick="openHouseLords()">سادة العائلات</button></div>
+    <a class="hbdsc" href="https://discord.gg/E6tfAeExbJ" target="_blank" rel="noopener" aria-label="انضم إلى مجلسنا على ديسكورد"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" > <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M14.983 3l.123 .006c2.014 .214 3.527 .672 4.966 1.673a1 1 0 0 1 .371 .488c1.876 5.315 2.373 9.987 1.451 12.28c-1.003 2.005 -2.606 3.553 -4.394 3.553c-.732 0 -1.693 -.968 -2.328 -2.045a21.512 21.512 0 0 0 2.103 -.493a1 1 0 1 0 -.55 -1.924c-3.32 .95 -6.13 .95 -9.45 0a1 1 0 0 0 -.55 1.924c.717 .204 1.416 .37 2.103 .494c-.635 1.075 -1.596 2.044 -2.328 2.044c-1.788 0 -3.391 -1.548 -4.428 -3.629c-.888 -2.217 -.39 -6.89 1.485 -12.204a1 1 0 0 1 .371 -.488c1.439 -1.001 2.952 -1.459 4.966 -1.673a1 1 0 0 1 .935 .435l.063 .107l.651 1.285l.137 -.016a12.97 12.97 0 0 1 2.643 0l.134 .016l.65 -1.284a1 1 0 0 1 .754 -.54l.122 -.009zm-5.983 7a2 2 0 0 0 -1.977 1.697l-.018 .154l-.005 .149l.005 .15a2 2 0 1 0 1.995 -2.15zm6 0a2 2 0 0 0 -1.977 1.697l-.018 .154l-.005 .149l.005 .15a2 2 0 1 0 1.995 -2.15z" /> </svg><span>ديسكورد</span></a>
     <div class="hbseg admin-only hidden"><button type="button" class="htool bestcd" onclick="openBestWeek()">مقال الأسبوع<span class="hbv" id="bcdT">…</span></button><button type="button" class="htool" onclick="openNewArticles()">مقالات جديدة<span class="hbv" id="newArtC">لا جديد</span><em class="nabn hidden" id="newArtN"></em></button></div>
   </div>
 </div>
