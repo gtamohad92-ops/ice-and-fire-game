@@ -3223,6 +3223,7 @@ function admPane(p){
   if(p === 'letters') loadLetters();
   if(p === 'prison'){ loadAdminPrison(); if(CHATN.prison){ CHATN.prison = 0; sb.rpc('admin_chat_seen', { p_kind: 'prison', p_a: null }).then(() => updateAdmBadges()); } }
   if(p === 'tourney'){ loadAdminTourney(); if(CHATN.tourney || CHATN.tknight){ const a = CHATN.tourney, b = CHATN.tknight; CHATN.tourney = 0; CHATN.tknight = 0; Promise.all([a ? sb.rpc('admin_chat_seen', { p_kind: 'tourney', p_a: null }) : null, b ? sb.rpc('admin_chat_seen', { p_kind: 'tknight', p_a: null }) : null]).then(() => updateAdmBadges()); } }
+  if(p === 'events' && (CHATN.events || []).length){ CHATN.events = []; sb.rpc('admin_chat_seen', { p_kind: 'events', p_a: null }).then(() => updateAdmBadges()); }
   if(p === 'backup') bkShowLast();
   if(p === 'giftall') loadGiftAll();
   if(p === 'best') loadBestTop();
@@ -4018,8 +4019,8 @@ async function updateAdmBadges(){
   const tnN = Number(CHATN.tourney || 0) + Number(CHATN.tknight || 0) + Number(CHATN.tnrep || 0), bkN = Number(CHATN.bank || 0), prN = Number(CHATN.prison || 0);
   set('modNewN', dmN); set('admAllyN', alN); set('admTnN', tnN); set('admBankN', bkN); set('admPrN', prN);
   set('admTotal', rep + Number(data.mail) + Number(data.cmts || 0) + dmN + alN + tnN + bkN + prN);
-  if(CHAT_PREV){ const tw = [dmN > CHAT_PREV.dm && 'رسائل جديدة بين اللاعبين', alN > CHAT_PREV.al && 'رسائل جديدة في التحالفات', tnN > CHAT_PREV.tn && 'مشاركون جدد في البطولة', bkN > CHAT_PREV.bk && 'حركة جديدة في البنك الحديدي', prN > CHAT_PREV.pr && 'أسرى أو فديات جديدة'].filter(Boolean); if(tw.length) toast(tw.join(' · ')); }
-  CHAT_PREV = { dm: dmN, al: alN, tn: tnN, bk: bkN, pr: prN };
+  if(CHAT_PREV){ const tw = [dmN > CHAT_PREV.dm && 'رسائل جديدة بين اللاعبين', alN > CHAT_PREV.al && 'رسائل جديدة في التحالفات', tnN > CHAT_PREV.tn && 'مشاركون جدد في البطولة', bkN > CHAT_PREV.bk && 'حركة جديدة في البنك الحديدي', (CHATN.events || []).length > CHAT_PREV.ev && CHATN.events[0].title, prN > CHAT_PREV.pr && 'أسرى أو فديات جديدة'].filter(Boolean); if(tw.length) toast(tw.join(' · ')); }
+  CHAT_PREV = { dm: dmN, al: alN, tn: tnN, bk: bkN, pr: prN, ev: (CHATN.events || []).length };
   if($('moList') && MOD.tab === 'threads') renderModList();
   if($('aalList') && document.querySelector('.apane[data-p="alliances"].on')) loadAdminAlliances();
   const items = [];
@@ -4037,6 +4038,8 @@ async function updateAdmBadges(){
   if(prN) items.push(['prison', 'key', `${arN(prN)} ${prN === 1 ? 'حالة أسر أو فدية جديدة' : 'حالات أسر وفدية جديدة'} في السجون`]);
   if(bkN) items.push(['bank', 'coin', `${arN(bkN)} ${bkN === 1 ? 'حركة جديدة' : 'حركات جديدة'} في البنك الحديدي`]);
   if(alN) items.push(['alliances', 'castle', `${arN(alN)} ${alN === 1 ? 'رسالة جديدة' : 'رسائل جديدة'} في التحالفات`]);
+  { const seen = new Set(); (CHATN.events || []).forEach(e => { const k = e.sender + '|' + e.title; if(seen.has(k)) return; seen.add(k);
+      items.push(['events', { merchant:'ship', treasury:'crown', watch:'tower', king:'crown' }[e.sender] || 'bell', e.sender === 'king' ? 'مرسوم ملكي جديد: ' + e.title : e.title]); }); }
   if(Number(data.camps)) items.push(['camps', 'flag', `${arN(data.camps)} ${Number(data.camps) === 1 ? 'حملة تُحشد الآن' : 'حملات تُحشد الآن'}`]);
   const box = $('admAlerts');
   if(box) box.innerHTML = items.length ? `<div class="admal">${items.map(([p, ic, t, tab]) => `<button type="button" onclick="${p === '__mod' ? "location.hash='#moderation'" : p === '__new' ? 'openNewArticles()' : `${tab ? `AR_TAB='${tab}';` : ''}admPane('${p}')${p === 'mail' ? ';loadAdminMail()' : ''}`}"><i>${icon(ic)}</i>${t}</button>`).join('')}</div>` : '';
