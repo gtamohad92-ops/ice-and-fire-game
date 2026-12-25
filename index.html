@@ -826,6 +826,10 @@
   .slr > span{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:110px;padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid var(--line)} .slr .rimg{width:34px;height:34px}
   .sl-out b{font-family:var(--fh);font-size:20px;color:#f0a593} .sl-in{border-color:rgba(143,209,158,.4)!important} .sl-in > b{font-family:var(--fh);color:#8fd19e;font-size:18px;line-height:1} .slr small{font-size:11.5px;color:var(--muted)} .slr > span.sl-ar{font-size:22px;color:#d9b86f;background:none;border:0;min-width:0;padding:0} .sl-out b{direction:ltr;unicode-bidi:isolate}
   .sl-t{text-align:center;font-size:13px;color:var(--muted);margin-top:4px} .esres .estr{min-width:120px} .esres .estr .ic{width:22px;height:22px;color:#e8c47e} .esres .estr b{font-size:15px}
+  .tha{border:1px solid rgba(231,128,107,.35);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:rgba(60,20,15,.18)} .tha.done{border-color:var(--line);background:rgba(0,0,0,.14)}
+  .tha-h{display:flex;align-items:center;gap:12px;margin-bottom:10px} .tha-h > div{flex:1} .tha-h b{display:block;font-family:var(--fh);font-size:16px;color:#f0dcae} .tha-h small{color:var(--muted);font-size:13px}
+  .tha-l{display:grid;gap:6px} .tha-r{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);flex-wrap:wrap} .tha-r.ok{border-color:rgba(143,209,158,.4)} .tha-r.bad{border-color:rgba(231,128,107,.45)}
+  .tha-n{flex:1;min-width:140px} .tha-n b{display:block;font-family:var(--fh);font-size:14.5px} .tha-n small a{color:var(--muted);text-decoration:none} .tha-s{font-size:12.5px;color:var(--muted)} .tha-v{font-size:13px;font-family:var(--fh)} .tha-r.ok .tha-v{color:#8fd19e} .tha-r.bad .tha-v{color:#f0a593}
   .eshero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px 28px;margin:-6px -6px 18px;border-radius:20px;border:1px solid rgba(232,196,126,.25);background:radial-gradient(900px 300px at 90% 0%,rgba(120,160,90,.18),transparent 60%),linear-gradient(160deg,#1a1f17,#11140f)}
   .eshero h2{margin:0 0 8px;font-family:'Rakkas',serif;font-weight:400;font-size:44px;color:#f0dcae} .eshero p{margin:0;max-width:520px;color:#cfd6dd;line-height:1.9}
   .esres{display:flex;gap:8px} .esres span{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:8px 6px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid var(--line)} .esres .rimg{width:30px;height:30px} .esres b{font-family:var(--fh);font-size:18px} .esres small{font-size:11px;color:var(--muted)}
@@ -2131,6 +2135,7 @@
       <button data-p="lordl" onclick="admPane('lordl')"><i class="aic" data-ic="crown"></i><span>رسائل السيادة</span></button>
       <button data-p="bank" onclick="admPane('bank')"><i class="aic" data-ic="coin"></i><span>البنك الحديدي</span><em class="anb hidden" id="admBankN"></em></button>
       <button data-p="tourney" onclick="admPane('tourney')"><i class="aic" data-ic="trophy"></i><span>البطولة</span><em class="anb hidden" id="admTnN"></em></button>
+      <button data-p="threats" onclick="admPane('threats')"><i class="aic" data-ic="skull"></i><span>تقارير التهديدات</span><em class="anb hidden" id="admThN"></em></button>
       <button data-p="estates" onclick="admPane('estates')"><i class="aic" data-ic="castle"></i><span>الإقطاعيات</span><em class="anb hidden" id="admEsN"></em></button>
       <button data-p="prison" onclick="admPane('prison')"><i class="aic" data-ic="key"></i><span>السجون</span><em class="anb hidden" id="admPrN"></em></button>
       <button data-p="pub" onclick="admPane('pub')"><i class="aic" data-ic="book"></i><span>المقالات المنشورة</span></button>
@@ -2211,6 +2216,7 @@
    <div class="apane" data-p="lordl"><h3 class="aph">رسائل السيادة</h3>
     <div class="sub">الرسائل التي تصل اللاعبين حين تتغيّر سيادة العائلات والممالك ومقاعد المجلس المصغر، كما تظهر في صناديقهم.</div><div id="lordList"></div></div>
    <div class="apane" data-p="prison"><h3 class="aph">السجون</h3><div class="sub">الأسرى في سجون اللاعبين، والفديات، وسجلها ورسائلها</div><div id="praBox"></div></div>
+   <div class="apane" data-p="threats"><h3 class="aph">تقارير التهديدات</h3><div class="sub">كل تهديد: القلاع التي أُنذرت، وقوة الغزاة، ودفاع كل قلعة، ومن صدّهم ومن خسر وكم</div><div id="thaBox"></div></div>
    <div class="apane" data-p="estates"><h3 class="aph">الإقطاعيات</h3><div class="sub">إقطاعيات اللاعبين وأسماؤها، والشراء والترقية والجمع وبيع الموارد</div><div id="esaBox"></div></div>
    <div class="apane" data-p="tourney"><h3 class="aph">بطولة الفرسان</h3><div class="sub">أعلن البطولة وحدد موعدها، وتابع مشاركيها ومبارزاتها وسجلها</div><div id="tnaBox"></div></div>
    <div class="apane" data-p="bank"><h3 class="aph">البنك الحديدي</h3><div class="sub">ودائع اللاعبين وأرباحها</div><div id="bkaBox"></div>
@@ -3332,6 +3338,7 @@ function admPane(p){
   if(p === 'bank'){ loadAdminBank(); if(CHATN.bank){ CHATN.bank = 0; sb.rpc('admin_chat_seen', { p_kind: 'bank', p_a: null }).then(() => updateAdmBadges()); } }
   if(p === 'letters') loadLetters();
   if(p === 'prison'){ loadAdminPrison(); if(CHATN.prison){ CHATN.prison = 0; sb.rpc('admin_chat_seen', { p_kind: 'prison', p_a: null }).then(() => updateAdmBadges()); } }
+  if(p === 'threats'){ loadThreatReports(); if(CHATN.threats){ CHATN.threats = 0; sb.rpc('admin_chat_seen', { p_kind: 'threats', p_a: null }).then(() => updateAdmBadges()); } }
   if(p === 'estates'){ loadAdminEstates(); if(CHATN.estates){ CHATN.estates = 0; sb.rpc('admin_chat_seen', { p_kind: 'estates', p_a: null }).then(() => updateAdmBadges()); } }
   if(p === 'tourney'){ loadAdminTourney(); if(CHATN.tourney || CHATN.tknight){ const a = CHATN.tourney, b = CHATN.tknight; CHATN.tourney = 0; CHATN.tknight = 0; Promise.all([a ? sb.rpc('admin_chat_seen', { p_kind: 'tourney', p_a: null }) : null, b ? sb.rpc('admin_chat_seen', { p_kind: 'tknight', p_a: null }) : null]).then(() => updateAdmBadges()); } }
   if(p === 'events' && (CHATN.events || []).length){ CHATN.events = []; sb.rpc('admin_chat_seen', { p_kind: 'events', p_a: null }).then(() => updateAdmBadges()); }
@@ -4155,11 +4162,11 @@ async function updateAdmBadges(){
   set('admCmtN', data.cmts || 0);
   const { data: cn } = await sb.rpc('admin_chat_new'); CHATN = cn || { threads: [], allies: [] };
   const dmN = CHATN.threads.reduce((a, t) => a + Number(t.n), 0), alN = CHATN.allies.reduce((a, t) => a + Number(t.n), 0);
-  const tnN = Number(CHATN.tourney || 0) + Number(CHATN.tknight || 0) + Number(CHATN.tnrep || 0), bkN = Number(CHATN.bank || 0), prN = Number(CHATN.prison || 0), esN = Number(CHATN.estates || 0);
-  set('modNewN', dmN); set('admAllyN', alN); set('admTnN', tnN); set('admBankN', bkN); set('admPrN', prN); set('admEsN', esN);
-  set('admTotal', rep + Number(data.mail) + Number(data.cmts || 0) + dmN + alN + tnN + bkN + prN + esN);
-  if(CHAT_PREV){ const tw = [dmN > CHAT_PREV.dm && 'رسائل جديدة بين اللاعبين', alN > CHAT_PREV.al && 'رسائل جديدة في التحالفات', tnN > CHAT_PREV.tn && 'مشاركون جدد في البطولة', bkN > CHAT_PREV.bk && 'حركة جديدة في البنك الحديدي', (CHATN.events || []).length > CHAT_PREV.ev && CHATN.events[0].title, prN > CHAT_PREV.pr && 'أسرى أو فديات جديدة'].filter(Boolean); if(tw.length) toast(tw.join(' · ')); }
-  CHAT_PREV = { dm: dmN, al: alN, tn: tnN, bk: bkN, pr: prN, ev: (CHATN.events || []).length };
+  const tnN = Number(CHATN.tourney || 0) + Number(CHATN.tknight || 0) + Number(CHATN.tnrep || 0), bkN = Number(CHATN.bank || 0), prN = Number(CHATN.prison || 0), esN = Number(CHATN.estates || 0), thN = Number(CHATN.threats || 0);
+  set('modNewN', dmN); set('admAllyN', alN); set('admTnN', tnN); set('admBankN', bkN); set('admPrN', prN); set('admEsN', esN); set('admThN', thN);
+  set('admTotal', rep + Number(data.mail) + Number(data.cmts || 0) + dmN + alN + tnN + bkN + prN + esN + thN);
+  if(CHAT_PREV){ const tw = [dmN > CHAT_PREV.dm && 'رسائل جديدة بين اللاعبين', alN > CHAT_PREV.al && 'رسائل جديدة في التحالفات', tnN > CHAT_PREV.tn && 'مشاركون جدد في البطولة', bkN > CHAT_PREV.bk && 'حركة جديدة في البنك الحديدي', Number(CHATN.threats || 0) > (CHAT_PREV.th || 0) && 'تحديث جديد في التهديدات', (CHATN.events || []).length > CHAT_PREV.ev && CHATN.events[0].title, prN > CHAT_PREV.pr && 'أسرى أو فديات جديدة'].filter(Boolean); if(tw.length) toast(tw.join(' · ')); }
+  CHAT_PREV = { dm: dmN, al: alN, tn: tnN, bk: bkN, pr: prN, ev: (CHATN.events || []).length, th: Number(CHATN.threats || 0) };
   if($('moList') && MOD.tab === 'threads') renderModList();
   if($('aalList') && document.querySelector('.apane[data-p="alliances"].on')) loadAdminAlliances();
   const items = [];
@@ -4173,6 +4180,7 @@ async function updateAdmBadges(){
   if(dmN) items.push(['__mod', 'mail', `${arN(dmN)} ${dmN === 1 ? 'رسالة جديدة' : 'رسائل جديدة'} بين اللاعبين`]);
   if(Number(CHATN.tourney || 0)) items.push(['tourney', 'trophy', `${arN(CHATN.tourney)} ${Number(CHATN.tourney) === 1 ? 'مشارك جديد' : 'مشاركين جدد'} في بطولة الفرسان`]);
   if(Number(CHATN.tnrep || 0)) items.push(['tourney', 'trophy', Number(CHATN.tnrep) === 1 ? 'تقرير بطولة جديد' : `${arN(CHATN.tnrep)} تقارير بطولة جديدة`]);
+  if(Number(CHATN.threats || 0)) items.push(['threats', 'skull', 'تحديثات جديدة في التهديدات: إنذارات أو نتائج غارات']);
   if(Number(CHATN.estates || 0)) items.push(['estates', 'castle', `${arN(CHATN.estates)} ${Number(CHATN.estates) === 1 ? 'عملية جديدة' : 'عمليات جديدة'} في الإقطاعيات`]);
   if(Number(CHATN.tknight || 0)) items.push(['tourney', 'shield', `${arN(CHATN.tknight)} ${Number(CHATN.tknight) === 1 ? 'شراء أو ترقية' : 'عمليات شراء وترقية'} لفرسان البطولات`]);
   if(prN) items.push(['prison', 'key', `${arN(prN)} ${prN === 1 ? 'حالة أسر أو فدية جديدة' : 'حالات أسر وفدية جديدة'} في السجون`]);
@@ -6811,9 +6819,35 @@ async function renderThreats(){
   const { data, error } = await sb.rpc('threats_admin'); const now = new Date();
   if(error){ box.innerHTML = `<div style="display:flex;align-items:center;gap:14px"><span class="trseal">${icon('skull')}</span><div class="tt"><b>تهديدات المناطق</b><span>تعذر التحميل: ${esc(error.message || '')}</span></div></div>`; return; }
   box.innerHTML = `<div style="display:flex;align-items:center;gap:14px"><span class="trseal">${icon('skull')}</span><div class="tt"><b>تهديدات المناطق</b><span>تقع على القلاع المملوكة كل أسبوعين تقريباً في يوم عشوائي، بإنذار قبل 24 ساعة</span></div></div>
+    ${(data||[]).some(r => !r.strikes_at && r.held) ? `<div style="margin:10px 0"><button class="btn small" onclick="launchAllThreats()">أطلق كل التهديدات الآن</button></div>` : ''}
     <div class="thrs">${(data||[]).map(r => `<div class="thr"><div><b>${esc(r.region)}</b><span>${r.strikes_at ? 'الغارة خلال ' + fmtLeft(new Date(r.strikes_at) - now)
       : 'التهديد القادم ' + new Date(r.next_at).toLocaleDateString('ar', { day:'numeric', month:'long' })} · ${r.held ? r.held.toLocaleString('ar') + ' قلعة مملوكة' : 'لا قلاع مملوكة'}</span></div>
       ${!r.strikes_at && r.held ? `<button class="btn small" onclick="launchThreat('${esc(r.region)}')">أطلقه الآن</button>` : ''}</div>`).join('')}</div>`;
+}
+async function launchAllThreats(){
+  if(!(await uiConfirm('يصل إنذار من قائد الجيش إلى سادة القلاع في كل المناطق التي فيها قلاع مملوكة وليس فيها تهديد قائم، وتقع الغارات بعد 24 ساعة.', 'إطلاق كل التهديدات', 'أطلقها كلها'))) return;
+  const { data, error } = await sb.rpc('launch_all_threats');
+  if(error){ uiAlert(cleanErr(error), 'تعذر الإطلاق'); return; }
+  uiAlert('أُطلقت التهديدات في ' + arN(data || 0) + ' مناطق. تجد الإنذارات والنتائج في لوحتك ← تقارير التهديدات.', 'تم', 'skull');
+  renderThreats();
+}
+async function loadThreatReports(){
+  const box = $('thaBox'); if(!box) return;
+  const [{ data, error }] = await Promise.all([sb.rpc('admin_threat_reports'), sigilColors()]);
+  if(error){ box.innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
+  const rows = data || [], now = Date.now();
+  const lossTxt = l => { if(!l) return ''; const o = typeof l === 'string' ? JSON.parse(l) : l, a = [];
+    if(o.pct) a.push(arN(o.pct) + '% من موارده'); if(o.stars) a.push(formatCoins(o.stars)); [['wood','خشب'],['iron','حديد'],['grain','حبوب'],['horses','خيول']].forEach(([k, n]) => { if(o[k]) a.push(arN(o[k]) + ' ' + n); });
+    if(o.units) Object.entries(o.units).forEach(([k, n]) => { if(n) a.push(arN(n) + ' ' + unitName(k)); });
+    return a.join('، '); };
+  box.innerHTML = rows.length ? rows.map(t => { const cs = t.castles || [], done = t.status === 'done', rep2 = cs.filter(c => c.repelled === true).length, lost = cs.filter(c => c.repelled === false).length;
+    return `<div class="tha ${done ? 'done' : ''}"><div class="tha-h"><span class="trseal">${icon('skull')}</span><div><b>${esc(t.region)} · ${esc(threatOf(t.region).who)}</b>
+        <small>${done ? 'وقعت الغارة ' + agoAr(t.resolved_at) + ' · صدّها ' + arN(rep2) + ' · خسر ' + arN(lost) : 'الغارة بعد ' + fmtLeft(new Date(t.strikes_at) - now) + ' · أُنذرت ' + arN(cs.length) + ' قلعة'}</small></div>
+        <span class="tg ${done ? '' : 'pending'}">${done ? 'انتهت' : 'إنذار'}</span></div>
+      <div class="tha-l">${cs.map(c => `<div class="tha-r ${c.repelled === true ? 'ok' : c.repelled === false ? 'bad' : ''}"><span class="ilsg" style="--grad:${gradFor(c.family_code)}">${c.family_code ? `<img src="sigils/${c.family_code}.webp" alt="" onerror="this.remove()">` : ''}</span>
+        <div class="tha-n"><b>${esc(c.castle || '')}</b><small><a href="#" onclick="playerCard('${c.user_id}');return false">${esc(c.player)}</a></small></div>
+        ${c.repelled == null ? '<span class="tha-s">بانتظار الغارة</span>' : `<span class="tha-s">الغزاة ${arN(c.strength)} · الدفاع ${arN(c.defense)}</span><span class="tha-v">${c.repelled ? 'صدّهم' : 'خسر: ' + esc(lossTxt(c.loss) || '—')}</span>`}</div>`).join('') || '<div class="meta">لا قلاع</div>'}</div></div>`; }).join('')
+    : '<div class="empty">لا تهديدات بعد. أطلقها من «الأحداث والمواعيد».</div>';
 }
 async function launchThreat(region){
   const th = threatOf(region);
