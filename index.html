@@ -822,6 +822,7 @@
   .idbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 10px} .idbar label{display:flex;align-items:center;gap:8px;font-size:14px} .idbar input{width:80px;margin:0;height:38px;text-align:center} .idbar .sp{flex:1} .idbar .btn{width:auto}
   .idq{flex:1;min-width:220px;margin:0;height:40px} .idnv{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;padding:0 12px;height:40px;border:1px solid var(--line);border-radius:10px} .idnv input{width:17px;height:17px;margin:0;accent-color:#e8c47e}
   .idcount{font-size:13px;color:#f0dcae;margin-bottom:8px} .idl{display:flex;flex-direction:column;gap:6px}
+  .idsel{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:min(720px,calc(100% - 32px));z-index:900;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;background:#2a1a17;border:1px solid rgba(231,128,107,.55);box-shadow:0 10px 30px rgba(0,0,0,.45)} .idsel b{font-family:var(--fh);font-size:16px;color:#f3c6b8} .idsel .sp{flex:1} .idsel .btn{width:auto;margin:0}
   .idr{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer} .idr:has(input:checked){border-color:#e7806b;background:rgba(231,128,107,.07)}
   .idr input{width:18px;height:18px;margin:0;accent-color:#e7806b;flex:none} .idr .ilsg{background:var(--grad)}
   .idt{flex:1;min-width:0} .idt b{display:block;font-family:var(--fh)} .idt small{font-size:12px;color:var(--muted)}
@@ -2180,7 +2181,8 @@
     <div class="idbar"><label>لم يدخلوا منذ <input id="idDays" type="number" min="1" max="365" value="4" onchange="loadIdle()"> أيام فأكثر</label>
       <span class="sp"></span><button type="button" class="btn small ghost" onclick="idleAll(true)">تحديد الكل</button><button type="button" class="btn small ghost" onclick="idleAll(false)">إلغاء التحديد</button>
       <button type="button" class="btn small danger" onclick="idleDelete()">حذف المحددين (<span id="idN">٠</span>)</button></div>
-    <div id="idList"></div></div>
+    <div id="idList"></div>
+    <div class="idsel hidden" id="idSel"><b id="idSelN"></b><span class="sp"></span><button type="button" class="btn small ghost" onclick="idleAll(false)">إلغاء التحديد</button><button type="button" class="btn small danger" onclick="idleDelete()">حذف المحددين</button></div></div>
    <div class="apane" data-p="letters">
   <h3>رسالة جماعية إلى كل اللاعبين</h3>
   <div class="sub">اختر المرسل، فتصل الرسالة إلى صناديق كل اللاعبين باسمه وصورته.</div>
@@ -5266,7 +5268,8 @@ function renderIdle(){
       <span class="idseen">آخر ظهور<b>${seenTxt(p.last_seen)}</b></span></label>`).join('')}</div>` : '<div class="empty">لا يوجد لاعبون بهذا الشرط</div>';
   idleN();
 }
-function idleN(){ const e = $('idN'); if(e) e.textContent = arN(document.querySelectorAll('.idr input:checked').length); }
+function idleN(){ const n = document.querySelectorAll('.idr input:checked').length, e = $('idN'); if(e) e.textContent = arN(n);
+  const b = $('idSel'); if(b){ b.classList.toggle('hidden', !n); $('idSelN').textContent = n === 1 ? 'حدّدت لاعباً واحداً' : n === 2 ? 'حدّدت لاعبَين' : 'حدّدت ' + arN(n) + (n <= 10 ? ' لاعبين' : ' لاعباً') + ' من ' + arN(document.querySelectorAll('.idr input').length); } }
 function idleAll(v){ document.querySelectorAll('.idr input').forEach(x => x.checked = v); idleN(); }
 async function idleDelete(){
   const ids = [...document.querySelectorAll('.idr input:checked')].map(x => x.value);
