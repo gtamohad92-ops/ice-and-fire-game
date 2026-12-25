@@ -827,6 +827,8 @@
   .slr > span{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:110px;padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid var(--line)} .slr .rimg{width:34px;height:34px}
   .sl-out b{font-family:var(--fh);font-size:20px;color:#f0a593} .sl-in{border-color:rgba(143,209,158,.4)!important} .sl-in > b{font-family:var(--fh);color:#8fd19e;font-size:18px;line-height:1} .slr small{font-size:11.5px;color:var(--muted)} .slr > span.sl-ar{font-size:22px;color:#d9b86f;background:none;border:0;min-width:0;padding:0} .sl-out b{direction:ltr;unicode-bidi:isolate}
   .sl-t{text-align:center;font-size:13px;color:var(--muted);margin-top:4px} .esres .estr{min-width:120px} .esres .estr .ic{width:22px;height:22px;color:#e8c47e} .esres .estr b{font-size:15px}
+  .kcrown{display:inline-flex;vertical-align:-2px;margin-inline-end:4px;color:#f3c95a} .kcrown .ic{width:1em;height:1em}
+  .kperks ul{margin:6px 0 0;padding-inline-start:18px;line-height:2;color:#cfd6dd;font-size:14px} .kpl{display:grid;gap:6px;margin-top:8px} .kpr{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px} .kpr > div{flex:1} .kpr b{display:block;font-family:var(--fh)} .kpr small{color:var(--muted);font-size:12px} .kpr .btn{width:auto;margin:0}
   .tha{border:1px solid rgba(231,128,107,.35);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:rgba(60,20,15,.18)} .tha.done{border-color:var(--line);background:rgba(0,0,0,.14)}
   .tha-h{display:flex;align-items:center;gap:12px;margin-bottom:10px} .tha-h > div{flex:1} .tha-h b{display:block;font-family:var(--fh);font-size:16px;color:#f0dcae} .tha-h small{color:var(--muted);font-size:13px}
   .tha-l{display:grid;gap:6px} .tha-r{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);flex-wrap:wrap} .tha-r.ok{border-color:rgba(143,209,158,.4)} .tha-r.bad{border-color:rgba(231,128,107,.45)}
@@ -2823,7 +2825,8 @@ function medal(code, size){
 let TITLES = null;
 async function loadTitles(force){
   if(TITLES && !force) return TITLES;
-  const [{ data }, { data: ch }] = await Promise.all([sb.rpc('player_honors'), sb.rpc('tourney_champion')]);
+  const [{ data }, { data: ch }, { data: kid }] = await Promise.all([sb.rpc('player_honors'), sb.rpc('tourney_champion'), sb.rpc('king_id')]);
+  KING_ID = kid || null;
   TITLES = Object.fromEntries((data||[]).map(r => [r.id, r])); CHAMP = ch || null;
   return TITLES;
 }
@@ -2846,9 +2849,11 @@ function titleChip(t){
   const cls = king ? 'king' : t[0] === 'court' ? 'royal' : t[0] === 'lord' ? 'lord' : t[0] === 'castle_title' || t[0] === 'head' ? 'seat' : t[0] === 'watch' ? 'watch' : t[0] === 'tourney' ? 'seat' : '';
   return `<span class="tchip ${cls}">${icon(TITLE_ICON[t[0]] || 'crown')}<span>${esc(t[1])}</span></span>`;
 }
+let KING_ID = null;
+function kc(id){ return id && id === KING_ID ? `<span class="kcrown" title="ملك الممالك السبع">${icon('crown')}</span>` : ''; }
 function nameWithTitle(id, name){
   const t = honorList(id)[0];
-  return `<span class="pname">${esc(name)}</span>` + (t ? ` ${titleChip(t)}` : '');
+  return `${kc(id)}<span class="pname">${esc(name)}</span>` + (t ? ` ${titleChip(t)}` : '');
 }
 
 let TOPIC = null;
@@ -3348,7 +3353,7 @@ function admPane(p){
   if(p === 'giftall') loadGiftAll();
   if(p === 'best') loadBestTop();
 }
-const SET_GROUPS = { economy:'الاقتصاد والمكافآت', articles:'المقالات والقراءة', war:'المعارك والتجسس', threats:'التهديدات', gifts:'الموارد والرسائل وحرس الليل', families:'العائلات', bank:'البنك الحديدي', tourney:'بطولة الفرسان', prison:'الأسرى والفدية', estates:'الإقطاعيات وبيع الموارد' };
+const SET_GROUPS = { economy:'الاقتصاد والمكافآت', articles:'المقالات والقراءة', war:'المعارك والتجسس', king:'الملك ومزايا العرش', threats:'التهديدات', gifts:'الموارد والرسائل وحرس الليل', families:'العائلات', bank:'البنك الحديدي', tourney:'بطولة الفرسان', prison:'الأسرى والفدية', estates:'الإقطاعيات وبيع الموارد' };
 let SETTINGS = [];
 async function loadSettings(){
   const { data, error } = await sb.rpc('admin_settings');
@@ -3738,7 +3743,7 @@ function renderTargets(){
   const q = $('warSearch').value.trim();
   const list = targets.filter(t => !q || [t.username, t.family, t.region].some(v => (v||'').includes(q)));
   $('targetsList').innerHTML = list.length ? list.map(t => `
-    <div class="row"><span>${sigilByName(t.family)}<b style="color:var(--gold2)">${esc(t.username)}</b> <span class="meta">· ${esc(t.family||'')} · ${esc(t.region||'')} · دفاع تقريبي ${Number(t.defense).toLocaleString('ar')}</span></span>
+    <div class="row"><span>${sigilByName(t.family)}<b style="color:var(--gold2)">${kc(t.id)}${esc(t.username)}</b> <span class="meta">· ${esc(t.family||'')} · ${esc(t.region||'')} · دفاع تقريبي ${Number(t.defense).toLocaleString('ar')}</span></span>
     ${t.protected ? '<span class="badge">محمي (جديد)</span>' : atkWait(t.id) ? `<span class="cdchip">تهاجمه بعد ${cdx(atkWait(t.id), 'war')}</span>` : `<button class="btn small" onclick="attack('${t.id}')">${icon('swords')} هجوم</button>`}</div>`).join('')
     : '<div class="empty">لا توجد أهداف</div>';
 }
@@ -3761,7 +3766,7 @@ function cdx(to, done){ return `<span class="cdx" data-cd="${to}" data-done="${d
 function cdxIn(to){ const s = Math.max(0, Math.floor((new Date(to) - Date.now()) / 1000)), z = n => String(n).padStart(2, '0');
   return [[Math.floor(s / 3600), 'ساعة'], [Math.floor(s % 3600 / 60), 'دقيقة'], [s % 60, 'ثانية']].map(([n, l]) => `<i><b>${z(n)}</b><small>${l}</small></i>`).join(''); }
 setInterval(() => { const fire = new Set(); document.querySelectorAll('.cdx[data-cd]').forEach(e => { if(!e.offsetParent) return; if(new Date(e.dataset.cd) <= Date.now()){ e.removeAttribute('data-cd'); if(e.dataset.done) fire.add(e.dataset.done); } else e.innerHTML = cdxIn(e.dataset.cd); });
-  fire.forEach(k => { if(k === 'war') loadWar(); else if(k === 'castles') loadCastles(); else if(k === 'write') loadArtGate(); else if(k === 'estates') loadEstates(); }); }, 1000);
+  fire.forEach(k => { if(k === 'war') loadWar(); else if(k === 'castles') loadCastles(); else if(k === 'write') loadArtGate(); else if(k === 'estates') loadEstates(); else if(k === 'court') renderCourt(); }); }, 1000);
 function renderGate(where){
   const box = $(where === 'castle' ? 'castleGate' : 'warGate'); if(!box || !ATK) return;
   const left = Math.max(0, ATK.max - ATK.used), done = where === 'castle' ? 'castles' : 'war';
@@ -5327,7 +5332,7 @@ function renderPub(){
   $('pbList').innerHTML = rows.length ? `<div class="idcount">${arN(rows.length)} مقالاً${nw ? ' لم تقرأها' : ''}</div><div class="pbl">${rows.map(a => `<div class="pbr ${a.seen ? '' : 'new'}">
       <span class="ilsg" style="--grad:${gradFor(a.family_code)}">${a.family_code ? `<img src="sigils/${a.family_code}.webp" alt="" onerror="this.remove()">` : ''}</span>
       <div class="pbt"><a href="#article/${a.id}"><b>${a.seen ? '' : '<em>جديد</em>'}${esc(a.title)}</b></a>
-        <small><a href="#" onclick="playerCard('${a.author_id}');return false">${esc(a.author)}</a> · ${[CATS[a.category] ? CATS[a.category][0] : '', a.topic ? 'موضوع الأسبوع' : ''].filter(Boolean).join(' · ')} · ${arN(a.word_count)} كلمة · ${agoAr(a.approved_at)}</small>
+        <small><a href="#" onclick="playerCard('${a.author_id}');return false">${kc(a.author_id)}${esc(a.author)}</a> · ${[CATS[a.category] ? CATS[a.category][0] : '', a.topic ? 'موضوع الأسبوع' : ''].filter(Boolean).join(' · ')} · ${arN(a.word_count)} كلمة · ${agoAr(a.approved_at)}</small>
         <p>${esc(a.excerpt || '')}…</p></div>
       <div class="pbs"><span>${icon('heart')}${arN(a.likes)}</span><span>${icon('eye')}${arN(a.view_count)}</span><span>${icon('mail')}${arN(a.comments)}</span><span class="gfst">${coinsHtml(a.reward_stars)}</span></div>
       <div class="pba"><a class="btn small ghost" href="#article/${a.id}">قراءة</a><button type="button" class="btn small danger" onclick="removePub(${a.id})">حذف</button></div></div>`).join('')}</div>`
@@ -6155,6 +6160,17 @@ async function renderCourt(){
         <div class="hint" style="margin:0">يُعرض المرسوم على المجلس الصغير 12 ساعة. إن رفضته أغلبيتهم سقط، وإلا نفذ ووصل إلى كل اللاعبين. مرسوم واحد في الأسبوع.</div>
         <button class="btn" onclick="sendDecree()">أرسل المرسوم إلى المجلس</button></div></div>`
       : `<div class="dcard"><h4>${icon('crown')} أنت الملك</h4><p class="meta2">${DECREES.some(d => d.mine && d.status === 'pending') ? 'مرسومك عند المجلس الصغير الآن.' : 'مرسومك القادم متاح ' + new Date(ct.next_at).toLocaleString('ar', { weekday:'long', hour:'numeric', minute:'2-digit' })}</p></div>`;
+    const { data: pi } = await sb.rpc('king_pardon_info');
+    html += `<div class="dcard kperks"><h4>${icon('crown')} مزايا العرش</h4><ul>
+        <li>يصلك راتب العرش كل يوم من خزينة التاج ما دمت على العرش.</li>
+        <li>يحرسك الحرس الملكي، فدفاعك أعلى من دفاع جيشك.</li>
+        <li>عطيتك للاعبين تدفعها خزينة التاج، لا خزينتك.</li>
+        <li>لك عفو ملكي كل ${arN((pi && pi.days) || 7)} أيام، تطلق به أسرى لاعب من كل السجون دون فدية.</li>
+        <li>يظهر تاج بجانب اسمك في كل مكان في الممالك.</li></ul></div>`;
+    if(pi){ const wait = pi.next_at && new Date(pi.next_at) > Date.now(), tg = pi.targets || [];
+      html += `<div class="dcard"><h4>${icon('key')} العفو الملكي</h4>${wait ? `<p class="meta2">عفوك التالي متاح بعد ${cdx(pi.next_at, 'court')}</p>` : tg.length
+        ? `<p class="meta2">اختر لاعباً، فيُطلق سراح كل رجاله الأسرى من كل السجون ويعودون إلى جيشه دون فدية.</p><div class="kpl">${tg.map(x => `<div class="kpr"><span class="ilsg" style="--grad:${gradFor(x.family_code)}">${x.family_code ? `<img src="sigils/${x.family_code}.webp" alt="" onerror="this.remove()">` : ''}</span><div><b>${esc(x.name)}</b><small>${arN(x.n)} أسير في سجن ${esc(x.jails)}</small></div><button class="btn small" onclick="kingPardon('${x.id}', this.dataset.n)" data-n="${esc(x.name)}">اعفُ عنهم</button></div>`).join('')}</div>`
+        : '<p class="meta2">لا أسرى في سجون الممالك الآن.</p>'}</div>`; }
   }
   DECREES.filter(d => d.status === 'pending' || (d.mine && ['rejected','cancelled'].includes(d.status))).forEach(d => {
     const left = new Date(d.votes_until) - new Date();
@@ -6173,6 +6189,12 @@ async function renderCourt(){
 function giftCost(){
   const a = Math.max(0, parseInt(($('dAmt')||{}).value || 0, 10) || 0), all = !$('dFam') || !$('dFam').value;
   $('dCost').innerHTML = all && COURT ? `تدفعها خزينة التاج: ${coinsHtml(a * 7 * (COURT.players || 0))} للجميع، ولا يُخصم من خزينتك شيء` : 'تُحسب التكلفة بعدد أفراد العائلة عند نفاذ المرسوم.';
+}
+async function kingPardon(id, name){
+  if(!(await uiConfirm('يُطلق سراح كل رجال ' + name + ' الأسرى من كل السجون، ويعودون إلى جيشه دون فدية. ولا يتاح لك عفو آخر قبل أسبوع.', 'العفو الملكي', 'اعفُ عنهم'))) return;
+  const { data, error } = await sb.rpc('king_pardon', { p_owner: id });
+  if(error){ uiAlert(cleanErr(error), 'تعذر العفو'); return; }
+  uiAlert('عفوت عن أسرى ' + name + '، فعادوا إلى جيشه، ونُشر عفوك في المغدفة.', 'العفو الملكي', 'crown'); renderCourt();
 }
 async function sendDecree(){
   const body = ($('dBody').value || '').trim();
@@ -6525,7 +6547,7 @@ async function playerCard(id, pub){
   ov.innerHTML = `<div class="ppx" style="--grad:${gradFor(fc)}">
     <div class="ppx-h"><div class="ppx-wm">${fc ? `<img src="sigils/${fc}.webp" alt="" onerror="this.remove()">` : ''}</div>
       <button type="button" class="alx-x ppx-x" onclick="closePP()" aria-label="إغلاق">✕</button>
-      <div class="ppx-id">${fc ? `<img src="sigils/${fc}.webp" alt="" onerror="this.remove()">` : ''}<div><h2>${esc(p.name)}</h2><span>${[p.family, p.region].filter(Boolean).map(esc).join(' · ')}</span>
+      <div class="ppx-id">${fc ? `<img src="sigils/${fc}.webp" alt="" onerror="this.remove()">` : ''}<div><h2>${kc(id)}${esc(p.name)}</h2><span>${[p.family, p.region].filter(Boolean).map(esc).join(' · ')}</span>
         ${hs.length ? `<div class="tchips">${hs.map(t => titleChip(t)).join('')}</div>` : ''}</div></div>
       <div class="ppx-act">${me && !me.is_admin && me.id !== id ? `<button type="button" class="btn" onclick="closePP();messageAuthor('${id}', '${esc(p.name)}')">مراسلة</button>` : ''}
         ${adm ? `<button type="button" class="btn" onclick="closePP();adminPlayer('${id}')">لوحة اللاعب</button><button type="button" class="btn ghost" onclick="closePP();maesterWrite('${id}')">مراسلة</button><button type="button" class="btn ghost" onclick="closePP();renamePlayer('${id}')">تعديل الاسم</button>` : ''}</div>
