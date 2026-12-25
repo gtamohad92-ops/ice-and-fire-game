@@ -6122,7 +6122,7 @@ async function reportMsg(id){
   uiAlert(error ? cleanErr(error) : 'وصل بلاغك إلى المايستر الأكبر. شكراً لك.', error ? 'تعذر الإبلاغ' : 'تم الإبلاغ');
 }
 let COURT = null, DECREES = [], DK = 'speech', MS_LIST = { list:[], unread:0 }, MS_TAB = null;
-const DKINDS = { speech:['خطاب','نص فقط'], truce:['هدنة الملك','لا هجوم على قلاع منطقة'], gift:['عطية الملك','من خزينتك للاعبين'], topic:['موضوع الملك','موضوع للمقالات'] };
+const DKINDS = { speech:['خطاب','نص فقط'], truce:['هدنة الملك','لا هجوم على قلاع منطقة'], gift:['عطية الملك','من خزينة التاج للاعبين'], topic:['موضوع الملك','موضوع للمقالات'] };
 function decreeOrder(d){
   if(d.kind === 'truce') return `هدنة الملك: لا هجوم على قلاع ${esc(d.region)} مدة يوم كامل.`;
   if(d.kind === 'gift') return `عطية الملك: ${formatCoins(d.per_player_stars)} لكل ${d.family ? 'فرد من ' + esc(d.family) : 'لاعب في الممالك السبع'}.`;
@@ -6172,7 +6172,7 @@ async function renderCourt(){
 }
 function giftCost(){
   const a = Math.max(0, parseInt(($('dAmt')||{}).value || 0, 10) || 0), all = !$('dFam') || !$('dFam').value;
-  $('dCost').innerHTML = all && COURT ? `التكلفة من خزينتك: ${coinsHtml(a * 7 * (COURT.players || 0))} · خزينتك ${coinsHtml(COURT.treasury)}` : 'تُحسب التكلفة بعدد أفراد العائلة عند نفاذ المرسوم.';
+  $('dCost').innerHTML = all && COURT ? `تدفعها خزينة التاج: ${coinsHtml(a * 7 * (COURT.players || 0))} للجميع، ولا يُخصم من خزينتك شيء` : 'تُحسب التكلفة بعدد أفراد العائلة عند نفاذ المرسوم.';
 }
 async function sendDecree(){
   const body = ($('dBody').value || '').trim();
