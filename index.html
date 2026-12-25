@@ -6784,7 +6784,7 @@ const THREATS = {
 const THREAT_CODE = { 'الشمال':'north', 'أراضي الثالوث':'riverlands', 'وادي آرن':'vale', 'أراضي التاج':'crownlands', 'أراضي العاصفة':'stormlands', 'دورن':'dorne', 'منطقة المرعى':'reach', 'أراضي الغرب':'westerlands', 'جزر الحديد':'ironislands' };
 function threatArt(t){
   const c = THREAT_CODE[t.region]; if(!c) return '';
-  const f = me.family_code, src = t.kind === 'warn' ? (f ? `${c}_warn/${f}` : '') : t.repelled ? (f ? `${c}_win/${f}` : '') : `${c}_lose`;
+  const f = t.family || me.family_code, src = t.kind === 'warn' ? (f ? `${c}_warn/${f}` : '') : t.repelled ? (f ? `${c}_win/${f}` : '') : `${c}_lose`;
   return src ? `<div class="repimg" style="background-image:url(art/threats/${src}.webp?v=1)"></div>` : '';
 }
 function threatOf(r){ return THREATS[r] || { who:'الغزاة', via:'عبروا الحدود', at:'قرب أراضينا' }; }
@@ -6848,7 +6848,7 @@ async function loadThreatReports(){
       <div class="tha-l">${cs.map(c => `<div class="tha-r ${c.repelled === true ? 'ok' : c.repelled === false ? 'bad' : ''}"><span class="ilsg" style="--grad:${gradFor(c.family_code)}">${c.family_code ? `<img src="sigils/${c.family_code}.webp" alt="" onerror="this.remove()">` : ''}</span>
         <div class="tha-n"><b>${esc(c.castle || '')}</b><small><a href="#" onclick="playerCard('${c.user_id}');return false">${esc(c.player)}</a></small></div>
         ${c.repelled == null ? '<span class="tha-s">بانتظار الغارة</span>' : `<span class="tha-s">الغزاة ${arN(c.strength)} · الدفاع ${arN(c.defense)}</span><span class="tha-v">${c.repelled ? 'صدّهم' : 'خسر: ' + esc(lossTxt(c.loss) || '—')}</span>`}
-        <details class="tha-m"><summary>نص الرسائل كما وصلت ${esc(c.player)}</summary>${threatLetter({ kind:'warn', region:t.region, castle_name:c.castle, created_at:t.warned_at })}${c.repelled == null ? '' : threatLetter({ kind:'result', region:t.region, castle_name:c.castle, created_at:t.resolved_at, strength:c.strength, defense:c.defense, repelled:c.repelled, loss:c.loss })}</details></div>`).join('') || '<div class="meta">لا قلاع</div>'}</div></div>`; }).join('')
+        <details class="tha-m"><summary>نص الرسائل كما وصلت ${esc(c.player)}</summary>${threatLetter({ kind:'warn', region:t.region, castle_name:c.castle, created_at:t.warned_at, family:c.family_code })}${c.repelled == null ? '' : threatLetter({ kind:'result', region:t.region, castle_name:c.castle, created_at:t.resolved_at, strength:c.strength, defense:c.defense, repelled:c.repelled, loss:c.loss, family:c.family_code })}</details></div>`).join('') || '<div class="meta">لا قلاع</div>'}</div></div>`; }).join('')
     : '<div class="empty">لا تهديدات بعد. أطلقها من «الأحداث والمواعيد».</div>';
 }
 async function launchThreat(region){
