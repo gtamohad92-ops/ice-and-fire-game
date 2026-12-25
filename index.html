@@ -822,6 +822,25 @@
   .idbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 10px} .idbar label{display:flex;align-items:center;gap:8px;font-size:14px} .idbar input{width:80px;margin:0;height:38px;text-align:center} .idbar .sp{flex:1} .idbar .btn{width:auto}
   .idq{flex:1;min-width:220px;margin:0;height:40px} .idnv{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;padding:0 12px;height:40px;border:1px solid var(--line);border-radius:10px} .idnv input{width:17px;height:17px;margin:0;accent-color:#e8c47e}
   .idcount{font-size:13px;color:#f0dcae;margin-bottom:8px} .idl{display:flex;flex-direction:column;gap:6px}
+  .eshero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px 28px;margin:-6px -6px 18px;border-radius:20px;border:1px solid rgba(232,196,126,.25);background:radial-gradient(900px 300px at 90% 0%,rgba(120,160,90,.18),transparent 60%),linear-gradient(160deg,#1a1f17,#11140f)}
+  .eshero h2{margin:0 0 8px;font-family:'Rakkas',serif;font-weight:400;font-size:44px;color:#f0dcae} .eshero p{margin:0;max-width:520px;color:#cfd6dd;line-height:1.9}
+  .esres{display:flex;gap:8px} .esres span{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:8px 6px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid var(--line)} .esres .rimg{width:30px;height:30px} .esres b{font-family:var(--fh);font-size:18px} .esres small{font-size:11px;color:var(--muted)}
+  .esg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+  .esc{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:16px;border:1px solid rgba(232,196,126,.3);background:linear-gradient(180deg,rgba(232,196,126,.06),rgba(0,0,0,.2))} .esc.empty{border-style:dashed;border-color:var(--line);background:rgba(0,0,0,.12)}
+  .esc-h{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)} .esc-h .rimg{width:26px;height:26px} .esc-h span{flex:1}
+  .esc-ed{background:none;border:0;color:var(--muted);cursor:pointer;padding:4px} .esc-ed .ic{width:16px;height:16px} .esc-ed:hover{color:#e8c47e}
+  .esc-n{font-family:var(--fh);font-size:19px;color:#f0dcae} .esc-r{color:var(--muted);font-size:13px;margin-top:-4px}
+  .esc-st{min-height:24px;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap} .esc-st.ok{color:#8fd19e} .esc-st .cdx i{min-width:40px;padding:3px 2px} .esc-st .cdx b{font-size:15px}
+  .esc .btn{width:100%;margin:0} .esc .btn small{display:block;font-size:11px;opacity:.75;font-weight:400} .esc input{margin:0} .esc-max{text-align:center;font-size:12.5px;color:#d9b86f;padding:6px}
+  .essell{display:grid;gap:8px} .ess{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.15)} .ess .rimg{width:32px;height:32px}
+  .ess-t{flex:1;min-width:0} .ess-t b{display:block;font-family:var(--fh)} .ess-t small{color:var(--muted);font-size:12.5px} .ess-p{display:flex;flex-direction:column;align-items:center;font-size:13px} .ess-p small{font-size:11px;color:var(--muted)}
+  .ess input{width:80px;margin:0;height:38px;text-align:center} .ess .btn{width:auto;margin:0}
+  .esa-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px} .esa-bar input{flex:1;min-width:220px;margin:0}
+  .esal{display:grid;gap:6px} .esa-r{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid var(--line)} .esa-r .rimg{width:28px;height:28px}
+  .esa-n{flex:1;min-width:0} .esa-n b{display:block;font-family:var(--fh)} .esa-n small{color:var(--muted);font-size:12px} .esa-u{display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none;min-width:150px} .esa-l{color:var(--muted);font-size:12px;min-width:110px} .esa-r .btn{width:auto;margin:0}
+  .esa-g{display:flex;gap:10px;align-items:baseline;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13.5px} .esa-g time{color:var(--muted);font-size:12px;min-width:90px} .esa-g em{font-style:normal;font-size:11.5px;padding:2px 8px;border-radius:8px;background:rgba(255,255,255,.06);color:#d9b86f;flex:none}
+  .esa-g em.k-sell{color:#8fd19e} .esa-g em.k-admin_rename,.esa-g em.k-rename{color:#9cc4ff}
+  @media (max-width:640px){ .eshero h2{font-size:34px} .ess{flex-wrap:wrap} .esa-r{flex-wrap:wrap} }
   .gate{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0;padding:14px 16px;border-radius:14px;border:1px solid rgba(120,200,140,.35);background:rgba(120,200,140,.06)}
   .gate.wait{border-color:rgba(232,196,126,.45);background:rgba(232,196,126,.07)} .gate.art:not(.wait){border-color:rgba(120,170,230,.35);background:rgba(120,170,230,.06)}
   .gate-i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.06);color:#e8c47e;flex:none} .gate-i .ic{width:22px;height:22px}
@@ -1728,6 +1747,7 @@
   <a href="#castles" data-r="castles" class="auth-only">القلاع</a>
   <a href="#bank" data-r="bank" class="player-only hidden">البنك</a>
   <a href="#tourney" data-r="tourney" class="player-only hidden">البطولة</a>
+  <a href="#estates" data-r="estates" class="player-only hidden">الإقطاعيات</a>
   <a href="#prison" data-r="prison" class="player-only hidden">السجن <span id="prisonN" class="badge pending hidden"></span></a>
   <a href="#alliance" data-r="alliance" class="player-only hidden">التحالف <span id="alN" class="badge hidden"></span></a>
   <a href="#houses" data-r="houses" class="admin-only hidden">العائلات</a>
@@ -2014,6 +2034,7 @@
 <section id="v-alliance" class="card hidden"><div id="alBox"></div></section>
 <section id="v-bank" class="card hidden"><div id="bkBox"></div></section>
 <section id="v-tourney" class="card hidden"><div id="tnBox"></div></section>
+<section id="v-estates" class="card hidden"><div id="esBox"></div></section>
 <section id="v-prison" class="card hidden"><div id="prBox"></div></section>
 
 <!-- العائلات وأفرادها -->
@@ -2099,6 +2120,7 @@
       <button data-p="lordl" onclick="admPane('lordl')"><i class="aic" data-ic="crown"></i><span>رسائل السيادة</span></button>
       <button data-p="bank" onclick="admPane('bank')"><i class="aic" data-ic="coin"></i><span>البنك الحديدي</span><em class="anb hidden" id="admBankN"></em></button>
       <button data-p="tourney" onclick="admPane('tourney')"><i class="aic" data-ic="trophy"></i><span>البطولة</span><em class="anb hidden" id="admTnN"></em></button>
+      <button data-p="estates" onclick="admPane('estates')"><i class="aic" data-ic="castle"></i><span>الإقطاعيات</span><em class="anb hidden" id="admEsN"></em></button>
       <button data-p="prison" onclick="admPane('prison')"><i class="aic" data-ic="key"></i><span>السجون</span><em class="anb hidden" id="admPrN"></em></button>
       <button data-p="pub" onclick="admPane('pub')"><i class="aic" data-ic="book"></i><span>المقالات المنشورة</span></button>
       <button data-p="idle" onclick="admPane('idle')"><i class="aic" data-ic="user"></i><span>اللاعبون الخاملون</span></button>
@@ -2178,6 +2200,7 @@
    <div class="apane" data-p="lordl"><h3 class="aph">رسائل السيادة</h3>
     <div class="sub">الرسائل التي تصل اللاعبين حين تتغيّر سيادة العائلات والممالك ومقاعد المجلس المصغر، كما تظهر في صناديقهم.</div><div id="lordList"></div></div>
    <div class="apane" data-p="prison"><h3 class="aph">السجون</h3><div class="sub">الأسرى في سجون اللاعبين، والفديات، وسجلها ورسائلها</div><div id="praBox"></div></div>
+   <div class="apane" data-p="estates"><h3 class="aph">الإقطاعيات</h3><div class="sub">إقطاعيات اللاعبين وأسماؤها، والشراء والترقية والجمع وبيع الموارد</div><div id="esaBox"></div></div>
    <div class="apane" data-p="tourney"><h3 class="aph">بطولة الفرسان</h3><div class="sub">أعلن البطولة وحدد موعدها، وتابع مشاركيها ومبارزاتها وسجلها</div><div id="tnaBox"></div></div>
    <div class="apane" data-p="bank"><h3 class="aph">البنك الحديدي</h3><div class="sub">ودائع اللاعبين وأرباحها</div><div id="bkaBox"></div>
 </div>
@@ -2306,7 +2329,7 @@ async function route(){
   let r = (location.hash || '#articles').slice(1);
   let id = null;
   if(r.startsWith('article/')){ id = r.split('/')[1]; r = 'article'; }
-  if(['write','me','admin','inbox','alerts','players','market','war','castles','board','moderation','houses','lords','alliance','bank','tourney','prison'].includes(r) && !me){ location.hash = '#login'; return; }
+  if(['write','me','admin','inbox','alerts','players','market','war','castles','board','moderation','houses','lords','alliance','bank','tourney','prison','estates'].includes(r) && !me){ location.hash = '#login'; return; }
   if(['admin','alerts','players','moderation','houses','lords'].includes(r) && !me.is_admin){ location.hash = '#articles'; return; }
   if(r === 'login' && me && $('doneBox').classList.contains('hidden')){ location.hash = '#articles'; return; }
   if(r === 'login' && !me) showTab($('tabSignup').classList.contains('active') ? 'signup' : 'login');
@@ -2344,6 +2367,7 @@ async function route(){
   if(r === 'alliance') loadAlliance();
   if(r === 'bank') loadBank();
   if(r === 'tourney') loadTourney();
+  if(r === 'estates') loadEstates();
   if(r === 'prison') loadPrison();
   if(r === 'lords')    loadLords();
 }
@@ -3295,13 +3319,14 @@ function admPane(p){
   if(p === 'bank'){ loadAdminBank(); if(CHATN.bank){ CHATN.bank = 0; sb.rpc('admin_chat_seen', { p_kind: 'bank', p_a: null }).then(() => updateAdmBadges()); } }
   if(p === 'letters') loadLetters();
   if(p === 'prison'){ loadAdminPrison(); if(CHATN.prison){ CHATN.prison = 0; sb.rpc('admin_chat_seen', { p_kind: 'prison', p_a: null }).then(() => updateAdmBadges()); } }
+  if(p === 'estates'){ loadAdminEstates(); if(CHATN.estates){ CHATN.estates = 0; sb.rpc('admin_chat_seen', { p_kind: 'estates', p_a: null }).then(() => updateAdmBadges()); } }
   if(p === 'tourney'){ loadAdminTourney(); if(CHATN.tourney || CHATN.tknight){ const a = CHATN.tourney, b = CHATN.tknight; CHATN.tourney = 0; CHATN.tknight = 0; Promise.all([a ? sb.rpc('admin_chat_seen', { p_kind: 'tourney', p_a: null }) : null, b ? sb.rpc('admin_chat_seen', { p_kind: 'tknight', p_a: null }) : null]).then(() => updateAdmBadges()); } }
   if(p === 'events' && (CHATN.events || []).length){ CHATN.events = []; sb.rpc('admin_chat_seen', { p_kind: 'events', p_a: null }).then(() => updateAdmBadges()); }
   if(p === 'backup') bkShowLast();
   if(p === 'giftall') loadGiftAll();
   if(p === 'best') loadBestTop();
 }
-const SET_GROUPS = { economy:'الاقتصاد والمكافآت', articles:'المقالات والقراءة', war:'المعارك والتجسس', threats:'التهديدات', gifts:'الموارد والرسائل وحرس الليل', families:'العائلات', bank:'البنك الحديدي', tourney:'بطولة الفرسان', prison:'الأسرى والفدية' };
+const SET_GROUPS = { economy:'الاقتصاد والمكافآت', articles:'المقالات والقراءة', war:'المعارك والتجسس', threats:'التهديدات', gifts:'الموارد والرسائل وحرس الليل', families:'العائلات', bank:'البنك الحديدي', tourney:'بطولة الفرسان', prison:'الأسرى والفدية', estates:'الإقطاعيات وبيع الموارد' };
 let SETTINGS = [];
 async function loadSettings(){
   const { data, error } = await sb.rpc('admin_settings');
@@ -3714,7 +3739,7 @@ function cdx(to, done){ return `<span class="cdx" data-cd="${to}" data-done="${d
 function cdxIn(to){ const s = Math.max(0, Math.floor((new Date(to) - Date.now()) / 1000)), z = n => String(n).padStart(2, '0');
   return [[Math.floor(s / 3600), 'ساعة'], [Math.floor(s % 3600 / 60), 'دقيقة'], [s % 60, 'ثانية']].map(([n, l]) => `<i><b>${z(n)}</b><small>${l}</small></i>`).join(''); }
 setInterval(() => { const fire = new Set(); document.querySelectorAll('.cdx[data-cd]').forEach(e => { if(!e.offsetParent) return; if(new Date(e.dataset.cd) <= Date.now()){ e.removeAttribute('data-cd'); if(e.dataset.done) fire.add(e.dataset.done); } else e.innerHTML = cdxIn(e.dataset.cd); });
-  fire.forEach(k => { if(k === 'war') loadWar(); else if(k === 'castles') loadCastles(); else if(k === 'write') loadArtGate(); }); }, 1000);
+  fire.forEach(k => { if(k === 'war') loadWar(); else if(k === 'castles') loadCastles(); else if(k === 'write') loadArtGate(); else if(k === 'estates') loadEstates(); }); }, 1000);
 function renderGate(where){
   const box = $(where === 'castle' ? 'castleGate' : 'warGate'); if(!box || !ATK) return;
   const left = Math.max(0, ATK.max - ATK.used), done = where === 'castle' ? 'castles' : 'war';
@@ -4117,9 +4142,9 @@ async function updateAdmBadges(){
   set('admCmtN', data.cmts || 0);
   const { data: cn } = await sb.rpc('admin_chat_new'); CHATN = cn || { threads: [], allies: [] };
   const dmN = CHATN.threads.reduce((a, t) => a + Number(t.n), 0), alN = CHATN.allies.reduce((a, t) => a + Number(t.n), 0);
-  const tnN = Number(CHATN.tourney || 0) + Number(CHATN.tknight || 0) + Number(CHATN.tnrep || 0), bkN = Number(CHATN.bank || 0), prN = Number(CHATN.prison || 0);
-  set('modNewN', dmN); set('admAllyN', alN); set('admTnN', tnN); set('admBankN', bkN); set('admPrN', prN);
-  set('admTotal', rep + Number(data.mail) + Number(data.cmts || 0) + dmN + alN + tnN + bkN + prN);
+  const tnN = Number(CHATN.tourney || 0) + Number(CHATN.tknight || 0) + Number(CHATN.tnrep || 0), bkN = Number(CHATN.bank || 0), prN = Number(CHATN.prison || 0), esN = Number(CHATN.estates || 0);
+  set('modNewN', dmN); set('admAllyN', alN); set('admTnN', tnN); set('admBankN', bkN); set('admPrN', prN); set('admEsN', esN);
+  set('admTotal', rep + Number(data.mail) + Number(data.cmts || 0) + dmN + alN + tnN + bkN + prN + esN);
   if(CHAT_PREV){ const tw = [dmN > CHAT_PREV.dm && 'رسائل جديدة بين اللاعبين', alN > CHAT_PREV.al && 'رسائل جديدة في التحالفات', tnN > CHAT_PREV.tn && 'مشاركون جدد في البطولة', bkN > CHAT_PREV.bk && 'حركة جديدة في البنك الحديدي', (CHATN.events || []).length > CHAT_PREV.ev && CHATN.events[0].title, prN > CHAT_PREV.pr && 'أسرى أو فديات جديدة'].filter(Boolean); if(tw.length) toast(tw.join(' · ')); }
   CHAT_PREV = { dm: dmN, al: alN, tn: tnN, bk: bkN, pr: prN, ev: (CHATN.events || []).length };
   if($('moList') && MOD.tab === 'threads') renderModList();
@@ -4135,6 +4160,7 @@ async function updateAdmBadges(){
   if(dmN) items.push(['__mod', 'mail', `${arN(dmN)} ${dmN === 1 ? 'رسالة جديدة' : 'رسائل جديدة'} بين اللاعبين`]);
   if(Number(CHATN.tourney || 0)) items.push(['tourney', 'trophy', `${arN(CHATN.tourney)} ${Number(CHATN.tourney) === 1 ? 'مشارك جديد' : 'مشاركين جدد'} في بطولة الفرسان`]);
   if(Number(CHATN.tnrep || 0)) items.push(['tourney', 'trophy', Number(CHATN.tnrep) === 1 ? 'تقرير بطولة جديد' : `${arN(CHATN.tnrep)} تقارير بطولة جديدة`]);
+  if(Number(CHATN.estates || 0)) items.push(['estates', 'castle', `${arN(CHATN.estates)} ${Number(CHATN.estates) === 1 ? 'عملية جديدة' : 'عمليات جديدة'} في الإقطاعيات`]);
   if(Number(CHATN.tknight || 0)) items.push(['tourney', 'shield', `${arN(CHATN.tknight)} ${Number(CHATN.tknight) === 1 ? 'شراء أو ترقية' : 'عمليات شراء وترقية'} لفرسان البطولات`]);
   if(prN) items.push(['prison', 'key', `${arN(prN)} ${prN === 1 ? 'حالة أسر أو فدية جديدة' : 'حالات أسر وفدية جديدة'} في السجون`]);
   if(bkN) items.push(['bank', 'coin', `${arN(bkN)} ${bkN === 1 ? 'حركة جديدة' : 'حركات جديدة'} في البنك الحديدي`]);
@@ -5323,6 +5349,107 @@ async function idleDelete(){
     html: `<textarea id="idMsg" rows="9" style="min-height:0;height:220px;line-height:1.9">${esc(msg)}</textarea>`,
     buttons: [{ label: 'إغلاق', value: false, kind: 'ghost' }, { label: 'نسخ الرسالة', value: 'copy' }] }).then(v => {
       if(v === 'copy'){ const t = msg; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('نُسخت الرسالة')).catch(() => uiAlert(t, 'انسخ الرسالة')); } });
+}
+
+// ===== الإقطاعيات =====
+let ES = null, ESA = { q: '', tab: 'list' };
+const ES_RES = { wood:'خشب', grain:'حبوب', iron:'حديد', horses:'خيول' };
+function esRate(kind, r){ return kind === 'horses' ? 'حصان كل ' + arN(Math.round(1 / r)) + ' أيام' : arN(r) + ' ' + ES_RES[kind] + ' في اليوم'; }
+async function loadEstates(){
+  const box = $('esBox'); if(!box) return;
+  if(me && me.is_admin){ box.innerHTML = `<div class="eshero"><div><h2>الإقطاعيات</h2><p>هذه صفحة اللاعبين. تجد كل الإقطاعيات وسجلها في لوحتك ← الإقطاعيات.</p></div></div><a class="btn" href="#admin" onclick="setTimeout(() => admPane('estates'), 300)">افتح خانة الإقطاعيات</a>`; return; }
+  const { data, error } = await sb.rpc('estates_info');
+  if(error || !data){ box.innerHTML = `<div class="empty">${esc(error ? cleanErr(error) : '…')}</div>`; return; }
+  ES = data; const r = data.res || {};
+  box.innerHTML = `<div class="eshero"><div><h2>إقطاعياتي</h2><p>أرض تملكها وتسمّيها، تنتج لك مورداً كل يوم. اجمع محصولها قبل أن يمتلئ، أو رقّها ليزيد إنتاجها.</p></div>
+      <div class="esres">${['wood','grain','iron','horses'].map(k => `<span>${resImg(k)}<b>${arN(r[k] || 0)}</b><small>${ES_RES[k]}</small></span>`).join('')}</div></div>
+    ${!data.on ? '<div class="bkclosed">الإقطاعيات متوقفة الآن، وستعود قريباً.</div>' : !data.ok ? `<div class="bkclosed">تُشترى الإقطاعيات بعد ${arN(data.min_days)} أيام من تسجيلك.</div>` : ''}
+    <div class="esg">${data.types.map(esCard).join('')}</div>
+    <div class="tnsec"><h3>بِع مواردك للتاج</h3><span>بسعر ثابت، وفي حد يومي لكل مورد</span></div>
+    <div class="essell">${['wood','grain','iron','horses'].map(k => { const s = data.sell[k] || {}, have = Number(r[k] || 0), mx = Math.min(have, Number(s.left || 0));
+      return `<div class="ess">${resImg(k)}<div class="ess-t"><b>${ES_RES[k]}</b><small>تملك ${arN(have)} · بقي لك اليوم ${arN(s.left || 0)}</small></div>
+        <span class="ess-p">${coinsHtml(s.price)}<small>للواحدة</small></span>
+        <input type="number" min="1" max="${mx}" value="${mx ? 1 : 0}" id="esq_${k}" ${mx ? '' : 'disabled'} aria-label="الكمية">
+        <button type="button" class="btn small" ${mx ? '' : 'disabled'} onclick="esSell('${k}')">بِع</button></div>`; }).join('')}</div>`;
+}
+function esCard(t){
+  const m = t.mine, icon2 = resImg(t.res);
+  if(!m) return `<div class="esc empty"><div class="esc-h">${icon2}<span>${esc(t.title)}</span></div><b class="esc-n">لا تملكها بعد</b><small class="esc-r">${esRate(t.kind, t.rates[0])}</small>
+      <input id="esn_${t.kind}" maxlength="30" placeholder="سمِّ ${esc(t.title)}ك">
+      <button type="button" class="btn" ${ES.ok && ES.on ? '' : 'disabled'} onclick="esBuy('${t.kind}')">اشترِ · ${coinsHtml(t.price)}</button></div>`;
+  const up = m.level < 3 ? t.up[m.level - 1] : null;
+  return `<div class="esc"><div class="esc-h">${icon2}<span>${esc(t.title)} · المستوى ${arN(m.level)} من ٣</span><button type="button" class="esc-ed" onclick="esRename('${t.kind}')" title="تغيير الاسم">${icon('pen')}</button></div>
+      <b class="esc-n">${esc(m.name)}</b><small class="esc-r">${esRate(t.kind, m.rate)}</small>
+      <div class="esc-st ${m.ready > 0 ? 'ok' : ''}">${m.ready > 0 ? `جاهز للجمع: ${esc(ES_RES[t.res] === 'خيول' && m.ready === 1 ? 'حصان' : arN(m.ready) + ' ' + ES_RES[t.res])}${m.full ? ' · امتلأ المخزن، توقف الإنتاج' : ''}` : m.next_at ? `المحصول التالي بعد ${cdx(m.next_at, 'estates')}` : ''}</div>
+      <button type="button" class="btn" ${m.ready > 0 ? '' : 'disabled'} onclick="esCollect('${t.kind}')">اجمع المحصول</button>
+      ${up ? `<button type="button" class="btn ghost small" onclick="esUp('${t.kind}', ${up})">ترقية إلى المستوى ${arN(m.level + 1)} · ${coinsHtml(up)}<small>${esRate(t.kind, t.rates[m.level])}</small></button>` : '<div class="esc-max">بلغت أعلى مستوى</div>'}</div>`;
+}
+async function esBuy(k){
+  const t = ES.types.find(x => x.kind === k), nm = ($('esn_' + k).value || '').trim();
+  if(nm.length < 3){ uiAlert('اكتب اسماً لإقطاعيتك من 3 إلى 30 حرفاً.', 'اسم الإقطاعية'); return; }
+  if(!(await uiConfirm('شراء ' + t.title + ' باسم «' + nm + '» بـ ' + formatCoins(t.price) + '؟', 'شراء إقطاعية', 'اشترِ'))) return;
+  const { error } = await sb.rpc('estate_buy', { p_kind: k, p_name: nm });
+  if(error){ uiAlert(cleanErr(error), 'تعذر الشراء'); return; }
+  toast('صارت «' + nm + '» لك'); await refreshMe(); renderHeaderMe(); loadEstates();
+}
+async function esCollect(k){
+  const { data, error } = await sb.rpc('estate_collect', { p_kind: k });
+  if(error){ uiAlert(cleanErr(error), 'تعذر الجمع'); return; }
+  toast('جمعت ' + (data.res === 'horses' && data.n === 1 ? 'حصاناً' : arN(data.n) + ' ' + ES_RES[data.res])); loadEstates();
+}
+async function esUp(k, cost){
+  const t = ES.types.find(x => x.kind === k);
+  if(!(await uiConfirm('ترقية «' + t.mine.name + '» إلى المستوى ' + (t.mine.level + 1) + ' بـ ' + formatCoins(cost) + '؟ يصير إنتاجها ' + esRate(k, t.rates[t.mine.level]) + '.', 'ترقية الإقطاعية', 'رقِّ'))) return;
+  const { error } = await sb.rpc('estate_upgrade', { p_kind: k });
+  if(error){ uiAlert(cleanErr(error), 'تعذرت الترقية'); return; }
+  toast('رُقّيت «' + t.mine.name + '»'); await refreshMe(); renderHeaderMe(); loadEstates();
+}
+async function esRename(k){
+  const t = ES.types.find(x => x.kind === k);
+  const v = await uiModal({ title: 'تغيير اسم الإقطاعية', sub: 'الثمن ' + formatCoins(ES.rename), iconName: 'pen',
+    html: `<input id="esRn" maxlength="30" value="${esc(t.mine.name)}">`, buttons: [{ label: 'إلغاء', value: false, kind: 'ghost' }, { label: 'غيّر الاسم', value: 'ok' }] });
+  if(v !== 'ok') return; const nm = ($('esRn') ? $('esRn').value : '').trim();
+  const { error } = await sb.rpc('estate_rename', { p_kind: k, p_name: nm });
+  if(error){ uiAlert(cleanErr(error), 'تعذر التغيير'); return; }
+  toast('صار اسمها «' + nm + '»'); await refreshMe(); renderHeaderMe(); loadEstates();
+}
+async function esSell(k){
+  const q = Number($('esq_' + k).value) || 0; if(q < 1) return;
+  const s = ES.sell[k];
+  if(!(await uiConfirm('بيع ' + arN(q) + ' ' + ES_RES[k] + ' للتاج بـ ' + formatCoins(q * s.price) + '؟', 'بيع الموارد', 'بِع'))) return;
+  const { data, error } = await sb.rpc('estate_sell', { p_res: k, p_qty: q });
+  if(error){ uiAlert(cleanErr(error), 'تعذر البيع'); return; }
+  toast('بعت ' + arN(q) + ' ' + ES_RES[k] + ' بـ ' + formatCoins(data)); await refreshMe(); renderHeaderMe(); loadEstates();
+}
+async function loadAdminEstates(){
+  const box = $('esaBox'); if(!box) return;
+  const [{ data, error }] = await Promise.all([sb.rpc('admin_estates'), sigilColors()]);
+  if(error){ box.innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
+  ESA.d = data; renderAdminEstates();
+}
+function renderAdminEstates(){
+  const d = ESA.d; if(!d) return; const by = d.by || {}, q = ESA.q.trim();
+  const list = (d.list || []).filter(e => !q || (e.name || '').includes(q) || (e.username || '').includes(q));
+  const logK = { buy:'شراء', upgrade:'ترقية', collect:'جمع', sell:'بيع', rename:'تسمية', admin_rename:'تغيير منك' };
+  const log = (d.log || []).filter(l => !q || (l.body || '').includes(q) || (l.username || '').includes(q));
+  $('esaBox').innerHTML = `<div class="bk-k" style="grid-template-columns:repeat(4,1fr)"><div><span>إقطاعيات مملوكة</span><b>${arN(d.count)}</b></div><div><span>لاعبون يملكون</span><b>${arN(d.owners)}</b></div><div><span>صُرف على الشراء والترقية</span><b>${coinsHtml(d.spent)}</b></div><div><span>دُفع للاعبين من البيع</span><b>${coinsHtml(d.paid)}</b></div></div>
+    <div class="meta" style="margin:8px 0 12px">غابات ${arN(by.wood || 0)} · مزارع ${arN(by.grain || 0)} · مناجم ${arN(by.iron || 0)} · إسطبلات ${arN(by.horses || 0)} · الأسعار والإنتاج في الإعدادات ← الإقطاعيات وبيع الموارد</div>
+    <div class="esa-bar"><input placeholder="ابحث باسم الإقطاعية أو اللاعب" value="${esc(ESA.q)}" oninput="ESA.q=this.value;clearTimeout(ESA.t);ESA.t=setTimeout(renderAdminEstates,250)">
+      <div class="bk-tabs" style="margin:0">${[['list', 'كل الإقطاعيات'], ['log', 'السجل']].map(([k, n]) => `<button type="button" class="${ESA.tab === k ? 'on' : ''}" onclick="ESA.tab='${k}';renderAdminEstates()">${n}</button>`).join('')}</div></div>
+    ${ESA.tab === 'list' ? (list.length ? `<div class="esal">${list.map(e => `<div class="esa-r">${resImg(e.kind)}<div class="esa-n"><b>${esc(e.name)}</b><small>${esc(e.title)} · المستوى ${arN(e.level)}</small></div>
+        <a href="#" class="esa-u" onclick="playerCard('${e.user_id}');return false"><span class="ilsg" style="--grad:${gradFor(e.family_code)}">${e.family_code ? `<img src="sigils/${e.family_code}.webp" alt="" onerror="this.remove()">` : ''}</span>${esc(e.username)}</a>
+        <small class="esa-l">${e.last ? 'آخر جمع ' + agoAr(e.last) : 'لم يجمع بعد'}</small>
+        <button type="button" class="btn small ghost" onclick="esaRename(${e.id})">تغيير الاسم</button></div>`).join('')}</div>` : '<div class="empty">لا إقطاعيات بعد</div>')
+      : (log.length ? `<div class="esal">${log.map(l => `<div class="esa-g"><time>${agoAr(l.at)}</time><em class="k-${l.kind}">${logK[l.kind] || l.kind}</em><span><b>${esc(l.username || '')}</b> ${esc(l.body)}${l.stars ? ' · ' + formatCoins(l.stars) : ''}</span></div>`).join('')}</div>` : '<div class="empty">لا شيء في السجل بعد</div>')}`;
+}
+async function esaRename(id){
+  const e = (ESA.d.list || []).find(x => x.id === id); if(!e) return;
+  const v = await uiModal({ title: 'تغيير اسم الإقطاعية', sub: '«' + e.name + '» · ' + e.username + ' · تصله رسالة منك بذلك', iconName: 'pen',
+    html: `<input id="esaRn" maxlength="30" value="${esc(e.name)}">`, buttons: [{ label: 'إلغاء', value: false, kind: 'ghost' }, { label: 'غيّر الاسم', value: 'ok' }] });
+  if(v !== 'ok') return; const nm = ($('esaRn') ? $('esaRn').value : '').trim();
+  const { error } = await sb.rpc('admin_estate_rename', { p_id: id, p_name: nm });
+  if(error){ uiAlert(cleanErr(error), 'تعذر التغيير'); return; }
+  toast('تغيّر الاسم، وأُبلغ صاحبها'); loadAdminEstates();
 }
 // ===== إدارة سيادة العائلات =====
 async function setHead(fam, uid, name){
@@ -6722,6 +6849,7 @@ const TUT = [
   { icon:'crown', t:'الألقاب والسيادة', b:'العرش الحديدي لأعلى اللاعبين نفوذاً. ومقاعد المجلس المصغر لأكثر الكتّاب في آخر 30 يوماً. وسيادة كل مملكة لصاحب أقوى جيش فيها. وسيادة كل عائلة لأعلى أفرادها نفوذاً. وتتغير الألقاب كل ليلة بعد منتصف الليل بتوقيت مسقط.', tip:'تجد أصحاب الألقاب في شريط الأدوات أعلى الموقع' },
   { icon:'coin', t:'البنك الحديدي', b:'أودع نجومك في البنك الحديدي في براڤوس يوماً أو ثلاثة أيام أو سبعة، فتعود إليك مع ربحها حين تنقضي المدة، وكلما طالت المدة زاد الربح. ولك أن تستردها قبل موعدها، لكن دون ربح.', tip:'البنك الحديدي يسترد ما له دائماً' },
   { icon:'trophy', t:'بطولة الفرسان', b:'يعلن المايستر الأكبر موعد كل دورة مباريات واسمها، ولا يدخلها إلا فرسان البطولات. تشتري فارسك من السوق وتسمّيه، فيكسب الخبرة في كل بطولة، ويرتقي في سبعة مستويات من مرافق إلى أسطورة الممالك. والبطل يأخذ أكبر الجائزة ولقب «بطل البطولة».', tip:'يصلك إعلان البطولة وموعدها من قيّم المباريات' },
+  { icon:'castle', t:'الإقطاعيات', b:'من صفحة «الإقطاعيات» تشتري غابة أو مزرعة أو منجماً أو إسطبلاً وتسمّيها بنفسك، فتنتج لك مورداً كل يوم. اجمع محصولها قبل أن يمتلئ مخزنها، ورقّها ليزيد إنتاجها، وبِع ما يفيض عنك من الموارد للتاج.', tip:'الأرض الصابرة تُطعم الجيش الطويل' },
   { icon:'mail', t:'صندوق رسائلك', b:'تصلك في صندوق رسائلك أخبار المايستر الأكبر، والعباءات الذهبية، والبنك الحديدي، وقيّم المباريات، وحرس الليل، والتاجر، ومكافآت مقالاتك، ورسائل اللاعبين. ولك أن تراسل المايستر الأكبر متى شئت.', tip:'الكلمة تبني الجيش، والجيش يصنع المجد' }
 ];
 function loadHowto(){
