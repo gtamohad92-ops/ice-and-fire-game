@@ -829,6 +829,7 @@
   .tha{border:1px solid rgba(231,128,107,.35);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:rgba(60,20,15,.18)} .tha.done{border-color:var(--line);background:rgba(0,0,0,.14)}
   .tha-h{display:flex;align-items:center;gap:12px;margin-bottom:10px} .tha-h > div{flex:1} .tha-h b{display:block;font-family:var(--fh);font-size:16px;color:#f0dcae} .tha-h small{color:var(--muted);font-size:13px}
   .tha-l{display:grid;gap:6px} .tha-r{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);flex-wrap:wrap} .tha-r.ok{border-color:rgba(143,209,158,.4)} .tha-r.bad{border-color:rgba(231,128,107,.45)}
+  .tha-m{flex-basis:100%;margin-top:4px} .tha-m summary{cursor:pointer;font-size:13px;color:#e8c47e;padding:4px 0} .tha-m .thl{margin-top:8px}
   .tha-n{flex:1;min-width:140px} .tha-n b{display:block;font-family:var(--fh);font-size:14.5px} .tha-n small a{color:var(--muted);text-decoration:none} .tha-s{font-size:12.5px;color:var(--muted)} .tha-v{font-size:13px;font-family:var(--fh)} .tha-r.ok .tha-v{color:#8fd19e} .tha-r.bad .tha-v{color:#f0a593}
   .eshero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px 28px;margin:-6px -6px 18px;border-radius:20px;border:1px solid rgba(232,196,126,.25);background:radial-gradient(900px 300px at 90% 0%,rgba(120,160,90,.18),transparent 60%),linear-gradient(160deg,#1a1f17,#11140f)}
   .eshero h2{margin:0 0 8px;font-family:'Rakkas',serif;font-weight:400;font-size:44px;color:#f0dcae} .eshero p{margin:0;max-width:520px;color:#cfd6dd;line-height:1.9}
@@ -6793,16 +6794,16 @@ function threatLetter(t){
   if(t.kind === 'warn'){
     const left = new Date(t.created_at).getTime() + 864e5 - Date.now();
     return `<div class="thl warn">${threatArt(t)}<div class="top"><b>${esc(threatTitle(t))}</b><small>${left > 0 ? 'يصلون خلال ' + fmtLeft(left) : 'وصلوا'} · ${when}</small></div>
-      <div class="tx">${lord}، عاد كشّافونا بخبر سيئ: ${esc(th.who)} ${esc(th.via)}، ويتجمعون ${esc(th.at)}. ويُتوقع أن يغيروا على ${esc(t.castle_name)} خلال يوم.
+      <div class="tx">عاد كشّافونا بخبر سيئ: ${esc(th.who)} ${esc(th.via)}، ويتجمعون ${esc(th.at)}. ويُتوقع أن يغيروا على ${esc(t.castle_name)} خلال يوم.
 
 إن كان دفاعنا قوياً صددناهم، وإلا نهبوا من مخازننا. قوِّ جيشك قبل وصولهم.<span class="sig">— قائد جيشك</span></div></div>`;
   }
   const nums = `<div class="nums"><div><b>${Number(t.defense).toLocaleString('ar')}</b><span>دفاع ${esc(t.castle_name)}</span></div><div><b>${Number(t.strength).toLocaleString('ar')}</b><span>قوة ${esc(th.who)}</span></div></div>`;
   if(t.repelled) return `<div class="thl ok">${threatArt(t)}<div class="top"><b>${esc(threatTitle(t))}</b><small>${when}</small></div>
-    <div class="tx">${lord}، أغار ${esc(th.who)} على ${esc(t.castle_name)}، فصددناهم عن أسوارها. ثبت جنودنا، ولم نخسر شيئاً من مخازننا.<span class="sig">— قائد جيشك</span></div>${nums}</div>`;
+    <div class="tx">أغار ${esc(th.who)} على ${esc(t.castle_name)}، فصددناهم عن أسوارها. ثبت جنودنا، ولم نخسر شيئاً من مخازننا.<span class="sig">— قائد جيشك</span></div>${nums}</div>`;
   const l = t.loss || {}, lost = RES.filter(r => l[r.k] > 0).map(r => Number(l[r.k]).toLocaleString('ar') + ' ' + r.n).join('، ');
   return `<div class="thl">${threatArt(t)}<div class="top"><b>${esc(threatTitle(t))}</b><small>${when}</small></div>
-    <div class="tx">${lord}، أغار ${esc(th.who)} على ${esc(t.castle_name)}، وكانوا أكثر مما يحتمل دفاعنا. ${lost ? 'نهبوا من مخازننا: ' + lost + '.' : 'لم يجدوا في مخازننا ما ينهبونه.'}<span class="sig">— قائد جيشك</span></div>${nums}</div>`;
+    <div class="tx">أغار ${esc(th.who)} على ${esc(t.castle_name)}، وكانوا أكثر مما يحتمل دفاعنا. ${lost ? 'نهبوا من مخازننا: ' + lost + '.' : 'لم يجدوا في مخازننا ما ينهبونه.'}<span class="sig">— قائد جيشك</span></div>${nums}</div>`;
 }
 let TH_ALERTED = false;
 async function threatAlert(){
@@ -6846,7 +6847,8 @@ async function loadThreatReports(){
         <span class="tg ${done ? '' : 'pending'}">${done ? 'انتهت' : 'إنذار'}</span></div>
       <div class="tha-l">${cs.map(c => `<div class="tha-r ${c.repelled === true ? 'ok' : c.repelled === false ? 'bad' : ''}"><span class="ilsg" style="--grad:${gradFor(c.family_code)}">${c.family_code ? `<img src="sigils/${c.family_code}.webp" alt="" onerror="this.remove()">` : ''}</span>
         <div class="tha-n"><b>${esc(c.castle || '')}</b><small><a href="#" onclick="playerCard('${c.user_id}');return false">${esc(c.player)}</a></small></div>
-        ${c.repelled == null ? '<span class="tha-s">بانتظار الغارة</span>' : `<span class="tha-s">الغزاة ${arN(c.strength)} · الدفاع ${arN(c.defense)}</span><span class="tha-v">${c.repelled ? 'صدّهم' : 'خسر: ' + esc(lossTxt(c.loss) || '—')}</span>`}</div>`).join('') || '<div class="meta">لا قلاع</div>'}</div></div>`; }).join('')
+        ${c.repelled == null ? '<span class="tha-s">بانتظار الغارة</span>' : `<span class="tha-s">الغزاة ${arN(c.strength)} · الدفاع ${arN(c.defense)}</span><span class="tha-v">${c.repelled ? 'صدّهم' : 'خسر: ' + esc(lossTxt(c.loss) || '—')}</span>`}
+        <details class="tha-m"><summary>نص الرسائل كما وصلت ${esc(c.player)}</summary>${threatLetter({ kind:'warn', region:t.region, castle_name:c.castle, created_at:t.warned_at })}${c.repelled == null ? '' : threatLetter({ kind:'result', region:t.region, castle_name:c.castle, created_at:t.resolved_at, strength:c.strength, defense:c.defense, repelled:c.repelled, loss:c.loss })}</details></div>`).join('') || '<div class="meta">لا قلاع</div>'}</div></div>`; }).join('')
     : '<div class="empty">لا تهديدات بعد. أطلقها من «الأحداث والمواعيد».</div>';
 }
 async function launchThreat(region){
