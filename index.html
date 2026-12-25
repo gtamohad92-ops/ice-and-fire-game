@@ -544,12 +544,16 @@
   .amcomp{display:flex;gap:8px;align-items:flex-end;padding:12px 14px;border-top:1px solid var(--line);background:rgba(0,0,0,.15)}
   .amcomp textarea{flex:1;margin:0;min-height:46px;max-height:160px;resize:vertical} .amcomp .btn{width:auto;height:46px;padding:0 22px}
   .amail+.msg,.amth>.msg{margin:0 14px 10px}
-  .apane[data-p="mail"] .amail{height:calc(100dvh - 150px);min-height:560px;grid-template-columns:minmax(0,360px) minmax(0,1fr)}
+  .amfh{display:none} .amth>.msg:empty{display:none}
+  .apane[data-p="mail"].on{position:fixed;inset:0;z-index:930;margin:0;padding:12px 16px 14px;display:flex;flex-direction:column;background:radial-gradient(1200px 500px at 50% -10%,rgba(232,196,126,.1),transparent 60%),#0f141c;direction:rtl}
+  .apane[data-p="mail"].on .amfh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px} .amfh .aph{margin:0;border:0;padding:0} .amfh .btn{width:auto;margin:0}
+  body.amopen{overflow:hidden}
+  .apane[data-p="mail"] .amail{flex:1;height:auto;min-height:0;grid-template-columns:minmax(0,380px) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
   .apane[data-p="mail"] .amside{min-height:0} .apane[data-p="mail"] .amside .amlist{flex:1;max-height:none;min-height:0}
-  .apane[data-p="mail"] .amth{min-height:0;height:100%} .apane[data-p="mail"] .amthread{max-height:none;min-height:0;padding:20px 26px;gap:10px}
+  .apane[data-p="mail"] .amth{min-height:0;height:auto} .apane[data-p="mail"] .amthread{max-height:none;min-height:0;padding:20px 26px;gap:10px}
   .apane[data-p="mail"] .ambub{max-width:min(78%,760px)} .apane[data-p="mail"] .ambody{font-size:15px}
   .apane[data-p="mail"] .amcomp{padding:14px 18px} .apane[data-p="mail"] .amcomp textarea{min-height:52px}
-  @media (max-width:820px){ .apane[data-p="mail"] .amail{height:auto;min-height:0} .apane[data-p="mail"] .amthread{max-height:70vh} .apane .amail{grid-template-columns:minmax(0,1fr)} .amside{border-inline-end:0;border-bottom:1px solid var(--line)} .amside .amlist{max-height:40vh} .ambub{max-width:90%} .amhb{flex-direction:column} }
+  @media (max-width:820px){ .apane[data-p="mail"].on{overflow-y:auto} .apane[data-p="mail"] .amail{flex:none} .apane[data-p="mail"] .amthread{max-height:70vh} .apane .amail{grid-template-columns:minmax(0,1fr)} .amside{border-inline-end:0;border-bottom:1px solid var(--line)} .amside .amlist{max-height:40vh} .ambub{max-width:90%} .amhb{flex-direction:column} }
   .admal{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
   .admal button{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;border:1px solid rgba(232,196,126,.45);background:rgba(232,196,126,.1);color:#f3e6c8;font:inherit;font-family:var(--fh);font-size:13.5px;cursor:pointer}
   .admal button:hover{background:rgba(232,196,126,.18)} .admal i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.3);color:#e8c47e} .admal .ic{width:13px;height:13px}
@@ -2116,7 +2120,7 @@
   <div class="sub">لا يُختار إلا مقال نُشر في الفترة الحالية.</div>
   <input id="admSearch" aria-label="بحث في عناوين المقالات" placeholder="بحث بالعنوان أو الكاتب" oninput="renderAdminList()" style="margin-top:12px">
   <div id="adminList" class="alist"></div></div>
-   <div class="apane" data-p="mail"><h3 class="aph">رسائل اللاعبين</h3>
+   <div class="apane" data-p="mail"><div class="amfh"><h3 class="aph">رسائل اللاعبين</h3><button type="button" class="btn ghost small" onclick="admPane('overview')">إغلاق ✕</button></div>
     <div class="amail"><aside class="amside"><div class="amtop"><span id="amCount"></span><input id="amQ" placeholder="ابحث باسم اللاعب" oninput="renderAdminMail()" aria-label="بحث في الرسائل"></div><div class="amlist" id="amList"></div></aside>
     <div class="amth" id="amTh"><div class="amempty"><b>اختر محادثة</b><span>رسائل اللاعبين إليك تظهر في القائمة، والتي لم تقرأها في أعلاها.</span></div></div></div></div>
    <div class="apane" data-p="cmts"><h3 class="aph">الردود عليك</h3>
@@ -2331,6 +2335,7 @@ async function route(){
   if(r === 'lords')    loadLords();
 }
 window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', () => { if(location.hash !== '#admin' && document.body.classList.contains('amopen')){ document.body.classList.remove('amopen'); if(typeof admPane === 'function') document.querySelectorAll('#v-admin .apane[data-p="mail"]').forEach(d => d.classList.remove('on')); ADM_PANE = 'overview'; } });
 
 let SITE = { maintenance:false, signups_open:true, battles_open:true, msg:'' };
 async function loadSite(){ try { const { data } = await sb.rpc('site_status'); if(data) SITE = data; } catch(e){} applySite(); }
@@ -3258,10 +3263,11 @@ function coinGuide(open = true, tab){
 document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('cgWrap').classList.contains('hidden')) coinGuide(false); });
 let ADM_PANE = 'overview';
 function admPane(p){
-  ADM_PANE = p; try { sessionStorage.setItem('admPane', p); } catch(e){}
+  ADM_PANE = p; try { sessionStorage.setItem('admPane', p === 'mail' ? 'overview' : p); } catch(e){}
+  document.body.classList.toggle('amopen', p === 'mail');
   document.querySelectorAll('#admNav button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
   document.querySelectorAll('#v-admin .apane').forEach(d => d.classList.toggle('on', d.dataset.p === p));
-  { const pn = document.querySelector('#v-admin .apane.on'); if(pn){ const y = pn.getBoundingClientRect().top + window.scrollY - 110; if(window.scrollY > y || p === 'mail') window.scrollTo({ top: Math.max(0, p === 'mail' ? y + 40 : y), behavior: 'instant' }); } }
+  { const pn = document.querySelector('#v-admin .apane.on'); if(pn){ const y = pn.getBoundingClientRect().top + window.scrollY - 110; if(window.scrollY > y) window.scrollTo({ top: Math.max(0, y), behavior: 'instant' }); } }
   if(p === 'camps') loadAdminCamps();
   if(p === 'reports') loadAdminReports();
   if(p === 'cmts') loadAdminCmts();
@@ -6710,6 +6716,7 @@ sigilColors();
   else if(cb && !recovery && me) uiAlert('تأكّد بريدك، ومرحباً بك في الممالك السبع.', 'أهلاً بك', 'crown');
 })();
 if(sb.auth.onAuthStateChange) sb.auth.onAuthStateChange(ev => { if(ev === 'PASSWORD_RECOVERY'){ RECOVERY = true; refreshMe().then(() => { updateNav(); location.hash = '#changepw'; }); } });
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && document.body.classList.contains('amopen')) admPane('overview'); });
 </script>
 </body>
 </html>
