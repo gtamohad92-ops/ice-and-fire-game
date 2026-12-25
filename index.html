@@ -4928,7 +4928,7 @@ const capUnits = u => Object.entries(u || {}).map(([k, n]) => `<span>${arN(n)} �
 function capOf(b){ if(typeof b !== 'string' || !b.startsWith('§cap:')) return null; try { return JSON.parse(b.slice(5)); } catch(e){ return null; } }
 const CAP_T = { taken:'وقع رجالك في الأسر', held:'أسرى جدد في سجنك', warn:'مهلة الفدية توشك أن تنتهي', paid:'دُفعت الفدية', left:'رُفضت الفدية', watch:'أُرسل الأسرى إلى حرس الليل', lost:'لن يعود رجالك', released:'أطلقت سراح الأسرى', back:'عاد رجالك', freed:'أمر من المايستر الأكبر' };
 function capLetter(c){
-  const act = (c.k === 'taken' || c.k === 'warn' || c.k === 'held' || c.k === 'left') ? `<div class="capb"><a class="btn small" href="#prison">${c.k === 'held' || c.k === 'left' ? 'افتح سجنك' : 'افتح السجن وادفع الفدية'}</a></div>` : '';
+  const act = (c.k === 'taken' || c.k === 'warn' || c.k === 'held' || c.k === 'left') ? `<div class="capb"><a class="btn small" href="#prison" onclick="if(location.hash==='#prison'){event.preventDefault();const s=document.getElementById('prJail')||document.getElementById('prBox');s&&s.scrollIntoView({behavior:'smooth',block:'start'});}">${c.k === 'held' || c.k === 'left' ? 'افتح سجنك' : 'افتح السجن وادفع الفدية'}</a></div>` : '';
   return `<article class="mletter capl ${['lost'].includes(c.k) ? 'lost' : ''}" style="--grad:${gradFor(c.family)}"><div class="caph"><span class="capic">${icon('key')}</span><div><b>${esc(c.prison || 'السجن')}</b><small>${esc(CAP_T[c.k] || '')}</small></div></div>
     <div class="mlb"><div class="mtx">${esc(c.text)}</div>${c.units ? `<div class="capu">${capUnits(c.units)}</div>` : ''}${act}</div></article>`;
 }
@@ -4946,7 +4946,7 @@ async function loadPrison(){
     ${data.mine.length ? `<div class="bkl">${data.mine.map(c => `<div class="bkd prd"><div><b>عند ${esc(c.by)}</b><div class="capu">${capUnits(c.units)}</div></div>
       <div class="bkdr"><span class="tm">بقي ${bkLeft(c.deadline)}</span><span>الفدية ${coinsHtml(c.ransom)}</span><button type="button" class="btn small" onclick="capPay(${c.id}, ${c.ransom})">ادفع الفدية</button><button type="button" class="btn small ghost" onclick="capLeave(${c.id})">اتركهم</button></div></div>`).join('')}</div>`
       : '<div class="hint">لا أحد من رجالك في الأسر.</div>'}
-    <h3 class="bkh">أسرى في سجني <small class="prcap">${arN(data.held_n)} من ${arN(data.cap)}</small></h3>
+    <h3 class="bkh" id="prJail">أسرى في سجني <small class="prcap">${arN(data.held_n)} من ${arN(data.cap)}</small></h3>
     ${data.jail.length ? `<div class="bkl">${data.jail.map(c => `<div class="bkd prd ${c.expired ? 'ready' : ''}"><div><b>رجال ${esc(c.of)}</b><div class="capu">${capUnits(c.units)}</div></div>
       <div class="bkdr">${c.expired ? `<span class="tm">انتهت مهلة الفدية · قرّر قبل ${bkLeft(c.decide_until)}</span>
         <span>إن أطلقت سراحهم دفع لك التاج ${coinsHtml(Math.floor(c.value * data.release_pct / 100))}</span><button type="button" class="btn small" onclick="capDecide(${c.id}, false)">أطلق سراحهم</button>
