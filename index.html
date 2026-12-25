@@ -2217,9 +2217,10 @@
       <select id="pbDays" onchange="loadPub()" style="width:auto;min-width:170px;margin:0;height:40px"><option value="1">اليوم</option><option value="7" selected>آخر 7 أيام</option><option value="30">آخر 30 يوماً</option><option value="365">كل المقالات</option></select></div>
     <div id="pbList"></div></div>
    <div class="apane" data-p="idle"><h3 class="aph">اللاعبون الخاملون</h3>
-    <div class="sub">من لم يدخل اللعبة منذ عدد من الأيام. حدّد من تريد حذفه، فيُحذف حسابه نهائياً.</div>
+    <div class="sub">حدّد من تريد حذفه، فيُحذف حسابه نهائياً.</div>
+    <div class="bk-tabs" id="idTabs" style="margin:12px 0 4px"><button type="button" class="on" onclick="idleMode('idle')">لم يدخلوا منذ أيام</button><button type="button" onclick="idleMode('noart')">لم يكتبوا أي مقال</button></div>
     <div class="idbar"><input id="idQ" class="idq" placeholder="ابحث باسم لاعب أو عائلة…" oninput="renderIdle()"><label class="idnv"><input type="checkbox" id="idNever" onchange="renderIdle()"> لم يدخلوا منذ التسجيل فقط</label></div>
-    <div class="idbar"><label>لم يدخلوا منذ <input id="idDays" type="number" min="1" max="365" value="4" onchange="loadIdle()"> أيام فأكثر</label>
+    <div class="idbar"><label id="idDaysL">لم يدخلوا منذ <input id="idDays" type="number" min="1" max="365" value="4" onchange="loadIdle()"> أيام فأكثر</label>
       <span class="sp"></span><button type="button" class="btn small ghost" onclick="idleAll(true)">تحديد الكل</button><button type="button" class="btn small ghost" onclick="idleAll(false)">إلغاء التحديد</button>
       <button type="button" class="btn small danger" onclick="idleDelete()">حذف المحددين (<span id="idN">٠</span>)</button></div>
     <div id="idList"></div>
@@ -5324,18 +5325,19 @@ async function removePub(id){
   toast('حُذف المقال، وسُحبت مكافأته، وأُبلغ صاحبه'); if($('pbList') && $('pbList').offsetParent) loadPub();
 }
 function seenTxt(t){ return t ? agoAr(t) : 'لم يدخل بعد التسجيل'; }
-let IDLE = [];
+let IDLE = [], IDM = 'idle';
+function idleMode(m){ IDM = m; document.querySelectorAll('#idTabs button').forEach((b, i) => b.classList.toggle('on', ['idle', 'noart'][i] === m)); $('idDaysL').style.display = m === 'noart' ? 'none' : ''; loadIdle(); }
 async function loadIdle(){
   const d = Math.max(1, Number($('idDays').value) || 4);
   $('idList').innerHTML = '<div class="empty">…</div>';
-  const [{ data, error }] = await Promise.all([sb.rpc('admin_inactive', { p_days: d }), sigilColors()]);
+  const [{ data, error }] = await Promise.all([IDM === 'noart' ? sb.rpc('admin_no_articles') : sb.rpc('admin_inactive', { p_days: d }), sigilColors()]);
   if(error){ $('idList').innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
   IDLE = data || []; renderIdle();
 }
 function renderIdle(){
   const d = Math.max(1, Number($('idDays').value) || 4), q = ($('idQ').value || '').trim(), never = $('idNever').checked;
   const rows = IDLE.filter(p => (!never || !p.last_seen) && (!q || (p.username || '').includes(q) || (p.family || '').includes(q)));
-  $('idList').innerHTML = rows.length ? `<div class="idcount">${arN(rows.length)} لاعباً ${never ? 'لم يدخلوا منذ التسجيل' : 'لم يدخلوا منذ ' + arN(d) + ' أيام فأكثر'}${q ? ' · نتائج البحث' : ''}</div><div class="idl">${rows.map(p => `<label class="idr">
+  $('idList').innerHTML = rows.length ? `<div class="idcount">${arN(rows.length)} لاعباً ${IDM === 'noart' ? 'لم يكتبوا أي مقال' + (never ? ' ولم يدخلوا منذ التسجيل' : '') + '، الأقدم ظهوراً أولاً' : never ? 'لم يدخلوا منذ التسجيل' : 'لم يدخلوا منذ ' + arN(d) + ' أيام فأكثر'}${q ? ' · نتائج البحث' : ''}</div><div class="idl">${rows.map(p => `<label class="idr">
       <input type="checkbox" value="${p.id}" onchange="idleN()"><span class="ilsg" style="--grad:${gradFor(p.family_code)}">${p.family_code ? `<img src="sigils/${p.family_code}.webp" alt="" onerror="this.remove()">` : ''}</span>
       <span class="idt"><b>${esc(p.username)}</b><small>${esc(p.family || 'بلا عائلة')} · ${arN(p.articles)} مقال · انضم ${fmtDate(p.created_at)}${p.banned ? ' · موقوف' : ''}</small></span>
       <span class="idseen">آخر ظهور<b>${seenTxt(p.last_seen)}</b></span></label>`).join('')}</div>` : '<div class="empty">لا يوجد لاعبون بهذا الشرط</div>';
