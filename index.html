@@ -822,6 +822,10 @@
   .idbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 10px} .idbar label{display:flex;align-items:center;gap:8px;font-size:14px} .idbar input{width:80px;margin:0;height:38px;text-align:center} .idbar .sp{flex:1} .idbar .btn{width:auto}
   .idq{flex:1;min-width:220px;margin:0;height:40px} .idnv{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;padding:0 12px;height:40px;border:1px solid var(--line);border-radius:10px} .idnv input{width:17px;height:17px;margin:0;accent-color:#e8c47e}
   .idcount{font-size:13px;color:#f0dcae;margin-bottom:8px} .idl{display:flex;flex-direction:column;gap:6px}
+  .mletter.sale .mhero{background:linear-gradient(135deg,#3a2c10,#1c1508)} .slr{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:8px 0}
+  .slr > span{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:110px;padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid var(--line)} .slr .rimg{width:34px;height:34px}
+  .sl-out b{font-family:var(--fh);font-size:20px;color:#f0a593} .sl-in{border-color:rgba(143,209,158,.4)!important} .sl-in > b{font-family:var(--fh);color:#8fd19e;font-size:18px;line-height:1} .slr small{font-size:11.5px;color:var(--muted)} .slr > span.sl-ar{font-size:22px;color:#d9b86f;background:none;border:0;min-width:0;padding:0} .sl-out b{direction:ltr;unicode-bidi:isolate}
+  .sl-t{text-align:center;font-size:13px;color:var(--muted);margin-top:4px} .esres .estr{min-width:120px} .esres .estr .ic{width:22px;height:22px;color:#e8c47e} .esres .estr b{font-size:15px}
   .eshero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px 28px;margin:-6px -6px 18px;border-radius:20px;border:1px solid rgba(232,196,126,.25);background:radial-gradient(900px 300px at 90% 0%,rgba(120,160,90,.18),transparent 60%),linear-gradient(160deg,#1a1f17,#11140f)}
   .eshero h2{margin:0 0 8px;font-family:'Rakkas',serif;font-weight:400;font-size:44px;color:#f0dcae} .eshero p{margin:0;max-width:520px;color:#cfd6dd;line-height:1.9}
   .esres{display:flex;gap:8px} .esres span{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:8px 6px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid var(--line)} .esres .rimg{width:30px;height:30px} .esres b{font-family:var(--fh);font-size:18px} .esres small{font-size:11px;color:var(--muted)}
@@ -4618,13 +4622,18 @@ document.addEventListener('input', e => { if(e.target.id === 'rjNote') RJ_NOTE =
 
 // ===== تحالف العائلة =====
 function fallOf(b){ if(typeof b !== 'string' || !b.startsWith('§fall:')) return null; try { return JSON.parse(b.slice(6)); } catch(e){ return null; } }
+function saleOf(b){ if(typeof b !== 'string' || !b.startsWith('§sale:')) return null; try { return JSON.parse(b.slice(6)); } catch(e){ return null; } }
+function saleLetter(s){ const n = Number(s.qty), nm = { wood:'خشب', grain:'حبوب', iron:'حديد', horses: n === 1 ? 'حصان' : 'خيول' }[s.res] || '';
+  return `<article class="mletter sale"><div class="mhero mlh"><div class="crest">${TR_ICON}</div><div><b>بيع للتاج</b><div class="msub">إيصال من الخزانة الملكية</div></div></div>
+    <div class="mlb"><div class="slr"><span class="sl-out">${resImg(s.res)}<b>−${arN(n)}</b><small>${nm}</small></span><span class="sl-ar">←</span><span class="sl-in"><b>+</b>${coinsHtml(s.stars)}<small>أُضيفت إلى خزينتك</small></span></div>
+    ${s.treasury != null ? `<div class="sl-t">خزينتك بعد البيع: ${coinsHtml(s.treasury)}</div>` : ''}</div></article>`; }
 function lordOf(b){ if(typeof b !== 'string' || !b.startsWith('§lord:')) return null; try { return JSON.parse(b.slice(6)); } catch(e){ return null; } }
 function lordLetter(f){
   return `<article class="mletter lordl ${f.gain ? '' : 'lost'}" style="--grad:${gradFor(f.family)}">
     <div class="lordh"><img src="sigils/${f.family}.webp" alt="" onerror="this.remove()"><div><span>${f.k === 'court' ? (f.gain ? 'المجلس المصغر' : 'الخروج من المجلس') : f.gain ? (f.k === 'realm' ? 'سيادة المملكة' : 'سيادة العائلة') : 'انتقال السيادة'}</span><b>${esc(f.gain ? f.title : f.fam)}</b></div></div>
     <div class="mlb"><div class="mtx">${esc(f.text)}</div><div class="mdt">بختم المايستر الأكبر</div></div></article>`;
 }
-function dmCard(b, mine){ const cp = capOf(b); if(cp) return capLetter(cp); const g = giftOf(b); if(g && g.best) return bestLetter(g); if(g) return giftBubble(g, mine); const f = fallOf(b); if(f) return fallLetter(f); const l = lordOf(b); if(l) return lordLetter(l); return esc(b); }
+function dmCard(b, mine){ const cp = capOf(b); if(cp) return capLetter(cp); const g = giftOf(b); if(g && g.best) return bestLetter(g); if(g) return giftBubble(g, mine); const f = fallOf(b); if(f) return fallLetter(f); const l = lordOf(b); if(l) return lordLetter(l); const sl = saleOf(b); if(sl) return saleLetter(sl); return esc(b); }
 function fallLetter(f){
   return `<article class="mletter fall" style="--grad:${gradFor(f.family)};--fallimg:url(art/fall/${f.family}.webp)"><div class="mhero mlh mimg fallimg"><div class="crest"><img src="sigils/${f.family}.webp" alt="" onerror="this.remove()"></div><div><b>انهار التحالف</b><div class="msub">${esc(f.name)}</div></div></div>
     <div class="mlb"><h4>سقطت ${esc(f.castle)}</h4><div class="mtx">سقط مقرّ العائلة ${esc(f.castle)}${f.by ? ' بيد ' + esc(f.by) : ''}، فانهار معه تحالف «${esc(f.name)}».\n\nولا يقوم التحالف من جديد إلا إذا استعادت العائلة مقرّها، وافتتحه سيدها مرة أخرى.</div></div></article>`;
@@ -5373,7 +5382,7 @@ async function loadEstates(){
   if(error || !data){ box.innerHTML = `<div class="empty">${esc(error ? cleanErr(error) : '…')}</div>`; return; }
   ES = data; const r = data.res || {};
   box.innerHTML = `<div class="eshero"><div><h2>إقطاعياتي</h2><p>أرض تملكها وتسمّيها، تنتج لك مورداً كل يوم. اجمع محصولها قبل أن يمتلئ، أو رقّها ليزيد إنتاجها.</p></div>
-      <div class="esres">${['wood','grain','iron','horses'].map(k => `<span>${resImg(k)}<b>${arN(r[k] || 0)}</b><small>${ES_RES[k]}</small></span>`).join('')}</div></div>
+      <div class="esres"><span class="estr">${icon('coin')}<b>${coinsHtml(data.treasury)}</b><small>خزينتك</small></span>${['wood','grain','iron','horses'].map(k => `<span>${resImg(k)}<b>${arN(r[k] || 0)}</b><small>${ES_RES[k]}</small></span>`).join('')}</div></div>
     ${!data.on ? '<div class="bkclosed">الإقطاعيات متوقفة الآن، وستعود قريباً.</div>' : !data.ok ? `<div class="bkclosed">تُشترى الإقطاعيات بعد ${arN(data.min_days)} أيام من تسجيلك.</div>` : ''}
     <div class="esg">${data.types.map(esCard).join('')}</div>
     <div class="tnsec"><h3>بِع مواردك للتاج</h3><span>بسعر ثابت، وفي حد يومي لكل مورد</span></div>
@@ -5430,7 +5439,8 @@ async function esSell(k){
   if(!(await uiConfirm('بيع ' + arN(q) + ' ' + ES_RES[k] + ' للتاج بـ ' + formatCoins(q * s.price) + '؟', 'بيع الموارد', 'بِع'))) return;
   const { data, error } = await sb.rpc('estate_sell', { p_res: k, p_qty: q });
   if(error){ uiAlert(cleanErr(error), 'تعذر البيع'); return; }
-  toast('بعت ' + arN(q) + ' ' + ES_RES[k] + ' بـ ' + formatCoins(data)); await refreshMe(); renderHeaderMe(); loadEstates();
+  await refreshMe(); renderHeaderMe(); await loadEstates();
+  uiAlert('بعت ' + arN(q) + ' ' + ES_RES[k] + ' للتاج، وأُضيف إلى خزينتك ' + formatCoins(data) + '. ووصلك إيصال البيع في محادثة المايستر الأكبر.', 'تمّ البيع');
 }
 async function loadAdminEstates(){
   const box = $('esaBox'); if(!box) return;
@@ -6091,8 +6101,8 @@ async function openThread(other){
     sb.rpc('my_threads'), sb.from('profiles').select('family_code').eq('id', other).maybeSingle()]);
   const t = (threads||[]).find(x => x.other_id === other);
   $('thHead').innerHTML = avatar('player', pr?.family_code) + `<b>${esc(t ? t.other_name : '')}</b>`;
-  $('thMsgs').innerHTML = (msgs||[]).map(m => lordOf(m.body) || fallOf(m.body) ? `<div class="dmcw">${dmCard(m.body, false)}</div>` : `<div class="bubble ${m.from_id===me.id?'me':'them'}${giftOf(m.body) || fallOf(m.body) || lordOf(m.body) ? ' gift' : ''}">${dmCard(m.body, m.from_id===me.id)}<small>${new Date(m.created_at).toLocaleString('ar')}${m.from_id!==me.id ? ` · <a href="#" style="color:var(--muted)" onclick="reportMsg(${m.id});return false">إبلاغ</a>` : ''}</small></div>`).join('');
-  $('thMsgs').scrollTop = 1e9; $('thMsg').textContent = '';
+  $('thMsgs').innerHTML = (msgs||[]).map(m => lordOf(m.body) || fallOf(m.body) || saleOf(m.body) ? `<div class="dmcw">${dmCard(m.body, false)}</div>` : `<div class="bubble ${m.from_id===me.id?'me':'them'}${giftOf(m.body) || fallOf(m.body) || lordOf(m.body) ? ' gift' : ''}">${dmCard(m.body, m.from_id===me.id)}<small>${new Date(m.created_at).toLocaleString('ar')}${m.from_id!==me.id ? ` · <a href="#" style="color:var(--muted)" onclick="reportMsg(${m.id});return false">إبلاغ</a>` : ''}</small></div>`).join('');
+  thBottom(); $('thMsg').textContent = '';
   await sb.rpc('mark_thread_read', { p_other: other }); updateUnread();
 }
 async function reportMsg(id){
@@ -6194,6 +6204,7 @@ async function cancelDecree(id){
   if(error){ uiAlert(cleanErr(error), 'تعذر الإلغاء'); return; }
   renderDecreesAdmin();
 }
+function thBottom(){ const b = $('thMsgs'); if(!b) return; b.scrollTop = 1e9; requestAnimationFrame(() => { const rp = $('thReply'), l = rp && !rp.classList.contains('hidden') ? rp : b.lastElementChild; if(!l) return; const r = l.getBoundingClientRect(); if(r.bottom > window.innerHeight - 10 || r.bottom < 0) window.scrollBy({ top: r.bottom - window.innerHeight + 24, behavior: 'instant' }); }); }
 async function openMaester(){
   threadWith = 'maester'; inboxTab('thread'); $('thMsgs').style.maxHeight = 'none'; $('thMsg').textContent = '';
   $('thHead').innerHTML = avatar('maester') + '<b>المايستر الأكبر</b>';
@@ -6218,8 +6229,8 @@ async function openMaester(){
     $('thReply').classList.remove('hidden'); $('giftBtn').classList.add('hidden');
     $('thBody').placeholder = 'اكتب رسالتك إلى المايستر الأكبر: سؤال، اقتراح، أو شكوى…';
     $('thMsgs').innerHTML = tabs + `<div class="msnote">${maesterMark()}<div><b>مراسلة خاصة</b><span>لا يقرأ هذه الرسائل أحد غير المايستر الأكبر. يمكنك أن ترسل حتى 10 رسائل في اليوم.</span></div></div>`
-      + ((mail||[]).map(m => lordOf(m.body) || fallOf(m.body) ? `<div class="dmcw">${dmCard(m.body, m.mine)}</div>` : `<div class="bubble ${m.mine ? 'me' : 'them ms'}${giftOf(m.body) || fallOf(m.body) || lordOf(m.body) ? ' gift' : ''}">${m.mine || lordOf(m.body) || fallOf(m.body) ? '' : '<b class="msby">المايستر الأكبر</b>'}${dmCard(m.body, m.mine)}<small>${new Date(m.created_at).toLocaleString('ar')}</small></div>`).join('') || '<div class="empty" style="padding:18px">لم تراسل المايستر الأكبر بعد. اكتب رسالتك في الأسفل.</div>');
-    $('thMsgs').scrollTop = 1e9;
+      + ((mail||[]).map(m => lordOf(m.body) || fallOf(m.body) || saleOf(m.body) ? `<div class="dmcw">${dmCard(m.body, m.mine)}</div>` : `<div class="bubble ${m.mine ? 'me' : 'them ms'}${giftOf(m.body) || fallOf(m.body) || lordOf(m.body) ? ' gift' : ''}">${m.mine || lordOf(m.body) || fallOf(m.body) || saleOf(m.body) ? '' : '<b class="msby">المايستر الأكبر</b>'}${dmCard(m.body, m.mine)}<small>${new Date(m.created_at).toLocaleString('ar')}</small></div>`).join('') || '<div class="empty" style="padding:18px">لم تراسل المايستر الأكبر بعد. اكتب رسالتك في الأسفل.</div>');
+    thBottom();
   }
   updateUnread();
 }
@@ -6575,7 +6586,7 @@ function resImg(k){ return `<img class="rimg" src="resources/${k}.webp?v=1" alt=
 async function loadRes(){ if(!me || me.is_admin) return; const { data } = await sb.rpc('my_resources'); if(data) MYRES = data; }
 function resChips(o, short){ return RES.filter(r => (o[r.k]||0) > 0).map(r => `<span class="rchip ${short && short[r.k] ? 'short' : ''}">${resImg(r.k)}${Number(o[r.k]).toLocaleString('ar')} ${r.n}</span>`).join(''); }
 function giftOf(b){ if(!b || !b.startsWith('§gift:')) return null; try { return JSON.parse(b.slice(6)); } catch(e){ return null; } }
-function dmPreview(b){ const cp = capOf(b); if(cp) return cp.text.slice(0, 80); const l = lordOf(b); if(l) return l.gain ? 'صرت ' + l.title : 'انتقال سيادة ' + l.fam; const f = fallOf(b); if(f) return 'انهار تحالف «' + f.name + '»'; const g = giftOf(b); return g ? (g.maester ? 'هدية: ' + giftWords(g) : 'موارد: ' + resWords(g)) : (b || ''); }
+function dmPreview(b){ const sl = saleOf(b); if(sl) return 'بيع للتاج: ' + sl.qty + ' ' + ({ wood:'خشب', grain:'حبوب', iron:'حديد', horses:'خيول' }[sl.res] || '') + ' مقابل ' + formatCoins(sl.stars); const cp = capOf(b); if(cp) return cp.text.slice(0, 80); const l = lordOf(b); if(l) return l.gain ? 'صرت ' + l.title : 'انتقال سيادة ' + l.fam; const f = fallOf(b); if(f) return 'انهار تحالف «' + f.name + '»'; const g = giftOf(b); return g ? (g.maester ? 'هدية: ' + giftWords(g) : 'موارد: ' + resWords(g)) : (b || ''); }
 function giftBubble(g, mine){
   const st = Number(g.stars || 0) > 0 ? `<span class="gfst">${coinsHtml(g.stars)}</span>` : '';
   const un = Object.entries(g.units || {}).map(([k, n]) => `<span>${Number(n).toLocaleString('ar')} ${esc(unitName(k))}</span>`).join('');
