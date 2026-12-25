@@ -1042,6 +1042,12 @@
   .nah{margin:14px 0 6px;font-family:var(--fh);font-size:15px;color:#f0dcae;text-align:right} .nah:first-child{margin-top:0}
   .pghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px} .pghead h2{margin:0} .pgsub{color:var(--muted);font-size:14px}
   .hsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
+  .hsflt{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px} .hsflt button{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.2);color:var(--text);font:inherit;font-size:13.5px;cursor:pointer}
+  .hsflt button b{font-family:var(--fh);font-size:12px;min-width:22px;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.08)} .hsflt button.on{border-color:#e8c47e;background:rgba(232,196,126,.14);color:#f3e2b8}
+  .hsflt .f-alliance b{color:#e8c47e} .hsflt .f-own b{color:#8fd19e} .hsflt .f-lost b{color:#e7806b} .hsflt .f-none b{color:var(--muted)}
+  .hsbd{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 0} .hsbd span{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line)} .hsbd .ic{width:13px;height:13px}
+  .hsbd .b-al{color:#f3e2b8;border-color:rgba(232,196,126,.55);background:rgba(232,196,126,.12)} .hsbd .b-own{color:#8fd19e;border-color:rgba(143,209,158,.4);background:rgba(143,209,158,.08)}
+  .hsbd .b-lost{color:#f0a593;border-color:rgba(231,128,107,.45);background:rgba(231,128,107,.1)} .hsbd .b-none{color:var(--muted)}
   .hscard{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(10,16,22,.55);display:flex;flex-direction:column}
   .hscard.me{border-color:rgba(232,196,126,.6)}
   .hshead{position:relative;display:flex;align-items:center;gap:12px;padding:16px;background:var(--grad);cursor:pointer;overflow:hidden;min-height:88px}
@@ -2041,6 +2047,7 @@
 <section id="v-houses" class="card hidden">
   <div class="pghead"><h2>العائلات</h2><span class="pgsub" id="hsSub"></span></div>
   <input id="hsSearch" oninput="renderHouses()" placeholder="ابحث باسم عائلة أو لاعب" aria-label="بحث في العائلات">
+  <div class="hsflt" id="hsFlt"></div>
   <div id="hsGrid" class="hsgrid"></div>
 </section>
 
@@ -5552,7 +5559,8 @@ const arN = x => Number(x||0).toLocaleString('ar');
 const famMark = code => `<img src="sigils/${code}.webp" alt="" loading="lazy" onerror="this.remove()">`;
 async function loadHouses(){
   $('hsGrid').innerHTML = '<div class="empty">جارٍ التحميل…</div>';
-  const [{ data, error }] = await Promise.all([sb.rpc('families_roster'), sigilColors(), loadTitles(true)]);
+  const [{ data, error }, { data: seats }] = await Promise.all([sb.rpc('families_roster'), sb.rpc('families_seats'), sigilColors(), loadTitles(true)]);
+  HSEATS = seats || {};
   if(error){ $('hsGrid').innerHTML = `<div class="empty">${esc(cleanErr(error))}</div>`; return; }
   HOUSES = data || [];
   const players = HOUSES.reduce((a, f) => a + Number(f.members), 0);
@@ -5567,10 +5575,16 @@ function hsMember(m, k, showInf){
     <span class="hn2"><b>${esc(m.name)}${showInf && m.head ? ' <em class="hhead">سيد العائلة</em>' : ''}${showInf && m.banned_head ? ' <em class="hban">معزول</em>' : ''}</b>${ts.length ? `<small class="${king ? 'king' : ''}">${ts.map(t => esc(t[1])).join('<i></i>')}</small>` : ''}${showInf ? `<small class="hseen">آخر ظهور ${seenTxt(m.seen)}</small>` : ''}</span>
     ${showInf && m.influence != null ? `<span class="hi" title="النفوذ">${arN(m.influence)}</span>` : ''}</button>`;
 }
+let HSEATS = {}, HSF = 'all';
+function hsKind(code){ const s = HSEATS[code]; return !s || !s.seat ? 'none' : s.owned ? 'own' : 'lost'; }
+function hsBadges(code){ const s = HSEATS[code] || {}, k = hsKind(code);
+  return `<div class="hsbd">${s.alliance ? `<span class="b-al">${icon('castle')}افتتحت التحالف</span>` : ''}${k === 'own' ? `<span class="b-own">تملك مقرها · ${esc(s.seat)}</span>` : k === 'lost' ? `<span class="b-lost">فقدت مقرها · ${esc(s.seat)} بيد ${esc(s.owner || '')}</span>` : '<span class="b-none">بلا مقر</span>'}</div>`; }
 function renderHouses(){
   const q = ($('hsSearch').value || '').trim();
+  { const all = HOUSES, n = { all: all.length, alliance: all.filter(f => (HSEATS[f.code] || {}).alliance).length, own: all.filter(f => hsKind(f.code) === 'own').length, lost: all.filter(f => hsKind(f.code) === 'lost').length, none: all.filter(f => hsKind(f.code) === 'none').length };
+    $('hsFlt').innerHTML = [['all', 'الكل'], ['alliance', 'افتتحت التحالف'], ['own', 'تملك مقرها'], ['lost', 'فقدت مقرها'], ['none', 'بلا مقر']].map(([k, l]) => `<button type="button" class="${HSF === k ? 'on' : ''} f-${k}" onclick="HSF='${k}';renderHouses()">${l}<b>${arN(n[k])}</b></button>`).join(''); }
   const adm = me && me.is_admin, mine = me && me.family_code;
-  const rows = HOUSES.map(f => {
+  const rows = HOUSES.filter(f => HSF === 'all' || (HSF === 'alliance' ? (HSEATS[f.code] || {}).alliance : hsKind(f.code) === HSF)).map(f => {
     if(!q || f.name_ar.includes(q) || (f.region||'').includes(q)) return { f, hit: null };
     const hit = f.list.filter(m => m.name.includes(q)); return hit.length ? { f, hit } : null;
   }).filter(Boolean);
@@ -5582,6 +5596,7 @@ function renderHouses(){
         <div class="hst"><h3>${esc(f.name_ar)}</h3><small>${esc(f.region||'')}</small></div>
         ${mine === f.code ? '<span class="you">عائلتك</span>' : ''}
       </header>
+      ${hsBadges(f.code)}
       <div class="hsstats"><span><b>${arN(f.members)}</b>${Number(f.members) === 1 ? 'فرد' : 'أفراد'}</span><span><b>${arN(f.castles)}</b>${Number(f.castles) === 1 ? 'قلعة' : 'قلاع'}</span></div>
       <div class="hml">${show.map(m => hsMember(m, f.list.indexOf(m), adm)).join('')}</div>
       ${more > 0 ? `<button type="button" class="hsmore" onclick="openHouse('${f.code}')">الأفراد كلهم (${arN(f.list.length)})</button>` : ''}
