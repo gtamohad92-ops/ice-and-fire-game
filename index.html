@@ -822,6 +822,14 @@
   .idbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 10px} .idbar label{display:flex;align-items:center;gap:8px;font-size:14px} .idbar input{width:80px;margin:0;height:38px;text-align:center} .idbar .sp{flex:1} .idbar .btn{width:auto}
   .idq{flex:1;min-width:220px;margin:0;height:40px} .idnv{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;padding:0 12px;height:40px;border:1px solid var(--line);border-radius:10px} .idnv input{width:17px;height:17px;margin:0;accent-color:#e8c47e}
   .idcount{font-size:13px;color:#f0dcae;margin-bottom:8px} .idl{display:flex;flex-direction:column;gap:6px}
+  .gate{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0;padding:14px 16px;border-radius:14px;border:1px solid rgba(120,200,140,.35);background:rgba(120,200,140,.06)}
+  .gate.wait{border-color:rgba(232,196,126,.45);background:rgba(232,196,126,.07)} .gate.art:not(.wait){border-color:rgba(120,170,230,.35);background:rgba(120,170,230,.06)}
+  .gate-i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.06);color:#e8c47e;flex:none} .gate-i .ic{width:22px;height:22px}
+  .gate-t{flex:1;min-width:180px} .gate-t b{display:block;font-family:var(--fh);font-size:16px;color:#f0dcae} .gate-t small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+  .cdx{display:inline-flex;gap:6px;direction:ltr;flex-direction:row-reverse} .cdx i{font-style:normal;display:flex;flex-direction:column;align-items:center;min-width:52px;padding:6px 4px;border-radius:10px;background:rgba(0,0,0,.35);border:1px solid rgba(232,196,126,.35)}
+  .cdx b{font-family:var(--fh);font-size:21px;line-height:1.15;color:#f3e2b8} .cdx small{font-size:10.5px;color:var(--muted)}
+  .cdchip{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:#d9b86f} .cdchip .cdx i{min-width:38px;padding:3px 2px} .cdchip .cdx b{font-size:15px} .cdchip .cdx small{font-size:9.5px}
+  #wBtn:disabled{opacity:.45;cursor:not-allowed}
   .idsel{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:min(720px,calc(100% - 32px));z-index:900;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;background:#2a1a17;border:1px solid rgba(231,128,107,.55);box-shadow:0 10px 30px rgba(0,0,0,.45)} .idsel b{font-family:var(--fh);font-size:16px;color:#f3c6b8} .idsel .sp{flex:1} .idsel .btn{width:auto;margin:0}
   .idr{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer} .idr:has(input:checked){border-color:#e7806b;background:rgba(231,128,107,.07)}
   .idr input{width:18px;height:18px;margin:0;accent-color:#e7806b;flex:none} .idr .ilsg{background:var(--grad)}
@@ -1891,6 +1899,7 @@
 
 <section id="v-write" class="card hidden">
   <h2>اكتب مقالاً</h2>
+  <div id="wGate"></div>
   <label>الفئة</label>
   <button type="button" class="catsel" id="wCatBtn" onclick="pickCategory()"><span id="wCatName">اختر الفئة</span><span class="meta">تغيير</span></button>
   <div class="topic hidden" id="wTopic"><b>موضوع الأسبوع:</b> <span id="wTopicTitle"></span>
@@ -1953,7 +1962,8 @@
 <!-- المعارك -->
 <section id="v-war" class="card hidden">
   <h2>المعارك</h2>
-  <div class="sub">قوة هجومك: <b style="color:var(--gold2)" id="warAtk"></b> · تحريك الجيش يكلف 2 أيل · 5 هجمات في اليوم</div>
+  <div class="sub">قوة هجومك: <b style="color:var(--gold2)" id="warAtk"></b> · تحريك الجيش يكلف 2 أيل</div>
+  <div id="warGate"></div>
   <div id="warResult"></div>
   <h3>الأهداف</h3>
   <input id="warSearch" placeholder="بحث بالاسم أو العائلة أو المنطقة" oninput="renderTargets()">
@@ -1979,6 +1989,7 @@
   <input id="castleSearch" oninput="renderCastles()" style="margin-top:14px" aria-label="بحث في القلاع">
   <div class="hint" style="margin-top:4px">ابحث باسم القلعة أو العائلة أو المنطقة</div>
   <div id="decreeBanner"></div>
+  <div id="castleGate"></div>
   <div id="castlesList"></div>
 </section>
 
@@ -3035,6 +3046,7 @@ const CATS = {
 let wCat = null;
 function catName(c){ return CATS[c] ? CATS[c][0] : ''; }
 function initWrite(){
+  loadArtGate();
   if(!document.querySelector('#wPages textarea')) addPage(false);
   if(!wCat) pickCategory();
 }
@@ -3671,7 +3683,7 @@ async function loadWar(){
   await loadUnits();
   const { data: army } = await sb.from('armies').select('*').eq('user_id', me.id);
   $('warAtk').textContent = armyPower(army).atk.toLocaleString('ar');
-  const { data } = await sb.rpc('battle_targets');
+  const [{ data }] = await Promise.all([sb.rpc('battle_targets'), loadAtk()]);
   targets = data || [];
   renderTargets();
 }
@@ -3680,7 +3692,7 @@ function renderTargets(){
   const list = targets.filter(t => !q || [t.username, t.family, t.region].some(v => (v||'').includes(q)));
   $('targetsList').innerHTML = list.length ? list.map(t => `
     <div class="row"><span>${sigilByName(t.family)}<b style="color:var(--gold2)">${esc(t.username)}</b> <span class="meta">· ${esc(t.family||'')} · ${esc(t.region||'')} · دفاع تقريبي ${Number(t.defense).toLocaleString('ar')}</span></span>
-    ${t.protected ? '<span class="badge">محمي (جديد)</span>' : `<button class="btn small" onclick="attack('${t.id}')">${icon('swords')} هجوم</button>`}</div>`).join('')
+    ${t.protected ? '<span class="badge">محمي (جديد)</span>' : atkWait(t.id) ? `<span class="cdchip">تهاجمه بعد ${cdx(atkWait(t.id), 'war')}</span>` : `<button class="btn small" onclick="attack('${t.id}')">${icon('swords')} هجوم</button>`}</div>`).join('')
     : '<div class="empty">لا توجد أهداف</div>';
 }
 function lossesText(l){
@@ -3694,6 +3706,33 @@ async function attack(id){
   if(error){ uiAlert(cleanErr(error), 'تعذر الهجوم'); return; }
   battleOutcome(data.won, data.won ? 'انتصرنا على ' + t.username : 'هُزمنا أمام ' + t.username);
   loadWar();
+}
+let ATK = null;
+async function loadAtk(where){ const { data } = await sb.rpc('attack_state'); ATK = data; renderGate(where); }
+function atkWait(id){ const u = ATK && ATK.targets && ATK.targets[id]; return u && new Date(u) > Date.now() ? u : null; }
+function cdx(to, done){ return `<span class="cdx" data-cd="${to}" data-done="${done || ''}">${cdxIn(to)}</span>`; }
+function cdxIn(to){ const s = Math.max(0, Math.floor((new Date(to) - Date.now()) / 1000)), z = n => String(n).padStart(2, '0');
+  return [[Math.floor(s / 3600), 'ساعة'], [Math.floor(s % 3600 / 60), 'دقيقة'], [s % 60, 'ثانية']].map(([n, l]) => `<i><b>${z(n)}</b><small>${l}</small></i>`).join(''); }
+setInterval(() => { const fire = new Set(); document.querySelectorAll('.cdx[data-cd]').forEach(e => { if(!e.offsetParent) return; if(new Date(e.dataset.cd) <= Date.now()){ e.removeAttribute('data-cd'); if(e.dataset.done) fire.add(e.dataset.done); } else e.innerHTML = cdxIn(e.dataset.cd); });
+  fire.forEach(k => { if(k === 'war') loadWar(); else if(k === 'castles') loadCastles(); else if(k === 'write') loadArtGate(); }); }, 1000);
+function renderGate(where){
+  const box = $(where === 'castle' ? 'castleGate' : 'warGate'); if(!box || !ATK) return;
+  const left = Math.max(0, ATK.max - ATK.used), done = where === 'castle' ? 'castles' : 'war';
+  const nx = ATK.next_any && new Date(ATK.next_any) > Date.now() ? ATK.next_any : null, rs = left <= 0 && ATK.reset_at ? ATK.reset_at : null;
+  box.innerHTML = `<div class="gate ${rs || nx ? 'wait' : ''}"><span class="gate-i">${icon('swords')}</span><div class="gate-t">
+      <b>${rs ? 'انتهت هجماتك اليوم' : nx ? 'هجمتك التالية بعد' : 'جيشك جاهز للهجوم'}</b>
+      <small>${rs ? 'تتجدد هجماتك بعد هذا الوقت' : `بقي لك ${arN(left)} من ${arN(ATK.max)} هجمات اليوم`}</small></div>
+      ${rs ? cdx(rs, done) : nx ? cdx(nx, done) : ''}</div>`;
+}
+async function loadArtGate(){
+  const box = $('wGate'); if(!box) return;
+  const { data: a } = await sb.rpc('article_state'); if(!a){ box.innerHTML = ''; return; }
+  const left = Math.max(0, a.max - a.used), nx = a.next_at && new Date(a.next_at) > Date.now() ? a.next_at : null, rs = left <= 0 && a.reset_at ? a.reset_at : null, w = rs || nx;
+  $('wBtn').disabled = !!w;
+  box.innerHTML = `<div class="gate ${w ? 'wait art' : 'art'}"><span class="gate-i">${icon('pen')}</span><div class="gate-t">
+      <b>${rs ? 'نشرت مقالات اليوم كلها' : nx ? 'تستطيع نشر مقالك التالي بعد' : 'تستطيع النشر الآن'}</b>
+      <small>${rs ? 'يُتاح مقالك التالي بعد هذا الوقت' : `بقي لك ${arN(left)} من ${arN(a.max)} مقالات اليوم`}</small></div>
+      ${w ? cdx(w, 'write') : ''}</div>`;
 }
 async function battleOutcome(won, line){
   await refreshMe(); renderHeaderMe();
@@ -3719,6 +3758,7 @@ let CASTLES = [];
 async function loadCastles(){
   await Promise.all([loadUnits(), loadTitles(true), sigilColors()]);
   const pl = me && !me.is_admin, none = Promise.resolve({ data: null });
+  if(pl) await loadAtk('castle');
   const [{ data, error }, { data: rules }, { data: crules }, { data: camps }] = await Promise.all([sb.rpc('castles_list'), pl ? sb.rpc('castle_rules') : none, sb.rpc('campaign_rules'), pl ? sb.rpc('my_campaigns') : none]);
   CAMPR = crules || CAMPR; MYCAMPS = camps || [];
   if(error){ $('castlesList').innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
@@ -3745,7 +3785,7 @@ function renderCastles(){
       if(me && !me.is_admin){
         if(c.mine && c.holder_id !== me.id && !iHold) btn = `<button class="btn small ghost" onclick="claimCastle(${c.id})">تولّي الحماية</button>`;
         else if(c.holder_id === me.id) btn = `<button class="btn small ghost" onclick="releaseCastle()">التخلي عن السيادة</button>`;
-        else if(!c.mine && myCastles < (CRULES ? CRULES.cap : 2)) btn = (underCamp(c.id) || myGathering() ? '' : `<button class="btn small ghost" onclick="declareCampaign(${c.id})">${icon('flag')} حملة</button>`) + `<button class="btn small" onclick="attackCastle(${c.id})">${icon('swords')} هجوم</button>`;
+        else if(!c.mine && myCastles < (CRULES ? CRULES.cap : 2)) btn = (underCamp(c.id) || myGathering() ? '' : `<button class="btn small ghost" onclick="declareCampaign(${c.id})">${icon('flag')} حملة</button>`) + (c.holder_id && atkWait(c.holder_id) ? `<span class="cdchip">تهاجم سيدها بعد ${cdx(atkWait(c.holder_id), 'castles')}</span>` : `<button class="btn small" onclick="attackCastle(${c.id})">${icon('swords')} هجوم</button>`);
         else if(!c.mine) btn = `<button class="btn small ghost locked" onclick="whyNoAttack()" title="لماذا لا أستطيع الهجوم؟">${icon('key')} هجوم</button>`;
         if(!c.mine) btn = `<div class="cbtns"><button class="btn small ghost" onclick="spyCastle(${c.id})">${icon('spies')} أرسل جواسيس</button>${btn}</div>`;
       }
