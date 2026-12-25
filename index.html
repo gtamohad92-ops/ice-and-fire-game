@@ -766,7 +766,8 @@
   .alx-shut{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:50px 20px;overflow-y:auto}
   .alx-shut > .ic{width:44px;height:44px;color:#e8c47e;opacity:.8} .alx-shut h3{margin:6px 0 0;font-family:var(--fh)} .alx-shut p{max-width:560px;line-height:1.9;color:#d3dbe3;margin:0} .alx-shut .alwhy{color:#f0dcae}
   .alpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;width:min(760px,100%);margin:10px 0;text-align:right} .alx-shut .btn{width:auto}
-  @media (max-width:860px){ .alx{grid-template-columns:1fr;grid-template-rows:64px minmax(0,1fr)} .alx-side{display:none} .amr{max-width:88%} }
+  @media (max-width:860px){ .alx{grid-template-columns:1fr;grid-template-rows:64px minmax(0,1fr)} .alx-side{display:none} .amr{max-width:88%} .alx{position:relative} .alx-tg{display:inline-flex!important} .alx.side-open .alx-side{display:block;position:absolute;inset:64px 0 0 0;z-index:6;border-left:0} }
+  .alx-tg{display:none;align-items:center;padding:7px 12px;border-radius:10px;border:1px solid rgba(232,196,126,.45);background:rgba(232,196,126,.1);color:#f0dcae;font:inherit;font-size:12.5px;cursor:pointer;margin-inline-end:8px;white-space:nowrap}
   .artn{display:flex;flex-direction:column;gap:8px}
   .artnr{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);color:var(--text);text-decoration:none} .artnr.new{border-color:rgba(232,196,126,.5);background:rgba(232,196,126,.06)}
   .artni{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(232,196,126,.12);color:#e8c47e;flex:none} .artni .ic{width:16px;height:16px}
@@ -4688,6 +4689,7 @@ async function loadAlliance(){
   const list = data.list || [], on = list.filter(m => m.online && m.id !== me.id).length + (data.member ? 1 : 0);
   const top = `<div class="alx-top" style="--grad:${gradFor(data.family_code)}"><img src="sigils/${data.family_code}.webp" alt="" onerror="this.remove()">
       <div><b>${esc(data.name)}</b><small>${esc(data.family_name)}${data.opened ? ` · ${arN(data.members)} عضواً · ${arN(on)} متصلون الآن` : ''}</small></div><span class="sp"></span>
+      <button type="button" class="alx-tg" onclick="document.querySelector('.alx').classList.toggle('side-open')">${data.am_head ? 'الأعضاء والقلاع وأدوات السيد' : 'الأعضاء والقلاع'}</button>
       <button type="button" class="alx-x" onclick="closeAlliance()" aria-label="إغلاق">✕</button></div>`;
   document.body.classList.add('alx-open');
   if(!data.opened || !data.member){
