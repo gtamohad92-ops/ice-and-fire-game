@@ -868,6 +868,7 @@
   .ctk > small,.ctr > small{display:block;color:#d9b86f;font-size:12.5px;margin-bottom:8px} .ctn{display:flex;align-items:center;gap:10px} .ctn b{display:block;font-family:var(--fh);font-size:17px} .ctn span{color:var(--muted);font-size:12.5px} .ctk em,.ctr em{display:block;font-style:normal;color:var(--muted);font-size:12px;margin-top:8px}
   .ctc{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px} .ctr{border:1px solid var(--line);border-radius:14px;padding:10px 12px} .ctr.hand{border-color:rgba(232,196,126,.6)} .ctr .ctn b{font-size:15px}
   @media (max-width:760px){ .ctop{grid-template-columns:1fr} }
+  .kword,.ctn .kword{color:#e8c47e;font-weight:700;margin-inline-start:3px;font-size:inherit} .ctn .kcrown{color:#f3c95a;font-size:inherit}
   .tha{border:1px solid rgba(231,128,107,.35);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:rgba(60,20,15,.18)} .tha.done{border-color:var(--line);background:rgba(0,0,0,.14)}
   .tha-h{display:flex;align-items:center;gap:12px;margin-bottom:10px} .tha-h > div{flex:1} .tha-h b{display:block;font-family:var(--fh);font-size:16px;color:#f0dcae} .tha-h small{color:var(--muted);font-size:13px}
   .tha-l{display:grid;gap:6px} .tha-r{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);flex-wrap:wrap} .tha-r.ok{border-color:rgba(143,209,158,.4)} .tha-r.bad{border-color:rgba(231,128,107,.45)}
@@ -2879,6 +2880,7 @@ async function loadTitles(force){
   if(TITLES && !force) return TITLES;
   const [{ data }, { data: ch }, { data: kid }] = await Promise.all([sb.rpc('player_honors'), sb.rpc('tourney_champion'), sb.rpc('king_id')]);
   KING_ID = kid || null;
+  if(KING_ID){ const { data: kg } = await sb.from('profiles').select('gender').eq('id', KING_ID).maybeSingle(); KING_F = !!(kg && kg.gender === 'f'); }
   TITLES = Object.fromEntries((data||[]).map(r => [r.id, r])); CHAMP = ch || null;
   return TITLES;
 }
@@ -2901,8 +2903,8 @@ function titleChip(t){
   const cls = king ? 'king' : t[0] === 'court' ? 'royal' : t[0] === 'lord' ? 'lord' : t[0] === 'castle_title' || t[0] === 'head' ? 'seat' : t[0] === 'watch' ? 'watch' : t[0] === 'tourney' ? 'seat' : '';
   return `<span class="tchip ${cls}">${icon(TITLE_ICON[t[0]] || 'crown')}<span>${esc(t[1])}</span></span>`;
 }
-let KING_ID = null;
-function kc(id){ return id && id === KING_ID ? `<span class="kcrown" title="ملك الممالك السبع">${icon('crown')}</span>` : ''; }
+let KING_ID = null, KING_F = false;
+function kc(id){ return id && id === KING_ID ? `<span class="kcrown" title="${KING_F ? 'ملكة' : 'ملك'} الممالك السبع">${icon('crown')}</span><span class="kword">${KING_F ? 'الملكة' : 'الملك'}</span> ` : ''; }
 function nameWithTitle(id, name){
   const t = honorList(id)[0];
   return `${kc(id)}<span class="pname">${esc(name)}</span>` + (t ? ` ${titleChip(t)}` : '');
