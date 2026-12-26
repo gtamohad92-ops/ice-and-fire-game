@@ -859,6 +859,10 @@
   .frq{border:1px solid rgba(232,196,126,.45);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:rgba(232,196,126,.05)} .frq-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap} .frq-h b{font-family:var(--fh);font-size:16px} .frq-h time{margin-inline-start:auto;color:var(--muted);font-size:12px}
   .frq-m{display:flex;align-items:center;gap:8px;font-size:13.5px} .frq-m i{font-style:normal;color:#d9b86f} .frfam{display:inline-flex;align-items:center;gap:5px} .frfam img{width:20px;height:20px;object-fit:contain}
   .frq-r{margin:8px 0;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.2);font-size:13.5px;line-height:1.8} .frq-i{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:#cfd6dd;margin-bottom:8px} .frq textarea{margin:0 0 8px;min-height:38px} .frq-b{display:flex;gap:8px} .frq-b .btn{width:auto;margin:0}
+  .frh{font-family:var(--fh);color:#f0dcae;margin-top:4px} .frgrid{display:grid;gap:12px} .frreg h5{margin:0 0 6px;font-size:12.5px;color:var(--muted);font-weight:500}
+  .frcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px} .frc{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.18);color:var(--text);font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+  .frc:hover{border-color:rgba(232,196,126,.5)} .frc.on{border-color:#e8c47e;background:rgba(232,196,126,.12);box-shadow:0 0 0 1px #e8c47e inset} .frc b{font-family:var(--fh);font-size:13.5px;text-align:center}
+  .frsg{width:54px;height:54px;border-radius:50%;background:var(--grad);display:grid;place-items:center;border:1px solid rgba(255,255,255,.15)} .frsg img{width:40px;height:40px;object-fit:contain}
   .tha{border:1px solid rgba(231,128,107,.35);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:rgba(60,20,15,.18)} .tha.done{border-color:var(--line);background:rgba(0,0,0,.14)}
   .tha-h{display:flex;align-items:center;gap:12px;margin-bottom:10px} .tha-h > div{flex:1} .tha-h b{display:block;font-family:var(--fh);font-size:16px;color:#f0dcae} .tha-h small{color:var(--muted);font-size:13px}
   .tha-l{display:grid;gap:6px} .tha-r{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);flex-wrap:wrap} .tha-r.ok{border-color:rgba(143,209,158,.4)} .tha-r.bad{border-color:rgba(231,128,107,.45)}
@@ -5698,16 +5702,20 @@ async function loadFamReq(){
     return;
   }
   if(wait){ box.innerHTML = `<div class="frs"><b>انتقلت إلى عائلتك الحالية مؤخراً</b><small>تستطيع طلب تغيير عائلتك مرة أخرى بعد</small></div>${cdx(ru.next_at)}`; return; }
-  const fams = (d.families || []).filter(f => f.code !== d.family);
+  const fams = (d.families || []).filter(f => f.code !== d.family && !f.full); FR_SEL = null;
+  const regs = [...new Set(fams.map(f => f.region || ''))];
   box.innerHTML = `<p class="meta2">إن أردت الانتقال إلى عائلة أخرى فاطلب ذلك من هنا، ويقرر المايستر الأكبر في طلبك.</p>${terms}
-    <div class="frf"><select id="frFam"><option value="">اختر العائلة التي تريد الانتقال إليها</option>${fams.map(f => `<option value="${f.code}" ${f.full ? 'disabled' : ''}>${esc(f.name)} · ${esc(f.region || '')}${f.full ? ' · ممتلئة' : ''}</option>`).join('')}</select>
+    <div class="frf"><div class="frh">اختر العائلة التي تريد الانتقال إليها</div>
+    <div class="frgrid">${regs.map(r => `<div class="frreg"><h5>${esc(r)}</h5><div class="frcards">${fams.filter(f => (f.region || '') === r).map(f => `<button type="button" class="frc" data-c="${f.code}" data-n="${esc(f.name)}" style="--grad:${gradFor(f.code)}" onclick="frPick(this)"><span class="frsg"><img src="sigils/${f.code}.webp" alt="" onerror="this.remove()"></span><b>${esc(f.name)}</b></button>`).join('')}</div></div>`).join('') || '<div class="meta">لا عائلات متاحة الآن، فكلها ممتلئة.</div>'}</div>
     <textarea id="frWhy" rows="2" maxlength="600" placeholder="لماذا تريد الانتقال؟ (اختياري)"></textarea>
     <button class="btn" onclick="frSend()" ${Number(d.treasury) < Number(ru.fee) ? 'disabled title="لا تكفي خزينتك للرسوم"' : ''}>أرسل الطلب</button></div>
     ${Number(d.treasury) < Number(ru.fee) ? '<div class="meta2" style="color:#e7806b">لا تكفي خزينتك لرسوم الانتقال الآن</div>' : ''}`;
 }
+let FR_SEL = null;
+function frPick(el){ document.querySelectorAll('.frc.on').forEach(x => x.classList.remove('on')); el.classList.add('on'); FR_SEL = { c: el.dataset.c, n: el.dataset.n }; }
 async function frSend(){
-  const f = $('frFam').value; if(!f){ uiAlert('اختر العائلة التي تريد الانتقال إليها', 'تغيير العائلة'); return; }
-  const n = $('frFam').selectedOptions[0].textContent.split(' · ')[0];
+  if(!FR_SEL){ uiAlert('اختر العائلة التي تريد الانتقال إليها', 'تغيير العائلة'); return; }
+  const f = FR_SEL.c, n = FR_SEL.n;
   if(!(await uiConfirm('يصل طلبك الانتقال إلى ' + n + ' إلى المايستر الأكبر، ولا يُخصم منك شيء إلا إذا وافق عليه.', 'تغيير العائلة', 'أرسل الطلب'))) return;
   const { error } = await sb.rpc('request_family_change', { p_family: f, p_reason: $('frWhy').value });
   if(error){ uiAlert(cleanErr(error), 'تعذّر'); return; } toast('أُرسل طلبك إلى المايستر الأكبر'); loadFamReq();
