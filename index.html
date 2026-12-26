@@ -5701,7 +5701,10 @@ function renderLordLetters(){
 }
 // ===== التحالفات (المايستر) =====
 async function loadAdminAlliances(){
-  const [{ data, error }] = await Promise.all([sb.rpc('admin_alliances'), sigilColors()]);
+  const [{ data, error }, { data: cn }] = await Promise.all([sb.rpc('admin_alliances'), sb.rpc('admin_chat_new'), sigilColors()]);
+  if(cn) CHATN = cn;
+  if(!error){ const fams = new Set((data || []).map(a => a.family_code)), gone = (CHATN.allies || []).filter(x => !fams.has(x.family_code));
+    if(gone.length){ CHATN.allies = CHATN.allies.filter(x => fams.has(x.family_code)); Promise.all(gone.map(x => sb.rpc('admin_chat_seen', { p_kind: 'ally', p_a: x.family_code }))).then(() => updateAdmBadges()); } }
   if(error){ $('aalList').innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
   const rows = (data || []).slice().sort((x, y) => (allyNew(y.family_code) ? 1 : 0) - (allyNew(x.family_code) ? 1 : 0));
   $('aalList').innerHTML = rows.length ? `<div class="aal">${rows.map(a => `<button type="button" class="aalr ${allyNew(a.family_code) ? 'new' : ''}" style="--grad:${gradFor(a.family_code)}" onclick="openAdminAlliance('${a.family_code}', '${esc(a.name).replace(/'/g, '')}')">
