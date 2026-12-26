@@ -6648,6 +6648,9 @@ function reportData(b, fams){
   else if(iAtt) text = `${lord}، زحفنا على ${enemy}${castle ? ' في ' + castle : ''}، لكن دفاعهم كان أصلب مما قدّرنا، فانسحبنا بعد أن أثخنّا فيهم.`;
   else if(won) text = `${lord}، باغتنا ${enemy} بهجوم${castle ? ' على ' + castle : ''}، فصمدنا وصددناه على أعقابه.`;
   else text = `${lord}، باغتنا ${enemy} بهجوم لم نقدر على صدّه${castle ? '، وسقطت ' + castle + ' بيده' : ''}${loot ? '، ونُهب من خزينتنا ' + loot : ''}.`;
+  const lk = Number(iAtt ? b.atk_luck : b.def_luck) || 0;
+  if(lk && lk <= 97) text += ' ولم يكن الحظ في صفنا، فقاتل جيشنا في هذه المعركة بأقل من قوته الكاملة.';
+  else if(lk >= 103) text += ' وكان الحظ في صفنا، فقاتل جيشنا في هذه المعركة بأكثر من قوته الكاملة.';
   return { iAtt, won, castle, enemy, enemyCode, myLoss, theirLoss, myPow, theirPow, loot, text, at: b.created_at };
 }
 function renderReport(b, fams, style){
@@ -6673,7 +6676,7 @@ function renderReport(b, fams, style){
     <div class="band"><div class="seal">${icon(d.won ? (d.castle && d.iAtt ? 'castle' : 'trophy') : 'skull')}</div>
       <div><b>${esc(title)}</b><small>رسالة من قائد جيشك · ${when}</small></div></div>
     <div class="letter">${esc(d.text)}<span class="sig">— قائد جيشك</span></div>
-    <div class="nums"><div><b>${Number(d.myPow).toLocaleString('ar')}</b><span>قوتنا</span></div>
+    <div class="nums"><div><b>${Number(d.myPow).toLocaleString('ar')}</b><span>قوتنا في المعركة</span></div>
       <div><b>${Number(d.theirPow).toLocaleString('ar')}</b><span>قوة ${esc(d.enemy)}</span></div>
       <div><b>${d.loot ? esc(d.loot) : '—'}</b><span>${d.won ? 'الغنيمة' : 'المنهوب'}</span></div></div>
     <div class="nums" style="grid-template-columns:repeat(2,minmax(0,1fr));padding-top:0"><div><span>خسائرنا</span><b style="font-size:13px;font-weight:500">${lossesText(d.myLoss)}</b></div>
