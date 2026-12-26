@@ -863,6 +863,7 @@
   .frcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px} .frc{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.18);color:var(--text);font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
   .frc:hover{border-color:rgba(232,196,126,.5)} .frc.on{border-color:#e8c47e;background:rgba(232,196,126,.12);box-shadow:0 0 0 1px #e8c47e inset} .frc b{font-family:var(--fh);font-size:13.5px;text-align:center}
   .frsg{width:54px;height:54px;border-radius:50%;background:var(--grad);display:grid;place-items:center;border:1px solid rgba(255,255,255,.15)} .frsg img{width:40px;height:40px;object-fit:contain}
+  .khr{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px} .khr input{flex:1;min-width:220px;margin:0} .khr .btn{width:auto;margin:0}
   .tha{border:1px solid rgba(231,128,107,.35);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:rgba(60,20,15,.18)} .tha.done{border-color:var(--line);background:rgba(0,0,0,.14)}
   .tha-h{display:flex;align-items:center;gap:12px;margin-bottom:10px} .tha-h > div{flex:1} .tha-h b{display:block;font-family:var(--fh);font-size:16px;color:#f0dcae} .tha-h small{color:var(--muted);font-size:13px}
   .tha-l{display:grid;gap:6px} .tha-r{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);flex-wrap:wrap} .tha-r.ok{border-color:rgba(143,209,158,.4)} .tha-r.bad{border-color:rgba(231,128,107,.45)}
@@ -6446,7 +6447,13 @@ async function renderCourt(){
         <li>يحرسك الحرس الملكي، فدفاعك أعلى من دفاع جيشك.</li>
         <li>عطيتك للاعبين تدفعها خزينة التاج، لا خزينتك.</li>
         <li>لك عفو ملكي كل ${arN((pi && pi.days) || 7)} أيام، تطلق به أسرى لاعب من كل السجون دون فدية.</li>
-        <li>يظهر تاج بجانب اسمك في كل مكان في الممالك.</li></ul></div>`;
+        <li>يظهر تاج بجانب اسمك في كل مكان في الممالك.</li>
+        <li>تعيّن يدك بنفسك، فيجلس في أعلى مقاعد المجلس الصغير.</li></ul></div>`;
+    const { data: kh } = await sb.rpc('king_hand_info'), hd = kh && kh.hand;
+    html += `<div class="dcard"><h4>${icon('crown')} يد الملك</h4>
+      <p class="meta2">${hd ? `يدك الآن: <b>${esc(hd.name)}</b>.` : 'لم تعيّن يداً بعد.'} يد الملك أعلى مقام في البلاط بعد العرش، ويجلس في المجلس الصغير ويصوّت على المراسيم. تختاره من أي عائلة، ويبقى في منصبه ما بقيت على العرش، فإن سقطت عن العرش سقط معك.</p>
+      <div class="khr"><input id="khIn" list="khList" placeholder="اكتب اسم اللاعب الذي تريده يداً لك"><datalist id="khList"></datalist>
+        <button class="btn small" onclick="kingSetHand()">عيّنه يداً لي</button>${hd ? `<button class="btn small ghost" style="color:#e7806b" onclick="kingClearHand()">أعفِ يدي</button>` : ''}</div></div>`;
     if(pi){ const wait = pi.next_at && new Date(pi.next_at) > Date.now(), tg = pi.targets || [];
       html += `<div class="dcard"><h4>${icon('key')} العفو الملكي</h4>${wait ? `<p class="meta2">عفوك التالي متاح بعد ${cdx(pi.next_at, 'court')}</p>` : tg.length
         ? `<p class="meta2">اختر لاعباً، فيُطلق سراح كل رجاله الأسرى من كل السجون ويعودون إلى جيشه دون فدية.</p><div class="kpl">${tg.map(x => `<div class="kpr"><span class="ilsg" style="--grad:${gradFor(x.family_code)}">${x.family_code ? `<img src="sigils/${x.family_code}.webp" alt="" onerror="this.remove()">` : ''}</span><div><b>${esc(x.name)}</b><small>${arN(x.n)} أسير في سجن ${esc(x.jails)}</small></div><button class="btn small" onclick="kingPardon('${x.id}', this.dataset.n)" data-n="${esc(x.name)}">اعفُ عنهم</button></div>`).join('')}</div>`
@@ -6461,10 +6468,24 @@ async function renderCourt(){
   });
   html += (all||[]).map(decreeLetter).join('');
   $('thMsgs').innerHTML = html || '<div class="empty">لا مراسيم بعد</div>';
+  if($('khList')){ const { data: pl } = await sb.from('profiles').select('id,username').eq('is_admin', false).eq('banned', false).neq('id', me.id).order('username'); KH_PL = pl || []; $('khList').innerHTML = KH_PL.map(u => `<option value="${esc(u.username)}"></option>`).join(''); }
   if(DK === 'gift' && $('dFam')){ const { data: fl } = await sb.from('families').select('code,name_ar').order('name_ar'); $('dFam').innerHTML += (fl||[]).map(f => `<option value="${f.code}">${esc(f.name_ar)}</option>`).join(''); giftCost(); }
   const readSet = new Set((reads||[]).map(r => r.message_id)), un = (all||[]).filter(m => !readSet.has(m.id)).map(m => ({ message_id: m.id, user_id: me.id }));
   if(un.length) await sb.from('message_reads').insert(un);
   updateUnread();
+}
+let KH_PL = [];
+async function kingSetHand(){
+  const nm = ($('khIn').value || '').trim(), u = KH_PL.find(x => x.username === nm);
+  if(!u){ uiAlert('اكتب اسم اللاعب كما يظهر في القائمة', 'يد الملك'); return; }
+  if(!(await uiConfirm('يصبح ' + u.username + ' يدك، ويجلس في أعلى مقاعد المجلس الصغير، ويُعلن ذلك في المغدفة.', 'يد الملك', 'عيّنه'))) return;
+  const { error } = await sb.rpc('king_set_hand', { p_user: u.id });
+  if(error){ uiAlert(cleanErr(error), 'تعذّر'); return; } toast('أصبح ' + u.username + ' يدك'); renderCourt();
+}
+async function kingClearHand(){
+  if(!(await uiConfirm('يُعفى يدك من منصبه، ويخلو مقعده حتى تعيّن غيره.', 'يد الملك', 'أعفِه'))) return;
+  const { error } = await sb.rpc('king_set_hand', { p_user: null });
+  if(error){ uiAlert(cleanErr(error), 'تعذّر'); return; } toast('أُعفي يدك'); renderCourt();
 }
 function giftCost(){
   const a = Math.max(0, parseInt(($('dAmt')||{}).value || 0, 10) || 0), all = !$('dFam') || !$('dFam').value;
