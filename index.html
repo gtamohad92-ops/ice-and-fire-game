@@ -3906,16 +3906,27 @@ function renderCastles(){
 }
 async function manageCastle(id){
   const c = CASTLES.find(x => x.id === id);
-  const { data: fams } = await sb.rpc('families_with_counts');
+  const [{ data: fams }, { data: pls }] = await Promise.all([sb.rpc('families_with_counts'), sb.from('profiles').select('id,username,family_code').eq('is_admin', false).eq('banned', false).order('username')]);
+  const fname = Object.fromEntries((fams || []).map(f => [f.code, f.name_ar]));
   const regions = [...new Set((fams||[]).map(f => f.region))];
   const ok = await uiModal({ title: c.name_ar, sub: (c.owner_name||'') + (c.holder_name ? ' · الحامي: ' + c.holder_name : ''), iconName:'castle',
     html:`<div style="text-align:right;display:grid;gap:10px">
       <label style="margin:0">نقل القلعة إلى عائلة
         <select id="mcF" style="width:100%;margin-top:4px">${regions.map(r => `<optgroup label="${esc(r)}">${fams.filter(f => f.region===r).map(f => `<option value="${f.code}" ${f.code===c.owner_family?'selected':''}>${esc(f.name_ar)}</option>`).join('')}</optgroup>`).join('')}</select></label>
       <label style="display:flex;align-items:center;gap:8px;margin:0;color:var(--text)"><input id="mcH" type="checkbox" style="width:auto"> إزالة حامي القلعة الحالي</label>
+      <div style="border-top:1px solid var(--line);padding-top:10px"><label style="margin:0">تعيين حامٍ للقلعة، من أي عائلة
+        <input id="mcP" list="mcPL" placeholder="اكتب اسم اللاعب" style="width:100%;margin-top:4px"><datalist id="mcPL">${(pls || []).map(u => `<option value="${esc(u.username)}">${esc(fname[u.family_code] || '')}</option>`).join('')}</datalist></label>
+        <div class="meta" style="margin-top:6px">إن كان من عائلة أخرى انتقلت القلعة إلى عائلته، وإن كان يحمي قلعة أخرى خرجت من حمايته</div></div>
     </div>`,
-    buttons:[{ label:'إلغاء', value:false, kind:'ghost' }, { label:'حفظ', value:true }] });
+    buttons:[{ label:'إلغاء', value:false, kind:'ghost' }, { label:'عيّنه', value:'assign', kind:'ghost' }, { label:'حفظ', value:true }] });
   if(!ok) return;
+  if(ok === 'assign'){
+    const nm = ($('mcP').value || '').trim(), u = (pls || []).find(x => x.username === nm);
+    if(!u){ uiAlert('اكتب اسم اللاعب كما هو في القائمة', 'تعيين الحامي'); return; }
+    const { error: e1 } = await sb.rpc('admin_assign_castle', { p_castle: id, p_user: u.id });
+    if(e1){ uiAlert(cleanErr(e1), 'تعذر التعيين'); return; }
+    toast('أصبح ' + u.username + ' حامي ' + c.name_ar); loadCastles(); return;
+  }
   const { error } = await sb.rpc('admin_set_castle', { p_castle: id, p_family: $('mcF').value, p_clear_holder: $('mcH').checked });
   if(error){ uiAlert(cleanErr(error), 'تعذر الحفظ'); return; }
   loadCastles();
