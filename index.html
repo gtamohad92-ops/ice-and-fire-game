@@ -852,6 +852,8 @@
   @media (max-width:760px){ .kwhero{min-height:380px;background-position:20% center} .kwhero > div{width:100%;background:linear-gradient(180deg,transparent,rgba(10,7,4,.92) 30%);margin-top:auto;align-self:flex-end;padding:22px} .kwhero h2{font-size:38px} .kwheads{grid-template-columns:1fr} .kwmuster{grid-template-columns:1fr} .kwmb{padding:0 16px 16px} .kwd{flex-wrap:wrap} }
   .kwalb{display:flex;align-items:center;gap:12px;margin:10px 12px 0;padding:10px 12px;border-radius:14px;border:1px solid rgba(232,196,126,.55);background:rgba(232,196,126,.08)} .kwalb-i{width:72px;height:52px;border-radius:10px;background:center 30%/cover no-repeat;flex:none} .kwalb-t{flex:1;min-width:0} .kwalb-t b{display:block;font-family:var(--fh);color:#f0dcae} .kwalb-t small{color:#cfd6dd;font-size:12.5px} .kwalb .btn{width:auto;margin:0;white-space:nowrap}
   .hcm{margin:-4px 0 10px;padding:12px 14px;border-radius:0 0 14px 14px;border:1px solid rgba(232,196,126,.45);border-top:0;background:rgba(232,196,126,.06)} .hcm-t{font-size:13px;color:#cfd6dd;line-height:1.8;margin-bottom:8px} .hcm-r{display:flex;gap:8px;flex-wrap:wrap;align-items:center} .hcm-r select{flex:1;min-width:200px;margin:0;height:auto;padding:9px 12px;line-height:1.5} .hcm-r .btn{width:auto;margin:0}
+  .aalr.new{border-color:rgba(127,211,154,.7);background:rgba(127,211,154,.08);box-shadow:inset 4px 0 0 #7fd39a} .aalr.new .aalnw{font-size:12.5px;padding:3px 10px;background:#7fd39a;color:#0d1a12;font-weight:700}
+  .alnew{display:flex;align-items:center;gap:10px;margin:14px 0;color:#7fd39a;font-size:13px;font-weight:700} .alnew::before,.alnew::after{content:'';flex:1;height:1px;background:rgba(127,211,154,.6)} .alnew span{padding:3px 12px;border-radius:999px;border:1px solid rgba(127,211,154,.6);background:rgba(127,211,154,.12)}
   .tha{border:1px solid rgba(231,128,107,.35);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:rgba(60,20,15,.18)} .tha.done{border-color:var(--line);background:rgba(0,0,0,.14)}
   .tha-h{display:flex;align-items:center;gap:12px;margin-bottom:10px} .tha-h > div{flex:1} .tha-h b{display:block;font-family:var(--fh);font-size:16px;color:#f0dcae} .tha-h small{color:var(--muted);font-size:13px}
   .tha-l{display:grid;gap:6px} .tha-r{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);flex-wrap:wrap} .tha-r.ok{border-color:rgba(143,209,158,.4)} .tha-r.bad{border-color:rgba(231,128,107,.45)}
@@ -5701,13 +5703,14 @@ function renderLordLetters(){
 async function loadAdminAlliances(){
   const [{ data, error }] = await Promise.all([sb.rpc('admin_alliances'), sigilColors()]);
   if(error){ $('aalList').innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
-  const rows = data || [];
-  $('aalList').innerHTML = rows.length ? `<div class="aal">${rows.map(a => `<button type="button" class="aalr" style="--grad:${gradFor(a.family_code)}" onclick="openAdminAlliance('${a.family_code}', '${esc(a.name).replace(/'/g, '')}')">
-      <span class="ilsg"><img src="sigils/${a.family_code}.webp" alt="" onerror="this.remove()"></span><span class="aalt"><b>${esc(a.name)}${allyNew(a.family_code) ? ` <em class="aalnw">${arN(allyNew(a.family_code))} جديدة</em>` : ''}</b><small>${esc(a.family_name)} · ${arN(a.members)} فرداً · ${arN(a.messages)} رسالة${a.last_at ? ' · آخر نشاط ' + agoAr(a.last_at) : ''}</small></span></button>`).join('')}</div>`
+  const rows = (data || []).slice().sort((x, y) => (allyNew(y.family_code) ? 1 : 0) - (allyNew(x.family_code) ? 1 : 0));
+  $('aalList').innerHTML = rows.length ? `<div class="aal">${rows.map(a => `<button type="button" class="aalr ${allyNew(a.family_code) ? 'new' : ''}" style="--grad:${gradFor(a.family_code)}" onclick="openAdminAlliance('${a.family_code}', '${esc(a.name).replace(/'/g, '')}')">
+      <span class="ilsg"><img src="sigils/${a.family_code}.webp" alt="" onerror="this.remove()"></span><span class="aalt"><b>${esc(a.name)}${allyNew(a.family_code) ? ` <em class="aalnw">${arN(allyNew(a.family_code))} ${Number(allyNew(a.family_code)) === 1 ? 'رسالة لم تقرأها' : 'رسائل لم تقرأها'}</em>` : ''}</b><small>${esc(a.family_name)} · ${arN(a.members)} فرداً · ${arN(a.messages)} رسالة${a.last_at ? ' · آخر نشاط ' + agoAr(a.last_at) : ''}</small></span></button>`).join('')}</div>`
     : '<div class="empty">لم يُفتتح أي تحالف بعد</div>';
 }
 let AAL_T = null;
 async function openAdminAlliance(fam, name){
+  const unread = allyNew(fam);
   if(allyNew(fam)){ CHATN.allies = CHATN.allies.filter(x => x.family_code !== fam); sb.rpc('admin_chat_seen', { p_kind: 'ally', p_a: fam }).then(() => updateAdmBadges()); }
   const [{ data: feed }, { data: mem }] = await Promise.all([sb.rpc('alliance_feed', { p_family: fam, p_before: null }), sb.rpc('admin_alliance_members', { p_family: fam }), sigilColors()]);
   const list = mem || [], onl = list.filter(m => m.online), off = list.filter(m => !m.online);
@@ -5720,10 +5723,17 @@ async function openAdminAlliance(fam, name){
     <aside class="alx-side"><h5><span>متصلون الآن</span><span>${arN(onl.length)}</span></h5>${onl.map(mrow).join('') || '<div class="meta">—</div>'}
       <h5><span>غير متصلين</span><span>${arN(off.length)}</span></h5>${off.map(mrow).join('') || '<div class="meta">—</div>'}</aside>
     <main class="alx-main"><div class="feed" id="aalConv">${alliMsgsHtml(feed || [], null)}</div></main></div>`;
-  const cv = $('aalConv'); requestAnimationFrame(() => { cv.scrollTop = cv.scrollHeight; });
+  const cv = $('aalConv');
+  if(unread){ const ms = [...cv.querySelectorAll('.amr')], first = ms[Math.max(0, ms.length - unread)];
+    if(first){ const dv = document.createElement('div'); dv.className = 'alnew'; dv.id = 'aalNew'; dv.innerHTML = `<span>${arN(unread)} ${unread === 1 ? 'رسالة جديدة' : 'رسائل جديدة'}</span>`; first.before(dv); } }
+  requestAnimationFrame(() => { const nw = $('aalNew'); if(nw) cv.scrollTop = nw.offsetTop - cv.offsetTop - 12; else cv.scrollTop = cv.scrollHeight; });
   clearInterval(AAL_T); AAL_T = setInterval(async () => { const c = $('aalConv'); if(!c){ clearInterval(AAL_T); return; }
     const { data } = await sb.rpc('alliance_feed', { p_family: fam, p_before: null }); const bottom = c.scrollHeight - c.scrollTop - c.clientHeight < 80;
-    c.innerHTML = alliMsgsHtml(data || [], null); if(bottom) c.scrollTop = c.scrollHeight; sb.rpc('admin_chat_seen', { p_kind: 'ally', p_a: fam }); }, 20000);
+    const had = c.querySelectorAll('.amr').length, nwN = $('aalNew') ? c.querySelectorAll('#aalNew ~ .amr').length : 0;
+    c.innerHTML = alliMsgsHtml(data || [], null);
+    if(nwN){ const ms = [...c.querySelectorAll('.amr')], k = nwN + Math.max(0, ms.length - had), f = ms[Math.max(0, ms.length - k)];
+      if(f){ const dv = document.createElement('div'); dv.className = 'alnew'; dv.id = 'aalNew'; dv.innerHTML = `<span>${arN(k)} ${k === 1 ? 'رسالة جديدة' : 'رسائل جديدة'}</span>`; f.before(dv); } }
+    if(bottom) c.scrollTop = c.scrollHeight; sb.rpc('admin_chat_seen', { p_kind: 'ally', p_a: fam }); }, 20000);
 }
 function closeAdminAlliance(){ clearInterval(AAL_T); const ov = $('aalOv'); if(ov) ov.remove(); document.body.classList.remove('alx-open'); }
 
