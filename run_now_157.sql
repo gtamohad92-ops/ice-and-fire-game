@@ -1,8 +1,8 @@
 -- طلبات تغيير العائلة: اللاعب يطلب، والمايستر الأكبر يقبل أو يرفض
 insert into game_settings (key, value, label, grp, sort, min_v, max_v) values
-  ('fchange_fee', 245, 'تغيير العائلة: الرسوم (بالنجوم، 49 = قمر)', 'site', 91, 0, 100000),
-  ('fchange_inf_pct', 10, 'تغيير العائلة: نسبة ما يُخصم من النفوذ (لا تُخصم في الطلب الأول)', 'site', 92, 0, 100),
-  ('fchange_days', 30, 'تغيير العائلة: الأيام بين كل تغيير وآخر', 'site', 93, 0, 365)
+  ('fchange_fee', 245, 'تغيير العائلة: الرسوم (بالنجوم، 49 = قمر)', 'families', 91, 0, 100000),
+  ('fchange_inf_pct', 10, 'تغيير العائلة: نسبة ما يُخصم من النفوذ (لا تُخصم في الطلب الأول)', 'families', 92, 0, 100),
+  ('fchange_days', 30, 'تغيير العائلة: الأيام بين كل تغيير وآخر', 'families', 93, 0, 365)
 on conflict (key) do nothing;
 
 create table if not exists family_requests (
