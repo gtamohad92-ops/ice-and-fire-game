@@ -854,6 +854,11 @@
   .hcm{margin:-4px 0 10px;padding:12px 14px;border-radius:0 0 14px 14px;border:1px solid rgba(232,196,126,.45);border-top:0;background:rgba(232,196,126,.06)} .hcm-t{font-size:13px;color:#cfd6dd;line-height:1.8;margin-bottom:8px} .hcm-r{display:flex;gap:8px;flex-wrap:wrap;align-items:center} .hcm-r select{flex:1;min-width:200px;margin:0;height:auto;padding:9px 12px;line-height:1.5} .hcm-r .btn{width:auto;margin:0}
   .aalr.new{border-color:rgba(127,211,154,.7);background:rgba(127,211,154,.08);box-shadow:inset 4px 0 0 #7fd39a} .aalr.new .aalnw{font-size:12.5px;padding:3px 10px;background:#7fd39a;color:#0d1a12;font-weight:700}
   .alnew{display:flex;align-items:center;gap:10px;margin:14px 0;color:#7fd39a;font-size:13px;font-weight:700} .alnew::before,.alnew::after{content:'';flex:1;height:1px;background:rgba(127,211,154,.6)} .alnew span{padding:3px 12px;border-radius:999px;border:1px solid rgba(127,211,154,.6);background:rgba(127,211,154,.12)}
+  .frl{margin:8px 0 12px;padding-inline-start:20px;color:#cfd6dd;font-size:13.5px;line-height:1.9} .frf{display:grid;gap:8px} .frf select{margin:0} .frf textarea{margin:0;min-height:70px;height:70px} .frf .btn{width:auto;justify-self:start;margin:0}
+  .frs b{display:block;font-family:var(--fh);color:#f0dcae} .frs small{color:var(--muted)} #pFamReq > .btn{width:auto;margin-top:10px} #pFamReq .cdx{margin-top:8px}
+  .frq{border:1px solid rgba(232,196,126,.45);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:rgba(232,196,126,.05)} .frq-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap} .frq-h b{font-family:var(--fh);font-size:16px} .frq-h time{margin-inline-start:auto;color:var(--muted);font-size:12px}
+  .frq-m{display:flex;align-items:center;gap:8px;font-size:13.5px} .frq-m i{font-style:normal;color:#d9b86f} .frfam{display:inline-flex;align-items:center;gap:5px} .frfam img{width:20px;height:20px;object-fit:contain}
+  .frq-r{margin:8px 0;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.2);font-size:13.5px;line-height:1.8} .frq-i{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:#cfd6dd;margin-bottom:8px} .frq textarea{margin:0 0 8px;min-height:38px} .frq-b{display:flex;gap:8px} .frq-b .btn{width:auto;margin:0}
   .tha{border:1px solid rgba(231,128,107,.35);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:rgba(60,20,15,.18)} .tha.done{border-color:var(--line);background:rgba(0,0,0,.14)}
   .tha-h{display:flex;align-items:center;gap:12px;margin-bottom:10px} .tha-h > div{flex:1} .tha-h b{display:block;font-family:var(--fh);font-size:16px;color:#f0dcae} .tha-h small{color:var(--muted);font-size:13px}
   .tha-l{display:grid;gap:6px} .tha-r{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);flex-wrap:wrap} .tha-r.ok{border-color:rgba(143,209,158,.4)} .tha-r.bad{border-color:rgba(231,128,107,.45)}
@@ -2006,6 +2011,10 @@
       <h3>مقالاتي</h3>
       <div id="pArticles"></div>
     </div>
+    <div class="pcard wide">
+      <h3>تغيير العائلة</h3>
+      <div id="pFamReq"></div>
+    </div>
     <div class="pcard wide" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
       <span class="meta">الأمان</span>
       <a href="#changepw" class="btn small ghost">تغيير كلمة المرور</a>
@@ -2168,6 +2177,7 @@
       <button data-p="tourney" onclick="admPane('tourney')"><i class="aic" data-ic="trophy"></i><span>البطولة</span><em class="anb hidden" id="admTnN"></em></button>
       <button data-p="kwar" onclick="admPane('kwar')"><i class="aic" data-ic="swords"></i><span>حرب الممالك</span><em class="anb hidden" id="admKwN"></em></button>
       <button data-p="threats" onclick="admPane('threats')"><i class="aic" data-ic="skull"></i><span>تقارير التهديدات</span><em class="anb hidden" id="admThN"></em></button>
+      <button data-p="famreq" onclick="admPane('famreq')"><i class="aic" data-ic="shield"></i><span>طلبات تغيير العائلة</span><em class="anb hidden" id="admFrN"></em></button>
       <button data-p="estates" onclick="admPane('estates')"><i class="aic" data-ic="castle"></i><span>الإقطاعيات</span><em class="anb hidden" id="admEsN"></em></button>
       <button data-p="prison" onclick="admPane('prison')"><i class="aic" data-ic="key"></i><span>السجون</span><em class="anb hidden" id="admPrN"></em></button>
       <button data-p="pub" onclick="admPane('pub')"><i class="aic" data-ic="book"></i><span>المقالات المنشورة</span></button>
@@ -2250,6 +2260,7 @@
    <div class="apane" data-p="prison"><h3 class="aph">السجون</h3><div class="sub">الأسرى في سجون اللاعبين، والفديات، وسجلها ورسائلها</div><div id="praBox"></div></div>
    <div class="apane" data-p="kwar"><h3 class="aph">حرب الممالك</h3><div class="sub">المجالس الحربية، وجيوش الممالك ومتبرعوها، والمعارك ونتائجها</div><div id="kwaBox"></div></div>
    <div class="apane" data-p="threats"><h3 class="aph">تقارير التهديدات</h3><div class="sub">كل تهديد: القلاع التي أُنذرت، وقوة الغزاة، ودفاع كل قلعة، ومن صدّهم ومن خسر وكم</div><div id="thaBox"></div></div>
+   <div class="apane" data-p="famreq"><h3 class="aph">طلبات تغيير العائلة</h3><div class="sub">اللاعبون الذين يطلبون الانتقال إلى عائلة أخرى. الرسوم ونسبة النفوذ والمهلة في الإعدادات ← الموقع</div><div id="frBox"></div></div>
    <div class="apane" data-p="estates"><h3 class="aph">الإقطاعيات</h3><div class="sub">إقطاعيات اللاعبين وأسماؤها، والشراء والترقية والجمع وبيع الموارد</div><div id="esaBox"></div></div>
    <div class="apane" data-p="tourney"><h3 class="aph">بطولة الفرسان</h3><div class="sub">أعلن البطولة وحدد موعدها، وتابع مشاركيها ومبارزاتها وسجلها</div><div id="tnaBox"></div></div>
    <div class="apane" data-p="bank"><h3 class="aph">البنك الحديدي</h3><div class="sub">ودائع اللاعبين وأرباحها</div><div id="bkaBox"></div>
@@ -3244,6 +3255,7 @@ async function loadMe(){
     <div class="row"><a class="title" style="color:var(--text);text-decoration:none;font-family:var(--fh);font-weight:500" href="#article/${a.id}">${esc(a.title)}</a>
     <span class="meta">${icon('heart')} ${a.likes?.[0]?.count || 0} · ${fmtDate(a.created_at)}</span></div>`).join('')
     || '<div class="empty">لم تكتب أي مقال بعد. <a href="#write" style="color:var(--gold)">اكتب الآن</a></div>';
+  loadFamReq();
 }
 
 // ===== لوحة المايستر =====
@@ -3377,6 +3389,7 @@ function admPane(p){
   if(p === 'letters') loadLetters();
   if(p === 'prison'){ loadAdminPrison(); if(CHATN.prison){ CHATN.prison = 0; sb.rpc('admin_chat_seen', { p_kind: 'prison', p_a: null }).then(() => updateAdmBadges()); } }
   if(p === 'kwar') loadAdminKwar();
+  if(p === 'famreq') loadAdminFamReq();
   if(p === 'threats'){ loadThreatReports(); if(CHATN.threats){ CHATN.threats = 0; sb.rpc('admin_chat_seen', { p_kind: 'threats', p_a: null }).then(() => updateAdmBadges()); } }
   if(p === 'estates'){ loadAdminEstates(); if(CHATN.estates){ CHATN.estates = 0; sb.rpc('admin_chat_seen', { p_kind: 'estates', p_a: null }).then(() => updateAdmBadges()); } }
   if(p === 'tourney'){ loadAdminTourney(); if(CHATN.tourney || CHATN.tknight){ const a = CHATN.tourney, b = CHATN.tknight; CHATN.tourney = 0; CHATN.tknight = 0; Promise.all([a ? sb.rpc('admin_chat_seen', { p_kind: 'tourney', p_a: null }) : null, b ? sb.rpc('admin_chat_seen', { p_kind: 'tknight', p_a: null }) : null]).then(() => updateAdmBadges()); } }
@@ -4223,11 +4236,11 @@ async function updateAdmBadges(){
   set('admCmtN', data.cmts || 0);
   const { data: cn } = await sb.rpc('admin_chat_new'); CHATN = cn || { threads: [], allies: [] };
   const dmN = CHATN.threads.reduce((a, t) => a + Number(t.n), 0), alN = CHATN.allies.reduce((a, t) => a + Number(t.n), 0);
-  const tnN = Number(CHATN.tourney || 0) + Number(CHATN.tknight || 0) + Number(CHATN.tnrep || 0), bkN = Number(CHATN.bank || 0), prN = Number(CHATN.prison || 0), esN = Number(CHATN.estates || 0), thN = Number(CHATN.threats || 0), kwN = Number(CHATN.kwar || 0);
-  set('modNewN', dmN); set('admAllyN', alN); set('admTnN', tnN); set('admBankN', bkN); set('admPrN', prN); set('admEsN', esN); set('admThN', thN); set('admKwN', kwN);
-  set('admTotal', rep + Number(data.mail) + Number(data.cmts || 0) + dmN + alN + tnN + bkN + prN + esN + thN + kwN);
-  if(CHAT_PREV){ const tw = [dmN > CHAT_PREV.dm && 'رسائل جديدة بين اللاعبين', alN > CHAT_PREV.al && 'رسائل جديدة في التحالفات', tnN > CHAT_PREV.tn && 'مشاركون جدد في البطولة', bkN > CHAT_PREV.bk && 'حركة جديدة في البنك الحديدي', Number(CHATN.threats || 0) > (CHAT_PREV.th || 0) && 'تحديث جديد في التهديدات', Number(CHATN.kwar || 0) > (CHAT_PREV.kw || 0) && 'تحديث جديد في حرب الممالك', (CHATN.events || []).length > CHAT_PREV.ev && CHATN.events[0].title, prN > CHAT_PREV.pr && 'أسرى أو فديات جديدة'].filter(Boolean); if(tw.length) toast(tw.join(' · ')); }
-  CHAT_PREV = { dm: dmN, al: alN, tn: tnN, bk: bkN, pr: prN, ev: (CHATN.events || []).length, th: Number(CHATN.threats || 0), kw: Number(CHATN.kwar || 0) };
+  const tnN = Number(CHATN.tourney || 0) + Number(CHATN.tknight || 0) + Number(CHATN.tnrep || 0), bkN = Number(CHATN.bank || 0), prN = Number(CHATN.prison || 0), esN = Number(CHATN.estates || 0), thN = Number(CHATN.threats || 0), kwN = Number(CHATN.kwar || 0), frN = Number(CHATN.famreq || 0);
+  set('modNewN', dmN); set('admAllyN', alN); set('admTnN', tnN); set('admBankN', bkN); set('admPrN', prN); set('admEsN', esN); set('admThN', thN); set('admKwN', kwN); set('admFrN', frN);
+  set('admTotal', rep + Number(data.mail) + Number(data.cmts || 0) + dmN + alN + tnN + bkN + prN + esN + thN + kwN + frN);
+  if(CHAT_PREV){ const tw = [dmN > CHAT_PREV.dm && 'رسائل جديدة بين اللاعبين', alN > CHAT_PREV.al && 'رسائل جديدة في التحالفات', tnN > CHAT_PREV.tn && 'مشاركون جدد في البطولة', bkN > CHAT_PREV.bk && 'حركة جديدة في البنك الحديدي', Number(CHATN.threats || 0) > (CHAT_PREV.th || 0) && 'تحديث جديد في التهديدات', Number(CHATN.kwar || 0) > (CHAT_PREV.kw || 0) && 'تحديث جديد في حرب الممالك', Number(CHATN.famreq || 0) > (CHAT_PREV.fr || 0) && 'طلب جديد لتغيير العائلة', (CHATN.events || []).length > CHAT_PREV.ev && CHATN.events[0].title, prN > CHAT_PREV.pr && 'أسرى أو فديات جديدة'].filter(Boolean); if(tw.length) toast(tw.join(' · ')); }
+  CHAT_PREV = { dm: dmN, al: alN, tn: tnN, bk: bkN, pr: prN, ev: (CHATN.events || []).length, th: Number(CHATN.threats || 0), kw: Number(CHATN.kwar || 0), fr: Number(CHATN.famreq || 0) };
   if($('moList') && MOD.tab === 'threads') renderModList();
   if($('aalList') && document.querySelector('.apane[data-p="alliances"].on')) loadAdminAlliances();
   const items = [];
@@ -4241,6 +4254,7 @@ async function updateAdmBadges(){
   if(dmN) items.push(['__mod', 'mail', `${arN(dmN)} ${dmN === 1 ? 'رسالة جديدة' : 'رسائل جديدة'} بين اللاعبين`]);
   if(Number(CHATN.tourney || 0)) items.push(['tourney', 'trophy', `${arN(CHATN.tourney)} ${Number(CHATN.tourney) === 1 ? 'مشارك جديد' : 'مشاركين جدد'} في بطولة الفرسان`]);
   if(Number(CHATN.tnrep || 0)) items.push(['tourney', 'trophy', Number(CHATN.tnrep) === 1 ? 'تقرير بطولة جديد' : `${arN(CHATN.tnrep)} تقارير بطولة جديدة`]);
+  if(Number(CHATN.famreq || 0)) items.push(['famreq', 'shield', `${arN(CHATN.famreq)} ${Number(CHATN.famreq) === 1 ? 'طلب تغيير عائلة ينتظر قرارك' : 'طلبات تغيير عائلة تنتظر قرارك'}`]);
   if(Number(CHATN.kwar || 0)) items.push(['kwar', 'swords', `${arN(CHATN.kwar)} ${Number(CHATN.kwar) === 1 ? 'تحديث جديد' : 'تحديثات جديدة'} في حرب الممالك`]);
   if(Number(CHATN.threats || 0)) items.push(['threats', 'skull', 'تحديثات جديدة في التهديدات: إنذارات أو نتائج غارات']);
   if(Number(CHATN.estates || 0)) items.push(['estates', 'castle', `${arN(CHATN.estates)} ${Number(CHATN.estates) === 1 ? 'عملية جديدة' : 'عمليات جديدة'} في الإقطاعيات`]);
@@ -5666,6 +5680,59 @@ async function kwaAct(a){
   if(!(await uiConfirm(t[0], 'حرب الممالك', t[1]))) return;
   const { error } = await sb.rpc('admin_kwar_action', { p_action: a });
   if(error){ uiAlert(cleanErr(error), 'تعذّر'); return; } toast('تم'); loadAdminKwar();
+}
+// ===== طلبات تغيير العائلة =====
+async function loadFamReq(){
+  const box = $('pFamReq'); if(!box) return;
+  if(!me || me.is_admin){ box.closest('.pcard').classList.add('hidden'); return; }
+  const { data: d, error } = await sb.rpc('my_family_request');
+  if(error || !d){ box.innerHTML = `<div class="meta">${esc(error ? cleanErr(error) : '')}</div>`; return; }
+  const r = d.request, ru = d.rules, wait = ru.next_at && new Date(ru.next_at) > Date.now();
+  const terms = `<ul class="frl"><li>رسوم الانتقال ${coinsHtml(ru.fee)}، تُخصم من خزينتك إذا وافق المايستر الأكبر</li>
+    <li>${ru.first ? 'هذا طلبك الأول، فلا تخسر شيئاً من نفوذك' : 'تخسر جزءاً من نفوذك'}</li>
+    <li>تخرج من حماية قلعتك ومن تحالف عائلتك، وإن كنت سيد عائلتك انتقلت السيادة إلى غيرك</li>
+    <li>يتغير رمز دخولك، ويصلك الرمز الجديد في رسالة من المايستر الأكبر</li>
+    <li>لا تستطيع تغيير عائلتك بعدها إلا بعد ${arN(ru.days || 30)} يوماً</li></ul>`;
+  if(r && r.status === 'pending'){
+    box.innerHTML = `<div class="frs"><b>طلبك الانتقال إلى ${esc(r.to_name)} ينتظر قرار المايستر الأكبر</b><small>أرسلته ${agoAr(r.created_at)}، وتصلك رسالة بالقرار</small></div><button class="btn small ghost" onclick="frCancel()">ألغِ الطلب</button>`;
+    return;
+  }
+  if(wait){ box.innerHTML = `<div class="frs"><b>انتقلت إلى عائلتك الحالية مؤخراً</b><small>تستطيع طلب تغيير عائلتك مرة أخرى بعد</small></div>${cdx(ru.next_at)}`; return; }
+  const fams = (d.families || []).filter(f => f.code !== d.family);
+  box.innerHTML = `<p class="meta2">إن أردت الانتقال إلى عائلة أخرى فاطلب ذلك من هنا، ويقرر المايستر الأكبر في طلبك.</p>${terms}
+    <div class="frf"><select id="frFam"><option value="">اختر العائلة التي تريد الانتقال إليها</option>${fams.map(f => `<option value="${f.code}" ${f.full ? 'disabled' : ''}>${esc(f.name)} · ${esc(f.region || '')}${f.full ? ' · ممتلئة' : ''}</option>`).join('')}</select>
+    <textarea id="frWhy" rows="2" maxlength="600" placeholder="لماذا تريد الانتقال؟ (اختياري)"></textarea>
+    <button class="btn" onclick="frSend()" ${Number(d.treasury) < Number(ru.fee) ? 'disabled title="لا تكفي خزينتك للرسوم"' : ''}>أرسل الطلب</button></div>
+    ${Number(d.treasury) < Number(ru.fee) ? '<div class="meta2" style="color:#e7806b">لا تكفي خزينتك لرسوم الانتقال الآن</div>' : ''}`;
+}
+async function frSend(){
+  const f = $('frFam').value; if(!f){ uiAlert('اختر العائلة التي تريد الانتقال إليها', 'تغيير العائلة'); return; }
+  const n = $('frFam').selectedOptions[0].textContent.split(' · ')[0];
+  if(!(await uiConfirm('يصل طلبك الانتقال إلى ' + n + ' إلى المايستر الأكبر، ولا يُخصم منك شيء إلا إذا وافق عليه.', 'تغيير العائلة', 'أرسل الطلب'))) return;
+  const { error } = await sb.rpc('request_family_change', { p_family: f, p_reason: $('frWhy').value });
+  if(error){ uiAlert(cleanErr(error), 'تعذّر'); return; } toast('أُرسل طلبك إلى المايستر الأكبر'); loadFamReq();
+}
+async function frCancel(){ if(!(await uiConfirm('يُلغى طلبك الانتقال إلى عائلة أخرى.', 'إلغاء الطلب', 'ألغِ'))) return; await sb.rpc('cancel_family_request'); toast('أُلغي الطلب'); loadFamReq(); }
+async function loadAdminFamReq(){
+  const box = $('frBox'); if(!box) return;
+  const [{ data, error }] = await Promise.all([sb.rpc('admin_family_requests'), sigilColors()]);
+  if(error){ box.innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
+  const rows = data || [], pend = rows.filter(r => r.status === 'pending'), done = rows.filter(r => r.status !== 'pending');
+  const st = { approved: ['قُبل', 'ok'], rejected: ['رُفض', 'red'], cancelled: ['ألغاه اللاعب', ''] };
+  const fl = (c, n) => `<span class="frfam"><img src="sigils/${c}.webp" alt="" onerror="this.remove()">${esc(n || '—')}</span>`;
+  box.innerHTML = `<div class="tnsec"><h3>طلبات تنتظر قرارك</h3><span>${arN(pend.length)}</span></div>
+    ${pend.map(r => `<div class="frq"><div class="frq-h"><b>${esc(r.name)}</b><span class="frq-m">${fl(r.from_family, r.from_name)}<i>←</i>${fl(r.to_family, r.to_name)}</span><time>${agoAr(r.created_at)}</time></div>
+      ${r.reason ? `<div class="frq-r">${esc(r.reason)}</div>` : '<div class="frq-r meta">لم يكتب سبباً</div>'}
+      <div class="frq-i"><span>خزينته ${coinsHtml(r.treasury)}</span><span>الرسوم ${coinsHtml(r.fee)}</span><span>نفوذه ${arN(r.influence)}</span><span>${r.first ? 'طلبه الأول، لا يخسر نفوذاً' : 'يخسر من نفوذه بالنسبة المحددة'}</span>${r.full ? '<span style="color:#e7806b">العائلة ممتلئة الآن</span>' : ''}${Number(r.treasury) < Number(r.fee) ? '<span style="color:#e7806b">خزينته لا تكفي</span>' : ''}</div>
+      <textarea id="frN${r.id}" rows="1" placeholder="ملاحظة تصله مع القرار (اختياري)"></textarea>
+      <div class="frq-b"><button class="btn small" onclick="frDecide(${r.id}, true)">اقبل الطلب</button><button class="btn small ghost" style="color:#e7806b" onclick="frDecide(${r.id}, false)">ارفض</button></div></div>`).join('') || '<div class="empty">لا طلبات تنتظر قرارك</div>'}
+    ${done.length ? `<div class="tnsec"><h3>آخر 30 يوماً</h3><span></span></div><div class="esal">${done.map(r => `<div class="esa-g"><time>${agoAr(r.decided_at)}</time><span><b>${esc(r.name)}</b> من ${esc(r.from_name || '—')} إلى ${esc(r.to_name)} <span class="tg ${st[r.status][1]}">${st[r.status][0]}</span>${r.inf_lost ? ' · خسر ' + arN(r.inf_lost) + ' نفوذ' : ''}</span></div>`).join('')}</div>` : ''}`;
+}
+async function frDecide(id, ok){
+  const r = { note: ($('frN' + id) || {}).value || '' };
+  if(!(await uiConfirm(ok ? 'يُنقل اللاعب إلى العائلة الجديدة، وتُخصم رسوم الانتقال من خزينته، وتصله رسالة برمز دخوله الجديد.' : 'يُرفض الطلب، ولا يُخصم من اللاعب شيء، وتصله رسالة بالقرار.', ok ? 'قبول الطلب' : 'رفض الطلب', ok ? 'اقبل' : 'ارفض'))) return;
+  const { error } = await sb.rpc('admin_family_decide', { p_id: id, p_ok: ok, p_note: r.note });
+  if(error){ uiAlert(cleanErr(error), 'تعذّر'); return; } toast(ok ? 'نُقل اللاعب إلى عائلته الجديدة' : 'رُفض الطلب'); loadAdminFamReq(); updateAdmBadges();
 }
 // ===== إدارة سيادة العائلات =====
 async function setHead(fam, uid, name){
