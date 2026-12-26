@@ -6174,7 +6174,7 @@ function avatar(kind, code){
   if(kind === 'war') return `<div class="av tnav" style="--grad:linear-gradient(135deg,#3a2414,#120a06);padding:0;overflow:hidden"><img src="art/kwar/council.webp" alt="" style="width:100%;height:100%;object-fit:cover;object-position:18% 20%"></div>`;
   if(kind === 'tourney') return `<div class="av tnav" style="--grad:linear-gradient(135deg,#3a2c1a,#120d08);padding:0;overflow:hidden"><img src="art/tourney_herald_av.webp" alt="" style="width:100%;height:100%;object-fit:cover"></div>`;
   if(kind === 'bank') return `<div class="av" style="--grad:linear-gradient(135deg,#3a2c12,#100c06)"><img src="art/ironbank_logo.webp" alt="" style="width:70%;height:auto"></div>`;
-  if(kind === 'gold') return `<div class="av" style="--grad:linear-gradient(135deg,#8a6a1c,#2a1e06);color:#ffe8a3">${icon('shield')}</div>`;
+  if(kind === 'gold') return `<div class="av tnav" style="--grad:linear-gradient(135deg,#8a6a1c,#2a1e06);padding:0;overflow:hidden"><img src="art/goldcloak_av.webp" alt="" style="width:100%;height:100%;object-fit:cover"></div>`;
   if(kind === 'treasury') return `<div class="av" style="--grad:linear-gradient(135deg,#5a1414,#2a0b0b);color:#e8c47e">${TR_ICON}</div>`;
   if(kind === 'spies') return `<div class="av" style="--grad:linear-gradient(135deg,#1c2a22,#0d1410);color:#b9dca9">${icon('spies')}</div>`;
   if(kind === 'army') return `<div class="av" style="--grad:${gradFor(me.family_code)}">${icon('swords')}</div>`;
