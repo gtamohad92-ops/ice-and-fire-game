@@ -4184,7 +4184,7 @@ async function loadInfLog(more){
 
 // ===== تنبيهات لوحة المايستر =====
 let ADM_CNT = null;
-let CHATN = { threads: [], allies: [] }, CHAT_PREV = null, TN_L = [], KW_L = [];
+let CHATN = { threads: [], allies: [] }, CHAT_PREV = null, TN_L = [], KW_L = [], GL_L = [];
 function chatNew(a, b){ const t = CHATN.threads.find(x => (x.a === a && x.b === b) || (x.a === b && x.b === a)); return t ? Number(t.n) : 0; }
 function allyNew(f){ const t = CHATN.allies.find(x => x.family_code === f); return t ? Number(t.n) : 0; }
 async function updateAdmBadges(){
@@ -5378,8 +5378,15 @@ async function removePub(id){
   const ok = await uiModal({ title: 'حذف المقال المنشور', sub: '«' + (a.title || '') + '» · تُسحب مكافأته، وتصل صاحبه الأسباب التي تختارها', iconName: 'pen', wide: true,
     html: `<div class="rjl">${RJ_REASONS.map(([t], k) => `<label class="rjr"><input type="checkbox" value="${k}"><span>${t}</span></label>`).join('')}</div>
       <textarea id="rjNote" rows="2" maxlength="600" placeholder="ملاحظة إضافية لصاحب المقال (اختيارية)" style="margin-top:12px;min-height:0;height:72px"></textarea>`,
-    buttons: [{ label: 'إلغاء', value: false, kind: 'ghost' }, { label: 'حذف المقال', value: true, kind: 'danger' }] });
+    buttons: [{ label: 'إلغاء', value: false, kind: 'ghost' }, { label: 'مكتوب بالذكاء الاصطناعي', value: 'ai', kind: 'danger' }, { label: 'حذف المقال', value: true, kind: 'danger' }] });
   if(!ok) return;
+  if(ok === 'ai'){
+    if(!(await uiConfirm('يُحذف المقال وتُسترد مكافأته، ويُخصم من صاحبه جزء من موارده ونفوذه بالنسبة المحددة في الإعدادات، وتصله رسالة من قائد العباءات الذهبية.', 'عقوبة الذكاء الاصطناعي', 'طبّق العقوبة'))) return;
+    const { data: r, error: e2 } = await sb.rpc('admin_ai_article', { p_id: id });
+    if(e2){ uiAlert(cleanErr(e2), 'تعذّر'); return; }
+    toast(`حُذف المقال وطُبّقت العقوبة: ${arN(r.wood)} خشب، ${arN(r.iron)} حديد، ${arN(r.grain)} حبوب، ${arN(r.horses)} خيول، ${arN(r.influence)} نفوذ`);
+    if($('pbList') && $('pbList').offsetParent) loadPub(); return;
+  }
   const { error } = await sb.rpc('admin_remove_article', { p_id: id, p_reasons: RJ_PICK.map(k => RJ_REASONS[k][1]), p_note: RJ_NOTE || null });
   if(error){ uiAlert(cleanErr(error), 'تعذّر الحذف'); return; }
   toast('حُذف المقال، وسُحبت مكافأته، وأُبلغ صاحبه'); if($('pbList') && $('pbList').offsetParent) loadPub();
@@ -6142,8 +6149,8 @@ async function updateUnread(){
   ]);
   const [{ data: sp }, { data: th }] = await Promise.all([sb.rpc('my_spy_reports'), sb.rpc('my_threat_letters')]);
   const [{ data: dcu }, { data: mmu }, { data: cnu }, { data: anu }, { data: tnl }] = await Promise.all([sb.rpc('decrees_for_me'), sb.rpc('maester_mail_unread'), sb.rpc('comment_notifs_unread'), sb.rpc('article_notifs_unread'), sb.rpc('my_tourney_letters')]);
-  const { data: kwl } = await sb.rpc('my_kw_letters');
-  const sU = (kwl||[]).filter(x => !x.seen).length + (tnl||[]).filter(x => !x.seen).length + (mmu||0) + (cnu||0) + (anu||0) + (sp||[]).filter(x => !x.seen).length + (th||[]).filter(x => !x.seen).length + (dcu||[]).filter(d => d.status === 'pending' && !d.mine && d.my_vote == null).length;
+  const [{ data: kwl }, { data: gll }] = await Promise.all([sb.rpc('my_kw_letters'), sb.rpc('my_gold_letters')]);
+  const sU = (gll||[]).filter(x => !x.seen).length + (kwl||[]).filter(x => !x.seen).length + (tnl||[]).filter(x => !x.seen).length + (mmu||0) + (cnu||0) + (anu||0) + (sp||[]).filter(x => !x.seen).length + (th||[]).filter(x => !x.seen).length + (dcu||[]).filter(d => d.status === 'pending' && !d.mine && d.my_vote == null).length;
   const b = Math.max(0, (total||0) - (read||0));
   const c = (threads||[]).reduce((n,t) => n + (t.unread||0), 0);
   const w = Math.max(0, (bTotal||0) - (bRead||0));
@@ -6193,12 +6200,13 @@ async function loadChats(){
     sb.from('battle_reads').select('battle_id').eq('user_id', me.id),
     sb.from('battles').select('id,attacker_id,attacker_won,attacker_name,defender_name,created_at').order('created_at', { ascending:false }).limit(100)
   ]);
-  const [{ data: sp }, { data: tnl }, { data: kwl }] = await Promise.all([sb.rpc('my_spy_reports'), sb.rpc('my_tourney_letters'), sb.rpc('my_kw_letters')]); TN_L = tnl || []; KW_L = kwl || [];
+  const [{ data: sp }, { data: tnl }, { data: kwl }, { data: gll }] = await Promise.all([sb.rpc('my_spy_reports'), sb.rpc('my_tourney_letters'), sb.rpc('my_kw_letters'), sb.rpc('my_gold_letters')]); TN_L = tnl || []; KW_L = kwl || []; GL_L = gll || [];
   const items = [];
   { const readSet = new Set((br||[]).map(x => x.message_id));
     [['maester','المايستر الأكبر'], ['gold','قائد العباءات الذهبية'], ['bank','البنك الحديدي'], ['tourney','قيّم المباريات'], ['war','المجلس الحربي'], ['treasury','الخزانة الملكية'], ['merchant','التاجر اللايسيني'], ['watch','حرس الليل']].forEach(([k, n]) => {
       let list = (bc||[]).filter(m => (m.sender || 'maester') === k);
-      const ex = k === 'tourney' ? TN_L.filter(x => !x.seen).length : k === 'war' ? KW_L.filter(x => !x.seen).length : 0;
+      const ex = k === 'tourney' ? TN_L.filter(x => !x.seen).length : k === 'war' ? KW_L.filter(x => !x.seen).length : k === 'gold' ? GL_L.filter(x => !x.seen).length : 0;
+      if(k === 'gold') list = list.concat(GL_L).sort((x, y) => new Date(y.created_at) - new Date(x.created_at));
       if(k === 'war') list = list.concat(KW_L).sort((x, y) => new Date(y.created_at) - new Date(x.created_at));
       if(k === 'tourney') list = list.concat(TN_L).sort((x, y) => new Date(y.created_at) - new Date(x.created_at));
       if(list.length && k !== 'maester') items.push({ kind:k, name:n, last:list[0].title, at:list[0].created_at, unread:list.filter(m => m.seen === undefined && !readSet.has(m.id)).length + ex });
@@ -6454,6 +6462,9 @@ async function openSpecial(kind){
     if(tq){ const { data: tl } = await sb.rpc('my_tourney_letters'); TN_L = tl || [];
       msgs = msgs.concat(TN_L.map(x => ({ ...x, tnl: true }))).sort((x, y) => new Date(x.created_at) - new Date(y.created_at));
       if(TN_L.some(x => !x.seen)) sb.rpc('mark_tourney_letters_read').then(() => { TN_L.forEach(x => x.seen = true); updateUnread(); }); }
+    if(gc){ const { data: gl } = await sb.rpc('my_gold_letters'); GL_L = gl || [];
+      msgs = msgs.concat(GL_L.map(x => ({ ...x, tnl: true }))).sort((x, y) => new Date(x.created_at) - new Date(y.created_at));
+      if(GL_L.some(x => !x.seen)) sb.rpc('mark_gold_letters_read').then(() => { GL_L.forEach(x => x.seen = true); updateUnread(); }); }
     if(wt) $('thMsgs').innerHTML = await watchLetters(msgs||[]);
     else if(mc) $('thMsgs').innerHTML = await merchantLetters(msgs||[]);
     else if(gc) $('thMsgs').innerHTML = (msgs||[]).slice().reverse().map(goldLetter).join('') || '<div class="empty">لا رسائل</div>';
