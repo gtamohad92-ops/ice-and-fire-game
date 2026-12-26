@@ -851,6 +851,7 @@
   .kwa-c{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0} .kwa-c span{font-size:12px;padding:2px 10px;border-radius:999px;border:1px solid var(--line)} .kwa-c span.accepted{color:#8fd19e} .kwa-p{font-size:13px;color:#d9b86f;margin-bottom:8px} .kwa-d > div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line);font-size:13px}
   @media (max-width:760px){ .kwhero{min-height:380px;background-position:20% center} .kwhero > div{width:100%;background:linear-gradient(180deg,transparent,rgba(10,7,4,.92) 30%);margin-top:auto;align-self:flex-end;padding:22px} .kwhero h2{font-size:38px} .kwheads{grid-template-columns:1fr} .kwmuster{grid-template-columns:1fr} .kwmb{padding:0 16px 16px} .kwd{flex-wrap:wrap} }
   .kwalb{display:flex;align-items:center;gap:12px;margin:10px 12px 0;padding:10px 12px;border-radius:14px;border:1px solid rgba(232,196,126,.55);background:rgba(232,196,126,.08)} .kwalb-i{width:72px;height:52px;border-radius:10px;background:center 30%/cover no-repeat;flex:none} .kwalb-t{flex:1;min-width:0} .kwalb-t b{display:block;font-family:var(--fh);color:#f0dcae} .kwalb-t small{color:#cfd6dd;font-size:12.5px} .kwalb .btn{width:auto;margin:0;white-space:nowrap}
+  .hcm{margin:-4px 0 10px;padding:12px 14px;border-radius:0 0 14px 14px;border:1px solid rgba(232,196,126,.45);border-top:0;background:rgba(232,196,126,.06)} .hcm-t{font-size:13px;color:#cfd6dd;line-height:1.8;margin-bottom:8px} .hcm-r{display:flex;gap:8px;flex-wrap:wrap;align-items:center} .hcm-r select{flex:1;min-width:200px;margin:0;height:auto;padding:9px 12px;line-height:1.5} .hcm-r .btn{width:auto;margin:0}
   .tha{border:1px solid rgba(231,128,107,.35);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:rgba(60,20,15,.18)} .tha.done{border-color:var(--line);background:rgba(0,0,0,.14)}
   .tha-h{display:flex;align-items:center;gap:12px;margin-bottom:10px} .tha-h > div{flex:1} .tha-h b{display:block;font-family:var(--fh);font-size:16px;color:#f0dcae} .tha-h small{color:var(--muted);font-size:13px}
   .tha-l{display:grid;gap:6px} .tha-r{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);flex-wrap:wrap} .tha-r.ok{border-color:rgba(143,209,158,.4)} .tha-r.bad{border-color:rgba(231,128,107,.45)}
@@ -3842,13 +3843,14 @@ async function loadCastles(){
   if(pl) await loadAtk('castle');
   const [{ data, error }, { data: rules }, { data: crules }, { data: camps }] = await Promise.all([sb.rpc('castles_list'), pl ? sb.rpc('castle_rules') : none, sb.rpc('campaign_rules'), pl ? sb.rpc('my_campaigns') : none]);
   CAMPR = crules || CAMPR; MYCAMPS = camps || [];
+  HCM = pl ? ((await sb.rpc('head_castle_members')).data || null) : null;
   if(error){ $('castlesList').innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
   CASTLES = data || []; CRULES = rules; renderCamps();
   $('castleMine').innerHTML = rules ? `<div class="cmine"><span>${icon('castle')} قلاع عائلتك: <b>${Number(rules.owned).toLocaleString('ar')}</b> من <b>${Number(rules.cap).toLocaleString('ar')}</b></span><span class="meta">الحد يزيد قلعةً لكل ${Number(rules.per).toLocaleString('ar')} أفراد في العائلة (أفراد عائلتك: ${Number(rules.members).toLocaleString('ar')})</span>${rules.away_until && new Date(rules.away_until) > new Date() ? `<span class="away">أنت غائب عن قلعتك حتى ${new Date(rules.away_until).toLocaleTimeString('ar', { hour:'numeric', minute:'2-digit' })}</span>` : ''}</div>` : '';
   renderCastles();
   sb.rpc('active_decree').then(({ data: d }) => { $('decreeBanner').innerHTML = d && d.kind === 'truce' ? `<div class="rban"><span class="rseal">${icon('crown')}</span><div><b>هدنة الملك على قلاع ${esc(d.region)}</b><span>بمرسوم من ${esc(d.king_name)} · تنتهي خلال ${fmtLeft(new Date(d.ends_at) - new Date())}</span></div></div>` : ''; });
 }
-let CRULES = null, CAMPR = null, MYCAMPS = [];
+let CRULES = null, CAMPR = null, MYCAMPS = [], HCM = null;
 function renderCastles(){
   const q = $('castleSearch').value.trim();
   const list = CASTLES.filter(c => !q || [c.name_ar, c.owner_name, c.region, c.holder_name].some(v => (v||'').includes(q)));
@@ -3868,6 +3870,7 @@ function renderCastles(){
         else if(c.holder_id === me.id) btn = `<button class="btn small ghost" onclick="releaseCastle()">التخلي عن السيادة</button>`;
         else if(!c.mine && myCastles < (CRULES ? CRULES.cap : 2)) btn = (underCamp(c.id) || myGathering() ? '' : `<button class="btn small ghost" onclick="declareCampaign(${c.id})">${icon('flag')} حملة</button>`) + (c.holder_id && atkWait(c.holder_id) ? `<span class="cdchip">تهاجم سيدها بعد ${cdx(atkWait(c.holder_id), 'castles')}</span>` : `<button class="btn small" onclick="attackCastle(${c.id})">${icon('swords')} هجوم</button>`);
         else if(!c.mine) btn = `<button class="btn small ghost locked" onclick="whyNoAttack()" title="لماذا لا أستطيع الهجوم؟">${icon('key')} هجوم</button>`;
+        if(c.mine && HCM) btn = `<div class="cbtns"><button class="btn small ghost" onclick="hcmOpen(${c.id}, this)">${icon('crown')} تعيين الحامي</button>${btn}</div>`;
         if(!c.mine) btn = `<div class="cbtns"><button class="btn small ghost" onclick="spyCastle(${c.id})">${icon('spies')} أرسل جواسيس</button>${btn}</div>`;
       }
       const left = c.spied_until ? Math.max(1, Math.ceil((new Date(c.spied_until) - new Date()) / 36e5)) : 0;
@@ -3897,6 +3900,26 @@ async function manageCastle(id){
   const { error } = await sb.rpc('admin_set_castle', { p_castle: id, p_family: $('mcF').value, p_clear_holder: $('mcH').checked });
   if(error){ uiAlert(cleanErr(error), 'تعذر الحفظ'); return; }
   loadCastles();
+}
+function hcmOpen(id, el){
+  const card = el.closest('.castle'), nx = card.nextElementSibling;
+  if(nx && nx.classList.contains('hcm')){ nx.remove(); return; }
+  document.querySelectorAll('.hcm').forEach(x => x.remove());
+  const c = CASTLES.find(x => x.id === id), d = document.createElement('div'); d.className = 'hcm';
+  d.innerHTML = `<div class="hcm-t">بصفتك سيد العائلة تعيّن حامي ${esc(c.name_ar)} من أفراد عائلتك. كل لاعب يحمي قلعة واحدة فقط، فإن عيّنت من يحمي قلعة أخرى خرجت تلك القلعة من حمايته.</div>
+    <div class="hcm-r"><select id="hcmSel">${HCM.filter(m => m.id !== c.holder_id).map(m => `<option value="${m.id}">${esc(m.name)}${m.id === me.id ? ' (أنت)' : ''}${m.holds ? ' · يحمي ' + esc(m.holds) : ''}</option>`).join('')}</select>
+    <button class="btn small" onclick="hcmSet(${id}, $('hcmSel').value)">عيّنه حامياً</button>
+    ${c.holder_id ? `<button class="btn small ghost" style="color:#e7806b" onclick="hcmSet(${id}, null)">أزل الحامي الحالي</button>` : ''}</div>`;
+  card.after(d);
+}
+async function hcmSet(id, uid){
+  const c = CASTLES.find(x => x.id === id), m = uid && HCM.find(x => x.id === uid);
+  const msg = uid ? `يصبح ${m.name} حامي ${c.name_ar}${m.holds ? '، وتخرج ' + m.holds + ' من حمايته' : ''}${c.holder_id ? '، ويُعفى ' + c.holder_name + ' من حمايتها' : ''}.` : `يُعفى ${c.holder_name} من حماية ${c.name_ar}، ويعود حرس العائلة يحرسها.`;
+  if(!(await uiConfirm(msg, 'حماية ' + c.name_ar, uid ? 'عيّن' : 'أزل'))) return;
+  const { error } = await sb.rpc('head_set_castle', { p_castle: id, p_user: uid });
+  if(error){ uiAlert(cleanErr(error), 'تعذّر'); return; }
+  toast(uid ? 'أصبح ' + m.name + ' حامي ' + c.name_ar : 'أُعفي حامي ' + c.name_ar);
+  loadCastles(); if(location.hash === '#me') loadMe();
 }
 async function claimCastle(id){
   const c = CASTLES.find(x => x.id === id);
