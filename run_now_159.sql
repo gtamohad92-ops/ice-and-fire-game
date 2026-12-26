@@ -8,10 +8,9 @@ on conflict (key) do nothing;
 do $$
 declare d text := pg_get_functiondef('public.resolve_threats()'::regprocedure); n text;
 begin
-  n := replace(d,
-    E'      s := gs(''threat_min'')::int + floor(random() * (gs(''threat_max'') - gs(''threat_min'') + 1))::int;\n      d := castle_defense(c.id);',
-    E'      d := castle_defense(c.id);\n      s := greatest(gs(''threat_floor''), round(d * (gs(''threat_min'') + random() * (gs(''threat_max'') - gs(''threat_min''))) / 100))::int;');
   if position('threat_floor' in d) > 0 then return; end if;
+  n := regexp_replace(d, 's\s*:=\s*[^;]*random\(\)[^;]*;',
+    's := greatest(gs(''threat_floor''), round(castle_defense(c.id) * (gs(''threat_min'') + random() * (gs(''threat_max'') - gs(''threat_min''))) / 100))::int;');
   if n = d then raise exception 'لم يتغير شيء في resolve_threats'; end if;
   execute n;
 end $$;
