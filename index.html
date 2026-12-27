@@ -4448,10 +4448,13 @@ async function aplPenalty(id){
   const res = {}; RES.forEach(q => res[q.k] = n('aplP_' + q.k));
   const st = n('aplPStars'), inf = n('aplPInf');
   if(!st && !inf && !Object.values(res).some(Boolean)){ m.textContent = 'حدّد ما تريد خصمه'; m.className = 'msg err'; return; }
-  if(!(await uiConfirm('يُخصم من اللاعب ما حدّدته، وتصله رسالة من قائد العباءات الذهبية بما خُصم منه وبالسبب إن كتبته. وإن كان لا يملك الكمية كلها خُصم ما يملكه فقط.', 'تطبيق العقوبة', 'طبّق'))) return;
+  if(!(await uiConfirm('يُخصم من اللاعب ما حدّدته، وتصله رسالة منك في محادثتكما بما خُصم منه وبالسبب إن كتبته. وإن كان لا يملك الكمية كلها خُصم ما يملكه فقط.', 'تطبيق العقوبة', 'طبّق'))) return;
   const { data: r, error } = await sb.rpc('admin_penalty', { p_player: id, p_stars: st, p_res: res, p_influence: inf, p_note: $('aplPNote').value.trim() || null });
   if(error){ m.textContent = cleanErr(error); m.className = 'msg err'; return; }
   ['aplPStars', 'aplPInf', ...RES.map(q => 'aplP_' + q.k)].forEach(k => $(k).value = 0); $('aplPNote').value = '';
+  const { data: th } = await sb.rpc('admin_mail_thread', { p_player: id }), lm = (th || []).filter(x => x.mine).pop();
+  if(lm){ $('aplConv').querySelector('.aplnone')?.remove();
+    $('aplConv').insertAdjacentHTML('beforeend', `<div class="ambub me"><span class="amwho">${maesterMark()}المايستر الأكبر</span><div class="ambody">${dmCard(lm.body, true)}</div><time>الآن</time></div>`); $('aplConv').scrollTop = 1e9; }
   m.innerHTML = 'طُبّقت العقوبة، وخُصم منه: ' + [r.stars ? coinsHtml(r.stars) : '', r.wood ? arN(r.wood) + ' خشب' : '', r.iron ? arN(r.iron) + ' حديد' : '', r.grain ? arN(r.grain) + ' حبوب' : '', r.horses ? arN(r.horses) + ' خيول' : '', r.influence ? arN(r.influence) + ' نفوذ' : ''].filter(Boolean).join('، ');
   m.className = 'msg ok';
 }
