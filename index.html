@@ -883,6 +883,7 @@
   .rlm-p{margin-top:10px} .rlm-p input{margin:0 0 6px} .rlm-pl{display:grid;gap:5px;max-height:280px;overflow:auto}
   .kwb-h{text-align:center;color:#e8c47e;font-family:var(--fh);margin:8px 0 4px;display:flex;justify-content:center;gap:6px;align-items:center} .kwb-h .ic{width:16px;height:16px}
   .pvov{position:fixed;inset:0;z-index:9000;background:#0d0b0c;display:flex;flex-direction:column} .pvh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid rgba(232,196,126,.4);background:linear-gradient(180deg,rgba(232,196,126,.12),transparent)} .pvh b{display:flex;gap:8px;align-items:center;font-family:var(--fh);color:#f0dcae;font-size:17px} .pvh small{color:var(--muted)} .pvh .alx-x{position:static} .pvt{margin-inline-start:auto;display:flex;gap:6px} .pvt button{padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--text);font:inherit;cursor:pointer} .pvt button.on{background:var(--gold);color:#1a1306;border-color:var(--gold)} .pvb{flex:1;overflow:auto} .pvin{max-width:1000px;margin:0 auto;padding:20px}
+  .amsys{color:#d9b56c !important} .amsys .ic{width:14px;height:14px} .amsys small{color:var(--muted);font-weight:400} .amsysb{border-inline-start:3px solid rgba(217,181,108,.6);padding:4px 10px} .amsysb b{display:block;font-family:var(--fh);margin-bottom:4px} .amsysb > div{line-height:1.8;white-space:normal} .amsysb small{display:block;margin-top:6px;color:var(--muted);font-size:11.5px}
   .tha{border:1px solid rgba(231,128,107,.35);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:rgba(60,20,15,.18)} .tha.done{border-color:var(--line);background:rgba(0,0,0,.14)}
   .tha-h{display:flex;align-items:center;gap:12px;margin-bottom:10px} .tha-h > div{flex:1} .tha-h b{display:block;font-family:var(--fh);font-size:16px;color:#f0dcae} .tha-h small{color:var(--muted);font-size:13px}
   .tha-l{display:grid;gap:6px} .tha-r{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);flex-wrap:wrap} .tha-r.ok{border-color:rgba(143,209,158,.4)} .tha-r.bad{border-color:rgba(231,128,107,.45)}
@@ -2382,7 +2383,12 @@ const SUPABASE_URL = 'https://tcuapzgefnybljgislrx.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_obdAeTTompNF83DDmX5VfQ_iBitlhA3';
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
 let PV = null;
-{ const _rpc = sb.rpc.bind(sb); sb.rpc = (n, a) => { if(PV){ if(n in PV) return Promise.resolve({ data: PV[n], error: null });
+{ const _rpc = sb.rpc.bind(sb); sb.rpc = (n, a) => {
+  if(n === 'admin_mail_thread' && !PV) return Promise.all([_rpc(n, a), _rpc('admin_player_letters', { p_player: a.p_player })]).then(([r, x]) => {
+    if(r.error || x.error || !x.data || !x.data.length) return r;
+    const sys = x.data.map((l, k) => ({ id: 'sys' + k, mine: true, sys: l.src, created_at: l.created_at, body: '§sys:' + JSON.stringify(l) }));
+    return { data: (r.data || []).concat(sys).sort((p, q) => new Date(p.created_at) - new Date(q.created_at)), error: null }; });
+  if(PV){ if(n in PV) return Promise.resolve({ data: PV[n], error: null });
   if(/^(propose_decree|vote_decree|cancel_decree|king_pardon|king_set_hand|king_kw_honor|kw_|mark_)/.test(n)) return Promise.resolve({ data: null, error: { message: 'هذه معاينة للمشاهدة فقط' } }); } return _rpc(n, a); }; }
 
 const UNIT_NAMES = {
@@ -3657,7 +3663,7 @@ async function openAdminMail(id){
   const [{ data }, { data: pr }] = await Promise.all([sb.rpc('admin_mail_thread', { p_player: id }), sb.rpc('public_profile', { p_id: id })]);
   let day = '';
   const msgs = (data||[]).map(m => { const d = amDay(m.created_at), sep = d !== day ? `<div class="amday"><span>${d}</span></div>` : ''; day = d;
-    return sep + `<div class="ambub ${m.mine ? 'me' : 'them'}" data-dm="${m.id}">${m.mine ? `<span class="amwho">${maesterMark()}المايستر الأكبر${dmDelBtn(m.id)}</span>` : ''}<div class="ambody">${dmCard(m.body, m.mine)}</div><time>${new Date(m.created_at).toLocaleTimeString('ar', { hour:'numeric', minute:'2-digit' })}</time></div>`; }).join('');
+    return sep + `<div class="ambub ${m.mine ? 'me' : 'them'}" data-dm="${m.id}">${m.mine ? amWho(m) : ''}<div class="ambody">${dmCard(m.body, m.mine)}</div><time>${new Date(m.created_at).toLocaleTimeString('ar', { hour:'numeric', minute:'2-digit' })}</time></div>`; }).join('');
   const safe = esc(pr?.name || '').replace(/'/g, '');
   $('amTh').innerHTML = `<div class="amhd" style="--grad:${gradFor(pr?.family_code)}">${pr?.family_code ? `<img src="sigils/${pr.family_code}.webp" alt="" onerror="this.remove()">` : ''}
       <div class="amhn"><b>${esc(pr?.name||'')}</b><span>${esc(pr?.family||'')}${pr?.region ? ' · ' + esc(pr.region) : ''}${pr?.castle ? ' · سيد ' + esc(pr.castle) : ''}</span></div>
@@ -4490,7 +4496,7 @@ async function maesterWrite(id){
   const prev = last.length ? `<div class="mwprev">${last.map(m => `<div class="ambub ${m.mine ? 'me' : 'them'}"><div class="ambody">${dmCard(m.body, m.mine)}</div><time>${agoAr(m.created_at)}</time></div>`).join('')}</div>` : '';
   const lord = pr && pr.gender === 'f' ? 'سيدتي' : 'سيدي';
   const v = await uiModal({ title: 'رسالة إلى ' + (pr?.name || ''), sub: 'تصله في صندوقه باسم «المايستر الأكبر»', fam: pr?.family_code, wide: true,
-    html: `<div class="mw">${prev}<textarea id="mwBody" maxlength="4000" rows="5" placeholder="${lord}، …"></textarea><div class="msg" id="mwMsg"></div></div>`,
+    html: `<div class="mw">${prev}<textarea id="mwBody" maxlength="4000" rows="5" placeholder="اكتب رسالتك…"></textarea><div class="msg" id="mwMsg"></div></div>`,
     buttons: [{ label: 'إلغاء', value: false, kind: 'ghost' }, { label: 'إرسال', value: true }] });
   if(!v) return;
   const body = ($('mwBody') ? $('mwBody').value : '').trim();
@@ -4519,7 +4525,7 @@ async function adminPlayer(id){
   const [{ data: p }, { data: x }, { data: th }, arts] = await Promise.all([sb.rpc('public_profile', { p_id: id }), sb.rpc('admin_player_extra', { p_id: id }), sb.rpc('admin_mail_thread', { p_player: id }), approvedArts(id), loadTitles(), sigilColors(), loadUnits()]);
   if(!p){ closeApl(); uiAlert('لم يُعثر على هذا اللاعب.', 'لوحة اللاعب'); return; }
   const lord = p.gender === 'f' ? 'سيدتي' : 'سيدي', hs = honorList(id), r = (x && x.res) || {};
-  const conv = (th || []).map(m => `<div class="ambub ${m.mine ? 'me' : 'them'}" data-dm="${m.id}">${m.mine ? `<span class="amwho">${maesterMark()}المايستر الأكبر${dmDelBtn(m.id)}</span>` : ''}<div class="ambody">${dmCard(m.body, m.mine)}</div><time>${new Date(m.created_at).toLocaleString('ar', { day:'numeric', month:'short', hour:'numeric', minute:'2-digit' })}</time></div>`).join('')
+  const conv = (th || []).map(m => `<div class="ambub ${m.mine ? 'me' : 'them'}" data-dm="${m.id}">${m.mine ? amWho(m) : ''}<div class="ambody">${dmCard(m.body, m.mine)}</div><time>${new Date(m.created_at).toLocaleString('ar', { day:'numeric', month:'short', hour:'numeric', minute:'2-digit' })}</time></div>`).join('')
     || '<div class="aplnone">لا مراسلات بينكما بعد. اكتب أول رسالة في الأسفل.</div>';
   $('aplBox').innerHTML = `
     <div class="aplhd" style="--grad:${gradFor(p.family_code)}">
@@ -4557,7 +4563,7 @@ async function adminPlayer(id){
       <section class="aplchat">
         <h4 class="aplh">${icon('mail')} المراسلة</h4>
         <div class="aplconv" id="aplConv">${conv}</div>
-        <div class="aplsend"><textarea id="aplBody" rows="3" maxlength="4000" placeholder="${lord}، …" onkeydown="if(event.key==='Enter'&&(event.ctrlKey||event.metaKey)){event.preventDefault();aplSend('${id}')}"></textarea><button type="button" class="btn" onclick="aplSend('${id}')">إرسال</button></div>
+        <div class="aplsend"><textarea id="aplBody" rows="3" maxlength="4000" placeholder="اكتب رسالتك…" onkeydown="if(event.key==='Enter'&&(event.ctrlKey||event.metaKey)){event.preventDefault();aplSend('${id}')}"></textarea><button type="button" class="btn" onclick="aplSend('${id}')">إرسال</button></div>
       </section>
     </div>`;
   $('aplConv').scrollTop = 1e9;
@@ -4921,7 +4927,10 @@ function lordLetter(f){
     <div class="lordh"><img src="sigils/${f.family}.webp" alt="" onerror="this.remove()"><div><span>${f.k === 'court' ? (f.gain ? 'المجلس المصغر' : 'الخروج من المجلس') : f.gain ? (f.k === 'realm' ? 'سيادة المملكة' : 'سيادة العائلة') : 'انتقال السيادة'}</span><b>${esc(f.gain ? f.title : f.fam)}</b></div></div>
     <div class="mlb"><div class="mtx">${esc(f.text)}</div><div class="mdt">بختم المايستر الأكبر</div></div></article>`;
 }
-function dmCard(b, mine){ const cp = capOf(b); if(cp) return capLetter(cp); const g = giftOf(b); if(g && g.best) return bestLetter(g); if(g) return giftBubble(g, mine); const f = fallOf(b); if(f) return fallLetter(f); const l = lordOf(b); if(l) return lordLetter(l); const sl = saleOf(b); if(sl) return saleLetter(sl); return esc(b); }
+const SYS_SRC = { tourney: ['trophy', 'قيّم المباريات'], gold: ['shield', 'قائد العباءات الذهبية'], war: ['swords', 'المجلس الحربي'] };
+function amWho(m){ if(m.sys){ const s = SYS_SRC[m.sys] || ['mail', '']; return `<span class="amwho amsys">${icon(s[0])}${s[1]} <small>رسالة وصلت اللاعب</small></span>`; } return `<span class="amwho">${maesterMark()}المايستر الأكبر${dmDelBtn(m.id)}</span>`; }
+function dmCard(b, mine){ if(typeof b === 'string' && b.startsWith('§sys:')){ try{ const l = JSON.parse(b.slice(5)); return `<div class="amsysb"><b>${esc(l.title || '')}</b><div>${esc(l.body || '').replace(/\n/g, '<br>')}</div><small>${l.seen ? 'قرأها' : 'لم يقرأها بعد'}</small></div>`; }catch(e){} }
+  const cp = capOf(b); if(cp) return capLetter(cp); const g = giftOf(b); if(g && g.best) return bestLetter(g); if(g) return giftBubble(g, mine); const f = fallOf(b); if(f) return fallLetter(f); const l = lordOf(b); if(l) return lordLetter(l); const sl = saleOf(b); if(sl) return saleLetter(sl); return esc(b); }
 function fallLetter(f){
   return `<article class="mletter fall" style="--grad:${gradFor(f.family)};--fallimg:url(art/fall/${f.family}.webp)"><div class="mhero mlh mimg fallimg"><div class="crest"><img src="sigils/${f.family}.webp" alt="" onerror="this.remove()"></div><div><b>انهار التحالف</b><div class="msub">${esc(f.name)}</div></div></div>
     <div class="mlb"><h4>سقطت ${esc(f.castle)}</h4><div class="mtx">سقط مقرّ العائلة ${esc(f.castle)}${f.by ? ' بيد ' + esc(f.by) : ''}، فانهار معه تحالف «${esc(f.name)}».\n\nولا يقوم التحالف من جديد إلا إذا استعادت العائلة مقرّها، وافتتحه سيدها مرة أخرى.</div></div></article>`;
