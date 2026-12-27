@@ -873,6 +873,8 @@
   .aipen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px} .aipen > div{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center} .aipen span{display:block;color:var(--muted);font-size:12.5px} .aipen b{font-size:18px;font-family:var(--fh)}
   .aplpen-h{color:#e7806b !important;margin-top:18px} .aplpen input{border-color:rgba(231,128,107,.35)} .aplpen-b{background:#c4614c !important;color:#fff !important;border-color:#c4614c !important}
   .aplfz-on{padding:10px 12px;border-radius:12px;border:1px solid rgba(231,128,107,.5);background:rgba(231,128,107,.1);color:#e7806b;font-family:var(--fh);margin-bottom:8px;text-align:center} #aplFz input{margin:8px 0}
+  .gat{display:flex;gap:6px;margin:6px 0 10px} .gat button{padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--text);font:inherit;cursor:pointer} .gat button.on{background:var(--gold);color:#1a1306;border-color:var(--gold)}
+  .galords{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px} .galords > *{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.15);color:var(--text);font:inherit;font-size:13px} .galords button{cursor:pointer} .galords button:hover{border-color:var(--gold)} .galords img{width:20px;height:20px;object-fit:contain} .galords small{color:var(--muted)}
   .tha{border:1px solid rgba(231,128,107,.35);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:rgba(60,20,15,.18)} .tha.done{border-color:var(--line);background:rgba(0,0,0,.14)}
   .tha-h{display:flex;align-items:center;gap:12px;margin-bottom:10px} .tha-h > div{flex:1} .tha-h b{display:block;font-family:var(--fh);font-size:16px;color:#f0dcae} .tha-h small{color:var(--muted);font-size:13px}
   .tha-l{display:grid;gap:6px} .tha-r{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);flex-wrap:wrap} .tha-r.ok{border-color:rgba(143,209,158,.4)} .tha-r.bad{border-color:rgba(231,128,107,.45)}
@@ -2184,7 +2186,7 @@
       <button data-p="cmts" onclick="admPane('cmts')"><i class="aic" data-ic="heart"></i><span>الردود عليك</span><em class="anb hidden" id="admCmtN"></em></button>
       <button data-p="reports" onclick="admPane('reports')"><i class="aic" data-ic="swords"></i><span>تقارير القادة</span><em class="anb hidden" id="admRepN"></em></button>
       <button data-p="camps" onclick="admPane('camps')"><i class="aic" data-ic="flag"></i><span>الحملات</span><em class="anb hidden" id="admCampN"></em></button>
-      <button data-p="giftall" onclick="admPane('giftall')"><i class="aic" data-ic="crown"></i><span>هدية للجميع</span></button>
+      <button data-p="giftall" onclick="admPane('giftall')"><i class="aic" data-ic="crown"></i><span>الهدايا الجماعية</span></button>
       <button data-p="alliances" onclick="admPane('alliances')"><i class="aic" data-ic="castle"></i><span>التحالفات</span><em class="anb hidden" id="admAllyN"></em></button>
       <button data-p="lordl" onclick="admPane('lordl')"><i class="aic" data-ic="crown"></i><span>رسائل السيادة</span></button>
       <button data-p="bank" onclick="admPane('bank')"><i class="aic" data-ic="coin"></i><span>البنك الحديدي</span><em class="anb hidden" id="admBankN"></em></button>
@@ -2257,7 +2259,8 @@
    <div class="apane" data-p="camps"><h3 class="aph">الحملات المشتركة</h3>
     <div class="sub">الحملات القائمة أولاً، ثم ما انتهى خلال 14 يوماً.</div>
     <div id="acList"></div></div>
-   <div class="apane" data-p="giftall"><h3 class="aph">هدية لكل اللاعبين</h3>
+   <div class="apane" data-p="giftall"><h3 class="aph">الهدايا الجماعية</h3>
+    <div class="gat" id="gaTabs"><button class="on" onclick="gaTarget('all')">كل اللاعبين</button><button onclick="gaTarget('lords')">سادة الممالك</button></div>
     <div class="sub" id="gaSub">تصل الهدية إلى كل لاعب، وتظهر في صندوقه بطاقة «هدية من المايستر الأكبر».</div>
     <div class="gaf">
       <div class="gag"><label>نجوم<input id="gaStars" type="number" min="0" value="0"></label><label>نفوذ<input id="gaInf" type="number" min="0" value="0"></label>
@@ -2266,8 +2269,8 @@
       <div class="gau"><select id="gaUnit"><option value="">بلا جنود</option></select><input id="gaUnitN" type="number" min="0" value="0" aria-label="عدد الجنود لكل لاعب"></div>
       <input id="gaNote" maxlength="200" placeholder="كلمة ترافق الهدية (اختياري)، مثل: بمناسبة مرور أسبوع على الممالك">
       <div class="gaprev" id="gaPrev"></div>
-      <button class="btn" onclick="giftAll()">إرسال الهدية للجميع</button>
-      <div class="msg" id="gaMsg"></div></div></div>
+      <button class="btn" id="gaBtn" onclick="giftAll()">إرسال الهدية للجميع</button>
+      <div class="msg" id="gaMsg"></div><div id="gaDone"></div></div></div>
    <div class="apane" data-p="alliances"><h3 class="aph">تحالفات العائلات</h3>
     <div class="sub">التحالفات المفتوحة، ومحادثات أبناء كل عائلة.</div><div id="aalList"></div></div>
    <div class="apane" data-p="lordl"><h3 class="aph">رسائل السيادة</h3>
@@ -4655,12 +4658,20 @@ async function loadBestTop(){
 loadBestCycle();
 
 // ===== هدية لكل اللاعبين =====
-let GA_N = 0;
+let GA_N = 0, GA_T = 'all', GA_L = [];
+function gaTarget(k){ GA_T = k; document.querySelectorAll('#gaTabs button').forEach((b, i) => b.classList.toggle('on', ['all', 'lords'][i] === k)); $('gaDone').innerHTML = ''; $('gaMsg').textContent = ''; loadGiftAll(); }
 async function loadGiftAll(){
   await loadUnits();
   const sel = $('gaUnit'); if(sel.options.length < 2) sel.insertAdjacentHTML('beforeend', UNITS.map(u => `<option value="${u.code}">${esc(u.name_ar)}</option>`).join(''));
-  const { data } = await sb.rpc('admin_players_count'); GA_N = Number(data || 0);
-  $('gaSub').textContent = `تصل الهدية إلى كل لاعب (${arN(GA_N)} لاعباً)، وتظهر في صندوقه بطاقة «هدية من المايستر الأكبر».`;
+  if(GA_T === 'lords'){
+    const [{ data: ls }] = await Promise.all([sb.rpc('admin_region_lords_list'), sigilColors()]); GA_L = ls || []; GA_N = GA_L.length;
+    $('gaSub').innerHTML = `تصل الهدية إلى سادة الممالك (${arN(GA_N)})، وتظهر في صندوق كل واحد منهم بطاقة «هدية من المايستر الأكبر»، وتراها في محادثتك معه.<div class="galords">${GA_L.map(l => `<span><img src="sigils/${l.family_code}.webp" alt="" onerror="this.remove()">${esc(l.name)} <small>${esc(l.region)}</small></span>`).join('')}</div>`;
+    $('gaBtn').textContent = 'إرسال الهدية لسادة الممالك';
+  } else {
+    const { data } = await sb.rpc('admin_players_count'); GA_N = Number(data || 0);
+    $('gaSub').textContent = `تصل الهدية إلى كل لاعب (${arN(GA_N)} لاعباً)، وتظهر في صندوقه بطاقة «هدية من المايستر الأكبر».`;
+    $('gaBtn').textContent = 'إرسال الهدية للجميع';
+  }
   document.querySelectorAll('.gaf input, .gaf select').forEach(e => e.oninput = gaPreview); gaPreview();
 }
 function gaVals(){
@@ -4673,6 +4684,16 @@ function gaEmpty(g){ return !g.stars && !g.inf && !RES.some(q => g[q.k]) && !Obj
 function gaPreview(){ const g = gaVals(); $('gaPrev').innerHTML = gaEmpty(g) ? '' : `<div class="gaph">هكذا تظهر في صندوق كل لاعب:</div>${giftBubble(Object.assign({}, g, { inf: g.inf }), false)}`; }
 async function giftAll(){
   const g = gaVals(); if(gaEmpty(g)){ $('gaMsg').textContent = 'حدّد ما تريد إرساله'; $('gaMsg').className = 'msg err'; return; }
+  if(GA_T === 'lords'){
+    if(!(await uiConfirm(`تُرسل هذه الهدية إلى سادة الممالك (${arN(GA_N)}): ${giftWords(g).replace('نفوذ', g.inf + ' نفوذ')} لكل واحد منهم.`, 'هدية لسادة الممالك', 'إرسال'))) return;
+    const res = {}; RES.forEach(q => res[q.k] = g[q.k]);
+    const { data, error } = await sb.rpc('admin_gift_lords', { p_stars: g.stars, p_res: res, p_units: g.units, p_influence: g.inf, p_note: g.note || null });
+    if(error){ $('gaMsg').textContent = cleanErr(error); $('gaMsg').className = 'msg err'; return; }
+    document.querySelectorAll('.gaf input[type=number]').forEach(e => e.value = 0); $('gaNote').value = ''; $('gaUnit').value = ''; gaPreview();
+    $('gaMsg').textContent = `وصلت الهدية إلى ${arN((data || []).length)} من سادة الممالك`; $('gaMsg').className = 'msg ok';
+    $('gaDone').innerHTML = `<div class="galords">${GA_L.map(l => `<button type="button" onclick="adminPlayer('${l.id}')"><img src="sigils/${l.family_code}.webp" alt="" onerror="this.remove()">${esc(l.name)} <small>افتح محادثته</small></button>`).join('')}</div>`;
+    return;
+  }
   if(!(await uiConfirm(`تُرسل هذه الهدية إلى ${arN(GA_N)} لاعباً: ${giftWords(g).replace('نفوذ', g.inf + ' نفوذ')} لكل لاعب.`, 'هدية لكل اللاعبين', 'إرسال'))) return;
   const res = {}; RES.forEach(q => res[q.k] = g[q.k]);
   const { data, error } = await sb.rpc('admin_gift_all', { p_stars: g.stars, p_res: res, p_units: g.units, p_influence: g.inf, p_note: g.note || null });
