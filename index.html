@@ -15,7 +15,7 @@
 <script>if(/github\.io$/.test(location.hostname)) location.replace('https://westeros-world.pages.dev/' + location.hash);</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tsReady" async defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=Rakkas&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=Rakkas&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Kufi+Arabic:wght@500&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   /* أشرطة التمرير */
@@ -2996,7 +2996,8 @@ async function loadArticle(id){
   $('aWm').textContent = mark.repeat(Math.ceil(a.body.length / 25) + 20);
 
   if(me && !me.is_admin && me.id !== a.author_id && a.status === 'approved') trackView(a.id);
-  CUR_SHARE = { id: a.id, title: a.title, name: a.profiles?.username || '', fam }; CUR_ART = a.id; $('aComm').classList.toggle('hidden', a.status !== 'approved'); if(a.status === 'approved') loadComments(a.id);
+  CUR_SHARE = { id: a.id, title: a.title, name: a.profiles?.username || '', fam }; CUR_ART = a.id;
+  CUR_STORY = { id: a.id, title: a.title, body: a.body, category: a.category, author_id: a.author_id, name: a.profiles?.username || '', family_code: fc }; $('aComm').classList.toggle('hidden', a.status !== 'approved'); if(a.status === 'approved') loadComments(a.id);
   if(a.status === 'pending'){
     if(me && me.is_admin) $('aActions').innerHTML = reviewPanel(a);
     else if(me && me.id === a.author_id) $('aActions').innerHTML = `<div class="ctban">${icon('pen')}<span>مقالك بانتظار اعتماد المايستر الأكبر، ويُنشر في صفحة المقالات بعد اعتماده.</span></div>`;
@@ -3010,8 +3011,103 @@ async function loadArticle(id){
       (me && !own && !me.is_admin ? ` <button class="btn ghost" onclick="messageAuthor('${a.author_id}', this.dataset.n)" data-n="${esc(a.profiles?.username||'')}">${icon('mail')} مراسلة الكاتب</button>` : '') +
       (!me ? '<div class="meta" style="width:100%;text-align:center">سجّل الدخول لتعجب بالمقال</div>' : '');
   }
+  if(me && (me.is_admin || (me.id === a.author_id && a.status === 'approved'))) $('aActions').insertAdjacentHTML('beforeend', ` <button class="btn ghost" id="stBtn" onclick="storyDownload()">${icon('book')} تنزيل كصور</button>`);
 }
 
+// ===== تنزيل المقال صوراً بحجم الستوري =====
+let CUR_STORY = null;
+function stImg(src){ return new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; }); }
+function stWrap(ctx, text, w){
+  const words = text.split(/\s+/).filter(Boolean), lines = []; let cur = [];
+  for(const wd of words){ const t = cur.concat(wd).join(' '); if(cur.length && ctx.measureText(t).width > w){ lines.push(cur); cur = [wd]; } else cur.push(wd); }
+  if(cur.length) lines.push(cur); return lines;
+}
+function stLine(ctx, words, xr, y, w, justify){
+  if(!justify || words.length < 2){ ctx.textAlign = 'right'; ctx.fillText(words.join(' '), xr, y); return; }
+  const ws = words.map(x => ctx.measureText(x).width), gap = (w - ws.reduce((a, b) => a + b, 0)) / (words.length - 1);
+  if(gap > ctx.measureText(' ').width * 3){ ctx.textAlign = 'right'; ctx.fillText(words.join(' '), xr, y); return; }
+  ctx.textAlign = 'right'; let x = xr; words.forEach((wd, k) => { ctx.fillText(wd, x, y); x -= ws[k] + gap; });
+}
+async function storyDownload(){
+  const a = CUR_STORY; if(!a) return;
+  const btn = $('stBtn'); if(btn){ btn.disabled = true; btn.dataset.t = btn.innerHTML; btn.innerHTML = 'يجهّز الصور…'; }
+  try{
+    await Promise.all(['700 100px Amiri', '400 40px "Noto Naskh Arabic"', '600 40px "Noto Naskh Arabic"', '500 26px "Noto Kufi Arabic"'].map(f => document.fonts.load(f, 'عربي')));
+    const [{ data: pp }] = await Promise.all([sb.rpc('public_profile', { p_id: a.author_id }), sigilColors(), loadTitles()]);
+    const fc = a.family_code, col = (SIG_COLORS && SIG_COLORS[fc]) || ['#2f4a5e', '#1a2430'], sig = fc ? await stImg('sigils/' + fc + '.webp') : null;
+    const W = 1080, H = 1920, M = 96, TW = W - M * 2, GOLD = '#d9b56c', INK = '#efe7d6', MUT = '#a99f8d';
+    const name = (a.author_id === KING_ID ? (KING_F ? 'الملكة ' : 'الملك ') : '') + (a.name || '');
+    const sub = [pp && pp.family, pp && pp.region].filter(Boolean).join(' · ');
+    const titles = honorList(a.author_id).map(t => t[1]).filter(Boolean).slice(0, 4);
+    const cat = CATS[a.category] ? CATS[a.category][0] : '';
+    const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.direction = 'rtl'; x.fillStyle = '#0f0d0e'; x.fillRect(0, 0, W, H); return [c, x]; };
+    const meas = document.createElement('canvas').getContext('2d'); meas.direction = 'rtl';
+    // قياس رأس الصفحة الأولى
+    meas.font = '700 104px Amiri'; const tl = stWrap(meas, a.title, TW);
+    const hTop = 120, yKick = hTop + 20, yTitle0 = yKick + 70 + 104, titleLH = 135;
+    const yAu = yTitle0 + (tl.length - 1) * titleLH + 70;
+    const hdH = yAu + 150 + (titles.length ? 34 + 54 : 0) + 70;
+    const smH = 110 + 96 + 46;
+    const foot = H - 80 - 70 - 34;
+    // تقسيم النص على الصفحات
+    meas.font = '400 42px "Noto Naskh Arabic"';
+    const LH = 86, PS = 34, paras = (a.body || '').split(/\n+/).map(s => s.trim()).filter(Boolean);
+    const pages = []; let pg = { start: hdH + 80, items: [] }, y = pg.start;
+    for(const p of paras){
+      const ls = stWrap(meas, p, TW);
+      ls.forEach((l, k) => {
+        if(y + LH > foot - 20){ pages.push(pg); pg = { start: smH + 70, items: [] }; y = pg.start; }
+        pg.items.push({ words: l, y: y + 52, last: k === ls.length - 1 }); y += LH;
+      });
+      y += PS;
+    }
+    pages.push(pg);
+    const N = pages.length, out = [];
+    for(let i = 0; i < N; i++){
+      const [c, x] = mk();
+      const hh = i === 0 ? hdH : smH;
+      const g = x.createLinearGradient(W, 0, 0, hh); g.addColorStop(0, col[0]); g.addColorStop(1, col[1]); x.fillStyle = g; x.fillRect(0, 0, W, hh);
+      x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(0, 0, W, hh);
+      if(sig){ x.save(); x.globalAlpha = .10; const s = i === 0 ? 760 : 420; x.drawImage(sig, -180, -120, s, s); x.restore(); }
+      const gl = x.createLinearGradient(0, 0, W, 0); gl.addColorStop(0, 'rgba(217,181,108,0)'); gl.addColorStop(.5, GOLD); gl.addColorStop(1, 'rgba(217,181,108,0)');
+      x.fillStyle = gl; x.fillRect(0, hh - (i === 0 ? 6 : 4), W, i === 0 ? 6 : 4);
+      const medal = (cx, cy, r) => { x.save(); x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fillStyle = 'rgba(0,0,0,.3)'; x.fill(); x.lineWidth = r > 60 ? 3 : 2; x.strokeStyle = GOLD; x.stroke(); if(sig){ const s = r * 1.44; x.drawImage(sig, cx - s / 2, cy - s / 2, s, s); } x.restore(); };
+      if(i === 0){
+        x.font = '500 28px "Noto Kufi Arabic"'; x.fillStyle = GOLD; x.textAlign = 'right'; x.fillText(cat, W - M, yKick + 20);
+        const kw = x.measureText(cat).width; x.fillStyle = 'rgba(217,181,108,.55)'; x.fillRect(M, yKick + 8, TW - kw - 20, 1);
+        x.font = '700 104px Amiri'; x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.4)'; x.shadowBlur = 24;
+        tl.forEach((l, k) => { x.textAlign = 'right'; x.fillText(l.join(' '), W - M, yTitle0 + k * titleLH); }); x.shadowBlur = 0;
+        medal(W - M - 75, yAu + 75, 75);
+        x.textAlign = 'right'; x.font = '600 50px "Noto Naskh Arabic"'; x.fillStyle = '#fff'; x.fillText(name, W - M - 180, yAu + 70);
+        x.font = '500 26px "Noto Kufi Arabic"'; x.fillStyle = '#e6d6b8'; x.fillText(sub, W - M - 180, yAu + 118);
+        if(titles.length){ let tx = W - M; const ty = yAu + 150 + 34; x.font = '500 24px "Noto Kufi Arabic"';
+          titles.forEach(t => { const tw = x.measureText(t).width + 48; if(tx - tw < M) return; x.fillStyle = 'rgba(0,0,0,.2)'; x.fillRect(tx - tw, ty, tw, 50); x.strokeStyle = 'rgba(217,181,108,.8)'; x.lineWidth = 1.5; x.strokeRect(tx - tw, ty, tw, 50); x.fillStyle = GOLD; x.textAlign = 'center'; x.fillText(t, tx - tw / 2, ty + 34); tx -= tw + 12; }); }
+      } else {
+        medal(W - M - 48, 110 + 48, 48);
+        x.textAlign = 'right'; x.font = '700 48px Amiri'; x.fillStyle = '#fff';
+        let tt = a.title; while(x.measureText(tt).width > TW - 130 && tt.length > 4) tt = tt.slice(0, -2); if(tt !== a.title) tt += '…';
+        x.fillText(tt, W - M - 122, 110 + 46);
+        x.font = '500 24px "Noto Kufi Arabic"'; x.fillStyle = '#e6d6b8'; x.fillText([name, pp && pp.family].filter(Boolean).join(' · '), W - M - 122, 110 + 88);
+      }
+      x.font = '400 42px "Noto Naskh Arabic"'; x.fillStyle = INK;
+      pages[i].items.forEach(it => stLine(x, it.words, W - M, it.y, TW, !it.last));
+      x.fillStyle = 'rgba(217,181,108,.4)'; x.fillRect(M, foot, TW, 1);
+      x.textAlign = 'right'; x.font = '500 26px "Noto Kufi Arabic"'; x.fillStyle = MUT; x.fillText('صفحة ' + (i + 1) + ' من ' + N, W - M, foot + 70);
+      x.textAlign = 'left'; x.font = '700 40px Amiri'; x.fillStyle = GOLD; x.fillText('عالم الجليد والنار', M, foot + 58);
+      x.direction = 'ltr'; x.font = '500 23px "Noto Kufi Arabic"'; x.fillStyle = MUT; x.fillText('westeros-world.pages.dev', M, foot + 96); x.direction = 'rtl';
+      out.push(await new Promise(r => c.toBlob(r, 'image/jpeg', .92)));
+    }
+    const base = (a.title || 'مقال').replace(/[^\p{L}\p{N} _-]/gu, '').trim().slice(0, 40) || 'مقال';
+    const files = out.map((b, k) => new File([b], `${base} ${k + 1}.jpg`, { type: 'image/jpeg' }));
+    if(navigator.canShare && /Android|iPhone|iPad/i.test(navigator.userAgent) && navigator.canShare({ files })){
+      try{ await navigator.share({ files, title: a.title }); }catch(e){}
+    } else {
+      for(const f of files){ const u = URL.createObjectURL(f), l = document.createElement('a'); l.href = u; l.download = f.name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); await new Promise(r => setTimeout(r, 400)); }
+    }
+    toast(N === 1 ? 'جُهّزت صورة المقال' : 'جُهّزت ' + arN(N) + ' صور للمقال');
+  }catch(e){ uiAlert('تعذّر تجهيز الصور: ' + (e.message || e), 'تنزيل المقال'); }
+  if(btn){ btn.disabled = false; btn.innerHTML = btn.dataset.t; }
+}
 let CUR_ART = null, CUR_SHARE = null;
 function shareX(){
   if(!CUR_SHARE) return;
