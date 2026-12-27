@@ -875,6 +875,12 @@
   .aplfz-on{padding:10px 12px;border-radius:12px;border:1px solid rgba(231,128,107,.5);background:rgba(231,128,107,.1);color:#e7806b;font-family:var(--fh);margin-bottom:8px;text-align:center} #aplFz input{margin:8px 0}
   .gat{display:flex;gap:6px;margin:6px 0 10px} .gat button{padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--text);font:inherit;cursor:pointer} .gat button.on{background:var(--gold);color:#1a1306;border-color:var(--gold)}
   .galords{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px} .galords > *{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.15);color:var(--text);font:inherit;font-size:13px} .galords button{cursor:pointer} .galords button:hover{border-color:var(--gold)} .galords img{width:20px;height:20px;object-fit:contain} .galords small{color:var(--muted)}
+  .rlmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px} .rlm{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:rgba(0,0,0,.15)}
+  .rlm-h{display:flex;align-items:baseline;gap:8px} .rlm-h b{font-family:var(--fh);font-size:17px;color:#f0dcae} .rlm-h small{color:var(--muted);font-size:12px}
+  .rlm-l{display:flex;align-items:center;gap:10px;margin:10px 0} .rlm-l b{display:block;font-family:var(--fh)} .rlm-l small{color:var(--muted);font-size:12px}
+  .rlm-b{display:flex;flex-wrap:wrap;gap:6px;align-items:center} .rlm-b .btn{width:auto;margin:0} .rlm-b select{width:auto;margin:0;height:34px;padding:0 10px}
+  .rlm-x{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center} .rlm-x small{color:#e7806b;font-size:12px;width:100%} .rlm-x span{font-size:12.5px;padding:3px 10px;border-radius:999px;border:1px solid rgba(231,128,107,.5);display:inline-flex;gap:6px;align-items:center} .rlm-x button{background:none;border:0;color:#e7806b;cursor:pointer;font:inherit}
+  .rlm-p{margin-top:10px} .rlm-p input{margin:0 0 6px} .rlm-pl{display:grid;gap:5px;max-height:280px;overflow:auto}
   .tha{border:1px solid rgba(231,128,107,.35);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:rgba(60,20,15,.18)} .tha.done{border-color:var(--line);background:rgba(0,0,0,.14)}
   .tha-h{display:flex;align-items:center;gap:12px;margin-bottom:10px} .tha-h > div{flex:1} .tha-h b{display:block;font-family:var(--fh);font-size:16px;color:#f0dcae} .tha-h small{color:var(--muted);font-size:13px}
   .tha-l{display:grid;gap:6px} .tha-r{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);flex-wrap:wrap} .tha-r.ok{border-color:rgba(143,209,158,.4)} .tha-r.bad{border-color:rgba(231,128,107,.45)}
@@ -2193,6 +2199,7 @@
       <button data-p="tourney" onclick="admPane('tourney')"><i class="aic" data-ic="trophy"></i><span>البطولة</span><em class="anb hidden" id="admTnN"></em></button>
       <button data-p="kwar" onclick="admPane('kwar')"><i class="aic" data-ic="swords"></i><span>حرب الممالك</span><em class="anb hidden" id="admKwN"></em></button>
       <button data-p="threats" onclick="admPane('threats')"><i class="aic" data-ic="skull"></i><span>تقارير التهديدات</span><em class="anb hidden" id="admThN"></em></button>
+      <button data-p="realms" onclick="admPane('realms')"><i class="aic" data-ic="castle"></i><span>سيادة الممالك</span></button>
       <button data-p="court" onclick="admPane('court')"><i class="aic" data-ic="crown"></i><span>العرش والبلاط</span><em class="anb hidden" id="admCtN"></em></button>
       <button data-p="famreq" onclick="admPane('famreq')"><i class="aic" data-ic="shield"></i><span>طلبات تغيير العائلة</span><em class="anb hidden" id="admFrN"></em></button>
       <button data-p="estates" onclick="admPane('estates')"><i class="aic" data-ic="castle"></i><span>الإقطاعيات</span><em class="anb hidden" id="admEsN"></em></button>
@@ -2278,6 +2285,7 @@
    <div class="apane" data-p="prison"><h3 class="aph">السجون</h3><div class="sub">الأسرى في سجون اللاعبين، والفديات، وسجلها ورسائلها</div><div id="praBox"></div></div>
    <div class="apane" data-p="kwar"><h3 class="aph">حرب الممالك</h3><div class="sub">المجالس الحربية، وجيوش الممالك ومتبرعوها، والمعارك ونتائجها</div><div id="kwaBox"></div></div>
    <div class="apane" data-p="threats"><h3 class="aph">تقارير التهديدات</h3><div class="sub">كل تهديد: القلاع التي أُنذرت، وقوة الغزاة، ودفاع كل قلعة، ومن صدّهم ومن خسر وكم</div><div id="thaBox"></div></div>
+   <div class="apane" data-p="realms"><h3 class="aph">سيادة الممالك</h3><div class="sub">سيد كل مملكة صاحب أقوى جيش فيها. تستطيع أن تعيّن سيداً بنفسك، أو تعزل السيد الحالي وتمنعه من سيادتها مدة تحددها</div><div id="rlmBox"></div></div>
    <div class="apane" data-p="court"><h3 class="aph">العرش والبلاط</h3><div class="sub">الملك، ويد الملك الذي يعيّنه، والمجلس الصغير، وسجل التعيينات</div><div id="ctBox"></div></div>
    <div class="apane" data-p="famreq"><h3 class="aph">طلبات تغيير العائلة</h3><div class="sub">اللاعبون الذين يطلبون الانتقال إلى عائلة أخرى. الرسوم ونسبة النفوذ والمهلة في الإعدادات ← العائلات</div><div id="frBox"></div></div>
    <div class="apane" data-p="estates"><h3 class="aph">الإقطاعيات</h3><div class="sub">إقطاعيات اللاعبين وأسماؤها، والشراء والترقية والجمع وبيع الموارد</div><div id="esaBox"></div></div>
@@ -3507,6 +3515,7 @@ function admPane(p){
   if(p === 'kwar') loadAdminKwar();
   if(p === 'famreq') loadAdminFamReq();
   if(p === 'court') loadAdminCourt();
+  if(p === 'realms') loadAdminRealms();
   if(p === 'threats'){ loadThreatReports(); if(CHATN.threats){ CHATN.threats = 0; sb.rpc('admin_chat_seen', { p_kind: 'threats', p_a: null }).then(() => updateAdmBadges()); } }
   if(p === 'estates'){ loadAdminEstates(); if(CHATN.estates){ CHATN.estates = 0; sb.rpc('admin_chat_seen', { p_kind: 'estates', p_a: null }).then(() => updateAdmBadges()); } }
   if(p === 'tourney'){ loadAdminTourney(); if(CHATN.tourney || CHATN.tknight){ const a = CHATN.tourney, b = CHATN.tknight; CHATN.tourney = 0; CHATN.tknight = 0; Promise.all([a ? sb.rpc('admin_chat_seen', { p_kind: 'tourney', p_a: null }) : null, b ? sb.rpc('admin_chat_seen', { p_kind: 'tknight', p_a: null }) : null]).then(() => updateAdmBadges()); } }
@@ -5947,6 +5956,44 @@ async function loadAdminCourt(){
     <div class="esal">${(d.log || []).map(l => `<div class="esa-g"><time>${agoAr(l.at)}</time><span>${l.action === 'set' ? `عيّن الملك <b>${esc(l.king || '')}</b> ${esc(l.hand || '')} يداً له` : `أعفى الملك <b>${esc(l.king || '')}</b> يده ${esc(l.hand || '')}`}</span></div>`).join('') || '<div class="empty">لا تعيينات بعد</div>'}</div>`;
   if(CHATN.court){ CHATN.court = 0; sb.rpc('admin_chat_seen', { p_kind: 'court', p_a: null }).then(() => updateAdmBadges()); }
 }
+// ===== إدارة سيادة الممالك =====
+let RLM = [];
+async function loadAdminRealms(){
+  const box = $('rlmBox'); if(!box) return;
+  const [{ data, error }] = await Promise.all([sb.rpc('admin_realms'), sigilColors()]);
+  if(error){ box.innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
+  RLM = data || [];
+  box.innerHTML = `<div class="rlmg">${RLM.map((r, i) => `<div class="rlm" id="rlm${i}">
+    <div class="rlm-h"><b>${esc(r.region)}</b><small>${esc(r.title_m || '')}</small></div>
+    ${r.lord ? `<div class="rlm-l"><span class="ilsg" style="--grad:${gradFor(r.lord.family_code)}"><img src="sigils/${r.lord.family_code}.webp" alt="" onerror="this.remove()"></span><span><b>${esc(r.lord.name)}</b><small>${r.appointed ? 'بتعيين المايستر الأكبر' : 'صاحب أقوى جيش'}</small></span></div>` : '<div class="rlm-l"><span class="meta">لا سيد الآن</span></div>'}
+    <div class="rlm-b"><button class="btn small" onclick="rlmPick(${i})">عيّن سيداً</button>
+      ${r.lord ? `<select id="rlmD${i}"><option value="7">أسبوع</option><option value="14">أسبوعان</option><option value="30" selected>شهر</option><option value="90">3 أشهر</option><option value="3650">حتى إشعار آخر</option></select><button class="btn small ghost" style="color:#e7806b" onclick="rlmDepose(${i})">اعزله</button>` : ''}
+      ${r.appointed ? `<button class="btn small ghost" onclick="rlmAuto(${i})">أعدها لأقوى جيش</button>` : ''}</div>
+    ${(r.bans || []).length ? `<div class="rlm-x"><small>معزولون لا يحكمونها:</small>${r.bans.map(b => `<span>${esc(b.name)} · ${b.until === 'infinity' ? 'حتى إشعار آخر' : 'حتى ' + fmtDate(b.until)}<button onclick="rlmUnban('${b.id}')" title="رفع العزل">✕</button></span>`).join('')}</div>` : ''}
+    <div class="rlm-p hidden" id="rlmP${i}"><input placeholder="ابحث عن لاعب من عائلات ${esc(r.region)}" oninput="rlmFilter(${i}, this.value)"><div class="rlm-pl" id="rlmPL${i}"></div></div>
+  </div>`).join('')}</div>`;
+}
+function rlmPick(i){ const p = $('rlmP' + i); p.classList.toggle('hidden'); if(!p.classList.contains('hidden')){ rlmFilter(i, ''); p.querySelector('input').focus(); } }
+function rlmFilter(i, q){
+  const r = RLM[i], rows = (r.players || []).filter(u => !q || u.name.includes(q) || (u.family || '').includes(q));
+  $('rlmPL' + i).innerHTML = rows.slice(0, 60).map(u => `<button type="button" class="khp" onclick="rlmSet(${i}, '${u.id}')"><span class="ilsg" style="--grad:${gradFor(u.family_code)}"><img src="sigils/${u.family_code}.webp" alt="" onerror="this.remove()"></span><span><b>${esc(u.name)}</b><small>${esc(u.family || '')} · قوة ${arN(u.power)}</small></span><em>عيّنه</em></button>`).join('') || '<div class="meta">لا لاعب بهذا الاسم</div>';
+}
+async function rlmSet(i, uid){
+  const r = RLM[i], u = r.players.find(x => x.id === uid);
+  if(!(await uiConfirm(`يصبح ${u.name} سيد ${r.region}، ويبقى سيدها حتى تعزله أو تعيدها لأقوى جيش، مهما كانت قوة جيشه.`, 'تعيين سيد المملكة', 'عيّن'))) return;
+  const { error } = await sb.rpc('admin_set_region_lord', { p_region: r.region, p_user: uid });
+  if(error){ uiAlert(cleanErr(error), 'تعذّر'); return; } toast('أصبح ' + u.name + ' سيد ' + r.region); loadAdminRealms();
+}
+async function rlmDepose(i){
+  const r = RLM[i], d = Number($('rlmD' + i).value), dl = $('rlmD' + i).selectedOptions[0].textContent;
+  if(!(await uiConfirm(`يُعزل ${r.lord.name} عن سيادة ${r.region}، ولا يعود إليها ${d >= 3650 ? 'حتى إشعار آخر' : 'قبل ' + dl} ولو صار جيشه الأقوى. وتنتقل السيادة إلى صاحب أقوى جيش بعده، وتصله رسالة بالعزل.`, 'عزل سيد المملكة', 'اعزله'))) return;
+  const { error } = await sb.rpc('admin_depose_region_lord', { p_region: r.region, p_days: d });
+  if(error){ uiAlert(cleanErr(error), 'تعذّر'); return; } toast('عُزل ' + r.lord.name); loadAdminRealms();
+}
+async function rlmAuto(i){ const r = RLM[i]; if(!(await uiConfirm('تعود سيادة ' + r.region + ' إلى صاحب أقوى جيش فيها.', 'سيادة ' + r.region, 'أعدها'))) return;
+  const { error } = await sb.rpc('admin_clear_region_override', { p_region: r.region }); if(error){ uiAlert(cleanErr(error), 'تعذّر'); return; } loadAdminRealms(); }
+async function rlmUnban(uid){ if(!(await uiConfirm('يُرفع العزل، ويعود اللاعب يُحسب في سيادة مملكته.', 'رفع العزل', 'ارفع'))) return;
+  const { error } = await sb.rpc('admin_unban_region_lord', { p_user: uid }); if(error){ uiAlert(cleanErr(error), 'تعذّر'); return; } loadAdminRealms(); }
 // ===== إدارة سيادة العائلات =====
 async function setHead(fam, uid, name){
   if(!(await uiConfirm('تعيين ' + name + ' سيداً للعائلة؟ تصله رسالة بذلك، ويبقى سيدها حتى تعزله.', 'تعيين سيد العائلة', 'تعيين'))) return;
