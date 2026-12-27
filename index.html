@@ -5952,7 +5952,7 @@ async function loadAdminFamReq(){
   const [{ data, error }] = await Promise.all([sb.rpc('admin_family_requests'), sigilColors()]);
   if(error){ box.innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
   const rows = data || [], pend = rows.filter(r => r.status === 'pending'), done = rows.filter(r => r.status !== 'pending');
-  const st = { approved: ['قُبل', 'ok'], rejected: ['رُفض', 'red'], cancelled: ['ألغاه اللاعب', ''] };
+  const st = { approved: ['قُبل', 'ok'], rejected: ['رُفض', 'red'], cancelled: ['ألغاه اللاعب', ''], manual: ['نقله المايستر يدوياً', ''] };
   const fl = (c, n) => `<span class="frfam"><img src="sigils/${c}.webp" alt="" onerror="this.remove()">${esc(n || '—')}</span>`;
   box.innerHTML = `<div class="tnsec"><h3>طلبات تنتظر قرارك</h3><span>${arN(pend.length)}</span></div>
     ${pend.map(r => `<div class="frq"><div class="frq-h"><b>${esc(r.name)}</b><span class="frq-m">${fl(r.from_family, r.from_name)}<i>←</i>${fl(r.to_family, r.to_name)}</span><time>${agoAr(r.created_at)}</time></div>
