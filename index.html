@@ -881,6 +881,7 @@
   .rlm-b{display:flex;flex-wrap:wrap;gap:6px;align-items:center} .rlm-b .btn{width:auto;margin:0} .rlm-b select{width:auto;margin:0;height:34px;padding:0 10px}
   .rlm-x{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center} .rlm-x small{color:#e7806b;font-size:12px;width:100%} .rlm-x span{font-size:12.5px;padding:3px 10px;border-radius:999px;border:1px solid rgba(231,128,107,.5);display:inline-flex;gap:6px;align-items:center} .rlm-x button{background:none;border:0;color:#e7806b;cursor:pointer;font:inherit}
   .rlm-p{margin-top:10px} .rlm-p input{margin:0 0 6px} .rlm-pl{display:grid;gap:5px;max-height:280px;overflow:auto}
+  .kwb-h{text-align:center;color:#e8c47e;font-family:var(--fh);margin:8px 0 4px;display:flex;justify-content:center;gap:6px;align-items:center} .kwb-h .ic{width:16px;height:16px}
   .tha{border:1px solid rgba(231,128,107,.35);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:rgba(60,20,15,.18)} .tha.done{border-color:var(--line);background:rgba(0,0,0,.14)}
   .tha-h{display:flex;align-items:center;gap:12px;margin-bottom:10px} .tha-h > div{flex:1} .tha-h b{display:block;font-family:var(--fh);font-size:16px;color:#f0dcae} .tha-h small{color:var(--muted);font-size:13px}
   .tha-l{display:grid;gap:6px} .tha-r{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);flex-wrap:wrap} .tha-r.ok{border-color:rgba(143,209,158,.4)} .tha-r.bad{border-color:rgba(231,128,107,.45)}
@@ -5792,7 +5793,7 @@ async function loadKwar(){
   if(error || !data){ box.innerHTML = `<div class="empty">${esc(error ? cleanErr(error) : '…')}</div>`; return; }
   KW = data; const s = data.season, ks = data.kingdoms || [], bs = data.battles || [], my = ks.find(k => k.region === data.region) || {};
   let role = '';
-  if(me && me.id === KING_ID) role += `<div class="kwcard"><h3>${icon('crown')} ${KING_F ? 'الملكة' : 'الملك'} فوق الممالك</h3><p>العرش الحديدي فوق الممالك كلها، فلا يشارك ${KING_F ? 'الملكة' : 'الملك'} في حرب الممالك ولا يتبرع بجنوده، ويتابع الحرب من هنا.</p></div>`;
+  if(me && me.id === KING_ID) role += `<div class="kwcard"><h3>${icon('crown')} ${KING_F ? 'الملكة' : 'الملك'} فوق الممالك</h3><p>العرش الحديدي فوق الممالك كلها، فلا ${KING_F ? 'تشارك الملكة' : 'يشارك الملك'} في حرب الممالك ولا ${KING_F ? 'تتبرع' : 'يتبرع'} بالجنود. لكن ${KING_F ? 'لكِ' : 'لك'} أن ${KING_F ? 'تكرّمي' : 'تكرّم'} كل مملكة منتصرة من قائمة المعارك أدناه، فيصل متبرعيها مرسوم ملكي وهدية من خزينة التاج.</p></div>`;
   if(s && data.invite){ const i = data.invite;
     role += `<div class="kwcard kwact"><h3>${icon('crown')} دعوة إلى المجلس الحربي</h3><p>${esc(i.lord)}، سيد ${esc(i.region)}، يدعوك إلى مجلسه الحربي. إذا قبلت واكتمل المجلس، فُتح التجنيد في تحالف عائلتك يوماً كاملاً.</p>
       <div class="kwrow"><span class="meta2">تنقضي الدعوة بعد</span>${cdx(i.expires_at, 'kwar')}</div>
@@ -5847,10 +5848,16 @@ function kwBattle(b){
   return `<div class="kwb ${done ? 'done' : ''}">${done ? `<div class="kwbimg" style="background-image:url(art/kwar/${KW && b.winner === KW.region ? 'victory' : b.attacker === (KW && KW.region) || b.defender === (KW && KW.region) ? 'defeat' : 'victory'}.webp)"></div>` : ''}
     <div class="kwb-t"><b>${esc(b.attacker)}</b><span>⚔</span><b>${esc(b.defender)}</b></div>
     ${done ? `<div class="kwb-w">انتصرت ${esc(b.winner)}${b.met ? '' : ' · لم تخرج ' + esc(b.defender) + ' للقاء المهاجمين'}</div>
-      <div class="kwb-l"><span>خسائر ${esc(b.attacker)}: ${kwLoss(b.a_losses)}</span><span>خسائر ${esc(b.defender)}: ${kwLoss(b.d_losses)}</span></div>`
+      <div class="kwb-l"><span>خسائر ${esc(b.attacker)}: ${kwLoss(b.a_losses)}</span><span>خسائر ${esc(b.defender)}: ${kwLoss(b.d_losses)}</span></div>
+      ${b.honored ? `<div class="kwb-h">${icon('crown')} ${KING_F ? 'كرّمتها الملكة' : 'كرّمها الملك'}</div>` : me && me.id === KING_ID ? `<div class="kwbtns" style="justify-content:center"><button class="btn small" onclick="kwHonor(${b.id}, this.dataset.w)" data-w="${esc(b.winner)}">${icon('crown')} كرّم جيش ${esc(b.winner)}</button></div>` : ''}`
       : `<div class="kwrow"><span class="meta2">${b.met ? 'خرجت ' + esc(b.defender) + ' للقائهم' : 'الجيش يزحف'} · المعركة بعد</span>${cdx(b.strike_at, 'kwar')}</div>`}</div>`;
 }
 async function kwCall(fn, args, ok){ const { error } = await sb.rpc(fn, args || {}); if(error){ uiAlert(cleanErr(error), 'تعذّر'); return false; } if(ok) toast(ok); loadKwar(); return true; }
+async function kwHonor(id, w){
+  if(!(await uiConfirm('تكرّم جيش ' + w + ' على نصره، فيصل كل من تبرع بجنوده فيه مرسوم ملكي وهدية من خزينة التاج، ويُعلن ذلك في المغدفة باسمك.', 'تكريم المنتصرين', 'كرّمهم'))) return;
+  const { data, error } = await sb.rpc('king_kw_honor', { p_battle: id });
+  if(error){ uiAlert(cleanErr(error), 'تعذّر'); return; } toast('كُرّم ' + arN(data || 0) + ' من جيش ' + w); loadKwar();
+}
 async function kwJoin(){ if(await uiConfirm('تنضم مملكتك إلى حرب هذا الأسبوع، ثم تجمع مجلسك الحربي.', 'الانضمام إلى الحرب', 'أعلن الانضمام')) kwCall('kw_join', null, 'انضمت مملكتك إلى الحرب'); }
 async function kwInvite(id){ kwCall('kw_invite', { p_head: id }, 'أُرسلت الدعوة'); }
 async function kwRespond(id, ok){ if(!ok && !(await uiConfirm('تعتذر عن المجلس الحربي، فيختار سيد المملكة غيرك.', 'الاعتذار', 'اعتذر'))) return; kwCall('kw_respond', { p_invite: id, p_accept: ok }, ok ? 'انضممت إلى المجلس الحربي' : 'اعتذرت'); }
