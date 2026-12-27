@@ -1487,6 +1487,11 @@
   .dcard{padding:16px 18px;margin:0 0 14px;border-radius:14px;border:1px solid rgba(232,196,126,.35);background:linear-gradient(180deg,rgba(110,29,29,.22),rgba(20,10,10,.3))}
   .dcard h4{margin:0 0 6px;font-family:var(--fh);font-size:15px;color:#f3d798} .dcard p{margin:6px 0;white-space:pre-line;line-height:1.9;font-size:14px}
   .dcard .meta2{font-size:12.5px;color:var(--muted)} .dcard .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  #suspOv{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 30%,rgba(60,20,16,.92),rgba(6,8,12,.97))}
+  .suspc{width:min(520px,100%);padding:30px 26px;border-radius:20px;border:1px solid rgba(231,128,107,.45);background:rgba(16,20,26,.92);text-align:center;display:grid;gap:10px}
+  .suspc h2{margin:0;font-family:var(--fh);color:#f0d9a8;font-size:26px} .suspc p{margin:0;color:#e7edf2;line-height:1.9} .suspr{color:#e7806b !important}
+  .suspi{width:64px;height:64px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:30px;color:#e7806b;border:1px solid rgba(231,128,107,.5);background:rgba(231,128,107,.08)}
+  .suspc textarea{margin:6px 0 0;min-height:90px;height:90px} .suspb{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .kpen{background:linear-gradient(135deg,#dfe9f2,#8fb3cf)!important;color:#14283a!important}
   .kdl{border:1px solid rgba(232,196,126,.45)} .kdl .kdh{display:flex;align-items:center;gap:16px;padding:20px 22px;background:radial-gradient(120% 140% at 85% 50%,rgba(255,255,255,.14),transparent 55%),linear-gradient(90deg,rgba(0,0,0,.05),rgba(0,0,0,.55)),var(--grad,#3a2f16);color:#fff;border-bottom:1px solid rgba(232,196,126,.4)}
   .kdl .kdh img{width:60px;height:60px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))} .kdl .kdh span.kdt{display:block;font-family:var(--fh);font-size:13px;color:#f1d79a;margin-bottom:4px} .kdl .kdh b{font-family:var(--fh);font-size:19px}
@@ -2526,6 +2531,7 @@ async function refreshMe(){
   if(!session){ me = null; myLikes = new Set(); return; }
   const { data } = await sb.rpc('my_profile');
   me = data || null;
+  suspGate();
   if(me){
     const { data: l } = await sb.from('likes').select('article_id').eq('user_id', me.id);
     myLikes = new Set((l||[]).map(x => x.article_id));
@@ -2780,6 +2786,26 @@ async function doLogin(){
 }
 $('loginBox').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
 
+function suspGate(){
+  const on = me && !me.is_admin && me.suspend_until && new Date(me.suspend_until) > Date.now();
+  let ov = $('suspOv');
+  if(!on){ if(ov) ov.remove(); return; }
+  if(!ov){ ov = document.createElement('div'); ov.id = 'suspOv'; document.body.appendChild(ov); }
+  const u = new Date(me.suspend_until);
+  ov.innerHTML = `<div class="suspc"><span class="suspi">${icon('shield')}</span><h2>حسابك موقوف</h2>
+    <p>حتى ${u.toLocaleDateString('ar', { weekday:'long', day:'numeric', month:'long' })}، الساعة ${u.toLocaleTimeString('ar', { hour:'numeric', minute:'2-digit' })}</p>
+    ${me.suspend_note ? `<p class="suspr">السبب: ${esc(me.suspend_note)}</p>` : ''}
+    <p class="meta">يعود إليك كل ما في اللعبة عند انتهاء المدة. ولك أن تراسل المايستر الأكبر.</p>
+    <textarea id="suspMsg" rows="3" maxlength="2000" placeholder="رسالتك إلى المايستر الأكبر"></textarea>
+    <div class="suspb"><button type="button" class="btn" onclick="suspSend()">أرسل</button><button type="button" class="btn ghost" onclick="logout()">خروج</button></div>
+    <div class="msg" id="suspM"></div></div>`;
+}
+async function suspSend(){
+  const v = ($('suspMsg').value || '').trim(), m = $('suspM'); if(!v) return;
+  const { error } = await sb.rpc('send_to_maester', { p_body: v });
+  if(error){ m.textContent = cleanErr(error); m.className = 'msg err'; return; }
+  $('suspMsg').value = ''; m.textContent = 'وصلت رسالتك إلى المايستر الأكبر'; m.className = 'msg ok';
+}
 async function logout(){
   await sb.auth.signOut();
   me = null; myLikes = new Set(); TITLES = null; resetAuthForms(); updateNav();
@@ -4584,6 +4610,10 @@ async function adminPlayer(id){
         <div class="meta" style="margin-bottom:8px">المجمّد لا يكتب المقالات، ويبقى يلعب كل شيء آخر</div>
         <div id="aplFz"></div>
         <div class="msg" id="aplFMsg"></div>
+        <h4 class="aplh aplpen-h">${icon('shield')} إيقاف مؤقت</h4>
+        <div class="meta" style="margin-bottom:8px">الموقوف لا يدخل اللعبة حتى تنتهي المدة، ثم يُرفع الإيقاف تلقائياً</div>
+        <div id="aplSp"></div>
+        <div class="msg" id="aplSMsg"></div>
         ${approvedArtsHtml(arts)}
       </section>
       <section class="aplchat">
@@ -4593,7 +4623,26 @@ async function adminPlayer(id){
       </section>
     </div>`;
   $('aplConv').scrollTop = 1e9;
-  aplFzRender(id);
+  aplFzRender(id); aplSpRender(id);
+}
+async function aplSpRender(id){
+  const box = $('aplSp'); if(!box) return;
+  const { data: s } = await sb.rpc('admin_suspension', { p_player: id });
+  const on = s && s.until && new Date(s.until) > Date.now();
+  box.innerHTML = s && s.banned && !s.until ? '<div class="aplfz-on">موقوف إيقافاً دائماً</div>'
+    : on ? `<div class="aplfz-on">موقوف حتى ${fmtDate(s.until)} ${new Date(s.until).toLocaleTimeString('ar', { hour:'numeric', minute:'2-digit' })}${s.note ? '<br><small>' + esc(s.note) + '</small>' : ''}</div><button type="button" class="btn full ghost" onclick="aplSuspend('${id}', 0)">ارفع الإيقاف</button>`
+    : `<div class="aplu"><select id="aplSpD"><option value="1">يوم واحد</option><option value="3" selected>3 أيام</option><option value="7">أسبوع</option><option value="14">أسبوعان</option><option value="30">شهر</option></select></div>
+      <input id="aplSpN" maxlength="300" placeholder="سبب الإيقاف، يصله مع الرسالة (اختياري)"><button type="button" class="btn full aplpen-b" onclick="aplSuspend('${id}', Number($('aplSpD').value))">أوقف الحساب</button>`;
+}
+async function aplSuspend(id, days){
+  const m = $('aplSMsg');
+  if(!(await uiConfirm(days ? 'يُوقف الحساب فلا يدخل اللاعب اللعبة حتى تنتهي المدة، وتصله رسالة منك في محادثتكما.' : 'يُرفع الإيقاف، ويعود اللاعب إلى اللعبة، وتصله رسالة بذلك.', days ? 'إيقاف مؤقت' : 'رفع الإيقاف', days ? 'أوقفه' : 'ارفعه', !!days))) return;
+  const { error } = await sb.rpc('admin_suspend', { p_player: id, p_days: days, p_note: ($('aplSpN') && $('aplSpN').value.trim()) || null });
+  if(error){ m.textContent = cleanErr(error); m.className = 'msg err'; return; }
+  m.textContent = days ? 'أُوقف الحساب، ووصلته رسالة بذلك' : 'رُفع الإيقاف، ووصلته رسالة بذلك'; m.className = 'msg ok';
+  const { data: th } = await sb.rpc('admin_mail_thread', { p_player: id }), lm = (th || []).filter(x => x.mine).pop();
+  if(lm){ $('aplConv').querySelector('.aplnone')?.remove(); $('aplConv').insertAdjacentHTML('beforeend', `<div class="ambub me"><span class="amwho">${maesterMark()}المايستر الأكبر</span><div class="ambody">${dmCard(lm.body, true)}</div><time>الآن</time></div>`); $('aplConv').scrollTop = 1e9; }
+  aplSpRender(id);
 }
 async function aplFzRender(id){
   const box = $('aplFz'); if(!box) return;
@@ -5669,7 +5718,7 @@ async function removePub(id){
     if(!(await uiConfirm('يُحذف المقال وتُسترد مكافأته، ويُخصم من صاحبه جزء من خزينته وموارده ونفوذه بالنسبة المحددة في الإعدادات، وتصله رسالة من قائد العباءات الذهبية بما خُصم منه.', 'عقوبة الذكاء الاصطناعي', 'طبّق العقوبة'))) return;
     const { data: r, error: e2 } = await sb.rpc('admin_ai_article', { p_id: id, p_note: RJ_NOTE || null });
     if(e2){ uiAlert(cleanErr(e2), 'تعذّر'); return; }
-    await uiModal({ title: 'طُبّقت العقوبة', sub: 'حُذف المقال واستُردت مكافأته، وخُصم من ' + (r.name || 'صاحبه') + ':', iconName: 'shield',
+    await uiModal({ title: 'طُبّقت العقوبة', sub: 'حُذف المقال واستُردت مكافأته، وخُصم من ' + (r.name || 'صاحبه') + ':' + (r.suspend_until ? ' وأُوقف حسابه حتى ' + fmtDate(r.suspend_until) + ' ' + new Date(r.suspend_until).toLocaleTimeString('ar', { hour:'numeric', minute:'2-digit' }) : ''), iconName: 'shield',
       html: `<div class="aipen"><div><span>الخزينة</span><b>${coinsHtml(r.coins)}</b></div><div><span>الخشب</span><b>${arN(r.wood)}</b></div><div><span>الحديد</span><b>${arN(r.iron)}</b></div><div><span>الحبوب</span><b>${arN(r.grain)}</b></div><div><span>الخيول</span><b>${arN(r.horses)}</b></div><div><span>النفوذ</span><b>${arN(r.influence)}</b></div></div><p class="meta" style="margin-top:10px">وصلته رسالة من قائد العباءات الذهبية بما خُصم منه، دون رقم النفوذ.</p>`,
       buttons: [{ label: 'حسناً', value: true }] });
     if($('pbList') && $('pbList').offsetParent) loadPub(); return;
