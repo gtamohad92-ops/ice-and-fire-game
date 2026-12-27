@@ -887,6 +887,7 @@
   .trs-tot{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px;font-size:13px;color:#d9b86f} .trs-t{border:1px solid var(--line);border-radius:14px;overflow:hidden}
   .trs-r{display:grid;grid-template-columns:44px minmax(160px,1.6fr) 1.2fr repeat(4,.7fr);gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);font-size:13.5px;cursor:pointer} .trs-r:hover{background:rgba(232,196,126,.06)} .trs-r.ban{opacity:.5}
   .trs-hd{background:rgba(0,0,0,.25);color:var(--muted);font-size:12.5px;cursor:default;position:sticky;top:0} .trs-n{display:flex;align-items:center;gap:8px;min-width:0} .trs-n img{width:22px;height:22px;object-fit:contain} .trs-n b{font-family:var(--fh)} .trs-n small{color:var(--muted);font-size:11.5px}
+  .mo-cv.new{border-color:rgba(127,211,154,.7) !important;background:rgba(127,211,154,.08) !important;box-shadow:inset 4px 0 0 #7fd39a} .mo-cv.new .nw{background:#7fd39a;color:#0d1a12;font-weight:700;padding:2px 8px;border-radius:999px;font-style:normal}
   .tha{border:1px solid rgba(231,128,107,.35);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:rgba(60,20,15,.18)} .tha.done{border-color:var(--line);background:rgba(0,0,0,.14)}
   .tha-h{display:flex;align-items:center;gap:12px;margin-bottom:10px} .tha-h > div{flex:1} .tha-h b{display:block;font-family:var(--fh);font-size:16px;color:#f0dcae} .tha-h small{color:var(--muted);font-size:13px}
   .tha-l{display:grid;gap:6px} .tha-r{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);flex-wrap:wrap} .tha-r.ok{border-color:rgba(143,209,158,.4)} .tha-r.bad{border-color:rgba(231,128,107,.45)}
@@ -6279,7 +6280,7 @@ async function loadModeration(tab){
   if(!MOD.cur && MOD.tab !== 'words'){
     const r0 = MOD.reports[0], t0 = r0 ? modThreadOfReport(r0) : MOD.threads[0];
     if(MOD.tab === 'reports' && r0 && t0) openModThread(t0.a, t0.b, r0.message_id);
-    else if(MOD.tab === 'threads' && MOD.threads[0]) openModThread(MOD.threads[0].a, MOD.threads[0].b);
+    else if(MOD.tab === 'threads' && MOD.threads[0]){ const u = MOD.threads.find(x => chatNew(x.a, x.b)) || MOD.threads[0]; openModThread(u.a, u.b); }
   } else if(MOD.cur) openModThread(MOD.cur.a, MOD.cur.b);
   updateRepCount();
 }
@@ -6307,15 +6308,16 @@ function renderModList(){
     return;
   }
   if(MOD.tab === 'words'){ box.innerHTML = '<div class="hint" style="padding:6px">أي رسالة فيها كلمة من هذه الكلمات تُرفض تلقائياً قبل أن تصل.</div>'; return; }
-  const rows = MOD.threads.filter(t => !q || (t.a_name + ' ' + t.b_name).includes(q));
-  box.innerHTML = rows.map(t => `<button type="button" class="mo-cv ${MOD.cur && MOD.cur.a === t.a && MOD.cur.b === t.b ? 'on' : ''}" onclick="openModThread('${t.a}','${t.b}')">
+  const rows = MOD.threads.filter(t => !q || (t.a_name + ' ' + t.b_name).includes(q)).sort((x, y) => (chatNew(y.a, y.b) ? 1 : 0) - (chatNew(x.a, x.b) ? 1 : 0));
+  box.innerHTML = rows.map(t => `<button type="button" class="mo-cv ${MOD.cur && MOD.cur.a === t.a && MOD.cur.b === t.b ? 'on' : ''} ${chatNew(t.a, t.b) ? 'new' : ''}" onclick="openModThread('${t.a}','${t.b}')">
       <span class="pr">${modAv(t.a_name)}${modAv(t.b_name)}</span><span class="tx"><b>${esc(t.a_name)} · ${esc(t.b_name)}</b><small>${esc(dmPreview(t.last_body || '').slice(0, 70))}</small></span>
-      <span class="rt"><time>${agoAr(t.last_at)}</time>${chatNew(t.a, t.b) ? `<i class="nw">${arN(chatNew(t.a, t.b))} جديدة</i>` : ''}${hasRep(t) ? '<i>بلاغ</i>' : ''}</span></button>`).join('') || '<div class="empty">لا توجد محادثات</div>';
+      <span class="rt"><time>${agoAr(t.last_at)}</time>${chatNew(t.a, t.b) ? `<i class="nw">${arN(chatNew(t.a, t.b))} ${Number(chatNew(t.a, t.b)) === 1 ? 'رسالة لم تقرأها' : 'رسائل لم تقرأها'}</i>` : ''}${hasRep(t) ? '<i>بلاغ</i>' : ''}</span></button>`).join('') || '<div class="empty">لا توجد محادثات</div>';
 }
 function modSwitch(t){ MOD.tab = t; MOD.cur = null; renderMod(); if(t === 'reports' && MOD.reports[0]){ const x = modThreadOfReport(MOD.reports[0]); if(x) openModThread(x.a, x.b, MOD.reports[0].message_id); } if(t === 'threads' && MOD.threads[0]) openModThread(MOD.threads[0].a, MOD.threads[0].b); }
 async function openModThread(a, b, hl){
   const t = MOD.threads.find(x => x.a === a && x.b === b) || {};
   MOD.cur = { a, b, an: t.a_name, bn: t.b_name };
+  const unread = Number(chatNew(a, b) || 0);
   if(chatNew(a, b)){ CHATN.threads = CHATN.threads.filter(x => !((x.a === a && x.b === b) || (x.a === b && x.b === a))); sb.rpc('admin_chat_seen', { p_kind: 'dm', p_a: a, p_b: b }).then(() => updateAdmBadges()); }
   renderModList();
   const main = $('moMain'); if(!main) return;
@@ -6330,7 +6332,10 @@ async function openModThread(a, b, hl){
       return sep + `<div class="mo-m ${m.from_id === a ? 'a' : 'b'} ${rp ? 'flag' : ''}" id="mom${m.id}"><span class="w">${esc(m.from_id === a ? t.a_name : t.b_name)}${rp ? ' · عليها بلاغ' : ''}</span>${dmCard(m.body, false)}<time>${new Date(m.created_at).toLocaleTimeString('ar', { hour:'numeric', minute:'2-digit' })}</time>
         <span class="mo-act">${rp ? `<button type="button" onclick="modResolve(${rp.id},false)">تجاهل البلاغ</button>` : ''}<button type="button" class="red" onclick="${rp ? `modResolve(${rp.id},true)` : `modDel(${m.id})`}">حذف</button></span></div>`; }).join('') || '<div class="empty">لا رسائل</div>'}</div>`;
   const fd = $('moFeed');
-  requestAnimationFrame(() => { const h = hl && $('mom' + hl); if(h){ h.scrollIntoView({ block: 'center' }); } else fd.scrollTop = fd.scrollHeight; });
+  if(unread && !hl){ const ms = [...fd.querySelectorAll('.mo-m')], first = ms[Math.max(0, ms.length - unread)];
+    if(first){ const dv = document.createElement('div'); dv.className = 'alnew'; dv.id = 'moNew'; dv.innerHTML = `<span>${arN(unread)} ${unread === 1 ? 'رسالة جديدة' : 'رسائل جديدة'}</span>`; first.before(dv); } }
+  const go = () => { const h = hl && $('mom' + hl), nw = $('moNew'); if(h) h.scrollIntoView({ block: 'center' }); else if(nw) fd.scrollTop = nw.offsetTop - fd.offsetTop - 12; else fd.scrollTop = fd.scrollHeight; };
+  requestAnimationFrame(go); setTimeout(go, 120); setTimeout(go, 600);
 }
 async function modDel(id){
   if(!(await uiConfirm('ستُحذف هذه الرسالة نهائياً من المحادثة.', 'حذف الرسالة؟', 'حذف', true))) return;
