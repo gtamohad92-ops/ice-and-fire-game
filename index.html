@@ -888,6 +888,14 @@
   .trs-r{display:grid;grid-template-columns:44px minmax(160px,1.6fr) 1.2fr repeat(4,.7fr);gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);font-size:13.5px;cursor:pointer} .trs-r:hover{background:rgba(232,196,126,.06)} .trs-r.ban{opacity:.5}
   .trs-hd{background:rgba(0,0,0,.25);color:var(--muted);font-size:12.5px;cursor:default;position:sticky;top:0} .trs-n{display:flex;align-items:center;gap:8px;min-width:0} .trs-n img{width:22px;height:22px;object-fit:contain} .trs-n b{font-family:var(--fh)} .trs-n small{color:var(--muted);font-size:11.5px}
   .mo-cv.new{border-color:rgba(127,211,154,.7) !important;background:rgba(127,211,154,.08) !important;box-shadow:inset 4px 0 0 #7fd39a} .mo-cv.new .nw{background:#7fd39a;color:#0d1a12;font-weight:700;padding:2px 8px;border-radius:999px;font-style:normal}
+  .slhd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px} .slr{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#cfd6dd} .slr em{font-style:normal;color:var(--muted)}
+  .slnx{display:flex;align-items:center;gap:10px;font-size:13px;color:#d9b86f} .sld{font-size:12.5px;color:var(--muted);margin:10px 0 6px}
+  .slg h5{margin:8px 0 6px;font-size:13px;color:#d9b86f;font-weight:500} .slcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+  .slc{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(90deg,color-mix(in srgb,transparent 80%,#000),transparent),rgba(0,0,0,.15);position:relative;overflow:hidden}
+  .slc::before{content:'';position:absolute;inset:0 auto 0 0;width:4px;background:var(--grad)} .slc.king{border-color:rgba(232,196,126,.6)}
+  .slc-s{width:40px;height:40px;border-radius:50%;background:var(--grad);display:grid;place-items:center;flex:none} .slc-s img{width:30px;height:30px;object-fit:contain}
+  .slc-b{flex:1;min-width:0} .slc-b small{display:block;color:#d9b86f;font-size:11.5px} .slc-b b{display:block;font-family:var(--fh);font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .slc-a{font-size:13.5px;white-space:nowrap}
+  .slold{margin-top:12px} .slold summary{cursor:pointer;color:var(--muted);font-size:13px}
   .tha{border:1px solid rgba(231,128,107,.35);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:rgba(60,20,15,.18)} .tha.done{border-color:var(--line);background:rgba(0,0,0,.14)}
   .tha-h{display:flex;align-items:center;gap:12px;margin-bottom:10px} .tha-h > div{flex:1} .tha-h b{display:block;font-family:var(--fh);font-size:16px;color:#f0dcae} .tha-h small{color:var(--muted);font-size:13px}
   .tha-l{display:grid;gap:6px} .tha-r{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);flex-wrap:wrap} .tha-r.ok{border-color:rgba(143,209,158,.4)} .tha-r.bad{border-color:rgba(231,128,107,.45)}
@@ -5985,6 +5993,21 @@ async function viewAsKing(){
 async function pvTab(k, el){ if(!PV) return; document.querySelectorAll('.pvt button').forEach(b => b.classList.toggle('on', b === el || (!el && b.textContent === 'البلاط الملكي'))); $('pvBody').innerHTML = '<div class="meta">…</div>';
   if(k === 'court') await renderCourt(); else await loadKwar(); }
 function closePv(){ if(PV) KING_F = PV._g; PV = null; const o = $('pvOv'); if(o) o.remove(); document.body.style.overflow = ''; }
+function muscatMidnight(){ const now = new Date(), m = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Muscat' })), off = now - m; const d = new Date(m); d.setHours(24, 0, 0, 0); return new Date(d.getTime() + off); }
+function salHtml(d){
+  const RG = ['الشمال','وادي آرن','أراضي الغرب','منطقة المرعى','أراضي الثالوث','جزر الحديد','أراضي العاصفة','دورن','أراضي التاج'];
+  const ttl = r => r >= 100 ? 'سيد ' + (RG[r - 101] || 'مملكة') : r === 1 ? 'الملك' : r === 2 ? 'يد الملك' : ((d.council || []).find(c => c.rank === r) || {}).title || 'عضو المجلس';
+  const all = d.salaries || [], days = [...new Set(all.map(s => s.day))].sort().reverse(), today = days[0], next = muscatMidnight().toISOString();
+  const card = s => `<div class="slc ${s.rank === 1 ? 'king' : ''}" style="--grad:${gradFor(s.family_code)}"><span class="slc-s"><img src="sigils/${s.family_code}.webp" alt="" onerror="this.remove()"></span>
+      <div class="slc-b"><small>${esc(ttl(s.rank))}</small><b>${esc(s.name || '؟')}</b></div><div class="slc-a">${coinsHtml(s.stars)}</div></div>`;
+  const grp = (rows, h) => rows.length ? `<div class="slg"><h5>${h}</h5><div class="slcs">${rows.map(card).join('')}</div></div>` : '';
+  const td = all.filter(s => s.day === today);
+  const rate = d.pay ? `<div class="slr"><span>الملك ${coinsHtml(d.pay.king)}</span><span>اليد ${coinsHtml(d.pay.hand)}</span><span>عضو المجلس ${coinsHtml(d.pay.council)}</span>${d.pay.lord != null ? `<span>سيد المملكة ${coinsHtml(d.pay.lord)}</span>` : ''}<em>كل يوم</em></div>` : '';
+  return `<div class="tnsec"><h3>رواتب البلاط وسادة الممالك</h3><span></span></div>
+    <div class="slhd">${rate}<div class="slnx"><span>الرواتب القادمة بعد</span>${cdx(next)}</div></div>
+    ${today ? `<div class="sld">صُرفت ${fmtDate(today)}</div>${grp(td.filter(s => s.rank < 100), 'البلاط الملكي')}${grp(td.filter(s => s.rank >= 100), 'سادة الممالك')}` : '<div class="empty">لم تُصرف رواتب بعد</div>'}
+    ${days.length > 1 ? `<details class="slold"><summary>الأيام السابقة</summary>${days.slice(1).map(dy => { const r = all.filter(s => s.day === dy); return `<div class="sld">${fmtDate(dy)} · ${arN(r.length)} راتباً · ${coinsHtml(r.reduce((a, s) => a + Number(s.stars || 0), 0))}</div>${grp(r.filter(s => s.rank < 100), 'البلاط الملكي')}${grp(r.filter(s => s.rank >= 100), 'سادة الممالك')}`; }).join('')}</details>` : ''}`;
+}
 // ===== لوحة العرش والبلاط =====
 async function loadAdminCourt(){
   const box = $('ctBox'); if(!box) return;
@@ -5998,9 +6021,7 @@ async function loadAdminCourt(){
     ${k ? `<button class="btn ghost" style="width:auto;margin:10px 0 4px" onclick="viewAsKing()">${icon('crown')} شاهد كما يرى الملك</button>` : ''}
     <div class="tnsec"><h3>المجلس الصغير</h3><span>يصوّت على مراسيم الملك</span></div>
     <div class="ctc">${(d.council || []).map(c => `<div class="ctr ${c.rank === 2 && h ? 'hand' : ''}"><small>${esc(c.title)}</small>${c.name ? `<div class="ctn">${sg(c.family_code)}<div><b>${esc(c.name)}</b><span>${esc(c.family || '')}</span></div></div>` : '<div class="ctn"><b class="meta">شاغر</b></div>'}${c.rank === 2 && h ? '<em>بتعيين الملك</em>' : ''}</div>`).join('')}</div>
-    <div class="tnsec"><h3>رواتب البلاط</h3><span>${d.pay ? `الملك ${coinsHtml(d.pay.king)} · اليد ${coinsHtml(d.pay.hand)} · عضو المجلس ${coinsHtml(d.pay.council)}${d.pay.lord != null ? ' · سيد المملكة ' + coinsHtml(d.pay.lord) : ''} كل يوم` : ''}</span></div>
-    <div class="esal">${(() => { const g = {}; (d.salaries || []).forEach(s => (g[s.day] = g[s.day] || []).push(s)); const RG = ['الشمال','وادي آرن','أراضي الغرب','منطقة المرعى','أراضي الثالوث','جزر الحديد','أراضي العاصفة','دورن','أراضي التاج'], ttl = r => r >= 100 ? 'سيد ' + (RG[r - 101] || 'مملكة') : r === 1 ? 'الملك' : r === 2 ? 'يد الملك' : ((d.council || []).find(c => c.rank === r) || {}).title || 'عضو المجلس';
-      return Object.entries(g).map(([day, ss]) => `<div class="esa-g"><time>${fmtDate(day)}</time><span>${ss.map(s => `<b>${esc(s.name || '؟')}</b> <small>${esc(ttl(s.rank))}</small> ${coinsHtml(s.stars)}`).join(' · ')}</span></div>`).join('') || '<div class="empty">لم تُصرف رواتب بعد</div>'; })()}</div>
+    ${salHtml(d)}
     <div class="tnsec"><h3>سجل يد الملك</h3><span></span></div>
     <div class="esal">${(d.log || []).map(l => `<div class="esa-g"><time>${agoAr(l.at)}</time><span>${l.action === 'set' ? `عيّن الملك <b>${esc(l.king || '')}</b> ${esc(l.hand || '')} يداً له` : `أعفى الملك <b>${esc(l.king || '')}</b> يده ${esc(l.hand || '')}`}</span></div>`).join('') || '<div class="empty">لا تعيينات بعد</div>'}</div>`;
   if(CHATN.court){ CHATN.court = 0; sb.rpc('admin_chat_seen', { p_kind: 'court', p_a: null }).then(() => updateAdmBadges()); }
