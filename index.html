@@ -5998,6 +5998,9 @@ async function loadAdminCourt(){
     ${k ? `<button class="btn ghost" style="width:auto;margin:10px 0 4px" onclick="viewAsKing()">${icon('crown')} شاهد كما يرى الملك</button>` : ''}
     <div class="tnsec"><h3>المجلس الصغير</h3><span>يصوّت على مراسيم الملك</span></div>
     <div class="ctc">${(d.council || []).map(c => `<div class="ctr ${c.rank === 2 && h ? 'hand' : ''}"><small>${esc(c.title)}</small>${c.name ? `<div class="ctn">${sg(c.family_code)}<div><b>${esc(c.name)}</b><span>${esc(c.family || '')}</span></div></div>` : '<div class="ctn"><b class="meta">شاغر</b></div>'}${c.rank === 2 && h ? '<em>بتعيين الملك</em>' : ''}</div>`).join('')}</div>
+    <div class="tnsec"><h3>رواتب البلاط</h3><span>${d.pay ? `الملك ${coinsHtml(d.pay.king)} · اليد ${coinsHtml(d.pay.hand)} · عضو المجلس ${coinsHtml(d.pay.council)} كل يوم` : ''}</span></div>
+    <div class="esal">${(() => { const g = {}; (d.salaries || []).forEach(s => (g[s.day] = g[s.day] || []).push(s)); const ttl = r => r === 1 ? 'الملك' : r === 2 ? 'يد الملك' : ((d.council || []).find(c => c.rank === r) || {}).title || 'عضو المجلس';
+      return Object.entries(g).map(([day, ss]) => `<div class="esa-g"><time>${fmtDate(day)}</time><span>${ss.map(s => `<b>${esc(s.name || '؟')}</b> <small>${esc(ttl(s.rank))}</small> ${coinsHtml(s.stars)}`).join(' · ')}</span></div>`).join('') || '<div class="empty">لم تُصرف رواتب بعد</div>'; })()}</div>
     <div class="tnsec"><h3>سجل يد الملك</h3><span></span></div>
     <div class="esal">${(d.log || []).map(l => `<div class="esa-g"><time>${agoAr(l.at)}</time><span>${l.action === 'set' ? `عيّن الملك <b>${esc(l.king || '')}</b> ${esc(l.hand || '')} يداً له` : `أعفى الملك <b>${esc(l.king || '')}</b> يده ${esc(l.hand || '')}`}</span></div>`).join('') || '<div class="empty">لا تعيينات بعد</div>'}</div>`;
   if(CHATN.court){ CHATN.court = 0; sb.rpc('admin_chat_seen', { p_kind: 'court', p_a: null }).then(() => updateAdmBadges()); }
