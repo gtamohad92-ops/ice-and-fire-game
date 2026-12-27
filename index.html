@@ -1487,6 +1487,12 @@
   .dcard{padding:16px 18px;margin:0 0 14px;border-radius:14px;border:1px solid rgba(232,196,126,.35);background:linear-gradient(180deg,rgba(110,29,29,.22),rgba(20,10,10,.3))}
   .dcard h4{margin:0 0 6px;font-family:var(--fh);font-size:15px;color:#f3d798} .dcard p{margin:6px 0;white-space:pre-line;line-height:1.9;font-size:14px}
   .dcard .meta2{font-size:12.5px;color:var(--muted)} .dcard .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .kpen{background:linear-gradient(135deg,#dfe9f2,#8fb3cf)!important;color:#14283a!important}
+  .kdl{border:1px solid rgba(232,196,126,.45)} .kdl .kdh{display:flex;align-items:center;gap:16px;padding:20px 22px;background:radial-gradient(120% 140% at 85% 50%,rgba(255,255,255,.14),transparent 55%),linear-gradient(90deg,rgba(0,0,0,.05),rgba(0,0,0,.55)),var(--grad,#3a2f16);color:#fff;border-bottom:1px solid rgba(232,196,126,.4)}
+  .kdl .kdh img{width:60px;height:60px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))} .kdl .kdh span.kdt{display:block;font-family:var(--fh);font-size:13px;color:#f1d79a;margin-bottom:4px} .kdl .kdh b{font-family:var(--fh);font-size:19px}
+  .kdl .kdamt{display:inline-flex;align-items:center;gap:6px;margin:12px 0 2px;padding:5px 14px;border-radius:999px;border:1px solid #8a7038;background:#3a3019;color:#f1d79a;font-weight:600}
+  .dkh{margin:0;padding:10px 12px;border-radius:10px;background:rgba(243,215,152,.06);border:1px solid rgba(243,215,152,.22);color:#e9dcc0;line-height:1.9;font-size:13.5px}
+  .kwsup{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:600;background:linear-gradient(135deg,#f3d98d,#c99a3c);color:#3b2a08}
   .dform{display:grid;gap:10px} .dform .kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
   .dform .kinds button{padding:10px 6px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--text);font:inherit;font-size:13px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
   .dform .kinds button.on{border-color:#f3d798;background:rgba(243,215,152,.12);color:#fff} .dform .kinds button small{color:var(--muted);font-size:11px}
@@ -2095,11 +2101,11 @@
 <section id="v-castles" class="card hidden">
   <div class="ctitle"><h2>القلاع</h2><button type="button" class="btn ghost small" onclick="castleRules()">قواعد القلاع</button></div>
   <div id="castleMine"></div>
+  <div id="decreeBanner"></div>
   <div id="campBox"></div>
   <div id="castleResult"></div>
   <input id="castleSearch" oninput="renderCastles()" style="margin-top:14px" aria-label="بحث في القلاع">
   <div class="hint" style="margin-top:4px">ابحث باسم القلعة أو العائلة أو المنطقة</div>
-  <div id="decreeBanner"></div>
   <div id="castleGate"></div>
   <div id="castlesList"></div>
 </section>
@@ -2404,7 +2410,7 @@ let PV = null;
     const sys = x.data.map((l, k) => ({ id: 'sys' + k, mine: true, sys: l.src, created_at: l.created_at, body: '§sys:' + JSON.stringify(l) }));
     return { data: (r.data || []).concat(sys).sort((p, q) => new Date(p.created_at) - new Date(q.created_at)), error: null }; });
   if(PV){ if(n in PV) return Promise.resolve({ data: PV[n], error: null });
-  if(/^(propose_decree|vote_decree|cancel_decree|king_pardon|king_set_hand|king_kw_honor|kw_|mark_)/.test(n)) return Promise.resolve({ data: null, error: { message: 'هذه معاينة للمشاهدة فقط' } }); } return _rpc(n, a); }; }
+  if(/^(propose_decree|vote_decree|cancel_decree|feast_attend|king_pardon|king_set_hand|king_kw_honor|kw_|mark_)/.test(n)) return Promise.resolve({ data: null, error: { message: 'هذه معاينة للمشاهدة فقط' } }); } return _rpc(n, a); }; }
 
 const UNIT_NAMES = {
   peasants:'الفلاحون المسلحون', spearmen:'حملة الرماح', archers:'الرماة بالأقواس',
@@ -2468,7 +2474,7 @@ async function route(){
   if(r === 'me')       loadMe();
   if(r === 'admin')    loadAdmin();
   if(r === 'write'){ initWrite(); }
-  if(r === 'write')    sb.rpc('active_decree').then(({ data: d }) => { const on = d && d.kind === 'topic'; $('wRoyal').classList.toggle('hidden', !on); $('wRoyalCheck').checked = false; if(on) $('wRoyalTitle').textContent = d.topic; });
+  if(r === 'write')    sb.rpc('active_decrees').then(({ data: ds }) => { const d = (ds || []).find(x => x.kind === 'topic'), on = !!d; $('wRoyal').classList.toggle('hidden', !on); $('wRoyalCheck').checked = false; if(on) $('wRoyalTitle').textContent = d.topic; });
   if(r === 'write')    loadTopic().then(t => { $('wTopic').classList.toggle('hidden', !t); $('wTopicCheck').checked = false; if(t) $('wTopicTitle').textContent = t.title; });
   if(r === 'maester')  loadMaesterSetup();
   if(r === 'inbox')    loadInbox();
@@ -2919,7 +2925,7 @@ function medal(code, size){
 let TITLES = null;
 async function loadTitles(force){
   if(TITLES && !force) return TITLES;
-  const [{ data }, { data: ch }, { data: kid }] = await Promise.all([sb.rpc('player_honors'), sb.rpc('tourney_champion'), sb.rpc('king_id')]);
+  const [{ data }, { data: ch }, { data: kid }] = await Promise.all([sb.rpc('player_honors'), sb.rpc('tourney_champion'), sb.rpc('king_id'), loadDecs()]);
   KING_ID = kid || null;
   if(KING_ID){ const { data: kg } = await sb.from('profiles').select('gender').eq('id', KING_ID).maybeSingle(); KING_F = !!(kg && kg.gender === 'f'); }
   TITLES = Object.fromEntries((data||[]).map(r => [r.id, r])); CHAMP = ch || null;
@@ -2944,9 +2950,11 @@ function titleChip(t){
   const cls = king ? 'king' : t[0] === 'court' ? 'royal' : t[0] === 'lord' ? 'lord' : t[0] === 'castle_title' || t[0] === 'head' ? 'seat' : t[0] === 'watch' ? 'watch' : t[0] === 'tourney' ? 'seat' : '';
   return `<span class="tchip ${cls}">${icon(TITLE_ICON[t[0]] || 'crown')}<span>${esc(t[1])}</span></span>`;
 }
-let KING_ID = null, KING_F = false;
+let KING_ID = null, KING_F = false, DECS = [], KPEN = new Set();
+async function loadDecs(){ const { data } = await sb.rpc('active_decrees'); DECS = data || []; KPEN = new Set(DECS.filter(d => d.kind === 'honor' && d.target).map(d => d.target)); return DECS; }
+function decOn(k){ return DECS.find(d => d.kind === k) || null; }
 function kc(id){ return ''; }
-function kb(id){ return id && id === KING_ID ? `<span class="kbadge">${icon('crown')}${KING_F ? 'ملكة' : 'ملك'} الممالك السبع</span>` : ''; }
+function kb(id){ return id && id === KING_ID ? `<span class="kbadge">${icon('crown')}${KING_F ? 'ملكة' : 'ملك'} الممالك السبع</span>` : id && KPEN.has(id) ? `<span class="kbadge kpen">${icon('pen')}قلم الملك</span>` : ''; }
 function nameWithTitle(id, name){
   const t = honorList(id)[0];
   return `<span class="pname">${esc(name)}</span>` + (id && id === KING_ID ? kb(id) : t ? ` ${titleChip(t)}` : '');
@@ -3049,6 +3057,7 @@ async function loadArticle(id){
       (me && !own && !me.is_admin ? ` <button class="btn ghost" onclick="messageAuthor('${a.author_id}', this.dataset.n)" data-n="${esc(a.profiles?.username||'')}">${icon('mail')} مراسلة الكاتب</button>` : '') +
       (!me ? '<div class="meta" style="width:100%;text-align:center">سجّل الدخول لتعجب بالمقال</div>' : '');
   }
+  if(me && a.status === 'approved' && me.id === KING_ID && me.id !== a.author_id) $('aActions').insertAdjacentHTML('beforeend', ` <button class="btn ghost" onclick="kingHonor(${a.id}, this.dataset.n)" data-n="${esc(a.profiles?.username||'')}">${icon('crown')} كرّم الكاتب</button>`);
   if(me && (me.is_admin || (me.id === a.author_id && a.status === 'approved'))) $('aActions').insertAdjacentHTML('beforeend', ` <button class="btn ghost" id="stBtn" onclick="storyDownload()">${icon('book')} تنزيل كصور</button>`);
 }
 
@@ -3886,7 +3895,7 @@ async function loadMarket(){
   if(adm){ const { data: fl } = await sb.from('families').select('code,name_ar').order('name_ar'); let cur = 'house_stark'; try { cur = localStorage.getItem('mkFam') || cur; } catch(e){}
     $('mkFam').innerHTML = (fl||[]).map(f => `<option value="${f.code}" ${f.code === cur ? 'selected' : ''}>${esc(f.name_ar)}</option>`).join(''); }
   $('saleBanner').innerHTML = (WINTER ? `<div class="trcard wcard"><span class="trseal">${icon('tower')}</span><div class="tt"><b>الشتاء يزحف جنوباً</b><span>سقط الجدار، فارتفعت أسعار السوق 10% ونقصت مكافأة الدخول</span></div><div><div style="font-size:12px;color:#cfe3f3;margin-bottom:4px;text-align:center">ينتهي الشتاء خلال</div>${countdownHtml(new Date(WINTER) - new Date())}</div></div>` : '') + (SALE ? `<div class="trcard"><span class="trseal">${TR_ICON}</span>
-    <div class="tt"><b>تخفيض الخزانة الملكية ${SALE.percent}%</b><span>على كل الجنود في السوق، بأمر من كينجزلاندينج</span></div>
+    <div class="tt">${musterOn() ? `<b>التعبئة بأمر الملك: تخفيض ${SALE.percent}%</b><span>على كل الجنود في السوق</span>` : `<b>تخفيض الخزانة الملكية ${SALE.percent}%</b><span>على كل الجنود في السوق، بأمر من كينجزلاندينج</span>`}</div>
     <div><div style="font-size:12px;color:#e3c9a0;margin-bottom:4px;text-align:center">ينتهي خلال</div>${countdownHtml(new Date(SALE.ends_at) - new Date())}</div></div>` : '');
   let have = {}, stats = {};
   if(adm){ const { data: st } = await sb.rpc('admin_market_stats'); stats = Object.fromEntries((st||[]).map(x => [x.unit, x])); }
@@ -4017,7 +4026,7 @@ async function loadCastles(){
   CASTLES = data || []; CRULES = rules; renderCamps();
   $('castleMine').innerHTML = rules ? `<div class="cmine"><span>${icon('castle')} قلاع عائلتك: <b>${Number(rules.owned).toLocaleString('ar')}</b> من <b>${Number(rules.cap).toLocaleString('ar')}</b></span><span class="meta">الحد يزيد قلعةً لكل ${Number(rules.per).toLocaleString('ar')} أفراد في العائلة (أفراد عائلتك: ${Number(rules.members).toLocaleString('ar')})</span>${rules.away_until && new Date(rules.away_until) > new Date() ? `<span class="away">أنت غائب عن قلعتك حتى ${new Date(rules.away_until).toLocaleTimeString('ar', { hour:'numeric', minute:'2-digit' })}</span>` : ''}</div>` : '';
   renderCastles();
-  sb.rpc('active_decree').then(({ data: d }) => { $('decreeBanner').innerHTML = d && d.kind === 'truce' ? `<div class="rban"><span class="rseal">${icon('crown')}</span><div><b>هدنة الملك على قلاع ${esc(d.region)}</b><span>بمرسوم من ${esc(d.king_name)} · تنتهي خلال ${fmtLeft(new Date(d.ends_at) - new Date())}</span></div></div>` : ''; });
+  loadDecs().then(ds => { $('decreeBanner').innerHTML = ds.filter(d => d.kind === 'truce' || d.kind === 'quiet').map(d => `<div class="rban"><span class="rseal">${icon('crown')}</span><div><b>${d.kind === 'truce' ? 'سلام الملك على ' + esc(d.region) : 'يوم الهدوء'}</b><span>${d.kind === 'truce' ? 'لا تُهاجَم قلاعها، ولا يخرج أهلها لقتال' : 'لا تجسس في الممالك السبع'} · بمرسوم من ${esc(d.king_name)} · ينتهي خلال ${fmtLeft(new Date(d.ends_at) - new Date())}</span></div></div>`).join(''); });
 }
 let CRULES = null, CAMPR = null, MYCAMPS = [], HCM = null;
 function renderCastles(){
@@ -4933,6 +4942,11 @@ document.addEventListener('input', e => { if(e.target.id === 'rjNote') RJ_NOTE =
 
 // ===== تحالف العائلة =====
 function fallOf(b){ if(typeof b !== 'string' || !b.startsWith('§fall:')) return null; try { return JSON.parse(b.slice(6)); } catch(e){ return null; } }
+function kdOf(b){ if(typeof b !== 'string' || !b.startsWith('§kdec:')) return null; try { return JSON.parse(b.slice(6)); } catch(e){ return null; } }
+const KD_T = { gift:'عطية الملك', honor:'تكريم الملك', feast:'وليمة الملك' };
+function kdLetter(k){
+  return `<article class="mletter kdl" style="--grad:${gradFor(k.kf)}"><div class="kdh">${k.kf ? `<img src="sigils/${k.kf}.webp" alt="" onerror="this.remove()">` : ''}<div><span class="kdt">${KD_T[k.k] || 'مرسوم ملكي'}</span><b>${esc(k.king || '')}</b> <span class="kbadge">${icon('crown')}${k.kg === 'f' ? 'ملكة' : 'ملك'} الممالك السبع</span></div></div>
+    <div class="mlb"><div class="mtx">${esc(k.text || '')}</div>${k.stars ? `<div class="kdamt">+ ${coinsHtml(k.stars)}</div>` : ''}<div class="mdt">بختم المايستر الأكبر</div></div></article>`; }
 function saleOf(b){ if(typeof b !== 'string' || !b.startsWith('§sale:')) return null; try { return JSON.parse(b.slice(6)); } catch(e){ return null; } }
 function saleLetter(s){ const n = Number(s.qty), nm = { wood:'خشب', grain:'حبوب', iron:'حديد', horses: n === 1 ? 'حصان' : 'خيول' }[s.res] || '';
   return `<article class="mletter sale"><div class="mhero mlh"><div class="crest">${TR_ICON}</div><div><b>بيع للتاج</b><div class="msub">إيصال من الخزانة الملكية</div></div></div>
@@ -4947,7 +4961,7 @@ function lordLetter(f){
 const SYS_SRC = { tourney: ['trophy', 'قيّم المباريات'], gold: ['shield', 'قائد العباءات الذهبية'], war: ['swords', 'المجلس الحربي'] };
 function amWho(m){ if(m.sys){ const s = SYS_SRC[m.sys] || ['mail', '']; return `<span class="amwho amsys">${icon(s[0])}${s[1]} <small>رسالة وصلت اللاعب</small></span>`; } return `<span class="amwho">${maesterMark()}المايستر الأكبر${dmDelBtn(m.id)}</span>`; }
 function dmCard(b, mine){ if(typeof b === 'string' && b.startsWith('§sys:')){ try{ const l = JSON.parse(b.slice(5)); return `<div class="amsysb"><b>${esc(l.title || '')}</b><div>${esc(l.body || '').replace(/\n/g, '<br>')}</div><small>${l.seen ? 'قرأها' : 'لم يقرأها بعد'}</small></div>`; }catch(e){} }
-  const cp = capOf(b); if(cp) return capLetter(cp); const g = giftOf(b); if(g && g.best) return bestLetter(g); if(g) return giftBubble(g, mine); const f = fallOf(b); if(f) return fallLetter(f); const l = lordOf(b); if(l) return lordLetter(l); const sl = saleOf(b); if(sl) return saleLetter(sl); return esc(b); }
+  const cp = capOf(b); if(cp) return capLetter(cp); const g = giftOf(b); if(g && g.best) return bestLetter(g); if(g) return giftBubble(g, mine); const f = fallOf(b); if(f) return fallLetter(f); const l = lordOf(b); if(l) return lordLetter(l); const sl = saleOf(b); if(sl) return saleLetter(sl); const kd = kdOf(b); if(kd) return kdLetter(kd); return esc(b); }
 function fallLetter(f){
   return `<article class="mletter fall" style="--grad:${gradFor(f.family)};--fallimg:url(art/fall/${f.family}.webp)"><div class="mhero mlh mimg fallimg"><div class="crest"><img src="sigils/${f.family}.webp" alt="" onerror="this.remove()"></div><div><b>انهار التحالف</b><div class="msub">${esc(f.name)}</div></div></div>
     <div class="mlb"><h4>سقطت ${esc(f.castle)}</h4><div class="mtx">سقط مقرّ العائلة ${esc(f.castle)}${f.by ? ' بيد ' + esc(f.by) : ''}، فانهار معه تحالف «${esc(f.name)}».\n\nولا يقوم التحالف من جديد إلا إذا استعادت العائلة مقرّها، وافتتحه سيدها مرة أخرى.</div></div></article>`;
@@ -5708,14 +5722,14 @@ function esRate(kind, r){ return kind === 'horses' ? 'حصان كل ' + arN(Math
 async function loadEstates(){
   const box = $('esBox'); if(!box) return;
   if(me && me.is_admin){ box.innerHTML = `<div class="eshero"><div><h2>الإقطاعيات</h2><p>هذه صفحة اللاعبين. تجد كل الإقطاعيات وسجلها في لوحتك ← الإقطاعيات.</p></div></div><a class="btn" href="#admin" onclick="setTimeout(() => admPane('estates'), 300)">افتح خانة الإقطاعيات</a>`; return; }
-  const { data, error } = await sb.rpc('estates_info');
+  const [{ data, error }] = await Promise.all([sb.rpc('estates_info'), loadDecs()]);
   if(error || !data){ box.innerHTML = `<div class="empty">${esc(error ? cleanErr(error) : '…')}</div>`; return; }
   ES = data; const r = data.res || {};
   box.innerHTML = `<div class="eshero"><div><h2>إقطاعياتي</h2><p>أرض تملكها وتسمّيها، تنتج لك مورداً كل يوم. اجمع محصولها قبل أن يمتلئ، أو رقّها ليزيد إنتاجها.</p></div>
       <div class="esres"><span class="estr">${icon('coin')}<b>${coinsHtml(data.treasury)}</b><small>خزينتك</small></span>${['wood','grain','iron','horses'].map(k => `<span>${resImg(k)}<b>${arN(r[k] || 0)}</b><small>${ES_RES[k]}</small></span>`).join('')}</div></div>
     ${!data.on ? '<div class="bkclosed">الإقطاعيات متوقفة الآن، وستعود قريباً.</div>' : !data.ok ? `<div class="bkclosed">تُشترى الإقطاعيات بعد ${arN(data.min_days)} أيام من تسجيلك.</div>` : ''}
     <div class="esg">${data.types.map(esCard).join('')}</div>
-    <div class="tnsec"><h3>بِع مواردك للتاج</h3><span>بسعر ثابت، وفي حد يومي لكل مورد</span></div>
+    <div class="tnsec"><h3>بِع مواردك للتاج</h3><span>بسعر ثابت، وفي حد يومي لكل مورد</span></div>${decOn('market') ? `<div class="rban" style="margin:0 0 10px"><span class="rseal">${icon('crown')}</span><div><b>يوم السوق بأمر الملك</b><span>يشتري التاج الموارد اليوم بأعلى من سعرها · ينتهي خلال ${fmtLeft(new Date(decOn('market').ends_at) - new Date())}</span></div></div>` : ''}
     <div class="essell">${['wood','grain','iron','horses'].map(k => { const s = data.sell[k] || {}, have = Number(r[k] || 0), mx = Math.min(have, Number(s.left || 0));
       return `<div class="ess">${resImg(k)}<div class="ess-t"><b>${ES_RES[k]}</b><small>تملك ${arN(have)} · بقي لك اليوم ${arN(s.left || 0)}</small></div>
         <span class="ess-p">${coinsHtml(s.price)}<small>للواحدة</small></span>
@@ -5817,6 +5831,7 @@ function kwStatus(k, bs){
   return ['جيشها جاهز', 'ok'];
 }
 async function loadKwar(){
+  await loadDecs();
   const box = PV ? $('pvBody') : $('kwBox'); if(!box) return;
   if(me && me.is_admin && !PV){ box.innerHTML = `<div class="kwhero" style="background-image:url(art/kwar/council.webp)"><div><h2>حرب الممالك</h2><p>هذه صفحة اللاعبين. تتابع الحرب كاملة وتتحكم بها من لوحتك ← حرب الممالك.</p></div></div><a class="btn" href="#admin" onclick="setTimeout(() => admPane('kwar'), 300)">افتح خانة حرب الممالك</a>`; return; }
   const { data, error } = await sb.rpc('kw_info');
@@ -5866,7 +5881,7 @@ async function loadKwar(){
     ${role}
     <div class="tnsec"><h3>الممالك التسع</h3><span>${s ? arN(ks.filter(k => k.joined).length) + ' ممالك انضمت' : 'لا حرب قائمة'}</span></div>
     <div class="kwgrid">${ks.map(k => { const [st, cl] = kwStatus(k, bs); return `<div class="kwk ${k.region === data.region ? 'mine' : ''} ${k.joined ? '' : 'out'}">
-      <div class="kwk-h"><b>${esc(k.region)}</b><span class="tg ${cl}">${s ? st : '—'}</span></div>
+      <div class="kwk-h"><b>${esc(k.region)}${DECS.some(d => d.kind === 'support' && d.region === k.region) ? `<br><span class="kwsup">${icon('crown')}بتأييد الملك</span>` : ''}</b><span class="tg ${cl}">${s ? st : '—'}</span></div>
       <div class="kwk-l">${k.lord_family ? `<img src="sigils/${k.lord_family}.webp" alt="" onerror="this.remove()">` : ''}<span>${k.lord ? esc(k.lord) + kb(k.lord_id) : 'لا سيد للمملكة'}</span></div>
       ${(k.heads || []).length ? `<div class="kwk-c">${k.heads.map(h => `<span class="${h.status}">${esc(h.name)}</span>`).join('')}</div>` : ''}
       ${k.joined && k.council_at ? `<div class="kwk-n">${arN(k.soldiers)} جندي · ${arN(k.donors)} متبرع</div>` : ''}</div>`; }).join('')}</div>
@@ -6021,11 +6036,13 @@ async function loadAdminCourt(){
       <div class="ctk"><small>ملك الممالك السبع</small>${k ? `<div class="ctn">${sg(k.family_code)}<div><b>${esc(k.name)}</b>${kb(k.id)}<span>${esc(k.family || '')} · نفوذه ${arN(k.influence)}</span></div></div><em>على العرش منذ ${fmtDate(k.since)}</em>` : '<div class="ctn"><b>العرش شاغر</b></div>'}</div>
       <div class="ctk"><small>يد الملك</small>${h ? `<div class="ctn">${sg(h.family_code)}<div><b>${esc(h.name)}</b><span>${esc(h.family || '')}</span></div></div><em>عيّنه الملك ${agoAr(h.at)}</em>` : `<div class="ctn"><b>${k ? 'لم يعيّن الملك يداً بعد' : '—'}</b></div><em>${k ? 'المقعد لصاحب أكثر المقالات المقبولة حتى يعيّن الملك يده' : ''}</em>`}</div></div>
     ${k ? `<button class="btn ghost" style="width:auto;margin:10px 0 4px" onclick="viewAsKing()">${icon('crown')} شاهد كما يرى الملك</button>` : ''}
-    <div class="tnsec"><h3>المجلس الصغير</h3><span>يصوّت على مراسيم الملك</span></div>
+    <div class="tnsec"><h3>المجلس الصغير</h3><span>أعلى ألقاب البلاط بعد العرش</span></div>
     <div class="ctc">${(d.council || []).map(c => `<div class="ctr ${c.rank === 2 && h ? 'hand' : ''}"><small>${esc(c.title)}</small>${c.name ? `<div class="ctn">${sg(c.family_code)}<div><b>${esc(c.name)}</b><span>${esc(c.family || '')}</span></div></div>` : '<div class="ctn"><b class="meta">شاغر</b></div>'}${c.rank === 2 && h ? '<em>بتعيين الملك</em>' : ''}</div>`).join('')}</div>
     ${salHtml(d)}
+    <div class="tnsec"><h3>مراسيم الملك</h3><span>كل مرسوم بنتيجته</span></div><div id="dcCourt"></div>
     <div class="tnsec"><h3>سجل يد الملك</h3><span></span></div>
     <div class="esal">${(d.log || []).map(l => `<div class="esa-g"><time>${agoAr(l.at)}</time><span>${l.action === 'set' ? `عيّن الملك <b>${esc(l.king || '')}</b> ${esc(l.hand || '')} يداً له` : `أعفى الملك <b>${esc(l.king || '')}</b> يده ${esc(l.hand || '')}`}</span></div>`).join('') || '<div class="empty">لا تعيينات بعد</div>'}</div>`;
+  renderDecreesAdmin('dcCourt');
   if(CHATN.court){ CHATN.court = 0; sb.rpc('admin_chat_seen', { p_kind: 'court', p_a: null }).then(() => updateAdmBadges()); }
 }
 // ===== إدارة سيادة الممالك =====
@@ -6729,7 +6746,7 @@ async function openThread(other){
     sb.rpc('my_threads'), sb.from('profiles').select('family_code').eq('id', other).maybeSingle()]);
   const t = (threads||[]).find(x => x.other_id === other);
   $('thHead').innerHTML = avatar('player', pr?.family_code) + `<b>${esc(t ? t.other_name : '')}</b>${kb(other)}`;
-  $('thMsgs').innerHTML = (msgs||[]).map(m => lordOf(m.body) || fallOf(m.body) || saleOf(m.body) ? `<div class="dmcw">${dmCard(m.body, false)}</div>` : `<div class="bubble ${m.from_id===me.id?'me':'them'}${giftOf(m.body) || fallOf(m.body) || lordOf(m.body) ? ' gift' : ''}">${dmCard(m.body, m.from_id===me.id)}<small>${new Date(m.created_at).toLocaleString('ar')}${m.from_id!==me.id ? ` · <a href="#" style="color:var(--muted)" onclick="reportMsg(${m.id});return false">إبلاغ</a>` : ''}</small></div>`).join('');
+  $('thMsgs').innerHTML = (msgs||[]).map(m => lordOf(m.body) || fallOf(m.body) || saleOf(m.body) || kdOf(m.body) ? `<div class="dmcw">${dmCard(m.body, false)}</div>` : `<div class="bubble ${m.from_id===me.id?'me':'them'}${giftOf(m.body) || fallOf(m.body) || lordOf(m.body) ? ' gift' : ''}">${dmCard(m.body, m.from_id===me.id)}<small>${new Date(m.created_at).toLocaleString('ar')}${m.from_id!==me.id ? ` · <a href="#" style="color:var(--muted)" onclick="reportMsg(${m.id});return false">إبلاغ</a>` : ''}</small></div>`).join('');
   thBottom(); $('thMsg').textContent = '';
   await sb.rpc('mark_thread_read', { p_other: other }); updateUnread();
 }
@@ -6739,11 +6756,36 @@ async function reportMsg(id){
   uiAlert(error ? cleanErr(error) : 'وصل بلاغك إلى المايستر الأكبر. شكراً لك.', error ? 'تعذر الإبلاغ' : 'تم الإبلاغ');
 }
 let COURT = null, DECREES = [], DK = 'speech', MS_LIST = { list:[], unread:0 }, MS_TAB = null;
-const DKINDS = { speech:['خطاب','نص فقط'], truce:['هدنة الملك','لا هجوم على قلاع منطقة'], gift:['عطية الملك','من خزينة التاج للاعبين'], topic:['موضوع الملك','موضوع للمقالات'] };
+const DKINDS = { speech:['خطاب ملكي','كلمة إلى الممالك'], gift:['عطية الملك','هدية للاعبين'], truce:['سلام الملك','لا قتال في مملكة'], topic:['موضوع الملك','موضوع للمقالات'],
+  honor:['تكريم كاتب','من صفحة المقال'], market:['يوم السوق','بيع الموارد بسعر أعلى'], amnesty:['عفو عام','إطلاق كل الأسرى'], support:['نصرة مملكة','في حرب الممالك'],
+  quiet:['يوم الهدوء','لا تجسس'], muster:['التعبئة','جنود أرخص'], feast:['وليمة الملك','هدية لمن يحضر'] };
 function decreeOrder(d){
-  if(d.kind === 'truce') return `هدنة الملك: لا هجوم على قلاع ${esc(d.region)} مدة يوم كامل.`;
+  if(d.kind === 'truce') return `سلام الملك على ${esc(d.region)}: لا تُهاجَم قلاعها، ولا يخرج أهلها لقتال.`;
   if(d.kind === 'gift') return `عطية الملك: ${formatCoins(d.per_player_stars)} لكل ${d.family ? 'فرد من ' + esc(d.family) : 'لاعب في الممالك السبع'}.`;
   if(d.kind === 'topic') return `موضوع الملك: «${esc(d.topic)}». من كتب فيه خلال يوم نال رضا الملك.`;
+  if(d.kind === 'support') return `نصرة مملكة: يقف التاج مع ${esc(d.region)} في حرب الممالك.`;
+  return DKINDS[d.kind] ? DKINDS[d.kind][0] : '';
+}
+function decreeFields(ct){
+  const h = s => `<p class="dkh">${s}</p>`;
+  if(DK === 'speech') return h('كلمة منك تصل إلى كل اللاعبين في رسالة مرسوم ملكي، وتُنشر في الأخبار.');
+  if(DK === 'truce'){ const used = ct.peace_used || [];
+    return `<label>المملكة<select id="dRegion">${Object.keys(THREAT_CODE).map(r => `<option ${used.includes(r) ? 'disabled' : ''}>${r}${used.includes(r) ? ' · أُعلن عليها هذا الأسبوع' : ''}</option>`).join('')}</select></label>`
+      + h(`لا تُهاجَم قلاع المملكة، ولا يخرج أهلها لقتال، مدة يوم كامل. ولا تُختار المملكة نفسها مرتين في الأسبوع.${ct.king_region ? ` وإن اخترت ${esc(ct.king_region)}، مملكة عائلتك، كان السلام نصف يوم وأُعلن ذلك في الأخبار.` : ''}`); }
+  if(DK === 'gift'){ const mx = Number(ct.gift_max || 10);
+    return `<div class="two" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>لكل لاعب (أيائل، حتى ${arN(mx)})<input id="dAmt" type="number" min="1" max="${mx}" value="${Math.min(5, mx)}" oninput="giftCost()"></label><label>إلى<select id="dFam" onchange="giftCost()"><option value="">كل اللاعبين</option></select></label></div><div class="hint" id="dCost" style="margin:0"></div>`
+      + h('تدفعها خزينة التاج، ويصل كل من ينالها خطاب بنصيبه.'); }
+  if(DK === 'topic') return `<label>عنوان الموضوع<input id="dTopic" maxlength="120"></label>` + h('يبقى الموضوع مفتوحاً يوماً كاملاً، ومن كتب فيه نال رضا الملك.');
+  if(DK === 'honor') return h(`افتح المقال الذي تريد تكريمه، واضغط «كرّم الكاتب» أسفله. ينال كاتبه هدية من خزينة التاج قدرها ${coinsHtml(ct.honor_gift || 0)} ولقب «قلم الملك» بجانب اسمه أسبوعاً. لا تكرّم مقالك، ولا الكاتب نفسه مرتين في الشهر.`);
+  if(DK === 'market') return h(`يشتري التاج الموارد بزيادة ${arN(ct.market_pct || 0)}% على سعرها يوماً كاملاً، في الحد اليومي نفسه.`);
+  if(DK === 'amnesty') return h(`يُطلق كل الأسرى في سجون الممالك، ويعودون إلى جيوشهم دون فدية. عدد الأسرى الآن: ${arN(ct.captives || 0)}.`);
+  if(DK === 'support'){ const w = ct.kw;
+    if(!w || !(w.regions || []).length) return h('لا حرب ممالك قائمة الآن. يتاح هذا المرسوم حين تدخل الممالك الحرب.');
+    if(w.supported) return h(`أعلنت تأييدك لـ ${esc(w.supported)} في هذه الحرب.`);
+    return `<label>المملكة<select id="dRegion">${w.regions.map(r => `<option>${esc(r)}</option>`).join('')}</select></label>` + h('يُعلن تأييدك في الأخبار وعلى بطاقة المملكة. فإن انتصرت، نال كل من تبرع بجنوده فيها ضعف تكريم الملك. لا يغيّر التأييد قوة الجيش.'); }
+  if(DK === 'quiet') return h('لا يستطيع أحد أن يتجسس على أحد في الممالك السبع يوماً كاملاً.');
+  if(DK === 'muster') return h(ct.muster_used ? 'أعلنت التعبئة هذا الأسبوع، وهي مرة واحدة في الأسبوع.' : `ينقص سعر الجنود في السوق ${arN(ct.muster_pct || 0)}% مدة نصف يوم. مرة واحدة في الأسبوع.`);
+  if(DK === 'feast') return h(`كل لاعب يدخل اللعبة اليوم يُدعى إلى وليمتك، ومن يحضرها ينال من خزينة التاج ${coinsHtml(ct.feast_gift || 0)}.`);
   return '';
 }
 function decreeLetter(m){
@@ -6763,26 +6805,24 @@ async function renderCourt(){
   COURT = ct; DECREES = dc || [];
   let html = '';
   if(ct && ct.king){
-    html += ct.can_decree ? `<div class="dcard"><h4>${icon('crown')} لك أن تصدر مرسوماً</h4><div class="dform">
+    html += ct.can_decree ? `<div class="dcard"><h4>${icon('crown')} أصدر مرسوماً</h4><p class="meta2">مراسيم هذا الأسبوع: بقي لك ${arN(ct.left)} من ${arN(ct.per_week)}. ينفذ المرسوم فور إصداره دون موافقة المجلس الصغير، ويصل إلى كل اللاعبين.</p><div class="dform">
         <div class="kinds">${Object.entries(DKINDS).map(([k, [n, h]]) => `<button type="button" class="${DK === k ? 'on' : ''}" onclick="DK='${k}';renderCourt()"><b>${n}</b><small>${h}</small></button>`).join('')}</div>
-        ${DK === 'truce' ? `<label>المنطقة<select id="dRegion">${Object.keys(THREAT_CODE).map(r => `<option>${r}</option>`).join('')}</select></label>` : ''}
-        ${DK === 'gift' ? `<div class="two" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>لكل لاعب (أيائل)<input id="dAmt" type="number" min="1" max="70" value="5" oninput="giftCost()"></label><label>إلى<select id="dFam" onchange="giftCost()"><option value="">كل اللاعبين</option></select></label></div><div class="hint" id="dCost" style="margin:0"></div>` : ''}
-        ${DK === 'topic' ? `<label>عنوان الموضوع<input id="dTopic" maxlength="120"></label>` : ''}
-        <label>نص المرسوم<textarea id="dBody" maxlength="1000" placeholder="بأمر الملك..."></textarea></label>
-        <div class="hint" style="margin:0">يُعرض المرسوم على المجلس الصغير 12 ساعة. إن رفضته أغلبيتهم سقط، وإلا نفذ ووصل إلى كل اللاعبين. مرسوم واحد في الأسبوع.</div>
-        <button class="btn" onclick="sendDecree()">أرسل المرسوم إلى المجلس</button></div></div>`
-      : `<div class="dcard"><h4>${icon('crown')} أنت الملك</h4><p class="meta2">${DECREES.some(d => d.mine && d.status === 'pending') ? 'مرسومك عند المجلس الصغير الآن.' : 'مرسومك القادم متاح ' + new Date(ct.next_at).toLocaleString('ar', { weekday:'long', hour:'numeric', minute:'2-digit' })}</p></div>`;
+        ${decreeFields(ct)}
+        ${DK === 'honor' ? '' : `<label>${DK === 'speech' ? 'نص الخطاب' : 'كلمة الملك (اختيارية)'}<textarea id="dBody" maxlength="1000" placeholder="بأمر الملك..."></textarea></label>
+        <button class="btn" onclick="sendDecree()">أصدر المرسوم</button>`}</div></div>`
+      : `<div class="dcard"><h4>${icon('crown')} أصدرت مراسيم هذا الأسبوع</h4><p class="meta2">مرسومك القادم متاح بعد ${cdx(ct.next_at, 'court')}</p></div>`;
     const { data: pi } = await sb.rpc('king_pardon_info');
     html += `<div class="dcard kperks"><h4>${icon('crown')} مزايا العرش</h4><ul>
         <li>يصلك راتب العرش كل يوم من خزينة التاج ما دمت على العرش.</li>
         <li>يحرسك الحرس الملكي، فدفاعك أعلى من دفاع جيشك.</li>
+        <li>تصدر مراسيمك دون موافقة المجلس الصغير، فتنفذ فور إصدارها.</li>
         <li>عطيتك للاعبين تدفعها خزينة التاج، لا خزينتك.</li>
         <li>لك عفو ملكي كل ${arN((pi && pi.days) || 7)} أيام، تطلق به أسرى لاعب من كل السجون دون فدية.</li>
         <li>يظهر تاج بجانب اسمك في كل مكان في الممالك.</li>
         <li>تعيّن يدك بنفسك، فيجلس في أعلى مقاعد المجلس الصغير.</li></ul></div>`;
     const { data: kh } = await sb.rpc('king_hand_info'), hd = kh && kh.hand; KH_HAND = hd ? hd.id : null;
     html += `<div class="dcard"><h4>${icon('crown')} يد الملك</h4>
-      <p class="meta2">${hd ? `يدك الآن: <b>${esc(hd.name)}</b>.` : 'لم تعيّن يداً بعد.'} يد الملك أعلى مقام في البلاط بعد العرش، ويجلس في المجلس الصغير ويصوّت على المراسيم. تختاره من أي عائلة، ويبقى في منصبه ما بقيت على العرش، فإن سقطت عن العرش سقط معك.</p>
+      <p class="meta2">${hd ? `يدك الآن: <b>${esc(hd.name)}</b>.` : 'لم تعيّن يداً بعد.'} يد الملك أعلى مقام في البلاط بعد العرش، ويجلس في المجلس الصغير. تختاره من أي عائلة، ويبقى في منصبه ما بقيت على العرش، فإن سقطت عن العرش سقط معك.</p>
       ${hd ? `<div class="khr"><button class="btn small ghost" style="color:#e7806b" onclick="kingClearHand()">أعفِ يدي</button></div>` : ''}
       <input id="khQ" class="khq" placeholder="ابحث عن لاعب بالاسم أو العائلة" oninput="khFilter()">
       <div class="khlist" id="khList"><div class="meta">…</div></div></div>`;
@@ -6835,13 +6875,19 @@ async function kingPardon(id, name){
   uiAlert('عفوت عن أسرى ' + name + '، فعادوا إلى جيشه، ونُشر عفوك في المغدفة.', 'العفو الملكي', 'crown'); renderCourt();
 }
 async function sendDecree(){
-  const body = ($('dBody').value || '').trim();
-  const args = { p_kind: DK, p_body: body, p_region: $('dRegion') ? $('dRegion').value : null, p_family: $('dFam') && $('dFam').value ? $('dFam').value : null,
-    p_per_player_stag: $('dAmt') ? parseInt($('dAmt').value, 10) || 0 : null, p_topic: $('dTopic') ? $('dTopic').value : null };
-  if(!(await uiConfirm('سيُعرض المرسوم على المجلس الصغير، ولا يمكنك إصدار غيره هذا الأسبوع.', 'إرسال المرسوم؟', 'أرسل'))) return;
+  const body = ($('dBody') ? $('dBody').value : '').trim();
+  const args = { p_kind: DK, p_body: body, p_region: $('dRegion') ? $('dRegion').value.split(' · ')[0] : null, p_family: $('dFam') && $('dFam').value ? $('dFam').value : null,
+    p_per_player_stag: $('dAmt') ? parseInt($('dAmt').value, 10) || 0 : null, p_topic: $('dTopic') ? $('dTopic').value : null, p_article: null };
+  if(!(await uiConfirm('ينفذ «' + DKINDS[DK][0] + '» فوراً ويصل إلى كل اللاعبين، ويُحسب من مراسيم هذا الأسبوع.', 'إصدار المرسوم؟', 'أصدر'))) return;
   const { error } = await sb.rpc('propose_decree', args);
-  if(error){ uiAlert(cleanErr(error), 'تعذر الإرسال'); return; }
-  uiAlert('وصل مرسومك إلى المجلس الصغير.', 'تم', 'crown'); renderCourt();
+  if(error){ uiAlert(cleanErr(error), 'تعذر الإصدار'); return; }
+  await loadDecs(); uiAlert('نفذ مرسومك ووصل إلى كل اللاعبين، ونُشر في الأخبار.', DKINDS[DK][0], 'crown'); renderCourt();
+}
+async function kingHonor(id, name){
+  if(!(await uiConfirm('ينال ' + name + ' هدية من خزينة التاج ولقب «قلم الملك» أسبوعاً، ويُعلن التكريم في الأخبار. ويُحسب من مراسيم هذا الأسبوع.', 'تكريم الكاتب', 'كرّمه'))) return;
+  const { error } = await sb.rpc('propose_decree', { p_kind: 'honor', p_body: '', p_region: null, p_family: null, p_per_player_stag: null, p_topic: null, p_article: id });
+  if(error){ uiAlert(cleanErr(error), 'تعذر التكريم'); return; }
+  await loadDecs(); uiAlert('كرّمت ' + name + '، ونال لقب «قلم الملك» أسبوعاً.', 'تكريم كاتب', 'crown');
 }
 async function voteDecree(id, ok){
   const { error } = await sb.rpc('vote_decree', { p_id: id, p_approve: ok });
@@ -6860,20 +6906,22 @@ async function courtAlert(){
   const go = await uiModal({ title:'البلاط الملكي', iconName:'crown', text: txt, buttons:[{ label:'لاحقاً', value:false, kind:'ghost' }, { label:'افتح البلاط', value:true }] });
   if(go){ location.hash = '#inbox'; setTimeout(() => openSpecial('king'), 80); }
 }
-async function renderDecreesAdmin(){
-  const box = $('dcAdmin'); if(!box) return;
+async function renderDecreesAdmin(boxId){
+  const box = $(boxId || 'dcAdmin'); if(!box) return;
   const { data, error } = await sb.rpc('decrees_admin');
   if(error){ box.innerHTML = `<div class="hint">${esc(error.message)}</div>`; return; }
   const st = { pending:'عند المجلس', active:'نافذ الآن', done:'انتهى', rejected:'سقط', cancelled:'ملغى' };
-  box.innerHTML = `<div class="rban" style="margin-top:0"><span class="rseal">${icon('crown')}</span><div><b>المراسيم الملكية</b><span>يصدرها صاحب لقب الملك مرة في الأسبوع، ويُعرض كل مرسوم على المجلس الصغير. لك أن تلغي أي مرسوم.</span></div></div>`
-    + ((data||[]).length ? data.map(d => `<div class="dcard"><h4>${DKINDS[d.kind][0]} · ${st[d.status]}</h4><div class="meta2">${esc(d.king_name)} · ${fmtDate(d.created_at)}${d.note ? ' · ' + esc(d.note) : ''}</div><p>${esc(d.body)}</p>
+  const det = d => [d.region ? esc(d.region) : '', d.topic ? '«' + esc(d.topic) + '»' : '', d.target_name ? 'الكاتب: ' + esc(d.target_name) : '', d.stars ? formatCoins(d.stars) + ' لكل ' + (d.family ? 'فرد من ' + esc(d.family) : 'لاعب') : ''].filter(Boolean).join(' · ');
+  box.innerHTML = `<div class="rban" style="margin-top:0"><span class="rseal">${icon('crown')}</span><div><b>المراسيم الملكية</b><span>يصدر الملك مراسيمه دون موافقة المجلس، وتنفذ فوراً. لك أن تلغي أي مرسوم نافذ فيتوقف أثره.</span></div></div>`
+    + ((data||[]).length ? data.map(d => `<div class="dcard"><h4>${esc(d.label)} · ${st[d.status] || d.status}</h4><div class="meta2">${esc(d.king_name)} · ${fmtDate(d.created_at)}${d.status === 'active' && d.ends_at ? ' · ينتهي خلال ' + fmtLeft(new Date(d.ends_at) - new Date()) : ''}${d.note ? ' · ' + esc(d.note) : ''}</div>
+      ${det(d) ? `<div class="meta2">${det(d)}</div>` : ''}${d.result ? `<div class="meta2" style="color:#f1d79a">${esc(d.result)}</div>` : ''}${d.body ? `<p>${esc(d.body)}</p>` : ''}
       ${['pending','active'].includes(d.status) ? `<div class="acts"><button class="btn small red" onclick="cancelDecree(${d.id})">إلغاء المرسوم</button></div>` : ''}</div>`).join('') : '<div class="hint">لا مراسيم بعد</div>');
 }
 async function cancelDecree(id){
   if(!(await uiConfirm('إلغاء هذا المرسوم؟ إن كان نافذاً توقف أثره فوراً.', 'إلغاء المرسوم', 'ألغِ', true))) return;
   const { error } = await sb.rpc('cancel_decree', { p_id: id });
   if(error){ uiAlert(cleanErr(error), 'تعذر الإلغاء'); return; }
-  renderDecreesAdmin();
+  renderDecreesAdmin(); renderDecreesAdmin('dcCourt');
 }
 function thBottom(){ const b = $('thMsgs'); if(!b) return; b.scrollTop = 1e9; requestAnimationFrame(() => { const rp = $('thReply'), l = rp && !rp.classList.contains('hidden') ? rp : b.lastElementChild; if(!l) return; const r = l.getBoundingClientRect(); if(r.bottom > window.innerHeight - 10 || r.bottom < 0) window.scrollBy({ top: r.bottom - window.innerHeight + 24, behavior: 'instant' }); }); }
 async function openMaester(){
@@ -6900,7 +6948,7 @@ async function openMaester(){
     $('thReply').classList.remove('hidden'); $('giftBtn').classList.add('hidden');
     $('thBody').placeholder = 'اكتب رسالتك إلى المايستر الأكبر: سؤال، اقتراح، أو شكوى…';
     $('thMsgs').innerHTML = tabs + `<div class="msnote">${maesterMark()}<div><b>مراسلة خاصة</b><span>لا يقرأ هذه الرسائل أحد غير المايستر الأكبر. يمكنك أن ترسل حتى 10 رسائل في اليوم.</span></div></div>`
-      + ((mail||[]).map(m => lordOf(m.body) || fallOf(m.body) || saleOf(m.body) ? `<div class="dmcw">${dmCard(m.body, m.mine)}</div>` : `<div class="bubble ${m.mine ? 'me' : 'them ms'}${giftOf(m.body) || fallOf(m.body) || lordOf(m.body) ? ' gift' : ''}">${m.mine || lordOf(m.body) || fallOf(m.body) || saleOf(m.body) ? '' : '<b class="msby">المايستر الأكبر</b>'}${dmCard(m.body, m.mine)}<small>${new Date(m.created_at).toLocaleString('ar')}</small></div>`).join('') || '<div class="empty" style="padding:18px">لم تراسل المايستر الأكبر بعد. اكتب رسالتك في الأسفل.</div>');
+      + ((mail||[]).map(m => lordOf(m.body) || fallOf(m.body) || saleOf(m.body) || kdOf(m.body) ? `<div class="dmcw">${dmCard(m.body, m.mine)}</div>` : `<div class="bubble ${m.mine ? 'me' : 'them ms'}${giftOf(m.body) || fallOf(m.body) || lordOf(m.body) ? ' gift' : ''}">${m.mine || lordOf(m.body) || fallOf(m.body) || saleOf(m.body) || kdOf(m.body) ? '' : '<b class="msby">المايستر الأكبر</b>'}${dmCard(m.body, m.mine)}<small>${new Date(m.created_at).toLocaleString('ar')}</small></div>`).join('') || '<div class="empty" style="padding:18px">لم تراسل المايستر الأكبر بعد. اكتب رسالتك في الأسفل.</div>');
     thBottom();
   }
   updateUnread();
@@ -7279,7 +7327,7 @@ function resImg(k){ return `<img class="rimg" src="resources/${k}.webp?v=1" alt=
 async function loadRes(){ if(!me || me.is_admin) return; const { data } = await sb.rpc('my_resources'); if(data) MYRES = data; }
 function resChips(o, short){ return RES.filter(r => (o[r.k]||0) > 0).map(r => `<span class="rchip ${short && short[r.k] ? 'short' : ''}">${resImg(r.k)}${Number(o[r.k]).toLocaleString('ar')} ${r.n}</span>`).join(''); }
 function giftOf(b){ if(!b || !b.startsWith('§gift:')) return null; try { return JSON.parse(b.slice(6)); } catch(e){ return null; } }
-function dmPreview(b){ const sl = saleOf(b); if(sl) return 'بيع للتاج: ' + sl.qty + ' ' + ({ wood:'خشب', grain:'حبوب', iron:'حديد', horses:'خيول' }[sl.res] || '') + ' مقابل ' + formatCoins(sl.stars); const cp = capOf(b); if(cp) return cp.text.slice(0, 80); const l = lordOf(b); if(l) return l.gain ? 'صرت ' + l.title : 'انتقال سيادة ' + l.fam; const f = fallOf(b); if(f) return 'انهار تحالف «' + f.name + '»'; const g = giftOf(b); return g ? (g.maester ? 'هدية: ' + giftWords(g) : 'موارد: ' + resWords(g)) : (b || ''); }
+function dmPreview(b){ const kd = kdOf(b); if(kd) return (KD_T[kd.k] || 'مرسوم ملكي') + (kd.stars ? ': ' + formatCoins(kd.stars) : ''); const sl = saleOf(b); if(sl) return 'بيع للتاج: ' + sl.qty + ' ' + ({ wood:'خشب', grain:'حبوب', iron:'حديد', horses:'خيول' }[sl.res] || '') + ' مقابل ' + formatCoins(sl.stars); const cp = capOf(b); if(cp) return cp.text.slice(0, 80); const l = lordOf(b); if(l) return l.gain ? 'صرت ' + l.title : 'انتقال سيادة ' + l.fam; const f = fallOf(b); if(f) return 'انهار تحالف «' + f.name + '»'; const g = giftOf(b); return g ? (g.maester ? 'هدية: ' + giftWords(g) : 'موارد: ' + resWords(g)) : (b || ''); }
 function giftBubble(g, mine){
   const st = Number(g.stars || 0) > 0 ? `<span class="gfst">${coinsHtml(g.stars)}</span>` : '';
   const un = Object.entries(g.units || {}).map(([k, n]) => `<span>${Number(n).toLocaleString('ar')} ${esc(unitName(k))}</span>`).join('');
@@ -7325,7 +7373,17 @@ let SCHED = null;
 let SCHED_ERR = '';
 async function loadSched(){ const { data, error } = await sb.rpc('events_schedule'); SCHED = data || null; SCHED_ERR = error ? (error.message || String(error)) : ''; return SCHED; }
 function schedErrHtml(seal, title){ return `${seal}<div class="tt"><b>${title}</b><span>تعذر تحميل المواعيد: ${esc(SCHED_ERR || 'لا رد من قاعدة البيانات')}</span></div>`; }
-async function runAutoEvents(){ if(!me) return; await sb.rpc('auto_events'); updateUnread(); loadWatch(); loadSale(); setTimeout(threatAlert, 1200); setTimeout(courtAlert, 2600); }
+async function runAutoEvents(){ if(!me) return; await sb.rpc('auto_events'); updateUnread(); loadWatch(); await loadSale(); setTimeout(threatAlert, 1200); setTimeout(courtAlert, 2600); setTimeout(feastInvite, 4200); }
+let FEAST_ASKED = false;
+async function feastInvite(){
+  if(FEAST_ASKED || !me || me.is_admin || PV || me.id === KING_ID) return;
+  const f = decOn('feast'); if(!f || f.attended) return; FEAST_ASKED = true;
+  const go = await uiModal({ title:'وليمة الملك', iconName:'crown', text: 'يدعوك ' + (KING_F ? 'الملكة ' : 'الملك ') + f.king_name + ' إلى وليمته اليوم، ومن يحضرها ينال هدية من خزينة التاج.', buttons:[{ label:'لاحقاً', value:false, kind:'ghost' }, { label:'احضر الوليمة', value:true }] });
+  if(!go){ FEAST_ASKED = false; setTimeout(() => { FEAST_ASKED = true; }, 0); return; }
+  const { error } = await sb.rpc('feast_attend');
+  if(error){ uiAlert(cleanErr(error), 'وليمة الملك'); return; }
+  await Promise.all([loadDecs(), refreshMe()]); toast('حضرت الوليمة، وأُضيفت الهدية إلى خزينتك'); updateUnread();
+}
 function dayName(d){ return new Date(d).toLocaleDateString('ar', { weekday:'long', day:'numeric', month:'long' }); }
 function nextBlock(label, when, ms, btn){
   return `<div class="tt"><b>${label}</b><span>ينطلق تلقائياً ${dayName(when)}، أو أطلقه الآن مبكراً</span></div>
@@ -7549,7 +7607,8 @@ async function launchThreat(region){
 // ===== الخزانة الملكية =====
 const TR_ICON = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l3 2.5L12 5l5 6.5L20 9l-1.5 8h-13z"/><path d="M5.5 20h13"/><circle cx="12" cy="13" r="1.4"/></svg>';
 let SALE = null;
-async function loadSale(){ if(!me){ SALE = null; return; } const { data } = await sb.rpc('active_sale'); SALE = (data && data[0]) || null; }
+async function loadSale(){ if(!me){ SALE = null; return; } const [{ data }] = await Promise.all([sb.rpc('active_sale'), loadDecs()]); SALE = (data && data[0]) || null; }
+function musterOn(){ const m = decOn('muster'); return !!(m && SALE && Number(SALE.percent) === Number(m.pct)); }
 function salePrice(stars){ let c = SALE ? Math.ceil(stars * (100 - SALE.percent) / 100) : stars; if(WINTER) c = Math.ceil(c * 1.10); return c; }
 function isoDay(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
 function countdownHtml(ms){
