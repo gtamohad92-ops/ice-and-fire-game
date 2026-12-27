@@ -872,6 +872,7 @@
   .kword,.ctn .kword{color:#e8c47e;font-weight:700;margin-inline-start:3px;font-size:inherit} .ctn .kcrown{color:#f3c95a;font-size:inherit}
   .aipen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px} .aipen > div{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center} .aipen span{display:block;color:var(--muted);font-size:12.5px} .aipen b{font-size:18px;font-family:var(--fh)}
   .aplpen-h{color:#e7806b !important;margin-top:18px} .aplpen input{border-color:rgba(231,128,107,.35)} .aplpen-b{background:#c4614c !important;color:#fff !important;border-color:#c4614c !important}
+  .aplfz-on{padding:10px 12px;border-radius:12px;border:1px solid rgba(231,128,107,.5);background:rgba(231,128,107,.1);color:#e7806b;font-family:var(--fh);margin-bottom:8px;text-align:center} #aplFz input{margin:8px 0}
   .tha{border:1px solid rgba(231,128,107,.35);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:rgba(60,20,15,.18)} .tha.done{border-color:var(--line);background:rgba(0,0,0,.14)}
   .tha-h{display:flex;align-items:center;gap:12px;margin-bottom:10px} .tha-h > div{flex:1} .tha-h b{display:block;font-family:var(--fh);font-size:16px;color:#f0dcae} .tha-h small{color:var(--muted);font-size:13px}
   .tha-l{display:grid;gap:6px} .tha-r{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);flex-wrap:wrap} .tha-r.ok{border-color:rgba(143,209,158,.4)} .tha-r.bad{border-color:rgba(231,128,107,.45)}
@@ -4434,6 +4435,10 @@ async function adminPlayer(id){
         <input id="aplPNote" maxlength="300" placeholder="سبب العقوبة، يصله مع الرسالة (اختياري)">
         <button type="button" class="btn full aplpen-b" onclick="aplPenalty('${id}')">تطبيق العقوبة</button>
         <div class="msg" id="aplPMsg"></div>
+        <h4 class="aplh aplpen-h">${icon('shield')} تجميد</h4>
+        <div class="meta" style="margin-bottom:8px">المجمّد لا يكتب المقالات، ويبقى يلعب كل شيء آخر</div>
+        <div id="aplFz"></div>
+        <div class="msg" id="aplFMsg"></div>
         ${approvedArtsHtml(arts)}
       </section>
       <section class="aplchat">
@@ -4443,6 +4448,25 @@ async function adminPlayer(id){
       </section>
     </div>`;
   $('aplConv').scrollTop = 1e9;
+  aplFzRender(id);
+}
+async function aplFzRender(id){
+  const box = $('aplFz'); if(!box) return;
+  const { data: pz } = await sb.from('profiles').select('write_ban_until').eq('id', id).maybeSingle();
+  const u = pz && pz.write_ban_until, on = u && (u === 'infinity' || new Date(u) > Date.now());
+  box.innerHTML = on ? `<div class="aplfz-on">مجمّد ${u === 'infinity' ? 'حتى إشعار آخر' : 'حتى ' + fmtDate(u)}</div><button type="button" class="btn full ghost" onclick="aplFreeze('${id}', 0)">رفع التجميد</button>`
+    : `<div class="aplu"><select id="aplFzD"><option value="1">يوم واحد</option><option value="3">3 أيام</option><option value="7" selected>أسبوع</option><option value="30">شهر</option><option value="3650">حتى إشعار آخر</option></select></div>
+      <input id="aplFzN" maxlength="300" placeholder="سبب التجميد، يصله مع الرسالة (اختياري)"><button type="button" class="btn full aplpen-b" onclick="aplFreeze('${id}', Number($('aplFzD').value))">تجميد اللاعب</button>`;
+}
+async function aplFreeze(id, days){
+  const m = $('aplFMsg');
+  if(!(await uiConfirm(days ? 'يُجمَّد اللاعب فلا يكتب المقالات، ويبقى يلعب كل شيء آخر، وتصله رسالة منك في محادثتكما.' : 'يُرفع التجميد، ويستطيع اللاعب كتابة المقالات من جديد، وتصله رسالة بذلك.', days ? 'تجميد اللاعب' : 'رفع التجميد', days ? 'جمّد' : 'ارفع'))) return;
+  const { error } = await sb.rpc('admin_write_ban', { p_player: id, p_days: days, p_note: ($('aplFzN') && $('aplFzN').value.trim()) || null });
+  if(error){ m.textContent = cleanErr(error); m.className = 'msg err'; return; }
+  m.textContent = days ? 'جُمّد اللاعب، ووصلته رسالة بذلك' : 'رُفع التجميد، ووصلته رسالة بذلك'; m.className = 'msg ok';
+  const { data: th } = await sb.rpc('admin_mail_thread', { p_player: id }), lm = (th || []).filter(x => x.mine).pop();
+  if(lm){ $('aplConv').querySelector('.aplnone')?.remove(); $('aplConv').insertAdjacentHTML('beforeend', `<div class="ambub me"><span class="amwho">${maesterMark()}المايستر الأكبر</span><div class="ambody">${dmCard(lm.body, true)}</div><time>الآن</time></div>`); $('aplConv').scrollTop = 1e9; }
+  aplFzRender(id);
 }
 async function aplPenalty(id){
   const n = k => Math.max(0, parseInt($(k).value || '0', 10) || 0), m = $('aplPMsg');
