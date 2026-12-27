@@ -5792,6 +5792,7 @@ async function loadKwar(){
   if(error || !data){ box.innerHTML = `<div class="empty">${esc(error ? cleanErr(error) : '…')}</div>`; return; }
   KW = data; const s = data.season, ks = data.kingdoms || [], bs = data.battles || [], my = ks.find(k => k.region === data.region) || {};
   let role = '';
+  if(me && me.id === KING_ID) role += `<div class="kwcard"><h3>${icon('crown')} ${KING_F ? 'الملكة' : 'الملك'} فوق الممالك</h3><p>العرش الحديدي فوق الممالك كلها، فلا يشارك ${KING_F ? 'الملكة' : 'الملك'} في حرب الممالك ولا يتبرع بجنوده، ويتابع الحرب من هنا.</p></div>`;
   if(s && data.invite){ const i = data.invite;
     role += `<div class="kwcard kwact"><h3>${icon('crown')} دعوة إلى المجلس الحربي</h3><p>${esc(i.lord)}، سيد ${esc(i.region)}، يدعوك إلى مجلسه الحربي. إذا قبلت واكتمل المجلس، فُتح التجنيد في تحالف عائلتك يوماً كاملاً.</p>
       <div class="kwrow"><span class="meta2">تنقضي الدعوة بعد</span>${cdx(i.expires_at, 'kwar')}</div>
