@@ -869,6 +869,7 @@
   .ctc{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px} .ctr{border:1px solid var(--line);border-radius:14px;padding:10px 12px} .ctr.hand{border-color:rgba(232,196,126,.6)} .ctr .ctn b{font-size:15px}
   @media (max-width:760px){ .ctop{grid-template-columns:1fr} }
   .kword,.ctn .kword{color:#e8c47e;font-weight:700;margin-inline-start:3px;font-size:inherit} .ctn .kcrown{color:#f3c95a;font-size:inherit}
+  .aipen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px} .aipen > div{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center} .aipen span{display:block;color:var(--muted);font-size:12.5px} .aipen b{font-size:18px;font-family:var(--fh)}
   .tha{border:1px solid rgba(231,128,107,.35);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:rgba(60,20,15,.18)} .tha.done{border-color:var(--line);background:rgba(0,0,0,.14)}
   .tha-h{display:flex;align-items:center;gap:12px;margin-bottom:10px} .tha-h > div{flex:1} .tha-h b{display:block;font-family:var(--fh);font-size:16px;color:#f0dcae} .tha-h small{color:var(--muted);font-size:13px}
   .tha-l{display:grid;gap:6px} .tha-r{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);flex-wrap:wrap} .tha-r.ok{border-color:rgba(143,209,158,.4)} .tha-r.bad{border-color:rgba(231,128,107,.45)}
@@ -5444,13 +5445,16 @@ async function removePub(id){
   const ok = await uiModal({ title: 'حذف المقال المنشور', sub: '«' + (a.title || '') + '» · تُسحب مكافأته، وتصل صاحبه الأسباب التي تختارها', iconName: 'pen', wide: true,
     html: `<div class="rjl">${RJ_REASONS.map(([t], k) => `<label class="rjr"><input type="checkbox" value="${k}"><span>${t}</span></label>`).join('')}</div>
       <textarea id="rjNote" rows="2" maxlength="600" placeholder="ملاحظة إضافية لصاحب المقال (اختيارية)" style="margin-top:12px;min-height:0;height:72px"></textarea>`,
-    buttons: [{ label: 'إلغاء', value: false, kind: 'ghost' }, { label: 'مكتوب بالذكاء الاصطناعي', value: 'ai', kind: 'danger' }, { label: 'حذف المقال', value: true, kind: 'danger' }] });
+    buttons: [{ label: 'إلغاء', value: false, kind: 'ghost' }, { label: 'عقوبة الذكاء الاصطناعي', value: 'ai', kind: 'danger' }, { label: 'حذف المقال', value: true, kind: 'danger' }] });
   if(!ok) return;
-  if(ok === 'ai'){
-    if(!(await uiConfirm('يُحذف المقال وتُسترد مكافأته، ويُخصم من صاحبه جزء من موارده ونفوذه بالنسبة المحددة في الإعدادات، وتصله رسالة من قائد العباءات الذهبية.', 'عقوبة الذكاء الاصطناعي', 'طبّق العقوبة'))) return;
-    const { data: r, error: e2 } = await sb.rpc('admin_ai_article', { p_id: id });
+  const aiK = RJ_REASONS.findIndex(r => r[0].includes('الذكاء الاصطناعي'));
+  if(ok === 'ai' || (aiK >= 0 && RJ_PICK.includes(aiK))){
+    if(!(await uiConfirm('يُحذف المقال وتُسترد مكافأته، ويُخصم من صاحبه جزء من خزينته وموارده ونفوذه بالنسبة المحددة في الإعدادات، وتصله رسالة من قائد العباءات الذهبية بما خُصم منه.', 'عقوبة الذكاء الاصطناعي', 'طبّق العقوبة'))) return;
+    const { data: r, error: e2 } = await sb.rpc('admin_ai_article', { p_id: id, p_note: RJ_NOTE || null });
     if(e2){ uiAlert(cleanErr(e2), 'تعذّر'); return; }
-    toast(`حُذف المقال وطُبّقت العقوبة: ${arN(r.wood)} خشب، ${arN(r.iron)} حديد، ${arN(r.grain)} حبوب، ${arN(r.horses)} خيول، ${arN(r.influence)} نفوذ`);
+    await uiModal({ title: 'طُبّقت العقوبة', sub: 'حُذف المقال واستُردت مكافأته، وخُصم من ' + (r.name || 'صاحبه') + ':', iconName: 'shield',
+      html: `<div class="aipen"><div><span>الخزينة</span><b>${coinsHtml(r.coins)}</b></div><div><span>الخشب</span><b>${arN(r.wood)}</b></div><div><span>الحديد</span><b>${arN(r.iron)}</b></div><div><span>الحبوب</span><b>${arN(r.grain)}</b></div><div><span>الخيول</span><b>${arN(r.horses)}</b></div><div><span>النفوذ</span><b>${arN(r.influence)}</b></div></div><p class="meta" style="margin-top:10px">وصلته رسالة من قائد العباءات الذهبية بما خُصم منه، دون رقم النفوذ.</p>`,
+      buttons: [{ label: 'حسناً', value: true }] });
     if($('pbList') && $('pbList').offsetParent) loadPub(); return;
   }
   const { error } = await sb.rpc('admin_remove_article', { p_id: id, p_reasons: RJ_PICK.map(k => RJ_REASONS[k][1]), p_note: RJ_NOTE || null });
