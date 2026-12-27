@@ -884,6 +884,9 @@
   .kwb-h{text-align:center;color:#e8c47e;font-family:var(--fh);margin:8px 0 4px;display:flex;justify-content:center;gap:6px;align-items:center} .kwb-h .ic{width:16px;height:16px}
   .pvov{position:fixed;inset:0;z-index:9000;background:#0d0b0c;display:flex;flex-direction:column} .pvh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid rgba(232,196,126,.4);background:linear-gradient(180deg,rgba(232,196,126,.12),transparent)} .pvh b{display:flex;gap:8px;align-items:center;font-family:var(--fh);color:#f0dcae;font-size:17px} .pvh small{color:var(--muted)} .pvh .alx-x{position:static} .pvt{margin-inline-start:auto;display:flex;gap:6px} .pvt button{padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--text);font:inherit;cursor:pointer} .pvt button.on{background:var(--gold);color:#1a1306;border-color:var(--gold)} .pvb{flex:1;overflow:auto} .pvin{max-width:1000px;margin:0 auto;padding:20px}
   .amsys{color:#d9b56c !important} .amsys .ic{width:14px;height:14px} .amsys small{color:var(--muted);font-weight:400} .amsysb{border-inline-start:3px solid rgba(217,181,108,.6);padding:4px 10px} .amsysb b{display:block;font-family:var(--fh);margin-bottom:4px} .amsysb > div{line-height:1.8;white-space:normal} .amsysb small{display:block;margin-top:6px;color:var(--muted);font-size:11.5px}
+  .trs-tot{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px;font-size:13px;color:#d9b86f} .trs-t{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .trs-r{display:grid;grid-template-columns:44px minmax(160px,1.6fr) 1.2fr repeat(4,.7fr);gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);font-size:13.5px;cursor:pointer} .trs-r:hover{background:rgba(232,196,126,.06)} .trs-r.ban{opacity:.5}
+  .trs-hd{background:rgba(0,0,0,.25);color:var(--muted);font-size:12.5px;cursor:default;position:sticky;top:0} .trs-n{display:flex;align-items:center;gap:8px;min-width:0} .trs-n img{width:22px;height:22px;object-fit:contain} .trs-n b{font-family:var(--fh)} .trs-n small{color:var(--muted);font-size:11.5px}
   .tha{border:1px solid rgba(231,128,107,.35);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:rgba(60,20,15,.18)} .tha.done{border-color:var(--line);background:rgba(0,0,0,.14)}
   .tha-h{display:flex;align-items:center;gap:12px;margin-bottom:10px} .tha-h > div{flex:1} .tha-h b{display:block;font-family:var(--fh);font-size:16px;color:#f0dcae} .tha-h small{color:var(--muted);font-size:13px}
   .tha-l{display:grid;gap:6px} .tha-r{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);flex-wrap:wrap} .tha-r.ok{border-color:rgba(143,209,158,.4)} .tha-r.bad{border-color:rgba(231,128,107,.45)}
@@ -2202,6 +2205,7 @@
       <button data-p="tourney" onclick="admPane('tourney')"><i class="aic" data-ic="trophy"></i><span>البطولة</span><em class="anb hidden" id="admTnN"></em></button>
       <button data-p="kwar" onclick="admPane('kwar')"><i class="aic" data-ic="swords"></i><span>حرب الممالك</span><em class="anb hidden" id="admKwN"></em></button>
       <button data-p="threats" onclick="admPane('threats')"><i class="aic" data-ic="skull"></i><span>تقارير التهديدات</span><em class="anb hidden" id="admThN"></em></button>
+      <button data-p="treas" onclick="admPane('treas')"><i class="aic" data-ic="coin"></i><span>خزائن اللاعبين</span></button>
       <button data-p="realms" onclick="admPane('realms')"><i class="aic" data-ic="castle"></i><span>سيادة الممالك</span></button>
       <button data-p="court" onclick="admPane('court')"><i class="aic" data-ic="crown"></i><span>العرش والبلاط</span><em class="anb hidden" id="admCtN"></em></button>
       <button data-p="famreq" onclick="admPane('famreq')"><i class="aic" data-ic="shield"></i><span>طلبات تغيير العائلة</span><em class="anb hidden" id="admFrN"></em></button>
@@ -2288,6 +2292,7 @@
    <div class="apane" data-p="prison"><h3 class="aph">السجون</h3><div class="sub">الأسرى في سجون اللاعبين، والفديات، وسجلها ورسائلها</div><div id="praBox"></div></div>
    <div class="apane" data-p="kwar"><h3 class="aph">حرب الممالك</h3><div class="sub">المجالس الحربية، وجيوش الممالك ومتبرعوها، والمعارك ونتائجها</div><div id="kwaBox"></div></div>
    <div class="apane" data-p="threats"><h3 class="aph">تقارير التهديدات</h3><div class="sub">كل تهديد: القلاع التي أُنذرت، وقوة الغزاة، ودفاع كل قلعة، ومن صدّهم ومن خسر وكم</div><div id="thaBox"></div></div>
+   <div class="apane" data-p="treas"><h3 class="aph">خزائن اللاعبين</h3><div class="sub">خزينة كل لاعب وموارده، مرتبة من الأغنى. اضغط على لاعب لتفتح بطاقته</div><input id="trsQ" placeholder="ابحث باسم اللاعب أو العائلة" oninput="trsRender()" style="margin-bottom:10px"><div id="trsBox"><div id="trsList"></div></div></div>
    <div class="apane" data-p="realms"><h3 class="aph">سيادة الممالك</h3><div class="sub">سيد كل مملكة صاحب أقوى جيش فيها. تستطيع أن تعيّن سيداً بنفسك، أو تعزل السيد الحالي وتمنعه من سيادتها مدة تحددها</div><div id="rlmBox"></div></div>
    <div class="apane" data-p="court"><h3 class="aph">العرش والبلاط</h3><div class="sub">الملك، ويد الملك الذي يعيّنه، والمجلس الصغير، وسجل التعيينات</div><div id="ctBox"></div></div>
    <div class="apane" data-p="famreq"><h3 class="aph">طلبات تغيير العائلة</h3><div class="sub">اللاعبون الذين يطلبون الانتقال إلى عائلة أخرى. الرسوم ونسبة النفوذ والمهلة في الإعدادات ← العائلات</div><div id="frBox"></div></div>
@@ -3527,6 +3532,7 @@ function admPane(p){
   if(p === 'famreq') loadAdminFamReq();
   if(p === 'court') loadAdminCourt();
   if(p === 'realms') loadAdminRealms();
+  if(p === 'treas') loadAdminTreas();
   if(p === 'threats'){ loadThreatReports(); if(CHATN.threats){ CHATN.threats = 0; sb.rpc('admin_chat_seen', { p_kind: 'threats', p_a: null }).then(() => updateAdmBadges()); } }
   if(p === 'estates'){ loadAdminEstates(); if(CHATN.estates){ CHATN.estates = 0; sb.rpc('admin_chat_seen', { p_kind: 'estates', p_a: null }).then(() => updateAdmBadges()); } }
   if(p === 'tourney'){ loadAdminTourney(); if(CHATN.tourney || CHATN.tknight){ const a = CHATN.tourney, b = CHATN.tknight; CHATN.tourney = 0; CHATN.tknight = 0; Promise.all([a ? sb.rpc('admin_chat_seen', { p_kind: 'tourney', p_a: null }) : null, b ? sb.rpc('admin_chat_seen', { p_kind: 'tknight', p_a: null }) : null]).then(() => updateAdmBadges()); } }
@@ -6033,6 +6039,21 @@ async function rlmAuto(i){ const r = RLM[i]; if(!(await uiConfirm('تعود سي
   const { error } = await sb.rpc('admin_clear_region_override', { p_region: r.region }); if(error){ uiAlert(cleanErr(error), 'تعذّر'); return; } loadAdminRealms(); }
 async function rlmUnban(uid){ if(!(await uiConfirm('يُرفع العزل، ويعود اللاعب يُحسب في سيادة مملكته.', 'رفع العزل', 'ارفع'))) return;
   const { error } = await sb.rpc('admin_unban_region_lord', { p_user: uid }); if(error){ uiAlert(cleanErr(error), 'تعذّر'); return; } loadAdminRealms(); }
+// ===== خزائن اللاعبين =====
+let TRS = [];
+async function loadAdminTreas(){
+  const box = $('trsBox'); if(!box) return;
+  const [{ data, error }] = await Promise.all([sb.rpc('admin_treasuries'), sigilColors()]);
+  if(error){ box.innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
+  TRS = data || []; trsRender();
+}
+function trsRender(){
+  const q = ($('trsQ') ? $('trsQ').value : '').trim(), rows = TRS.filter(u => !q || u.name.includes(q) || (u.family || '').includes(q));
+  const sum = k => rows.reduce((a, u) => a + Number(u[k] || 0), 0);
+  $('trsList').innerHTML = `<div class="trs-tot"><span>${arN(rows.length)} لاعباً</span><span>مجموع الخزائن ${coinsHtml(sum('stars'))}</span><span>${arN(sum('wood'))} خشب</span><span>${arN(sum('iron'))} حديد</span><span>${arN(sum('grain'))} حبوب</span><span>${arN(sum('horses'))} خيول</span></div>
+    <div class="trs-t"><div class="trs-r trs-hd"><span>#</span><span>اللاعب</span><span>الخزينة</span><span>خشب</span><span>حديد</span><span>حبوب</span><span>خيول</span></div>
+    ${rows.map((u, i) => `<div class="trs-r ${u.banned ? 'ban' : ''}" onclick="adminPlayer('${u.id}')"><span>${arN(i + 1)}</span><span class="trs-n"><img src="sigils/${u.family_code}.webp" alt="" onerror="this.remove()"><b>${esc(u.name)}</b><small>${esc(u.family || '')}</small></span><span>${coinsHtml(u.stars)}</span><span>${arN(u.wood)}</span><span>${arN(u.iron)}</span><span>${arN(u.grain)}</span><span>${arN(u.horses)}</span></div>`).join('')}</div>`;
+}
 // ===== إدارة سيادة العائلات =====
 async function setHead(fam, uid, name){
   if(!(await uiConfirm('تعيين ' + name + ' سيداً للعائلة؟ تصله رسالة بذلك، ويبقى سيدها حتى تعزله.', 'تعيين سيد العائلة', 'تعيين'))) return;
