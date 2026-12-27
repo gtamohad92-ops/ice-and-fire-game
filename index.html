@@ -896,6 +896,7 @@
   .slc-s{width:40px;height:40px;border-radius:50%;background:var(--grad);display:grid;place-items:center;flex:none} .slc-s img{width:30px;height:30px;object-fit:contain}
   .slc-b{flex:1;min-width:0} .slc-b small{display:block;color:#d9b86f;font-size:11.5px} .slc-b b{display:block;font-family:var(--fh);font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .slc-a{font-size:13.5px;white-space:nowrap}
   .slold{margin-top:12px} .slold summary{cursor:pointer;color:var(--muted);font-size:13px}
+  .kbadge{display:inline-flex;align-items:center;gap:4px;padding:1px 9px 1px 7px;border-radius:999px;font-family:var(--fh);font-weight:600;font-size:11.5px;line-height:1.6;color:#2a1c05 !important;background:linear-gradient(180deg,#f7dc8f,#d9a84a);border:1px solid #f3d27c;box-shadow:0 0 0 2px rgba(217,168,74,.18),0 2px 8px rgba(217,168,74,.35);vertical-align:middle;margin-inline-start:7px;white-space:nowrap;text-shadow:none;letter-spacing:0} .kbadge .ic{width:12px;height:12px;color:#2a1c05 !important} h2 .kbadge{font-size:13px}
   .tha{border:1px solid rgba(231,128,107,.35);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:rgba(60,20,15,.18)} .tha.done{border-color:var(--line);background:rgba(0,0,0,.14)}
   .tha-h{display:flex;align-items:center;gap:12px;margin-bottom:10px} .tha-h > div{flex:1} .tha-h b{display:block;font-family:var(--fh);font-size:16px;color:#f0dcae} .tha-h small{color:var(--muted);font-size:13px}
   .tha-l{display:grid;gap:6px} .tha-r{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);flex-wrap:wrap} .tha-r.ok{border-color:rgba(143,209,158,.4)} .tha-r.bad{border-color:rgba(231,128,107,.45)}
@@ -2944,10 +2945,11 @@ function titleChip(t){
   return `<span class="tchip ${cls}">${icon(TITLE_ICON[t[0]] || 'crown')}<span>${esc(t[1])}</span></span>`;
 }
 let KING_ID = null, KING_F = false;
-function kc(id){ return id && id === KING_ID ? `<span class="kcrown" title="${KING_F ? 'ملكة' : 'ملك'} الممالك السبع">${icon('crown')}</span><span class="kword">${KING_F ? 'الملكة' : 'الملك'}</span> ` : ''; }
+function kc(id){ return ''; }
+function kb(id){ return id && id === KING_ID ? `<span class="kbadge">${icon('crown')}${KING_F ? 'ملكة' : 'ملك'} الممالك السبع</span>` : ''; }
 function nameWithTitle(id, name){
   const t = honorList(id)[0];
-  return `${kc(id)}<span class="pname">${esc(name)}</span>` + (t ? ` ${titleChip(t)}` : '');
+  return `<span class="pname">${esc(name)}</span>` + (id && id === KING_ID ? kb(id) : t ? ` ${titleChip(t)}` : '');
 }
 
 let TOPIC = null;
@@ -3681,7 +3683,7 @@ async function openAdminMail(id){
     return sep + `<div class="ambub ${m.mine ? 'me' : 'them'}" data-dm="${m.id}">${m.mine ? amWho(m) : ''}<div class="ambody">${dmCard(m.body, m.mine)}</div><time>${new Date(m.created_at).toLocaleTimeString('ar', { hour:'numeric', minute:'2-digit' })}</time></div>`; }).join('');
   const safe = esc(pr?.name || '').replace(/'/g, '');
   $('amTh').innerHTML = `<div class="amhd" style="--grad:${gradFor(pr?.family_code)}">${pr?.family_code ? `<img src="sigils/${pr.family_code}.webp" alt="" onerror="this.remove()">` : ''}
-      <div class="amhn"><b>${esc(pr?.name||'')}</b><span>${esc(pr?.family||'')}${pr?.region ? ' · ' + esc(pr.region) : ''}${pr?.castle ? ' · سيد ' + esc(pr.castle) : ''}</span></div>
+      <div class="amhn"><b>${esc(pr?.name||'')}${kb(id)}</b><span>${esc(pr?.family||'')}${pr?.region ? ' · ' + esc(pr.region) : ''}${pr?.castle ? ' · سيد ' + esc(pr.castle) : ''}</span></div>
       <div class="amhb"><button type="button" class="btn small ghost" onclick="playerCard('${id}')">بطاقته</button><button type="button" class="btn small ghost" onclick="openInfLog('${id}','${safe}')">سجل نفوذه</button></div></div>
     <div class="amthread" id="amMsgs">${msgs || '<div class="amempty sm"><span>لا رسائل</span></div>'}</div>
     <div class="amcomp"><textarea id="amBody" maxlength="4000" rows="2" placeholder="اكتب ردك… يصل إلى صندوقه في «المايستر الأكبر»" onkeydown="if(event.key==='Enter'&&(event.ctrlKey||event.metaKey)){event.preventDefault();adminMailReply()}"></textarea>
@@ -3767,7 +3769,7 @@ function renderInfluence(){
   const q = ($('infSearch').value || '').trim();
   const list = INF.filter(p => !q || p.username.includes(q));
   $('infList').innerHTML = list.slice(0, 60).map((p, i) => `<div class="infrow">${avatar('player', p.family_code)}
-      <div><b>${esc(p.username)}</b>${p.banned ? ' <span class="meta">· موقوف</span>' : ''}<div class="meta">المرتبة ${(INF.indexOf(p) + 1).toLocaleString('ar')}</div></div>
+      <div><b>${esc(p.username)}</b>${kb(p.id)}${p.banned ? ' <span class="meta">· موقوف</span>' : ''}<div class="meta">المرتبة ${(INF.indexOf(p) + 1).toLocaleString('ar')}</div></div>
       <input type="number" min="0" id="inf-${p.id}" value="${p.influence}" aria-label="نفوذ ${esc(p.username)}">
       <button class="btn small" onclick="saveInfluence('${p.id}')">حفظ</button></div>`).join('') || '<div class="empty">لا لاعبين</div>';
 }
@@ -3940,7 +3942,7 @@ function renderTargets(){
   const q = $('warSearch').value.trim();
   const list = targets.filter(t => !q || [t.username, t.family, t.region].some(v => (v||'').includes(q)));
   $('targetsList').innerHTML = list.length ? list.map(t => `
-    <div class="row"><span>${sigilByName(t.family)}<b style="color:var(--gold2)">${kc(t.id)}${esc(t.username)}</b> <span class="meta">· ${esc(t.family||'')} · ${esc(t.region||'')} · دفاع تقريبي ${Number(t.defense).toLocaleString('ar')}</span></span>
+    <div class="row"><span>${sigilByName(t.family)}<b style="color:var(--gold2)">${esc(t.username)}</b>${kb(t.id)} <span class="meta">· ${esc(t.family||'')} · ${esc(t.region||'')} · دفاع تقريبي ${Number(t.defense).toLocaleString('ar')}</span></span>
     ${t.protected ? '<span class="badge">محمي (جديد)</span>' : atkWait(t.id) ? `<span class="cdchip">تهاجمه بعد ${cdx(atkWait(t.id), 'war')}</span>` : `<button class="btn small" onclick="attack('${t.id}')">${icon('swords')} هجوم</button>`}</div>`).join('')
     : '<div class="empty">لا توجد أهداف</div>';
 }
@@ -4545,7 +4547,7 @@ async function adminPlayer(id){
   $('aplBox').innerHTML = `
     <div class="aplhd" style="--grad:${gradFor(p.family_code)}">
       <img src="sigils/${p.family_code}.webp" alt="" onerror="this.remove()">
-      <div class="aplhn"><b>${esc(p.name)}</b><span>${esc(p.family || '')}${p.region ? ' · ' + esc(p.region) : ''}${p.castle ? ' · ' + (p.gender === 'f' ? 'سيدة ' : 'سيد ') + esc(p.castle) : ''}</span>${hs.length ? `<div class="aplt">${hs.map(titleChip).join('')}</div>` : ''}</div>
+      <div class="aplhn"><b>${esc(p.name)}${kb(id)}</b><span>${esc(p.family || '')}${p.region ? ' · ' + esc(p.region) : ''}${p.castle ? ' · ' + (p.gender === 'f' ? 'سيدة ' : 'سيد ') + esc(p.castle) : ''}</span>${hs.length ? `<div class="aplt">${hs.map(titleChip).join('')}</div>` : ''}</div>
       <div class="aplhb"><button type="button" class="btn small ghost" onclick="closeApl();managePlayer('${id}')">إدارة كاملة</button><button type="button" class="btn small ghost" onclick="closeApl();renamePlayer('${id}')">تعديل الاسم</button><button type="button" class="btn small ghost" onclick="openMoveFamily('${id}','${esc(p.name).replace(/'/g, '')}','${p.family_code || ''}')">تغيير العائلة</button><button type="button" class="btn small ghost" onclick="closeApl();openInfLog('${id}','${esc(p.name).replace(/'/g, '')}')">سجل النفوذ</button><button type="button" class="btn small ghost" onclick="closeApl();playerCard('${id}',true)">البطاقة العامة</button>
         <button type="button" class="aplx" onclick="closeApl()" aria-label="إغلاق">×</button></div>
     </div>
@@ -5053,7 +5055,7 @@ function alliMsgsHtml(rows, myId){
   return rows.map(m => { const d = amDay(m.created_at); let sep = ''; if(d !== day){ sep = `<div class="alday">${d}</div>`; prev = null; } day = d;
     if(!m.user_id){ prev = null; return sep + `<div class="alsys2">${esc(m.body)}</div>`; }
     const mine = m.user_id === myId, cont = prev === m.user_id; prev = m.user_id;
-    return sep + `<div class="amr ${mine ? 'me' : 'them'} ${cont ? 'cont' : ''}">${alAv({ name: m.name })}<div class="bub">${!mine && !cont ? `<span class="who">${esc(m.name || '')}${m.is_head ? `<em>${m.gender === 'f' ? 'سيدة العائلة' : 'سيد العائلة'}</em>` : ''}</span>` : ''}${esc(m.body)}<time>${new Date(m.created_at).toLocaleTimeString('ar', { hour:'numeric', minute:'2-digit' })}</time></div></div>`; }).join('')
+    return sep + `<div class="amr ${mine ? 'me' : 'them'} ${cont ? 'cont' : ''}">${alAv({ name: m.name })}<div class="bub">${!mine && !cont ? `<span class="who">${esc(m.name || '')}${kb(m.user_id)}${m.is_head && m.user_id !== KING_ID ? `<em>${m.gender === 'f' ? 'سيدة العائلة' : 'سيد العائلة'}</em>` : ''}</span>` : ''}${esc(m.body)}<time>${new Date(m.created_at).toLocaleTimeString('ar', { hour:'numeric', minute:'2-digit' })}</time></div></div>`; }).join('')
     || '<div class="aplnone">لا رسائل بعد. ابدأ الحديث.</div>';
 }
 async function sendAlliance(){
@@ -5634,7 +5636,7 @@ function renderPub(){
   $('pbList').innerHTML = rows.length ? `<div class="idcount">${arN(rows.length)} مقالاً${nw ? ' لم تقرأها' : ''}</div><div class="pbl">${rows.map(a => `<div class="pbr ${a.seen ? '' : 'new'}">
       <span class="ilsg" style="--grad:${gradFor(a.family_code)}">${a.family_code ? `<img src="sigils/${a.family_code}.webp" alt="" onerror="this.remove()">` : ''}</span>
       <div class="pbt"><a href="#article/${a.id}"><b>${a.seen ? '' : '<em>جديد</em>'}${esc(a.title)}</b></a>
-        <small><a href="#" onclick="playerCard('${a.author_id}');return false">${kc(a.author_id)}${esc(a.author)}</a> · ${[CATS[a.category] ? CATS[a.category][0] : '', a.topic ? 'موضوع الأسبوع' : ''].filter(Boolean).join(' · ')} · ${arN(a.word_count)} كلمة · ${agoAr(a.approved_at)}</small>
+        <small><a href="#" onclick="playerCard('${a.author_id}');return false">${esc(a.author)}</a>${kb(a.author_id)} · ${[CATS[a.category] ? CATS[a.category][0] : '', a.topic ? 'موضوع الأسبوع' : ''].filter(Boolean).join(' · ')} · ${arN(a.word_count)} كلمة · ${agoAr(a.approved_at)}</small>
         <p>${esc(a.excerpt || '')}…</p></div>
       <div class="pbs"><span>${icon('heart')}${arN(a.likes)}</span><span>${icon('eye')}${arN(a.view_count)}</span><span>${icon('mail')}${arN(a.comments)}</span><span class="gfst">${coinsHtml(a.reward_stars)}</span></div>
       <div class="pba"><a class="btn small ghost" href="#article/${a.id}">قراءة</a><button type="button" class="btn small danger" onclick="removePub(${a.id})">حذف</button></div></div>`).join('')}</div>`
@@ -5865,7 +5867,7 @@ async function loadKwar(){
     <div class="tnsec"><h3>الممالك التسع</h3><span>${s ? arN(ks.filter(k => k.joined).length) + ' ممالك انضمت' : 'لا حرب قائمة'}</span></div>
     <div class="kwgrid">${ks.map(k => { const [st, cl] = kwStatus(k, bs); return `<div class="kwk ${k.region === data.region ? 'mine' : ''} ${k.joined ? '' : 'out'}">
       <div class="kwk-h"><b>${esc(k.region)}</b><span class="tg ${cl}">${s ? st : '—'}</span></div>
-      <div class="kwk-l">${k.lord_family ? `<img src="sigils/${k.lord_family}.webp" alt="" onerror="this.remove()">` : ''}<span>${k.lord ? kc(k.lord_id) + esc(k.lord) : 'لا سيد للمملكة'}</span></div>
+      <div class="kwk-l">${k.lord_family ? `<img src="sigils/${k.lord_family}.webp" alt="" onerror="this.remove()">` : ''}<span>${k.lord ? esc(k.lord) + kb(k.lord_id) : 'لا سيد للمملكة'}</span></div>
       ${(k.heads || []).length ? `<div class="kwk-c">${k.heads.map(h => `<span class="${h.status}">${esc(h.name)}</span>`).join('')}</div>` : ''}
       ${k.joined && k.council_at ? `<div class="kwk-n">${arN(k.soldiers)} جندي · ${arN(k.donors)} متبرع</div>` : ''}</div>`; }).join('')}</div>
     ${bs.length ? `<div class="tnsec"><h3>${s ? 'معارك هذا الأسبوع' : 'معارك الأسبوع الماضي'}</h3><span></span></div><div class="kwbats">${bs.map(kwBattle).join('')}</div>` : ''}`;
@@ -6016,7 +6018,7 @@ async function loadAdminCourt(){
   const k = d.king, h = d.hand;
   const sg = c => c ? `<span class="ilsg" style="--grad:${gradFor(c)}"><img src="sigils/${c}.webp" alt="" onerror="this.remove()"></span>` : '';
   box.innerHTML = `<div class="ctop">
-      <div class="ctk"><small>ملك الممالك السبع</small>${k ? `<div class="ctn">${sg(k.family_code)}<div><b>${kc(k.id)}${esc(k.name)}</b><span>${esc(k.family || '')} · نفوذه ${arN(k.influence)}</span></div></div><em>على العرش منذ ${fmtDate(k.since)}</em>` : '<div class="ctn"><b>العرش شاغر</b></div>'}</div>
+      <div class="ctk"><small>ملك الممالك السبع</small>${k ? `<div class="ctn">${sg(k.family_code)}<div><b>${esc(k.name)}</b>${kb(k.id)}<span>${esc(k.family || '')} · نفوذه ${arN(k.influence)}</span></div></div><em>على العرش منذ ${fmtDate(k.since)}</em>` : '<div class="ctn"><b>العرش شاغر</b></div>'}</div>
       <div class="ctk"><small>يد الملك</small>${h ? `<div class="ctn">${sg(h.family_code)}<div><b>${esc(h.name)}</b><span>${esc(h.family || '')}</span></div></div><em>عيّنه الملك ${agoAr(h.at)}</em>` : `<div class="ctn"><b>${k ? 'لم يعيّن الملك يداً بعد' : '—'}</b></div><em>${k ? 'المقعد لصاحب أكثر المقالات المقبولة حتى يعيّن الملك يده' : ''}</em>`}</div></div>
     ${k ? `<button class="btn ghost" style="width:auto;margin:10px 0 4px" onclick="viewAsKing()">${icon('crown')} شاهد كما يرى الملك</button>` : ''}
     <div class="tnsec"><h3>المجلس الصغير</h3><span>يصوّت على مراسيم الملك</span></div>
@@ -6456,7 +6458,7 @@ function renderPlayers(){
   $('playersCount').textContent = 'عدد اللاعبين: ' + allPlayers.length + (q ? ' · نتائج البحث: ' + list.length : '');
   $('playersList').innerHTML = list.length ? list.map(p => { const fc = FAM_BY_NAME[p.family]; return `
     <div class="plc" id="pl-${p.id}" style="--grad:${gradFor(fc)}">
-      <div class="ph">${fc ? `<img src="sigils/${fc}.webp" alt="" loading="lazy" onerror="this.remove()">` : ''}<div><div class="nm">${esc(p.username)}</div><div class="fm">${esc(p.family||'')} · ${esc(p.region||'')} · ${p.gender==='f'?'أنثى':'ذكر'}</div></div>
+      <div class="ph">${fc ? `<img src="sigils/${fc}.webp" alt="" loading="lazy" onerror="this.remove()">` : ''}<div><div class="nm">${esc(p.username)}${kb(p.id)}</div><div class="fm">${esc(p.family||'')} · ${esc(p.region||'')} · ${p.gender==='f'?'أنثى':'ذكر'}</div></div>
         ${p.banned ? '<span class="tchip" style="margin-inline-start:auto;background:rgba(160,30,20,.6)">موقوف</span>' : ''}</div>
       <div class="pb"><span><span dir="ltr">${esc(p.login_code||'')}</span> · ${p.articles} مقال · النفوذ ${Number(p.influence).toLocaleString('ar')} · ${coinsHtml(p.treasury_stars)} · انضم ${fmtDate(p.created_at)} · آخر ظهور ${seenTxt(p.last_seen)}</span>
         <span class="actions" style="margin:0"><button class="btn small" onclick="managePlayer('${p.id}')">إدارة</button><button class="btn small ghost" onclick="renamePlayer('${p.id}')">تعديل الاسم</button><button class="btn small ghost" onclick="resetPassword('${p.id}')">كلمة مرور مؤقتة</button><button class="btn small red" onclick="deletePlayer('${p.id}')">حذف</button></span></div>
@@ -6726,7 +6728,7 @@ async function openThread(other){
     sb.from('direct_messages').select('*').or(`and(from_id.eq.${me.id},to_id.eq.${other}),and(from_id.eq.${other},to_id.eq.${me.id})`).order('created_at').limit(300),
     sb.rpc('my_threads'), sb.from('profiles').select('family_code').eq('id', other).maybeSingle()]);
   const t = (threads||[]).find(x => x.other_id === other);
-  $('thHead').innerHTML = avatar('player', pr?.family_code) + `<b>${esc(t ? t.other_name : '')}</b>`;
+  $('thHead').innerHTML = avatar('player', pr?.family_code) + `<b>${esc(t ? t.other_name : '')}</b>${kb(other)}`;
   $('thMsgs').innerHTML = (msgs||[]).map(m => lordOf(m.body) || fallOf(m.body) || saleOf(m.body) ? `<div class="dmcw">${dmCard(m.body, false)}</div>` : `<div class="bubble ${m.from_id===me.id?'me':'them'}${giftOf(m.body) || fallOf(m.body) || lordOf(m.body) ? ' gift' : ''}">${dmCard(m.body, m.from_id===me.id)}<small>${new Date(m.created_at).toLocaleString('ar')}${m.from_id!==me.id ? ` · <a href="#" style="color:var(--muted)" onclick="reportMsg(${m.id});return false">إبلاغ</a>` : ''}</small></div>`).join('');
   thBottom(); $('thMsg').textContent = '';
   await sb.rpc('mark_thread_read', { p_other: other }); updateUnread();
@@ -7205,7 +7207,7 @@ async function playerCard(id, pub){
   ov.innerHTML = `<div class="ppx" style="--grad:${gradFor(fc)}">
     <div class="ppx-h"><div class="ppx-wm">${fc ? `<img src="sigils/${fc}.webp" alt="" onerror="this.remove()">` : ''}</div>
       <button type="button" class="alx-x ppx-x" onclick="closePP()" aria-label="إغلاق">✕</button>
-      <div class="ppx-id">${fc ? `<img src="sigils/${fc}.webp" alt="" onerror="this.remove()">` : ''}<div><h2>${kc(id)}${esc(p.name)}</h2><span>${[p.family, p.region].filter(Boolean).map(esc).join(' · ')}</span>
+      <div class="ppx-id">${fc ? `<img src="sigils/${fc}.webp" alt="" onerror="this.remove()">` : ''}<div><h2>${esc(p.name)}${kb(id)}</h2><span>${[p.family, p.region].filter(Boolean).map(esc).join(' · ')}</span>
         ${hs.length ? `<div class="tchips">${hs.map(t => titleChip(t)).join('')}</div>` : ''}</div></div>
       <div class="ppx-act">${me && !me.is_admin && me.id !== id ? `<button type="button" class="btn" onclick="closePP();messageAuthor('${id}', '${esc(p.name)}')">مراسلة</button>` : ''}
         ${adm ? `<button type="button" class="btn" onclick="closePP();adminPlayer('${id}')">لوحة اللاعب</button><button type="button" class="btn ghost" onclick="closePP();maesterWrite('${id}')">مراسلة</button><button type="button" class="btn ghost" onclick="closePP();renamePlayer('${id}')">تعديل الاسم</button>` : ''}</div>
@@ -7241,15 +7243,15 @@ async function loadBoard(target='board'){
       ${r.rank === 1 ? `<span class="crown">${icon('crown')}</span>` : ''}<span class="rod"></span>
       <div class="cloth"><div class="rk">${r.rank.toLocaleString('ar')}</div>
         ${fc ? `<img src="sigils/${fc}.webp" alt="" onerror="this.remove()">` : ''}
-        <div class="nm">${esc(r.username)}</div>${t ? `<span class="tt">${esc(t[1])}</span>` : ''}<div class="fm">${esc(r.family||'')}</div>${r.influence != null ? `<div class="inf">النفوذ ${Number(r.influence).toLocaleString('ar')}</div>` : ''}</div>
+        <div class="nm">${esc(r.username)}</div>${r.id === KING_ID ? kb(r.id) : t ? `<span class="tt">${esc(t[1])}</span>` : ''}<div class="fm">${esc(r.family||'')}</div>${r.influence != null ? `<div class="inf">النفوذ ${Number(r.influence).toLocaleString('ar')}</div>` : ''}</div>
     </div>`; }).join('')}</div>` : '';
   const list = hasPod ? rows.slice(3) : rows;
   $(target).innerHTML = podium + `<div class="roll">${list.map(r => { const fc = famOf(r), t = honorList(r.id)[0], mine = me && me.id === r.id; return `
     <div class="wrow ${r.rank <= 10 ? 't10' : ''} ${mine ? 'me' : ''}" style="--grad:${gradFor(fc)};--c1:${c1(fc)}" onclick="playerCard('${r.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')playerCard('${r.id}')">
       <span class="no">${r.rank.toLocaleString('ar')}</span>
       ${fc ? `<img class="sg" src="sigils/${fc}.webp" alt="" loading="lazy" onerror="this.remove()">` : '<span></span>'}
-      <div class="who"><b>${esc(r.username)}</b>${mine ? '<span class="you">أنت</span>' : ''}<small>${esc(r.family||'')}${r.login_code ? ` · <span dir="ltr">${esc(r.login_code)}</span>` : ''}</small></div>
-      <div class="end">${t ? titleChip(t) : ''}${r.influence != null ? `<span>النفوذ ${Number(r.influence).toLocaleString('ar')}</span>` : ''}</div>
+      <div class="who"><b>${esc(r.username)}</b>${kb(r.id)}${mine ? '<span class="you">أنت</span>' : ''}<small>${esc(r.family||'')}${r.login_code ? ` · <span dir="ltr">${esc(r.login_code)}</span>` : ''}</small></div>
+      <div class="end">${t && r.id !== KING_ID ? titleChip(t) : ''}${r.influence != null ? `<span>النفوذ ${Number(r.influence).toLocaleString('ar')}</span>` : ''}</div>
     </div>`; }).join('')}</div>`;
 }
 
