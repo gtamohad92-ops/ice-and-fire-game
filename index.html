@@ -1494,6 +1494,8 @@
   .suspc textarea{margin:6px 0 0;min-height:90px;height:90px} .suspb{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   #v-write.wlocked > :not(h2):not(#wGate){display:none !important}
   .wlk{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 16px;margin:0 0 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03)} .wlk > div{flex:1 1 260px} .wlk b{display:flex;align-items:center;gap:6px;font-family:var(--fh)} .wlk span{display:block;color:var(--muted);font-size:13px;margin-top:3px} .wlk input{flex:1 1 220px;margin:0} .wlk.on{border-color:rgba(231,128,107,.5);background:rgba(231,128,107,.08)} .wlk.on b{color:#e7806b}
+  .narw{display:flex;align-items:center;gap:8px} .narw .narow{flex:1;min-width:0} .naact{display:flex;gap:6px;flex-shrink:0}
+  .nostrip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:12px;border:1px solid rgba(231,128,107,.45);color:#e7806b;background:rgba(231,128,107,.08)}
   .kpen{background:linear-gradient(135deg,#dfe9f2,#8fb3cf)!important;color:#14283a!important}
   .kdl{border:1px solid rgba(232,196,126,.45)} .kdl .kdh{display:flex;align-items:center;gap:16px;padding:20px 22px;background:radial-gradient(120% 140% at 85% 50%,rgba(255,255,255,.14),transparent 55%),linear-gradient(90deg,rgba(0,0,0,.05),rgba(0,0,0,.55)),var(--grad,#3a2f16);color:#fff;border-bottom:1px solid rgba(232,196,126,.4)}
   .kdl .kdh img{width:60px;height:60px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))} .kdl .kdh span.kdt{display:block;font-family:var(--fh);font-size:13px;color:#f1d79a;margin-bottom:4px} .kdl .kdh b{font-family:var(--fh);font-size:19px}
@@ -3863,12 +3865,25 @@ const _loadArticle = loadArticle;
 loadArticle = async function(id){
   await _loadArticle(id);
   if(!me || !me.is_admin) return;
-  const { data: a } = await sb.from('articles').select('status,best_award').eq('id', id).maybeSingle();
+  const { data: a } = await sb.from('articles').select('status,best_award,stripped_at').eq('id', id).maybeSingle();
   if(a && a.status === 'approved' && !a.best_award){
     $('aActions').insertAdjacentHTML('beforeend', `<button class="btn small" onclick="awardBest(${id})">${icon('trophy')} اختيار أفضل مقال للأسبوع</button>`);
   }
   if(a && a.status === 'approved') $('aActions').insertAdjacentHTML('beforeend', `<button class="btn small ghost danger" onclick="removeArticle(${id})">${icon('skull')} حذف المقال</button>`);
+  if(a && a.status === 'approved') $('aActions').insertAdjacentHTML('beforeend', a.stripped_at ? `<span class="nostrip">${icon('coin')} بلا مكافأة</span>` : `<button class="btn small ghost" id="stripBtn" onclick="stripArticle(${id})">${icon('coin')} اعتماد بلا مكافأة</button>`);
 };
+async function stripArticle(id, title, after){
+  if(!(await uiConfirm('يبقى المقال منشوراً، وتُسحب من كاتبه كل مكافآته: النجوم والموارد والنفوذ، ولا يكسب بعدها شيئاً من القراءة أو الإعجاب أو التعليق. ولا تصله أي رسالة.', 'اعتماد بلا مكافأة' + (title ? ': «' + title + '»' : ''), 'اسحب المكافأة'))) return false;
+  const { data: r, error } = await sb.rpc('admin_strip_article', { p_id: id });
+  if(error){ uiAlert(cleanErr(error), 'تعذّر'); return false; }
+  await uiModal({ title: 'اعتُمد بلا مكافأة', sub: 'بقي المقال منشوراً، وسُحب من ' + (r.name || 'كاتبه') + ' دون إشعاره:', iconName: 'coin',
+    html: `<div class="aipen"><div><span>الخزينة</span><b>${coinsHtml(r.coins)}</b></div><div><span>النفوذ</span><b>${arN(r.influence)}</b></div><div><span>الخشب</span><b>${arN(r.wood)}</b></div><div><span>الحديد</span><b>${arN(r.iron)}</b></div><div><span>الحبوب</span><b>${arN(r.grain)}</b></div><div><span>الخيول</span><b>${arN(r.horses)}</b></div></div>`,
+    buttons: [{ label: 'حسناً', value: true }] });
+  const b = $('stripBtn'); if(b) b.outerHTML = `<span class="nostrip">${icon('coin')} بلا مكافأة</span>`;
+  const pa = PUB.find(x => x.id === id); if(pa){ pa.stripped = true; pa.reward_stars = 0; pa.seen = true; if($('pbList') && $('pbList').offsetParent) renderPub(); }
+  updateNewArts(); if(after) after();
+  return true;
+}
 async function awardBest(id){
   const { data: a } = await sb.from('articles').select('id,title,profiles!articles_author_id_fkey(username,gender)').eq('id', id).maybeSingle();
   if(!a) return;
@@ -5721,8 +5736,8 @@ function renderPub(){
       <div class="pbt"><a href="#article/${a.id}"><b>${a.seen ? '' : '<em>جديد</em>'}${esc(a.title)}</b></a>
         <small><a href="#" onclick="playerCard('${a.author_id}');return false">${esc(a.author)}</a>${kb(a.author_id)} · ${[CATS[a.category] ? CATS[a.category][0] : '', a.topic ? 'موضوع الأسبوع' : ''].filter(Boolean).join(' · ')} · ${arN(a.word_count)} كلمة · ${agoAr(a.approved_at)}</small>
         <p>${esc(a.excerpt || '')}…</p></div>
-      <div class="pbs"><span>${icon('heart')}${arN(a.likes)}</span><span>${icon('eye')}${arN(a.view_count)}</span><span>${icon('mail')}${arN(a.comments)}</span><span class="gfst">${coinsHtml(a.reward_stars)}</span></div>
-      <div class="pba"><a class="btn small ghost" href="#article/${a.id}">قراءة</a><button type="button" class="btn small danger" onclick="removePub(${a.id})">حذف</button></div></div>`).join('')}</div>`
+      <div class="pbs"><span>${icon('heart')}${arN(a.likes)}</span><span>${icon('eye')}${arN(a.view_count)}</span><span>${icon('mail')}${arN(a.comments)}</span>${a.stripped ? `<span class="nostrip">بلا مكافأة</span>` : `<span class="gfst">${coinsHtml(a.reward_stars)}</span>`}</div>
+      <div class="pba"><a class="btn small ghost" href="#article/${a.id}">قراءة</a>${a.stripped ? '' : `<button type="button" class="btn small ghost" onclick="stripArticle(${a.id}, PUB.find(x => x.id === ${a.id}).title)">بلا مكافأة</button>`}<button type="button" class="btn small danger" onclick="removePub(${a.id})">حذف</button></div></div>`).join('')}</div>`
     : '<div class="empty">لا مقالات بهذا الشرط</div>';
 }
 async function removePub(id){
@@ -6255,16 +6270,25 @@ function agoAr(d){
   const h = Math.round(m / 60); if(h < 24) return `قبل ${h.toLocaleString('ar')} ساعة`;
   return fmtDate(d);
 }
+let NA_ROWS = [];
+async function naAct(id, k){
+  const a = NA_ROWS.find(x => x.id === id) || {};
+  closeModal(false); await new Promise(r => setTimeout(r, 60));
+  if(k === 'strip') await stripArticle(id, a.title);
+  else { if(!PUB.some(x => x.id === id)) PUB.push({ id, title: a.title }); await removePub(id); updateNewArts(); }
+  openNewArticles();
+}
 async function openNewArticles(){
   const [{ data, error }] = await Promise.all([sb.rpc('admin_new_articles'), sigilColors()]);
   if(error){ uiAlert(cleanErr(error)); return; }
   const rows = data || [];
   const pendR = rows.filter(a => a.status === 'pending'), doneR = rows.filter(a => a.status !== 'pending');
-  const row = a => `
+  NA_ROWS = rows;
+  const row = a => `<div class="narw">
     <a class="narow" href="#article/${a.id}" onclick="closeModal(false)" style="--grad:${gradFor(a.family_code)}">
       <span class="nasg">${a.family_code ? `<img src="sigils/${a.family_code}.webp" alt="" onerror="this.remove()">` : ''}</span>
-      <span class="nat"><b>${a.status === 'pending' ? '<em class="pendc">بانتظار اعتمادك</em>' : ''}${esc(a.title)}</b><small>${esc(a.author)}${catName(a.category) ? ` · ${esc(catName(a.category))}` : ''} · ${agoAr(a.at)}</small></span>
-    </a>`;
+      <span class="nat"><b>${a.status === 'pending' ? '<em class="pendc">بانتظار اعتمادك</em>' : ''}${esc(a.title)}</b><small>${esc(a.author)}${catName(a.category) ? ` · ${esc(catName(a.category))}` : ''} · ${agoAr(a.at)}${a.words ? ' · ' + arN(a.words) + ' كلمة' : ''}</small></span>
+    </a>${a.status !== 'pending' ? `<div class="naact"><button type="button" class="btn small ghost" onclick="naAct(${a.id}, 'strip')">بلا مكافأة</button><button type="button" class="btn small danger" onclick="naAct(${a.id}, 'del')">حذف</button></div>` : ''}</div>`;
   const html0 = (pendR.length ? `<h4 class="nah">بانتظار اعتمادك (${arN(pendR.length)})</h4><div class="nalist">${pendR.map(row).join('')}</div>` : '<h4 class="nah">لا مقالات بانتظار اعتمادك</h4>')
     + (doneR.length ? `<h4 class="nah">منشورة لم تقرأها (${arN(doneR.length)})</h4><div class="nalist">${doneR.map(row).join('')}</div>` : '');
   const html = rows.length ? html0 : '<div class="empty">قرأت كل المقالات</div>';
