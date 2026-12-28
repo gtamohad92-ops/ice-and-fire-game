@@ -1492,6 +1492,8 @@
   .suspc h2{margin:0;font-family:var(--fh);color:#f0d9a8;font-size:26px} .suspc p{margin:0;color:#e7edf2;line-height:1.9} .suspr{color:#e7806b !important}
   .suspi{width:64px;height:64px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:30px;color:#e7806b;border:1px solid rgba(231,128,107,.5);background:rgba(231,128,107,.08)}
   .suspc textarea{margin:6px 0 0;min-height:90px;height:90px} .suspb{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #v-write.wlocked > :not(h2):not(#wGate){display:none !important}
+  .wlk{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 16px;margin:0 0 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03)} .wlk > div{flex:1 1 260px} .wlk b{display:flex;align-items:center;gap:6px;font-family:var(--fh)} .wlk span{display:block;color:var(--muted);font-size:13px;margin-top:3px} .wlk input{flex:1 1 220px;margin:0} .wlk.on{border-color:rgba(231,128,107,.5);background:rgba(231,128,107,.08)} .wlk.on b{color:#e7806b}
   .kpen{background:linear-gradient(135deg,#dfe9f2,#8fb3cf)!important;color:#14283a!important}
   .kdl{border:1px solid rgba(232,196,126,.45)} .kdl .kdh{display:flex;align-items:center;gap:16px;padding:20px 22px;background:radial-gradient(120% 140% at 85% 50%,rgba(255,255,255,.14),transparent 55%),linear-gradient(90deg,rgba(0,0,0,.05),rgba(0,0,0,.55)),var(--grad,#3a2f16);color:#fff;border-bottom:1px solid rgba(232,196,126,.4)}
   .kdl .kdh img{width:60px;height:60px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))} .kdl .kdh span.kdt{display:block;font-family:var(--fh);font-size:13px;color:#f1d79a;margin-bottom:4px} .kdl .kdh b{font-family:var(--fh);font-size:19px}
@@ -2323,6 +2325,7 @@
 </div>
    <div class="apane" data-p="pub"><h3 class="aph">المقالات المنشورة</h3>
     <div class="sub">تُنشر المقالات تلقائياً. راجعها هنا متى شئت، واحذف منها ما لا يليق، فتُسحب مكافأته ويُبلَّغ صاحبه بالسبب.</div>
+    <div id="wLockBox"></div>
     <div class="idbar"><input id="pbQ" class="idq" placeholder="ابحث بالعنوان أو الكاتب…" oninput="renderPub()"><label class="idnv"><input type="checkbox" id="pbNew" onchange="renderPub()"> لم أقرأها فقط</label>
       <select id="pbDays" onchange="loadPub()" style="width:auto;min-width:170px;margin:0;height:40px"><option value="1">اليوم</option><option value="7" selected>آخر 7 أيام</option><option value="30">آخر 30 يوماً</option><option value="365">كل المقالات</option></select></div>
     <div id="pbList"></div></div>
@@ -4010,8 +4013,24 @@ function renderGate(where){
       <small>${rs ? 'تتجدد هجماتك بعد هذا الوقت' : `بقي لك ${arN(left)} من ${arN(ATK.max)} هجمات اليوم`}</small></div>
       ${rs ? cdx(rs, done) : nx ? cdx(nx, done) : ''}</div>`;
 }
+async function renderWLock(){
+  const box = $('wLockBox'); if(!box) return;
+  const { data: w } = await sb.rpc('writing_lock_info');
+  box.innerHTML = w && w.locked
+    ? `<div class="wlk on"><div><b>${icon('key')} كتابة المقالات مقفلة</b><span>منذ ${fmtDate(w.at)}${w.note ? ' · ' + esc(w.note) : ''}</span></div><button type="button" class="btn" onclick="wLock(false)">افتح الكتابة</button></div>`
+    : `<div class="wlk"><div><b>${icon('pen')} كتابة المقالات مفتوحة</b><span>عند الإقفال لا يستطيع أحد نشر مقال، وتصل رسالة للجميع بذلك</span></div><input id="wLockN" maxlength="300" placeholder="سبب الإقفال، يظهر للاعبين (اختياري)"><button type="button" class="btn red" onclick="wLock(true)">أقفل الكتابة</button></div>`;
+}
+async function wLock(on){
+  if(!(await uiConfirm(on ? 'لا يستطيع أي لاعب نشر مقال حتى تفتح الكتابة، وتصل رسالة لكل اللاعبين بأن كتابة المقالات أُقفلت.' : 'يستطيع اللاعبون نشر المقالات من جديد.', on ? 'إقفال الكتابة' : 'فتح الكتابة', on ? 'أقفلها' : 'افتحها', on))) return;
+  const { error } = await sb.rpc('admin_writing_lock', { p_lock: on, p_note: ($('wLockN') && $('wLockN').value.trim()) || null });
+  if(error){ uiAlert(cleanErr(error), 'تعذّر'); return; }
+  uiAlert(on ? 'أُقفلت كتابة المقالات، ووصلت الرسالة لكل اللاعبين.' : 'فُتحت كتابة المقالات.', 'تم', on ? 'key' : 'pen'); renderWLock();
+}
 async function loadArtGate(){
   const box = $('wGate'); if(!box) return;
+  const { data: wl } = await sb.rpc('writing_lock_info'), lk = !!(wl && wl.locked && me && !me.is_admin);
+  $('v-write').classList.toggle('wlocked', lk);
+  if(lk){ box.innerHTML = `<div class="gate wait art"><span class="gate-i">${icon('key')}</span><div class="gate-t"><b>كتابة المقالات مقفلة الآن بأمر المايستر الأكبر</b><small>${wl.note ? esc(wl.note) : 'تُفتح من جديد بإشعار منه'}</small></div></div>`; return; }
   const { data: a } = await sb.rpc('article_state'); if(!a){ box.innerHTML = ''; return; }
   const left = Math.max(0, a.max - a.used), nx = a.next_at && new Date(a.next_at) > Date.now() ? a.next_at : null, rs = left <= 0 && a.reset_at ? a.reset_at : null, w = rs || nx;
   $('wBtn').disabled = !!w;
@@ -5688,6 +5707,7 @@ async function tnPostpone(){ const v = $('tnAt').value; if(!v){ uiAlert('اخت�
 async function tnKick(id, name){ if(!(await uiConfirm('يُستبعد ' + name + ' من البطولة، وتُرد إليه رسومه، وتصله رسالة بذلك.', 'استبعاد', 'استبعاد', true))) return; if(await tnAct('kick', null, id)) toast('استُبعد اللاعب'); }
 let PUB = [];
 async function loadPub(){
+  renderWLock();
   $('pbList').innerHTML = '<div class="empty">…</div>';
   const [{ data, error }] = await Promise.all([sb.rpc('admin_published', { p_days: Number($('pbDays').value) || 7 }), sigilColors()]);
   if(error){ $('pbList').innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
