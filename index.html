@@ -3865,7 +3865,8 @@ const _loadArticle = loadArticle;
 loadArticle = async function(id){
   await _loadArticle(id);
   if(!me || !me.is_admin) return;
-  const { data: a } = await sb.from('articles').select('status,best_award,stripped_at').eq('id', id).maybeSingle();
+  let { data: a, error: ae } = await sb.from('articles').select('status,best_award,stripped_at').eq('id', id).maybeSingle();
+  if(ae) ({ data: a } = await sb.from('articles').select('status,best_award').eq('id', id).maybeSingle());
   if(a && a.status === 'approved' && !a.best_award){
     $('aActions').insertAdjacentHTML('beforeend', `<button class="btn small" onclick="awardBest(${id})">${icon('trophy')} اختيار أفضل مقال للأسبوع</button>`);
   }
