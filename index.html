@@ -1496,6 +1496,15 @@
   .wlk{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 16px;margin:0 0 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03)} .wlk > div{flex:1 1 260px} .wlk b{display:flex;align-items:center;gap:6px;font-family:var(--fh)} .wlk span{display:block;color:var(--muted);font-size:13px;margin-top:3px} .wlk input{flex:1 1 220px;margin:0} .wlk.on{border-color:rgba(231,128,107,.5);background:rgba(231,128,107,.08)} .wlk.on b{color:#e7806b}
   .narw{display:flex;align-items:center;gap:8px} .narw .narow{flex:1;min-width:0} .naact{display:flex;gap:6px;flex-shrink:0}
   .nostrip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:12px;border:1px solid rgba(231,128,107,.45);color:#e7806b;background:rgba(231,128,107,.08)}
+  .pac-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 10px;padding:14px 16px;border-radius:14px;border:1px solid rgba(232,196,126,.3);background:linear-gradient(135deg,rgba(232,196,126,.1),rgba(232,196,126,.02))}
+  .pac-h b{display:flex;align-items:center;gap:6px;font-family:var(--fh);font-size:16px;color:#f0dcae} .pac-h span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+  .pac-tot{text-align:center;flex:none} .pac-tot em,.pac-i em{display:block;font-style:normal;font-family:var(--fh);font-size:24px;line-height:1.1;color:#e8c47e} .pac-tot small,.pac-i small{color:var(--muted);font-size:11.5px}
+  .pac-l{display:grid;gap:8px}
+  .pac{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.025)} .pac-t{flex:1 1 100%}
+  .pac.off{opacity:.62} .pac-t{min-width:0;color:var(--text);text-decoration:none} .pac-t b{display:block;font-family:var(--fh);font-size:14.5px;font-weight:600;line-height:1.5} .pac-t:hover b{color:#ffe3a3}
+  .pac-t small{display:block;color:var(--muted);font-size:12px;margin-top:2px} .pac-s{display:flex;gap:12px;margin-top:6px;font-size:12px;color:var(--muted)} .pac-s span{display:inline-flex;align-items:center;gap:3px} .pac-s .ic{width:12px;height:12px}
+  .pac-i{display:inline-flex;align-items:baseline;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(232,196,126,.08);border:1px solid rgba(232,196,126,.25)} .pac-i em{display:inline;font-size:18px}
+  .pac-a{margin-inline-start:auto}
   .kpen{background:linear-gradient(135deg,#dfe9f2,#8fb3cf)!important;color:#14283a!important}
   .kdl{border:1px solid rgba(232,196,126,.45)} .kdl .kdh{display:flex;align-items:center;gap:16px;padding:20px 22px;background:radial-gradient(120% 140% at 85% 50%,rgba(255,255,255,.14),transparent 55%),linear-gradient(90deg,rgba(0,0,0,.05),rgba(0,0,0,.55)),var(--grad,#3a2f16);color:#fff;border-bottom:1px solid rgba(232,196,126,.4)}
   .kdl .kdh img{width:60px;height:60px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))} .kdl .kdh span.kdt{display:block;font-family:var(--fh);font-size:13px;color:#f1d79a;margin-bottom:4px} .kdl .kdh b{font-family:var(--fh);font-size:19px}
@@ -4649,7 +4658,7 @@ async function adminPlayer(id){
         <div class="meta" style="margin-bottom:8px">الموقوف لا يدخل اللعبة حتى تنتهي المدة، ثم يُرفع الإيقاف تلقائياً</div>
         <div id="aplSp"></div>
         <div class="msg" id="aplSMsg"></div>
-        ${approvedArtsHtml(arts)}
+        <div id="aplArts">${approvedArtsHtml(arts)}</div>
       </section>
       <section class="aplchat">
         <h4 class="aplh">${icon('mail')} المراسلة</h4>
@@ -4658,7 +4667,29 @@ async function adminPlayer(id){
       </section>
     </div>`;
   $('aplConv').scrollTop = 1e9;
-  aplFzRender(id); aplSpRender(id);
+  aplFzRender(id); aplSpRender(id); aplArtsRender(id);
+}
+async function aplArtsRender(id){
+  const box = $('aplArts'); if(!box) return;
+  const { data, error } = await sb.rpc('admin_player_articles', { p_player: id });
+  if(error) return;
+  const rows = data || [], tot = rows.reduce((s, a) => s + Number(a.influence || 0), 0);
+  box.innerHTML = `<div class="pac-h"><div><b>${icon('book')} مقالاته المعتمدة</b><span>${arN(rows.length)} ${rows.length === 1 ? 'مقال' : 'مقالاً'}</span></div><div class="pac-tot"><em>${arN(tot)}</em><small>نفوذ من مقالاته</small></div></div>`
+    + (rows.length ? `<div class="pac-l">${rows.map(a => `<div class="pac ${a.inf_stripped_at || a.stripped ? 'off' : ''}">
+        <a class="pac-t" href="#article/${a.id}" onclick="closeModal(false);closeApl()"><b>${esc(a.title)}</b>
+          <small>${[CATS[a.category] ? CATS[a.category][0] : '', a.topic ? 'موضوع الأسبوع' : '', a.best ? 'أفضل مقال' : '', fmtDate(a.approved_at), arN(a.words) + ' كلمة'].filter(Boolean).join(' · ')}</small>
+          <span class="pac-s"><span>${icon('heart')}${arN(a.likes)}</span><span>${icon('eye')}${arN(a.views)}</span><span>${icon('mail')}${arN(a.comments)}</span></span></a>
+        <div class="pac-i"><em>${arN(a.influence)}</em><small>نفوذ</small></div>
+        <div class="pac-a">${a.stripped ? '<span class="nostrip">بلا مكافأة</span>' : a.inf_stripped_at ? `<span class="nostrip">سُحب نفوذه: ${arN(a.inf_stripped)}</span>` : `<button type="button" class="btn small ghost danger" onclick="aplStripInf('${id}', ${a.id}, this)">اسحب النفوذ</button>`}</div>
+      </div>`).join('')}</div>` : '<div class="meta" style="padding:8px 4px">لا مقالات معتمدة بعد</div>');
+}
+async function aplStripInf(pid, aid, btn){
+  const t = btn.closest('.pac').querySelector('.pac-t b').textContent;
+  if(!(await uiConfirm('يُسحب من اللاعب نفوذ مقال «' + t + '» وحده، ولا يكسب منه نفوذاً بعد ذلك. تبقى نجومه وموارده، ويبقى المقال منشوراً، ولا تصله أي رسالة.', 'سحب النفوذ', 'اسحبه', true))) return;
+  const { data: r, error } = await sb.rpc('admin_strip_influence', { p_id: aid });
+  if(error){ uiAlert(cleanErr(error), 'تعذّر'); return; }
+  toast('سُحب ' + arN(r.influence) + ' من نفوذه دون إشعاره');
+  aplArtsRender(pid);
 }
 async function aplSpRender(id){
   const box = $('aplSp'); if(!box) return;
