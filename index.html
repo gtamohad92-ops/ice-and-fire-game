@@ -7309,6 +7309,7 @@ async function courtAlert(){
   if(pend && ct && ct.council) txt = 'مرسوم من ' + pend.king_name + ' ينتظر تصويتك في المجلس الصغير.';
   else if(ct && ct.can_decree){ let seen = false; try { seen = localStorage.getItem('kingtip_' + me.id) === new Date().toDateString(); localStorage.setItem('kingtip_' + me.id, new Date().toDateString()); } catch(e){} if(!seen) txt = 'أنت ملك الممالك السبع، ولك أن تصدر مرسوماً هذا الأسبوع.'; }
   if(!txt) return;
+  await modalFree();
   const go = await uiModal({ title:'البلاط الملكي', iconName:'crown', text: txt, buttons:[{ label:'لاحقاً', value:false, kind:'ghost' }, { label:'افتح البلاط', value:true }] });
   if(go){ location.hash = '#inbox'; setTimeout(() => openSpecial('king'), 80); }
 }
@@ -7784,9 +7785,22 @@ async function loadSched(){ const { data, error } = await sb.rpc('events_schedul
 function schedErrHtml(seal, title){ return `${seal}<div class="tt"><b>${title}</b><span>تعذر تحميل المواعيد: ${esc(SCHED_ERR || 'لا رد من قاعدة البيانات')}</span></div>`; }
 async function runAutoEvents(){ if(!me) return; await sb.rpc('auto_events'); updateUnread(); loadWatch(); await loadSale(); setTimeout(threatAlert, 1200); setTimeout(courtAlert, 2600); setTimeout(feastInvite, 4200); setTimeout(mercAlert, 1800); }
 let MC_ALERTED = {};
+const modalFree = () => new Promise(r => { const t = () => $('modal').classList.contains('hidden') ? r() : setTimeout(t, 1500); t(); });
 async function mercAlert(){
   if(!me || me.is_admin || PV) return;
-  const { data } = await sb.rpc('my_merc_threat'); const m = (data || []).find(x => !MC_ALERTED[x.id]); if(!m) return; MC_ALERTED[m.id] = 1;
+  const [{ data }, { data: ml }] = await Promise.all([sb.rpc('my_merc_threat'), sb.rpc('my_merc_letters')]);
+  const m = (data || []).find(x => !MC_ALERTED[x.id]);
+  if(!m){
+    const l = (ml || []).find(x => !x.seen && !MC_ALERTED['l' + x.id] && (mcOf(x.body) || {}).k !== 'warn'); if(!l) return; MC_ALERTED['l' + l.id] = 1;
+    await modalFree();
+    const go = await uiModal({ title: 'تقرير قائد الجيش', iconName: 'swords', text: 'وصلك تقرير قائد جيشك عن ' + ((mcOf(l.body) || {}).group || 'الجماعة المرتزقة') + '.',
+      buttons:[{ label:'لاحقاً', value:false, kind:'ghost' }, { label:'اقرأ التقرير', value:true }] });
+    if(go){ location.hash = '#inbox'; setTimeout(() => openSpecial('army'), 80); }
+    return;
+  }
+  MC_ALERTED[m.id] = 1;
+  (ml || []).forEach(x => { MC_ALERTED['l' + x.id] = 1; });
+  await modalFree();
   const go = await uiModal({ title: 'جماعة مرتزقة تقترب', iconName: 'swords', html: `<div class="mcal"><img src="${m.img}" alt=""><p>رصد كشّافونا <b>${esc(m.group)}</b> تتقدم نحو ${m.castle ? 'قلعة ' + esc(m.castle) : 'أراضيك'}.</p><div class="mcus">${mcUnits(m.units)}</div><small>تصل بعد</small>${cdx(m.strike_at, 'merc')}</div>`,
     buttons:[{ label:'إلى السوق', value:'m', kind:'ghost' }, { label:'اقرأ تقرير قائد الجيش', value:'a' }] });
   if(go === 'm') location.hash = '#market';
@@ -7796,6 +7810,7 @@ let FEAST_ASKED = false;
 async function feastInvite(){
   if(FEAST_ASKED || !me || me.is_admin || PV || me.id === KING_ID) return;
   const f = decOn('feast'); if(!f || f.attended) return; FEAST_ASKED = true;
+  await modalFree();
   const go = await uiModal({ title:'وليمة الملك', iconName:'crown', text: 'يدعوك ' + (KING_F ? 'الملكة ' : 'الملك ') + f.king_name + ' إلى وليمته اليوم، ومن يحضرها ينال هدية من خزينة التاج.', buttons:[{ label:'لاحقاً', value:false, kind:'ghost' }, { label:'احضر الوليمة', value:true }] });
   if(!go){ FEAST_ASKED = false; setTimeout(() => { FEAST_ASKED = true; }, 0); return; }
   const { error } = await sb.rpc('feast_attend');
@@ -7972,6 +7987,7 @@ async function threatAlert(){
   if(TH_ALERTED || !me || me.is_admin) return; TH_ALERTED = true;
   const { data } = await sb.rpc('my_threat_letters');
   const t = (data||[]).find(x => !x.seen); if(!t) return;
+  await modalFree();
   const go = await uiModal({ title: threatTitle(t), iconName: t.kind === 'warn' || !t.repelled ? 'skull' : 'trophy',
     text: t.kind === 'warn' ? 'وصلتك رسالة من قائد جيشك عن غزاة يقتربون من ' + t.castle_name + '.' : 'وصلك تقرير قائد جيشك عن الغارة على ' + t.castle_name + '.',
     buttons:[{ label:'لاحقاً', value:false, kind:'ghost' }, { label:'اقرأ الرسالة', value:true }] });
@@ -8104,6 +8120,7 @@ async function loadNews(){
   $('ticker').classList.remove('hidden');
 }
 setInterval(() => { if(!document.hidden) loadNews(); }, 300000);
+setInterval(() => { if(me && !me.is_admin && !PV && !document.hidden){ updateUnread(); mercAlert(); } }, 60000);
 
 sigilColors();
 
