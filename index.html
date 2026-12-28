@@ -6060,7 +6060,7 @@ function renderMerc(){
   <div class="mcg">${d.groups.map(g => `<button type="button" class="mcgc ${MC_G === g.id ? 'on' : ''}" onclick="MC_G=${g.id};renderMerc()" style="--img:url(${g.image})"><span class="mcgi"></span><span class="mcgb"><b>${esc(g.name)}</b><small>${g.busy ? arN(g.busy) + ' هجوم في الطريق · ' : ''}${arN(g.won)} انتصار · ${arN(g.lost)} هزيمة</small></span></button>`).join('')}
     <details class="mcadd"><summary>${icon('plus')} أضف جماعة</summary><input id="mcN" placeholder="اسم الجماعة"><input id="mcI" placeholder="صورة الجماعة (يضعها لك Claude)" dir="ltr"><input id="mcL" placeholder="صورة هزيمتها (اختيارية)" dir="ltr"><button type="button" class="btn small" onclick="mcAdd()">أضف</button></details></div>
   <div class="tnsec"><h3>الجنود</h3><span>عددهم بلا حد، فاختر ما تشاء</span></div>
-  <div class="mcun">${d.units.map(u => `<div class="mcur"><span class="mcua"><img src="units/${u.code}/house_blackfyre.webp?v=5" alt="" onerror="this.remove()"></span><div><b>${esc(UNIT_NAMES[u.code] || u.name)}</b><small>قوة الواحد ${arN(u.attack)}</small></div>
+  <div class="mcun">${d.units.map(u => `<div class="mcur"><span class="mcua"><img src="units/${u.code}/merc_gold.webp?v=1" alt="" onerror="this.remove()"></span><div><b>${esc(UNIT_NAMES[u.code] || u.name)}</b><small>قوة الواحد ${arN(u.attack)}</small></div>
       <input type="number" min="0" value="${MC_U[u.code] || 0}" oninput="MC_U['${u.code}']=Math.max(0,Math.floor(Number(this.value)||0));mcLive()"></div>`).join('')}
     <div class="mcpow"><small>قوة الجماعة</small><b id="mcPow">${arN(atk)}</b></div></div>
   <div class="tnsec"><h3>الأهداف</h3><span>اختر هدفاً أو أكثر، وتظهر نسبة الفوز أمام كل هدف</span></div>
