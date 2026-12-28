@@ -913,6 +913,7 @@
   .esc-st{min-height:24px;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap} .esc-st.ok{color:#8fd19e} .esc-st .cdx i{min-width:40px;padding:3px 2px} .esc-st .cdx b{font-size:15px}
   .esc .btn{width:100%;margin:0} .esc .btn small{display:block;font-size:11px;opacity:.75;font-weight:400} .esc input{margin:0} .esc-max{text-align:center;font-size:12.5px;color:#d9b86f;padding:6px}
   .mcl .eoimg b{font-size:21px} .mcl.k-warn .eoimg b{color:#f2c27a} .mcl.k-raid .eoimg b{color:#f2b29f} .mcl.k-repel .eoimg b{color:#a9e0b4}
+  .amsyss{display:block;color:var(--muted);font-size:11.5px;margin-top:4px}
   .mcus{display:flex;flex-wrap:wrap;gap:6px} .mcu{padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:12.5px} .mcu b{font-family:var(--fh);color:#f0dcae}
   .mcal{display:grid;gap:10px;text-align:center} .mcal img{width:100%;border-radius:12px;aspect-ratio:3/2;object-fit:cover} .mcal p{margin:0;line-height:1.8} .mcal .mcus{justify-content:center} .mcal small{color:var(--muted)} .mcal .cdx{justify-content:center}
   .mcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
@@ -5196,9 +5197,9 @@ function lordLetter(f){
     <div class="lordh"><img src="sigils/${f.family}.webp" alt="" onerror="this.remove()"><div><span>${f.k === 'court' ? (f.gain ? 'المجلس المصغر' : 'الخروج من المجلس') : f.gain ? (f.k === 'realm' ? 'سيادة المملكة' : 'سيادة العائلة') : 'انتقال السيادة'}</span><b>${esc(f.gain ? f.title : f.fam)}</b></div></div>
     <div class="mlb"><div class="mtx">${esc(f.text)}</div><div class="mdt">بختم المايستر الأكبر</div></div></article>`;
 }
-const SYS_SRC = { tourney: ['trophy', 'قيّم المباريات'], gold: ['shield', 'قائد العباءات الذهبية'], war: ['swords', 'المجلس الحربي'] };
+const SYS_SRC = { tourney: ['trophy', 'قيّم المباريات'], gold: ['shield', 'قائد العباءات الذهبية'], war: ['swords', 'المجلس الحربي'], merc: ['swords', 'قائد الجيش'] };
 function amWho(m){ if(m.sys){ const s = SYS_SRC[m.sys] || ['mail', '']; return `<span class="amwho amsys">${icon(s[0])}${s[1]} <small>رسالة وصلت اللاعب</small></span>`; } return `<span class="amwho">${maesterMark()}المايستر الأكبر${dmDelBtn(m.id)}</span>`; }
-function dmCard(b, mine){ if(typeof b === 'string' && b.startsWith('§sys:')){ try{ const l = JSON.parse(b.slice(5)); return `<div class="amsysb"><b>${esc(l.title || '')}</b><div>${esc(l.body || '').replace(/\n/g, '<br>')}</div><small>${l.seen ? 'قرأها' : 'لم يقرأها بعد'}</small></div>`; }catch(e){} }
+function dmCard(b, mine){ if(typeof b === 'string' && b.startsWith('§sys:')){ try{ const l = JSON.parse(b.slice(5)); const mc = mcOf(l.body); if(mc) return mcLetter(mc) + `<small class="amsyss">${l.seen ? 'قرأها' : 'لم يقرأها بعد'}</small>`; return `<div class="amsysb"><b>${esc(l.title || '')}</b><div>${esc(l.body || '').replace(/\n/g, '<br>')}</div><small>${l.seen ? 'قرأها' : 'لم يقرأها بعد'}</small></div>`; }catch(e){} }
   const cp = capOf(b); if(cp) return capLetter(cp); const g = giftOf(b); if(g && g.best) return bestLetter(g); if(g) return giftBubble(g, mine); const f = fallOf(b); if(f) return fallLetter(f); const l = lordOf(b); if(l) return lordLetter(l); const sl = saleOf(b); if(sl) return saleLetter(sl); const eo = eoOf(b); if(eo) return eoLetter(eo); const mc = mcOf(b); if(mc) return mcLetter(mc); const kd = kdOf(b); if(kd) return kdLetter(kd); return esc(b); }
 function fallLetter(f){
   return `<article class="mletter fall" style="--grad:${gradFor(f.family)};--fallimg:url(art/fall/${f.family}.webp)"><div class="mhero mlh mimg fallimg"><div class="crest"><img src="sigils/${f.family}.webp" alt="" onerror="this.remove()"></div><div><b>انهار التحالف</b><div class="msub">${esc(f.name)}</div></div></div>
@@ -7025,8 +7026,8 @@ async function updateUnread(){
   ]);
   const [{ data: sp }, { data: th }] = await Promise.all([sb.rpc('my_spy_reports'), sb.rpc('my_threat_letters')]);
   const [{ data: dcu }, { data: mmu }, { data: cnu }, { data: anu }, { data: tnl }] = await Promise.all([sb.rpc('decrees_for_me'), sb.rpc('maester_mail_unread'), sb.rpc('comment_notifs_unread'), sb.rpc('article_notifs_unread'), sb.rpc('my_tourney_letters')]);
-  const [{ data: kwl }, { data: gll }] = await Promise.all([sb.rpc('my_kw_letters'), sb.rpc('my_gold_letters')]);
-  const sU = (gll||[]).filter(x => !x.seen).length + (kwl||[]).filter(x => !x.seen).length + (tnl||[]).filter(x => !x.seen).length + (mmu||0) + (cnu||0) + (anu||0) + (sp||[]).filter(x => !x.seen).length + (th||[]).filter(x => !x.seen).length + (dcu||[]).filter(d => d.status === 'pending' && !d.mine && d.my_vote == null).length;
+  const [{ data: kwl }, { data: gll }, { data: mcl }] = await Promise.all([sb.rpc('my_kw_letters'), sb.rpc('my_gold_letters'), sb.rpc('my_merc_letters')]);
+  const sU = (mcl||[]).filter(x => !x.seen).length + (gll||[]).filter(x => !x.seen).length + (kwl||[]).filter(x => !x.seen).length + (tnl||[]).filter(x => !x.seen).length + (mmu||0) + (cnu||0) + (anu||0) + (sp||[]).filter(x => !x.seen).length + (th||[]).filter(x => !x.seen).length + (dcu||[]).filter(d => d.status === 'pending' && !d.mine && d.my_vote == null).length;
   const b = Math.max(0, (total||0) - (read||0));
   const c = (threads||[]).reduce((n,t) => n + (t.unread||0), 0);
   const w = Math.max(0, (bTotal||0) - (bRead||0));
@@ -7101,13 +7102,14 @@ async function loadChats(){
     if(ART_N.length) items.push({ kind:'artrw', name:'مكافآت مقالاتك', last: artNText(ART_N[0]), at: ART_N[0].created_at, unread: ART_N.filter(x => !x.seen).length }); }
   { const { data: cn } = await sb.rpc('my_comment_notifs');
     if((cn||[]).length){ const c0 = cn[0]; items.push({ kind:'replies', name:'الردود', last: (c0.is_admin ? 'المايستر الأكبر' : c0.name) + (c0.kind === 'reply' ? ' ردّ على ردّك في «' : ' ردّ على «') + c0.title + '»', at: c0.created_at, unread: cn.filter(x => !x.seen).length }); } }
-  const { data: thl } = await sb.rpc('my_threat_letters');
-  if((bt||[]).length || (thl||[]).length){
-    const readSet = new Set((rd||[]).map(x => x.battle_id)), b0 = (bt||[])[0], t0 = (thl||[])[0];
+  const [{ data: thl }, { data: mcl }] = await Promise.all([sb.rpc('my_threat_letters'), sb.rpc('my_merc_letters')]);
+  if((bt||[]).length || (thl||[]).length || (mcl||[]).length){
+    const readSet = new Set((rd||[]).map(x => x.battle_id)), b0 = (bt||[])[0], t0 = (thl||[])[0], m0 = (mcl||[])[0];
     let last, at;
     if(b0){ const won = b0.attacker_id === me.id ? b0.attacker_won : !b0.attacker_won; last = (won ? 'نصر' : 'هزيمة') + ' · ' + (b0.attacker_id === me.id ? b0.defender_name : b0.attacker_name); at = b0.created_at; }
     if(t0 && (!at || new Date(t0.created_at) > new Date(at))){ last = threatTitle(t0); at = t0.created_at; }
-    items.push({ kind:'army', name:'قائد جيشك', last, at, unread:(bt||[]).filter(b => !readSet.has(b.id)).length + (thl||[]).filter(x => !x.seen).length });
+    if(m0 && (!at || new Date(m0.created_at) > new Date(at))){ last = dmPreview(m0.body); at = m0.created_at; }
+    items.push({ kind:'army', name:'قائد جيشك', last, at, unread:(bt||[]).filter(b => !readSet.has(b.id)).length + (thl||[]).filter(x => !x.seen).length + (mcl||[]).filter(x => !x.seen).length });
   }
   if((sp||[]).length){
     const r = sp[0];
@@ -7438,11 +7440,13 @@ async function openSpecial(kind){
       sb.from('battle_reads').select('battle_id').eq('user_id', me.id)]);
     const others = [...new Set((bt||[]).map(b => b.attacker_id === me.id ? b.defender_id : b.attacker_id).filter(Boolean))];
     const fams = others.length ? Object.fromEntries(((await sb.from('profiles').select('id,family_code').in('id', others)).data||[]).map(p => [p.id, p.family_code])) : {};
-    const { data: thl } = await sb.rpc('my_threat_letters');
-    const all = (bt||[]).map(b => ({ at:b.created_at, html:renderReport(b, fams) })).concat((thl||[]).map(t => ({ at:t.created_at, html:threatLetter(t) })));
+    const [{ data: thl }, { data: mcl }] = await Promise.all([sb.rpc('my_threat_letters'), sb.rpc('my_merc_letters')]);
+    const all = (bt||[]).map(b => ({ at:b.created_at, html:renderReport(b, fams) })).concat((thl||[]).map(t => ({ at:t.created_at, html:threatLetter(t) })))
+      .concat((mcl||[]).map(m => { const o = mcOf(m.body); return o ? { at:m.created_at, html:mcLetter(o) } : null; }).filter(Boolean));
     all.sort((a, b) => new Date(b.at) - new Date(a.at));
     $('thMsgs').innerHTML = all.map(x => x.html).join('') || '<div class="empty">لا تقارير بعد</div>';
     if((thl||[]).some(t => !t.seen)) await sb.rpc('mark_threat_letters_read');
+    if((mcl||[]).some(m => !m.seen)) await sb.rpc('mark_merc_letters_read');
     const readSet = new Set((reads||[]).map(r => r.battle_id));
     const un = (bt||[]).filter(b => !readSet.has(b.id)).map(b => ({ battle_id: b.id, user_id: me.id }));
     if(un.length) await sb.from('battle_reads').insert(un);
@@ -7784,8 +7788,9 @@ async function mercAlert(){
   if(!me || me.is_admin || PV) return;
   const { data } = await sb.rpc('my_merc_threat'); const m = (data || []).find(x => !MC_ALERTED[x.id]); if(!m) return; MC_ALERTED[m.id] = 1;
   const go = await uiModal({ title: 'جماعة مرتزقة تقترب', iconName: 'swords', html: `<div class="mcal"><img src="${m.img}" alt=""><p>رصد كشّافونا <b>${esc(m.group)}</b> تتقدم نحو ${m.castle ? 'قلعة ' + esc(m.castle) : 'أراضيك'}.</p><div class="mcus">${mcUnits(m.units)}</div><small>تصل بعد</small>${cdx(m.strike_at, 'merc')}</div>`,
-    buttons:[{ label:'حسناً', value:false, kind:'ghost' }, { label:'إلى السوق', value:true }] });
-  if(go) location.hash = '#market';
+    buttons:[{ label:'إلى السوق', value:'m', kind:'ghost' }, { label:'اقرأ تقرير قائد الجيش', value:'a' }] });
+  if(go === 'm') location.hash = '#market';
+  if(go === 'a'){ location.hash = '#inbox'; setTimeout(() => openSpecial('army'), 80); }
 }
 let FEAST_ASKED = false;
 async function feastInvite(){
