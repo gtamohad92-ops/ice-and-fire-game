@@ -9,3 +9,20 @@ self.addEventListener('fetch', e => {
   if(e.request.mode !== 'navigate') return;
   e.respondWith(fetch(e.request).catch(() => new Response(OFFLINE, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })));
 });
+
+// إشعارات الهاتف
+self.addEventListener('push', e => {
+  let d = {}; try { d = e.data ? e.data.json() : {}; } catch(x){ d = { body: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.registration.showNotification(d.title || 'عالم الجليد والنار', {
+    body: d.body || '', icon: '/icon-192.png', badge: '/icon-192.png', dir: 'rtl', lang: 'ar',
+    tag: d.open || 'game', renotify: true, data: { open: d.open || 'inbox' } }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const open = (e.notification.data || {}).open || 'inbox';
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    const c = list.find(w => new URL(w.url).origin === self.location.origin);
+    if(c){ c.postMessage({ open }); return c.focus(); }
+    return self.clients.openWindow('/?open=' + encodeURIComponent(open) + '#inbox');
+  }));
+});

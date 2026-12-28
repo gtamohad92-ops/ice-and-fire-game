@@ -1874,6 +1874,12 @@
   .hbapp:hover{background:rgba(201,162,78,.22)}
   .hbapp svg{width:18px;height:18px}
   .hbapp.hidden{display:none}
+  .pshk{padding:22px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03)} .pshk b{font-family:var(--fh);font-size:17px;color:#f3e2b8} .pshk p{color:var(--muted);line-height:1.8}
+  .pshw{color:#f0c27a!important;margin-top:16px} .pshkr{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25)}
+  .pshkr span{flex:none;font-size:12px;color:var(--muted);direction:ltr} .pshkr code{flex:1;direction:ltr;text-align:left;font-size:12px;word-break:break-all;color:#e8c46a}
+  .pshme{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0;padding:14px 16px;border:1px solid rgba(201,162,78,.35);border-radius:14px;background:rgba(201,162,78,.08)}
+  .pshl{display:grid;gap:8px} .pshr{display:flex;justify-content:space-between;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
+  .pshr b{font-family:var(--fh);color:#f3e2b8} .pshr p{margin:4px 0 0;color:var(--muted);font-size:13.5px;line-height:1.7} .pshr small{flex:none;text-align:left;color:var(--muted);font-size:12px;line-height:1.8} .pshr.wait{border-color:rgba(240,163,163,.4)}
   .apst{display:flex;flex-direction:column;gap:12px;text-align:right}
   .apst div{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);line-height:1.7}
   .apst i{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(201,162,78,.16);color:#e8c46a;font-style:normal;font-weight:700}
@@ -1942,6 +1948,7 @@
   <div class="hbgrp">
     <div class="hbseg"><a class="htool howbtn" href="#howto">كيف تلعب</a><button class="htool" type="button" onclick="coinGuide()">دليل الممالك</button></div>
     <div class="hbseg crtools"><button type="button" class="htool" onclick="openCouncil()">المجلس المصغر</button><button type="button" class="htool" onclick="openRealms()">سادة الممالك</button><button type="button" class="htool" onclick="openHouseLords()">سادة العائلات</button></div>
+    <button type="button" class="hbapp hidden" id="pushBtn" onclick="enablePush()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>فعّل الإشعارات</button>
     <button type="button" class="hbapp hidden" id="appBtn" onclick="installApp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10.5 18.5h3"/></svg>ثبّت التطبيق</button>
     <a class="hbdsc" href="https://discord.gg/E6tfAeExbJ" target="_blank" rel="noopener" aria-label="انضم إلى مجلسنا على ديسكورد"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" > <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M14.983 3l.123 .006c2.014 .214 3.527 .672 4.966 1.673a1 1 0 0 1 .371 .488c1.876 5.315 2.373 9.987 1.451 12.28c-1.003 2.005 -2.606 3.553 -4.394 3.553c-.732 0 -1.693 -.968 -2.328 -2.045a21.512 21.512 0 0 0 2.103 -.493a1 1 0 1 0 -.55 -1.924c-3.32 .95 -6.13 .95 -9.45 0a1 1 0 0 0 -.55 1.924c.717 .204 1.416 .37 2.103 .494c-.635 1.075 -1.596 2.044 -2.328 2.044c-1.788 0 -3.391 -1.548 -4.428 -3.629c-.888 -2.217 -.39 -6.89 1.485 -12.204a1 1 0 0 1 .371 -.488c1.439 -1.001 2.952 -1.459 4.966 -1.673a1 1 0 0 1 .935 .435l.063 .107l.651 1.285l.137 -.016a12.97 12.97 0 0 1 2.643 0l.134 .016l.65 -1.284a1 1 0 0 1 .754 -.54l.122 -.009zm-5.983 7a2 2 0 0 0 -1.977 1.697l-.018 .154l-.005 .149l.005 .15a2 2 0 1 0 1.995 -2.15zm6 0a2 2 0 0 0 -1.977 1.697l-.018 .154l-.005 .149l.005 .15a2 2 0 1 0 1.995 -2.15z" /> </svg><span>ديسكورد</span></a>
     <div class="hbseg admin-only hidden"><button type="button" class="htool bestcd" onclick="openBestWeek()">مقال الأسبوع<span class="hbv" id="bcdT">…</span></button><button type="button" class="htool" onclick="openNewArticles()">مقالات جديدة<span class="hbv" id="newArtC">لا جديد</span><em class="nabn hidden" id="newArtN"></em></button></div>
@@ -2348,6 +2355,7 @@
       <button data-p="estates" onclick="admPane('estates')"><i class="aic" data-ic="castle"></i><span>الإقطاعيات</span><em class="anb hidden" id="admEsN"></em></button>
       <button data-p="merc" onclick="admPane('merc')"><i class="aic" data-ic="swords"></i><span>الجماعات المرتزقة</span><em class="anb hidden" id="admMercN"></em></button>
       <button data-p="essos" onclick="admPane('essos')"><i class="aic" data-ic="ship"></i><span>التجارة مع إيسوس</span></button>
+      <button data-p="push" onclick="admPane('push')"><i class="aic" data-ic="bell"></i><span>إشعارات الهاتف</span></button>
       <button data-p="prison" onclick="admPane('prison')"><i class="aic" data-ic="key"></i><span>السجون</span><em class="anb hidden" id="admPrN"></em></button>
       <button data-p="pub" onclick="admPane('pub')"><i class="aic" data-ic="book"></i><span>المقالات المنشورة</span></button>
       <button data-p="idle" onclick="admPane('idle')"><i class="aic" data-ic="user"></i><span>اللاعبون الخاملون</span></button>
@@ -2435,6 +2443,7 @@
    <div class="apane" data-p="court"><h3 class="aph">العرش والبلاط</h3><div class="sub">الملك، ويد الملك الذي يعيّنه، والمجلس الصغير، وسجل التعيينات</div><div id="ctBox"></div></div>
    <div class="apane" data-p="famreq"><h3 class="aph">طلبات تغيير العائلة</h3><div class="sub">اللاعبون الذين يطلبون الانتقال إلى عائلة أخرى. الرسوم ونسبة النفوذ والمهلة في الإعدادات ← العائلات</div><div id="frBox"></div></div>
    <div class="apane" data-p="merc"><h3 class="aph">الجماعات المرتزقة</h3><div class="sub">أطلق جماعاتك على من تشاء، ويصل للهدف تقرير الكشّافة قبل الهجوم</div><div id="mcBox"></div></div>
+   <div class="apane" data-p="push"><h3 class="aph">إشعارات الهاتف</h3><div class="sub">من فعّل الإشعارات، وما أُرسل إلى هواتف اللاعبين</div><div id="pushBox"></div></div>
    <div class="apane" data-p="essos"><h3 class="aph">التجارة مع إيسوس</h3><div class="sub">السفن في البحر، وسجل الرحلات ونتائجها، وأرقام التجارة</div><div id="eoaBox"></div></div>
    <div class="apane" data-p="estates"><h3 class="aph">الإقطاعيات</h3><div class="sub">إقطاعيات اللاعبين وأسماؤها، والشراء والترقية والجمع وبيع الموارد</div><div id="esaBox"></div></div>
    <div class="apane" data-p="tourney"><h3 class="aph">بطولة الفرسان</h3><div class="sub">أعلن البطولة وحدد موعدها، وتابع مشاركيها ومبارزاتها وسجلها</div><div id="tnaBox"></div></div>
@@ -3043,6 +3052,7 @@ const ICONS = {
   shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/>',
   key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>',
   pen:'<path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/>',
+  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
   coin:'<circle cx="12" cy="12" r="8"/><path d="M12 7.5v9M9.8 10c0-1.1 1-1.8 2.2-1.8s2.2.7 2.2 1.8-1 1.6-2.2 1.9-2.2.9-2.2 2 1 1.9 2.2 1.9 2.2-.8 2.2-1.9"/>'
 };
 const MH_RULE = '<div class="mrule" aria-hidden="true"><span></span><i></i><span></span></div>';
@@ -3703,6 +3713,7 @@ function admPane(p){
   if(p === 'treas') loadAdminTreas();
   if(p === 'threats'){ loadThreatReports(); if(CHATN.threats){ CHATN.threats = 0; sb.rpc('admin_chat_seen', { p_kind: 'threats', p_a: null }).then(() => updateAdmBadges()); } }
   if(p === 'essos') loadAdminEssos();
+  if(p === 'push') loadAdminPush();
   if(p === 'merc') loadMerc();
   if(p === 'estates'){ loadAdminEstates(); if(CHATN.estates){ CHATN.estates = 0; sb.rpc('admin_chat_seen', { p_kind: 'estates', p_a: null }).then(() => updateAdmBadges()); } }
   if(p === 'tourney'){ loadAdminTourney(); if(CHATN.tourney || CHATN.tknight){ const a = CHATN.tourney, b = CHATN.tknight; CHATN.tourney = 0; CHATN.tknight = 0; Promise.all([a ? sb.rpc('admin_chat_seen', { p_kind: 'tourney', p_a: null }) : null, b ? sb.rpc('admin_chat_seen', { p_kind: 'tknight', p_a: null }) : null]).then(() => updateAdmBadges()); } }
@@ -6178,6 +6189,31 @@ async function eoSail(){
   if(error){ uiAlert(cleanErr(error), 'تعذر الإبحار'); return; }
   toast('أبحرت «' + EO.ship.name + '» إلى ' + c.name); loadEssos();
 }
+async function loadAdminPush(){
+  const box = $('pushBox'); if(!box) return;
+  const [{ data: d, error }] = await Promise.all([sb.rpc('admin_push'), sigilColors()]);
+  if(error){ box.innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
+  if(!d.key){ box.innerHTML = `<div class="pshk"><b>لم تُفعَّل الإشعارات بعد</b><p>الخطوة الأولى توليد مفاتيح الإشعارات. يُحفظ المفتاح العام هنا تلقائياً، وتنسخ أنت المفتاحين إلى إعدادات Supabase.</p><button type="button" class="btn" id="pushGen" onclick="pushGenKeys()">توليد مفاتيح الإشعارات</button><div id="pushKeys"></div></div>`; return; }
+  const nm = (u, n, f) => `<a class="esa-u" href="javascript:void(0)" onclick="adminPlayer('${u}')">${medal(f, 26)}<b>${esc(n)}</b></a>`;
+  box.innerHTML = `<div class="eost">${[[d.players,'لاعب فعّل الإشعارات'],[d.devices,'جهاز'],[d.today,'إشعار خلال 24 ساعة']].map(([n, l]) => `<div><b>${arN(n || 0)}</b><small>${l}</small></div>`).join('')}</div>
+    ${d.stuck ? `<div class="hint" style="color:#f0a3a3">${arN(d.stuck)} إشعار لم يُرسل منذ أكثر من 10 دقائق. تأكد من دالة الإرسال push في Supabase ومن مفاتيحها.</div>` : ''}
+    <div class="pshme">${d.me ? `<span>الإشعارات مفعّلة على جهازك.</span><button type="button" class="btn small" onclick="pushTest()">أرسل إشعاراً تجريبياً لي</button>` : `<span>لم تفعّل الإشعارات على هذا الجهاز.</span><button type="button" class="btn small" onclick="enablePush()">فعّل الإشعارات هنا</button>`}</div>
+    <div class="tnsec"><h3>آخر الإشعارات</h3><span>آخر 60 إشعاراً</span></div>
+    ${(d.log || []).length ? `<div class="pshl">${d.log.map(x => `<div class="pshr ${x.sent ? '' : 'wait'}"><div><b>${esc(x.title)}</b><p>${esc(x.body)}</p></div><small>${x.all ? 'للجميع' : esc(x.username || '')}<br>${agoAr(x.at)} · ${x.sent ? 'أُرسل إلى ' + arN(x.n || 0) + ' جهاز' : 'في الانتظار'}</small></div>`).join('')}</div>` : '<div class="empty">لم يُرسل أي إشعار بعد</div>'}
+    <div class="tnsec"><h3>من فعّل الإشعارات</h3><span>${arN((d.list || []).length)} لاعب</span></div>
+    ${(d.list || []).length ? `<div class="esal">${d.list.map(x => `<div class="esa-r">${nm(x.user_id, x.username, x.family_code)}<div class="esa-n"><small>${arN(x.n)} جهاز · منذ ${agoAr(x.at)}</small></div></div>`).join('')}</div>` : '<div class="empty">لم يفعّلها أحد بعد</div>'}
+    <div class="pshk" style="margin-top:22px"><b>مفاتيح جديدة</b><p>استخدمها فقط إذا فقدت المفتاح الخاص. توليد مفاتيح جديدة يلغي اشتراك كل الأجهزة، فيحتاج كل لاعب إلى تفعيل الإشعارات من جديد.</p><button type="button" class="btn ghost small" id="pushGen" onclick="pushRegen()">توليد مفاتيح جديدة</button><div id="pushKeys"></div></div>`;
+}
+async function pushGenKeys(){
+  const kp = await crypto.subtle.generateKey({ name:'ECDSA', namedCurve:'P-256' }, true, ['sign', 'verify']);
+  const pub = u8b64(await crypto.subtle.exportKey('raw', kp.publicKey)), priv = (await crypto.subtle.exportKey('jwk', kp.privateKey)).d;
+  const { error } = await sb.rpc('admin_push_set_key', { p_key: pub }); if(error){ uiModal({ title:'تعذر الحفظ', text: cleanErr(error), buttons:[{ label:'حسناً', value:true }] }); return; }
+  PUSH_KEY = pub; if($('pushGen')) $('pushGen').remove();
+  const row = (n, v) => `<div class="pshkr"><span>${n}</span><code>${v}</code><button type="button" class="btn ghost small" onclick="navigator.clipboard.writeText('${v}');this.textContent='نُسخ'">نسخ</button></div>`;
+  $('pushKeys').innerHTML = `<p class="pshw">انسخ المفتاحين الآن وضعهما في Supabase كما في الخطوات. المفتاح الخاص لا يُحفظ في أي مكان، وإذا أغلقت هذه الصفحة قبل نسخه ستحتاج إلى توليد مفاتيح جديدة.</p>${row('VAPID_PUBLIC_KEY', pub)}${row('VAPID_PRIVATE_KEY', priv)}`;
+}
+async function pushRegen(){ const ok = await uiModal({ title:'توليد مفاتيح جديدة', iconName:'bell', text:'سيتوقف وصول الإشعارات إلى كل الأجهزة حتى يفعّلها كل لاعب من جديد، وتحتاج إلى وضع المفتاحين الجديدين في Supabase. هل تريد المتابعة؟', buttons:[{ label:'إلغاء', value:false, kind:'ghost' }, { label:'ولّد المفاتيح', value:true }] }); if(ok) pushGenKeys(); }
+async function pushTest(){ const { error } = await sb.rpc('admin_push_test'); uiModal({ title: error ? 'تعذر الإرسال' : 'أُرسل الإشعار', iconName:'bell', text: error ? cleanErr(error) : 'سيصل إلى جهازك خلال ثوانٍ.', buttons:[{ label:'حسناً', value:true }] }); setTimeout(loadAdminPush, 4000); }
 async function loadAdminEssos(){
   const box = $('eoaBox'); if(!box) return;
   const [{ data: d, error }] = await Promise.all([sb.rpc('admin_essos'), sigilColors()]);
@@ -7792,7 +7828,8 @@ let SCHED = null;
 let SCHED_ERR = '';
 async function loadSched(){ const { data, error } = await sb.rpc('events_schedule'); SCHED = data || null; SCHED_ERR = error ? (error.message || String(error)) : ''; return SCHED; }
 function schedErrHtml(seal, title){ return `${seal}<div class="tt"><b>${title}</b><span>تعذر تحميل المواعيد: ${esc(SCHED_ERR || 'لا رد من قاعدة البيانات')}</span></div>`; }
-async function runAutoEvents(){ if(!me) return; await sb.rpc('auto_events'); updateUnread(); loadWatch(); await loadSale(); setTimeout(threatAlert, 1200); setTimeout(courtAlert, 2600); setTimeout(feastInvite, 4200); setTimeout(mercAlert, 1800); }
+let PUSH_OPENED = false;
+async function runAutoEvents(){ if(!me) return; pushSync(); if(PUSH_OPEN && !PUSH_OPENED){ PUSH_OPENED = true; setTimeout(() => openFromPush(PUSH_OPEN), 900); } await sb.rpc('auto_events'); updateUnread(); loadWatch(); await loadSale(); setTimeout(threatAlert, 1200); setTimeout(courtAlert, 2600); setTimeout(feastInvite, 4200); setTimeout(mercAlert, 1800); }
 let MC_ALERTED = {};
 const modalFree = () => new Promise(r => { const t = () => $('modal').classList.contains('hidden') ? r() : setTimeout(t, 1500); t(); });
 async function mercAlert(){
@@ -8138,6 +8175,44 @@ if('serviceWorker' in navigator) window.addEventListener('load', () => navigator
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); APP_PROMPT = e; appBtnShow(); });
 window.addEventListener('appinstalled', () => { APP_PROMPT = null; appBtnShow(); });
 appBtnShow();
+// إشعارات الهاتف
+let PUSH_KEY = null;
+const pushOk = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const b64u = s => { const p = '='.repeat((4 - s.length % 4) % 4), r = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(r, c => c.charCodeAt(0)); };
+const u8b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+async function pushSave(s){ const j = s.toJSON(); await sb.rpc('save_push_sub', { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_ua: navigator.userAgent }); }
+async function pushSync(){
+  const b = $('pushBtn'); if(!b) return; b.classList.add('hidden');
+  if(!me || PV || !pushOk()) return;
+  if(PUSH_KEY === null){ const { data } = await sb.rpc('push_public_key'); PUSH_KEY = data || ''; }
+  if(!PUSH_KEY || Notification.permission === 'denied') return;
+  if(appIOS() && !appInstalled()) return;
+  const reg = await navigator.serviceWorker.ready; let s = await reg.pushManager.getSubscription();
+  if(s && Notification.permission === 'granted'){
+    const k = s.options && s.options.applicationServerKey ? u8b64(s.options.applicationServerKey) : PUSH_KEY;
+    if(k !== PUSH_KEY){ await s.unsubscribe(); s = null; }
+  }
+  if(s && Notification.permission === 'granted'){ pushSave(s); return; }
+  b.classList.remove('hidden');
+}
+async function enablePush(){
+  try {
+    const p = await Notification.requestPermission();
+    if(p !== 'granted'){ $('pushBtn').classList.add('hidden'); if(p === 'denied') uiModal({ title:'الإشعارات متوقفة', iconName:'bell', text:'رفضت الإشعارات لهذا الموقع. لتفعيلها افتح إعدادات المتصفح أو الهاتف واسمح بالإشعارات لعالم الجليد والنار.', buttons:[{ label:'حسناً', value:true }] }); return; }
+    const reg = await navigator.serviceWorker.ready;
+    const s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(PUSH_KEY) });
+    await pushSave(s); $('pushBtn').classList.add('hidden');
+    uiModal({ title:'تم تفعيل الإشعارات', iconName:'bell', text:'ستصلك على هاتفك رسائل المايستر الأكبر وتقارير قائد جيشك وكل ما يخصك في الممالك، حتى واللعبة مغلقة.', buttons:[{ label:'حسناً', value:true }] });
+    if(location.hash === '#admin' && ADM_PANE === 'push') loadAdminPush();
+  } catch(e){ uiModal({ title:'تعذر تفعيل الإشعارات', iconName:'bell', text:'حاول مرة أخرى بعد قليل.', buttons:[{ label:'حسناً', value:true }] }); }
+}
+function openFromPush(o){
+  if(!me || !o) return; location.hash = '#inbox';
+  if(o !== 'inbox') setTimeout(() => openSpecial(o), 300);
+}
+if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { if(e.data && e.data.open) openFromPush(e.data.open); });
+const PUSH_OPEN = new URLSearchParams(location.search).get('open');
+if(PUSH_OPEN) history.replaceState(null, '', location.pathname + location.hash);
 async function installApp(){
   if(APP_PROMPT){ APP_PROMPT.prompt(); const r = await APP_PROMPT.userChoice; if(r && r.outcome === 'accepted'){ APP_PROMPT = null; appBtnShow(); } return; }
   const share = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
