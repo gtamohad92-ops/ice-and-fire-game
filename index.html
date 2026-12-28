@@ -1500,6 +1500,10 @@
   .pac-h b{display:flex;align-items:center;gap:6px;font-family:var(--fh);font-size:16px;color:#f0dcae} .pac-h span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
   .pac-tot{text-align:center;flex:none} .pac-tot em,.pac-i em{display:block;font-style:normal;font-family:var(--fh);font-size:24px;line-height:1.1;color:#e8c47e} .pac-tot small,.pac-i small{color:var(--muted);font-size:11.5px}
   .pac-l{display:grid;gap:8px}
+  .pac-wide .pac-h{margin-top:0;padding:18px 22px} .pac-wide .pac-h b{font-size:20px} .pac-wide .pac-tot em{font-size:30px}
+  .pac-wide .pac-l{grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px}
+  .pac-wide .pac{padding:16px 18px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));align-content:space-between} .pac-wide .pac-t b{font-size:16px}
+  .pac-wide .pac:hover{border-color:rgba(232,196,126,.35)}
   .pac{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.025)} .pac-t{flex:1 1 100%}
   .pac.off{opacity:.62} .pac-t{min-width:0;color:var(--text);text-decoration:none} .pac-t b{display:block;font-family:var(--fh);font-size:14.5px;font-weight:600;line-height:1.5} .pac-t:hover b{color:#ffe3a3}
   .pac-t small{display:block;color:var(--muted);font-size:12px;margin-top:2px} .pac-s{display:flex;gap:12px;margin-top:6px;font-size:12px;color:var(--muted)} .pac-s span{display:inline-flex;align-items:center;gap:3px} .pac-s .ic{width:12px;height:12px}
@@ -3042,9 +3046,10 @@ async function loadArticles(){
   const metaRow = a => { const fc = a.profiles?.family_code, t = honorList(a.author_id)[0];
     return `<div class="ar-meta"><span class="ar-au">${fc ? `<img src="sigils/${fc}.webp" alt="" loading="lazy" onerror="this.remove()">` : ''}${esc(a.profiles?.username || '')}</span>${t ? `<span class="ar-ch">${esc(t[1])}</span>` : ''}
       <i></i><span>${CATS[a.category] ? CATS[a.category][0] : ''}${a.topic_id ? (CATS[a.category] ? ' · ' : '') + 'موضوع الأسبوع' : ''}</span><i></i><span>${fmtDate(a.approved_at)}</span><i></i><span>${minsTxt(a.word_count)}</span>
-      <span class="ar-st"><span>${icon('heart')}${arN(a.likes?.[0]?.count || 0)}</span><span>${icon('eye')}${arN(a.view_count || 0)}</span><span>${icon('mail')}${arN(a.article_comments?.[0]?.count || 0)}</span></span></div>`; };
+      ${stripTag(a.id)}<span class="ar-st"><span>${icon('heart')}${arN(a.likes?.[0]?.count || 0)}</span><span>${icon('eye')}${arN(a.view_count || 0)}</span><span>${icon('mail')}${arN(a.article_comments?.[0]?.count || 0)}</span></span></div>`; };
   const thumb = (a, big) => { const fc = a.profiles?.family_code;
     return `<div class="${big ? 'arf-img' : 'ar-th'}" style="--grad:${gradFor(fc)}"><span class="ar-wm">${fc ? `<img src="sigils/${fc}.webp" alt="" loading="lazy" onerror="this.remove()">` : maesterMark()}</span>${!big && a.topic_id ? '<em>موضوع الأسبوع</em>' : ''}${!big && a.best_award ? `<em class="gold">${icon('trophy')} أفضل مقال</em>` : ''}</div>`; };
+  await loadStrip();
   const pinned = data.filter(a => PIN[a.id]), rest = data.filter(a => !PIN[a.id]);
   const featIdx = rest.findIndex(a => a.best_award), feat = featIdx >= 0 ? rest.splice(featIdx, 1)[0] : null;
   box.innerHTML = pinned.map(a => `<a class="ar-pin" href="#article/${a.id}">${icon('castle')}<span><b>${esc(a.title)}</b><small>موضوع القلعة · يُغلق باب الآراء بعد ${pinLeft(a.id)}</small></span></a>`).join('')
@@ -3771,6 +3776,7 @@ async function loadAdmin(){
     .eq('status','approved').order('created_at', { ascending:false }).limit(300);
   if(error) return box.innerHTML = `<div class="empty">${esc(error.message)}</div>`;
   ADM_ARTS = data || [];
+  await loadStrip();
   renderAdminList();
 }
 let ADM_ARTS = [];
@@ -3839,6 +3845,7 @@ function renderAdminList(){
       <div><a class="t" href="#article/${a.id}">${esc(a.title)}</a>
         <div class="m">${esc(a.profiles?.username || '')} · ${catName(a.category) ? catName(a.category) + ' · ' : ''}${fmtDate(a.created_at)}</div></div>
       <div class="acts">
+        ${stripTag(a.id) || `<button class="btn small ghost" onclick="stripArticle(${a.id}, ADM_ARTS.find(x => x.id === ${a.id}).title, () => renderAdminList && renderAdminList())">بلا مكافأة</button>`}
         ${a.best_award ? `<span class="won-b">${icon('trophy')} أفضل مقال</span>` : `<button class="btn small" onclick="awardBest(${a.id})">${icon('trophy')} اختيار</button>`}
         <button class="icobtn" aria-label="حذف المقال" title="حذف المقال" onclick="removeArticle(${a.id})"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
       </div>
@@ -3874,13 +3881,12 @@ const _loadArticle = loadArticle;
 loadArticle = async function(id){
   await _loadArticle(id);
   if(!me || !me.is_admin) return;
-  let { data: a, error: ae } = await sb.from('articles').select('status,best_award,stripped_at').eq('id', id).maybeSingle();
-  if(ae) ({ data: a } = await sb.from('articles').select('status,best_award').eq('id', id).maybeSingle());
+  const { data: a } = await sb.rpc('admin_article_flags', { p_id: id });
   if(a && a.status === 'approved' && !a.best_award){
     $('aActions').insertAdjacentHTML('beforeend', `<button class="btn small" onclick="awardBest(${id})">${icon('trophy')} اختيار أفضل مقال للأسبوع</button>`);
   }
   if(a && a.status === 'approved') $('aActions').insertAdjacentHTML('beforeend', `<button class="btn small ghost danger" onclick="removeArticle(${id})">${icon('skull')} حذف المقال</button>`);
-  if(a && a.status === 'approved') $('aActions').insertAdjacentHTML('beforeend', a.stripped_at ? `<span class="nostrip">${icon('coin')} بلا مكافأة</span>` : `<button class="btn small ghost" id="stripBtn" onclick="stripArticle(${id})">${icon('coin')} اعتماد بلا مكافأة</button>`);
+  if(a && a.status === 'approved') $('aActions').insertAdjacentHTML('beforeend', a.stripped ? `<span class="nostrip">${icon('coin')} بلا مكافأة</span>` : `${a.inf_stripped ? `<span class="nostrip">سُحب نفوذه: ${arN(a.inf_amount)}</span> ` : ''}<button class="btn small ghost" id="stripBtn" onclick="stripArticle(${id})">${icon('coin')} اعتماد بلا مكافأة</button>`);
 };
 async function stripArticle(id, title, after){
   if(!(await uiConfirm('يبقى المقال منشوراً، وتُسحب من كاتبه كل مكافآته: النجوم والموارد والنفوذ، ولا يكسب بعدها شيئاً من القراءة أو الإعجاب أو التعليق. ولا تصله أي رسالة.', 'اعتماد بلا مكافأة' + (title ? ': «' + title + '»' : ''), 'اسحب المكافأة'))) return false;
@@ -3891,6 +3897,7 @@ async function stripArticle(id, title, after){
     buttons: [{ label: 'حسناً', value: true }] });
   const b = $('stripBtn'); if(b) b.outerHTML = `<span class="nostrip">${icon('coin')} بلا مكافأة</span>`;
   const pa = PUB.find(x => x.id === id); if(pa){ pa.stripped = true; pa.reward_stars = 0; pa.seen = true; if($('pbList') && $('pbList').offsetParent) renderPub(); }
+  if(!ADM_STRIP.full.includes(id)) ADM_STRIP.full.push(id);
   updateNewArts(); if(after) after();
   return true;
 }
@@ -4669,18 +4676,18 @@ async function adminPlayer(id){
   $('aplConv').scrollTop = 1e9;
   aplFzRender(id); aplSpRender(id); aplArtsRender(id);
 }
-async function aplArtsRender(id){
-  const box = $('aplArts'); if(!box) return;
+async function aplArtsRender(id, boxId){
+  const box = $(boxId || 'aplArts'); if(!box) return;
   const { data, error } = await sb.rpc('admin_player_articles', { p_player: id });
   if(error) return;
   const rows = data || [], tot = rows.reduce((s, a) => s + Number(a.influence || 0), 0);
   box.innerHTML = `<div class="pac-h"><div><b>${icon('book')} مقالاته المعتمدة</b><span>${arN(rows.length)} ${rows.length === 1 ? 'مقال' : 'مقالاً'}</span></div><div class="pac-tot"><em>${arN(tot)}</em><small>نفوذ من مقالاته</small></div></div>`
     + (rows.length ? `<div class="pac-l">${rows.map(a => `<div class="pac ${a.inf_stripped_at || a.stripped ? 'off' : ''}">
-        <a class="pac-t" href="#article/${a.id}" onclick="closeModal(false);closeApl()"><b>${esc(a.title)}</b>
+        <a class="pac-t" href="#article/${a.id}" onclick="closeModal(false);closeApl();closePP()"><b>${esc(a.title)}</b>
           <small>${[CATS[a.category] ? CATS[a.category][0] : '', a.topic ? 'موضوع الأسبوع' : '', a.best ? 'أفضل مقال' : '', fmtDate(a.approved_at), arN(a.words) + ' كلمة'].filter(Boolean).join(' · ')}</small>
           <span class="pac-s"><span>${icon('heart')}${arN(a.likes)}</span><span>${icon('eye')}${arN(a.views)}</span><span>${icon('mail')}${arN(a.comments)}</span></span></a>
         <div class="pac-i"><em>${arN(a.influence)}</em><small>نفوذ</small></div>
-        <div class="pac-a">${a.stripped ? '<span class="nostrip">بلا مكافأة</span>' : a.inf_stripped_at ? `<span class="nostrip">سُحب نفوذه: ${arN(a.inf_stripped)}</span>` : `<button type="button" class="btn small ghost danger" onclick="aplStripInf('${id}', ${a.id}, this)">اسحب النفوذ</button>`}</div>
+        <div class="pac-a">${a.stripped ? '<span class="nostrip">بلا مكافأة</span>' : a.inf_stripped_at ? `<span class="nostrip">سُحب نفوذه: ${arN(a.inf_stripped)}</span>` : `<button type="button" class="btn small ghost danger" onclick="aplStripInf('${id}', ${a.id}, this)">${icon('crown')} اسحب النفوذ</button>`}</div>
       </div>`).join('')}</div>` : '<div class="meta" style="padding:8px 4px">لا مقالات معتمدة بعد</div>');
 }
 async function aplStripInf(pid, aid, btn){
@@ -4689,7 +4696,8 @@ async function aplStripInf(pid, aid, btn){
   const { data: r, error } = await sb.rpc('admin_strip_influence', { p_id: aid });
   if(error){ uiAlert(cleanErr(error), 'تعذّر'); return; }
   toast('سُحب ' + arN(r.influence) + ' من نفوذه دون إشعاره');
-  aplArtsRender(pid);
+  if(!ADM_STRIP.inf.includes(aid)) ADM_STRIP.inf.push(aid);
+  aplArtsRender(pid); aplArtsRender(pid, 'ppArts');
 }
 async function aplSpRender(id){
   const box = $('aplSp'); if(!box) return;
@@ -6302,7 +6310,9 @@ function agoAr(d){
   const h = Math.round(m / 60); if(h < 24) return `قبل ${h.toLocaleString('ar')} ساعة`;
   return fmtDate(d);
 }
-let NA_ROWS = [];
+let NA_ROWS = [], ADM_STRIP = { full: [], inf: [] };
+async function loadStrip(){ if(!me || !me.is_admin) return; const { data } = await sb.rpc('admin_stripped_ids'); if(data) ADM_STRIP = { full: data.full || [], inf: data.inf || [] }; }
+function stripTag(id){ if(!me || !me.is_admin) return ''; return ADM_STRIP.full.includes(id) ? '<span class="nostrip">بلا مكافأة</span>' : ADM_STRIP.inf.includes(id) ? '<span class="nostrip">سُحب نفوذه</span>' : ''; }
 async function naAct(id, k){
   const a = NA_ROWS.find(x => x.id === id) || {};
   closeModal(false); await new Promise(r => setTimeout(r, 60));
@@ -7393,11 +7403,12 @@ async function playerCard(id, pub){
         <div id="ppTk"></div>
         ${fcs.length ? `<div class="ppx-fc"><h4>${icon('castle')} قلاع ${esc(p.family || 'العائلة')}</h4>${fcs.map(c => `<div class="ppx-fr"><b>${esc(c.name)}</b><span>${c.holder ? 'الحامي: ' + esc(c.holder) : 'بلا حامٍ'}</span></div>`).join('')}</div>` : ''}
       </aside>
-      <main class="ppx-m"><h3>${icon('book')} المقالات المعتمدة <span>${arN(arts.length)}</span></h3>
+      <main class="ppx-m">${adm ? `<div id="ppArts" class="pac-wide"></div>` : `<h3>${icon('book')} المقالات المعتمدة <span>${arN(arts.length)}</span></h3>
         ${arts.length ? `<div class="ppx-al">${arts.map((a, k) => `<a class="ppx-ar" href="#article/${a.id}" onclick="closePP()"><span class="n">${arN(k + 1)}</span>
           <span class="t"><b>${esc(a.title)}</b><small>${[CATS[a.category] ? CATS[a.category][0] : '', a.topic_id ? 'موضوع الأسبوع' : '', a.best_award ? 'أفضل مقال' : '', fmtDate(a.approved_at)].filter(Boolean).join(' · ')}</small></span>
-          <span class="s"><span>${icon('heart')}${arN(a.likes?.[0]?.count || 0)}</span><span>${icon('eye')}${arN(a.view_count || 0)}</span></span></a>`).join('')}</div>` : '<div class="empty">لا مقالات معتمدة بعد</div>'}
+          <span class="s"><span>${icon('heart')}${arN(a.likes?.[0]?.count || 0)}</span><span>${icon('eye')}${arN(a.view_count || 0)}</span></span></a>`).join('')}</div>` : '<div class="empty">لا مقالات معتمدة بعد</div>'}`}
       </main></div></div>`;
+  if(adm) aplArtsRender(id, 'ppArts');
 }
 function closePP(){ const ov = $('ppOv'); if(ov) ov.remove(); if(!$('aalOv') && !$('ttlOv') && location.hash !== '#alliance' && location.hash !== '#moderation') document.body.classList.remove('alx-open'); }
 window.addEventListener('hashchange', () => { const ov = $('ppOv'); if(ov) closePP(); });
