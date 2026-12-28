@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>عالم الجليد والنار</title>
-<link rel="icon" href="favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="theme-color" content="#161c26">
+<link rel="icon" href="favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="الجليد والنار"><meta name="theme-color" content="#161c26">
 <meta name="description" content="اكتب في عالم أغنية الجليد والنار، واجمع الذهب، وابنِ جيشك، ونافس على قلاع الممالك السبع.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="عالم الجليد والنار">
 <meta property="og:title" content="عالم الجليد والنار"><meta property="og:description" content="اكتب في عالم أغنية الجليد والنار، واجمع الذهب، وابنِ جيشك، ونافس على قلاع الممالك السبع.">
@@ -1870,6 +1870,14 @@
   .hbar .nabn{display:none!important}
   .hbdsc{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:10px;background:#5865F2;color:#fff;font-family:var(--fh);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 0 0 1px rgba(255,255,255,.08) inset;transition:background .15s} .hbdsc:hover,.hbdsc:focus-visible{background:#4752C4;outline:none} .hbdsc svg{width:20px;height:20px;fill:currentColor}
   body.is-mst .hbdsc{padding:0 12px;font-size:13px}
+  .hbapp{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:10px;border:1px solid rgba(201,162,78,.55);background:rgba(201,162,78,.12);color:#e8c46a;font-family:var(--fh);font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer}
+  .hbapp:hover{background:rgba(201,162,78,.22)}
+  .hbapp svg{width:18px;height:18px}
+  .hbapp.hidden{display:none}
+  .apst{display:flex;flex-direction:column;gap:12px;text-align:right}
+  .apst div{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);line-height:1.7}
+  .apst i{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(201,162,78,.16);color:#e8c46a;font-style:normal;font-weight:700}
+  .apst svg{width:18px;height:18px;vertical-align:-3px;color:#4ea1ff}
   .hbar .htool.dsc{color:#b9c0ff} .hbar .htool.dsc:hover{background:rgba(88,101,242,.18);color:#dfe2ff}
   .hbar .wclock{display:inline-flex!important;align-items:baseline;gap:10px;height:auto;padding:0 8px;border:0;background:none;color:#e9dcc0;filter:none;white-space:nowrap}
   .hbar .wclock .wi,.hbar .wclock .wsep{display:none!important}
@@ -1934,6 +1942,7 @@
   <div class="hbgrp">
     <div class="hbseg"><a class="htool howbtn" href="#howto">كيف تلعب</a><button class="htool" type="button" onclick="coinGuide()">دليل الممالك</button></div>
     <div class="hbseg crtools"><button type="button" class="htool" onclick="openCouncil()">المجلس المصغر</button><button type="button" class="htool" onclick="openRealms()">سادة الممالك</button><button type="button" class="htool" onclick="openHouseLords()">سادة العائلات</button></div>
+    <button type="button" class="hbapp hidden" id="appBtn" onclick="installApp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10.5 18.5h3"/></svg>ثبّت التطبيق</button>
     <a class="hbdsc" href="https://discord.gg/E6tfAeExbJ" target="_blank" rel="noopener" aria-label="انضم إلى مجلسنا على ديسكورد"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" > <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M14.983 3l.123 .006c2.014 .214 3.527 .672 4.966 1.673a1 1 0 0 1 .371 .488c1.876 5.315 2.373 9.987 1.451 12.28c-1.003 2.005 -2.606 3.553 -4.394 3.553c-.732 0 -1.693 -.968 -2.328 -2.045a21.512 21.512 0 0 0 2.103 -.493a1 1 0 1 0 -.55 -1.924c-3.32 .95 -6.13 .95 -9.45 0a1 1 0 0 0 -.55 1.924c.717 .204 1.416 .37 2.103 .494c-.635 1.075 -1.596 2.044 -2.328 2.044c-1.788 0 -3.391 -1.548 -4.428 -3.629c-.888 -2.217 -.39 -6.89 1.485 -12.204a1 1 0 0 1 .371 -.488c1.439 -1.001 2.952 -1.459 4.966 -1.673a1 1 0 0 1 .935 .435l.063 .107l.651 1.285l.137 -.016a12.97 12.97 0 0 1 2.643 0l.134 .016l.65 -1.284a1 1 0 0 1 .754 -.54l.122 -.009zm-5.983 7a2 2 0 0 0 -1.977 1.697l-.018 .154l-.005 .149l.005 .15a2 2 0 1 0 1.995 -2.15zm6 0a2 2 0 0 0 -1.977 1.697l-.018 .154l-.005 .149l.005 .15a2 2 0 1 0 1.995 -2.15z" /> </svg><span>ديسكورد</span></a>
     <div class="hbseg admin-only hidden"><button type="button" class="htool bestcd" onclick="openBestWeek()">مقال الأسبوع<span class="hbv" id="bcdT">…</span></button><button type="button" class="htool" onclick="openNewArticles()">مقالات جديدة<span class="hbv" id="newArtC">لا جديد</span><em class="nabn hidden" id="newArtN"></em></button></div>
   </div>
@@ -8120,6 +8129,23 @@ async function loadNews(){
   $('ticker').classList.remove('hidden');
 }
 setInterval(() => { if(!document.hidden) loadNews(); }, 300000);
+// التطبيق: تثبيت الموقع على الشاشة الرئيسية
+let APP_PROMPT = null;
+const appInstalled = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const appIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function appBtnShow(){ const b = $('appBtn'); if(b) b.classList.toggle('hidden', appInstalled() || !(APP_PROMPT || appIOS() || /android/i.test(navigator.userAgent))); }
+if('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); APP_PROMPT = e; appBtnShow(); });
+window.addEventListener('appinstalled', () => { APP_PROMPT = null; appBtnShow(); });
+appBtnShow();
+async function installApp(){
+  if(APP_PROMPT){ APP_PROMPT.prompt(); const r = await APP_PROMPT.userChoice; if(r && r.outcome === 'accepted'){ APP_PROMPT = null; appBtnShow(); } return; }
+  const share = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+  const steps = appIOS()
+    ? ['افتح الموقع في متصفح Safari.', 'اضغط زر المشاركة ' + share + ' في أسفل الشاشة.', 'اختر «إضافة إلى الشاشة الرئيسية» ثم اضغط «إضافة».']
+    : ['افتح قائمة المتصفح من النقاط الثلاث في أعلى الشاشة.', 'اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».', 'اضغط «تثبيت».'];
+  uiModal({ title:'ثبّت عالم الجليد والنار', iconName:'crown', html: '<p style="margin:0 0 14px">ثبّت اللعبة على هاتفك لتفتحها من أيقونتها مباشرة وبملء الشاشة.</p><div class="apst">' + steps.map((s, i) => '<div><i>' + (i + 1) + '</i><span>' + s + '</span></div>').join('') + '</div>', buttons:[{ label:'حسناً', value:true }] });
+}
 setInterval(() => { if(me && !me.is_admin && !PV && !document.hidden){ updateUnread(); mercAlert(); } }, 60000);
 
 sigilColors();
