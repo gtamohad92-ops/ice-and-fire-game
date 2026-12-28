@@ -3326,10 +3326,10 @@ const CATS = {
 };
 let wCat = null;
 function catName(c){ return CATS[c] ? CATS[c][0] : ''; }
-function initWrite(){
-  loadArtGate();
+async function initWrite(){
   if(!document.querySelector('#wPages textarea')) addPage(false);
-  if(!wCat) pickCategory();
+  if(await loadArtGate() === 'locked') return;
+  if(!wCat && location.hash === '#write') pickCategory();
 }
 async function pickCategory(){
   const k = await uiModal({ title:'أين سيكون مقالك؟', sub:'اختر القسم الذي يناسب ما ستكتبه', iconName:'pen', wide:true,
@@ -4030,7 +4030,7 @@ async function loadArtGate(){
   const box = $('wGate'); if(!box) return;
   const { data: wl } = await sb.rpc('writing_lock_info'), lk = !!(wl && wl.locked && me && !me.is_admin);
   $('v-write').classList.toggle('wlocked', lk);
-  if(lk){ box.innerHTML = `<div class="gate wait art"><span class="gate-i">${icon('key')}</span><div class="gate-t"><b>كتابة المقالات مقفلة الآن بأمر المايستر الأكبر</b><small>${wl.note ? esc(wl.note) : 'تُفتح من جديد بإشعار منه'}</small></div></div>`; return; }
+  if(lk){ box.innerHTML = `<div class="gate wait art"><span class="gate-i">${icon('key')}</span><div class="gate-t"><b>كتابة المقالات مقفلة الآن بأمر المايستر الأكبر</b><small>${wl.note ? esc(wl.note) : 'تُفتح من جديد بإشعار منه'}</small></div></div>`; return 'locked'; }
   const { data: a } = await sb.rpc('article_state'); if(!a){ box.innerHTML = ''; return; }
   const left = Math.max(0, a.max - a.used), nx = a.next_at && new Date(a.next_at) > Date.now() ? a.next_at : null, rs = left <= 0 && a.reset_at ? a.reset_at : null, w = rs || nx;
   $('wBtn').disabled = !!w;
