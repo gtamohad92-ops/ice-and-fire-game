@@ -1922,7 +1922,7 @@
   .tzsc{display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:10px;background:rgba(0,0,0,.4);font-variant-numeric:tabular-nums} .tzsc b{min-width:16px;text-align:center;font-size:16px;color:#8b93a0} .tzsc b.w{color:#f3d27e} .tzsc i{width:8px;height:2px;background:#5b6472} .tzsc span{font-size:12px;color:var(--muted)}
   .tzold{margin-top:6px;padding:12px 16px;border:1px solid var(--line);border-radius:16px} .tzold summary{cursor:pointer;color:var(--muted);font-size:13.5px}
   .tzbh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px} .tzbh b{display:block;font-family:var(--fh);font-size:19px;color:#f3e2b8} .tzbh small{color:var(--muted)}
-  .tzsel{padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--text);font:inherit}
+  .tzbx{display:flex;align-items:center;gap:8px;flex-wrap:wrap} .tzsel{padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--text);font:inherit}
   .tzbr{display:flex;gap:34px;overflow-x:auto;padding:6px 4px 18px}
   .tzbc{flex:1 0 180px;min-width:180px;max-width:250px;display:flex;flex-direction:column} .tzbc h5{margin:0 0 12px;text-align:center;font-family:var(--fh);font-size:14px;color:#e8c46a;padding:6px;border-radius:10px;background:rgba(232,196,126,.08)}
   .tzbcb{flex:1;display:flex;flex-direction:column;justify-content:space-around}
@@ -6014,7 +6014,7 @@ function renderAdminTourney(){
     const h = (d.history || []).find(x => x.id === TNA.brId);
     const hh = (TNA.hist || []).find(x => x.id === TNA.brId);
     body = TNA.br && TNA.br.length ? `<div class="tzbh"><div><b>${esc(hh ? hh.title : 'بطولة الفرسان')}</b><small>${h ? fmtDate(h.at) : ''} · اضغط على أي مبارزة لترى رميات الحظ في كل جولة</small></div>
-      ${(TNA.hist || []).filter(x => x.status === 'done').length > 1 ? `<select class="tzsel" onchange="tnOpen(Number(this.value))">${(TNA.hist || []).filter(x => x.status === 'done').map(x => `<option value="${x.id}" ${x.id === TNA.brId ? 'selected' : ''}>${esc(x.title)} · ${fmtDate(x.at)}</option>`).join('')}</select>` : ''}</div>${tzBracket(TNA.br)}` : '<div class="tzempty">' + icon('swords') + '<b>لم تُقم بطولة بعد</b><span>تظهر هنا شجرة المبارزات بعد أول دورة.</span></div>';
+      <div class="tzbx"><button type="button" class="tzlink" onclick="tzExport()"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>تصدير كصورة</button>${(TNA.hist || []).filter(x => x.status === 'done').length > 1 ? `<select class="tzsel" onchange="tnOpen(Number(this.value))">${(TNA.hist || []).filter(x => x.status === 'done').map(x => `<option value="${x.id}" ${x.id === TNA.brId ? 'selected' : ''}>${esc(x.title)} · ${fmtDate(x.at)}</option>`).join('')}</select>` : ''}</div></div>${tzBracket(TNA.br)}` : '<div class="tzempty">' + icon('swords') + '<b>لم تُقم بطولة بعد</b><span>تظهر هنا شجرة المبارزات بعد أول دورة.</span></div>';
   } else if(TNA.tab === 'knights' || TNA.tab === 'tklog'){
     body = tkAdminHtml();
   } else {
@@ -6115,6 +6115,93 @@ function tzBracket(list){
     return `<div class="tzbm ${bye ? 'bye' : ''}" ${bye ? '' : `role="button" tabindex="0" onclick="tzRolls('${tid}:${i}')"`}>${side('a')}${side('b')}</div>`; };
   return `<div class="tzbr">${cols.map((c, k) => { const pairs = []; for(let j = 0; j < c.length; j += 2) pairs.push(c.slice(j, j + 2));
     return `<div class="tzbc ${k === 0 ? 'first' : ''} ${k === cols.length - 1 ? 'last' : ''}"><h5>${tnRoundName(k + 1, max)}</h5><div class="tzbcb">${pairs.map(pr => `<div class="tzbp ${pr.length === 1 ? 'one' : ''}">${pr.map(x => `<div class="tzbw">${card(x)}</div>`).join('')}</div>`).join('')}</div></div>`; }).join('')}</div>`;
+}
+// ===== تصدير شجرة المبارزات كصورة =====
+const tzImg = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+function tzRR(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function tzFit(c, s, w){ s = String(s || ''); if(c.measureText(s).width <= w) return s; while(s.length > 1 && c.measureText(s + '…').width > w) s = s.slice(0, -1); return s + '…'; }
+async function tzExport(){
+  const list = TNA.br || []; if(!list.length) return;
+  toast('تُجهَّز الصورة…');
+  const h = (TNA.hist || []).find(x => x.id === TNA.brId) || {}, FH = "'Alexandria','IBM Plex Sans Arabic',sans-serif", FB = "'IBM Plex Sans Arabic',sans-serif";
+  try { await Promise.all(['700 40px Alexandria', '600 30px Alexandria', '500 22px "IBM Plex Sans Arabic"', '400 64px Rakkas'].map(f => document.fonts.load(f))); } catch(e){}
+  const max = Math.max(...list.map(m => m.round)), cols = [];
+  for(let r = 1; r <= max; r++) cols.push(list.filter(m => m.round === r));
+  const ids = new Set(); list.forEach(m => { if(m.af) ids.add(m.af); if(m.bf) ids.add(m.bf); });
+  const champ = (h.top || []).find(x => x.place === 1); if(champ && champ.family_code) ids.add(champ.family_code);
+  const imgs = {}; await Promise.all([...ids].map(async f => { imgs[f] = await tzImg('sigils/' + f + '.webp'); }));
+  const bg = await tzImg('art/tourney.webp');
+  const S = 2, CW = 400, GAP = 96, MX = 110, BW = CW, BH = 132, SLOT = 168, TOPH = 560, n1 = Math.max(...cols.map(c => c.length));
+  const W = MX * 2 + cols.length * CW + (cols.length - 1) * GAP, BRH = n1 * SLOT + 80, H = TOPH + BRH + 200;
+  const cv = document.createElement('canvas'); cv.width = W * S; cv.height = H * S; const c = cv.getContext('2d'); c.scale(S, S); c.direction = 'rtl';
+  // الخلفية
+  const g0 = c.createLinearGradient(0, 0, 0, H); g0.addColorStop(0, '#0d121c'); g0.addColorStop(1, '#090c13'); c.fillStyle = g0; c.fillRect(0, 0, W, H);
+  if(bg){ const sc = Math.max(W / bg.width, 680 / bg.height); c.save(); c.beginPath(); c.rect(0, 0, W, 660); c.clip(); c.globalAlpha = .5; c.drawImage(bg, (W - bg.width * sc) / 2, (660 - bg.height * sc) * .35, bg.width * sc, bg.height * sc); c.restore();
+    const g1 = c.createLinearGradient(0, 0, 0, 662); g1.addColorStop(0, 'rgba(13,18,28,.5)'); g1.addColorStop(.55, 'rgba(13,18,28,.82)'); g1.addColorStop(1, 'rgb(13,18,28)'); c.fillStyle = g1; c.fillRect(0, 0, W, 662); }
+  const rg = c.createRadialGradient(W / 2, 330, 40, W / 2, 330, 420); rg.addColorStop(0, 'rgba(232,196,126,.14)'); rg.addColorStop(1, 'rgba(232,196,126,0)'); c.fillStyle = rg; c.fillRect(0, 0, W, TOPH + 200);
+  // إطار
+  c.strokeStyle = 'rgba(232,196,126,.55)'; c.lineWidth = 3; tzRR(c, 26, 26, W - 52, H - 52, 30); c.stroke();
+  c.strokeStyle = 'rgba(232,196,126,.18)'; c.lineWidth = 1.5; tzRR(c, 40, 40, W - 80, H - 80, 24); c.stroke();
+  // العنوان
+  c.textAlign = 'center'; c.fillStyle = '#e8c46a'; c.font = `500 26px ${FB}`; c.fillText('قيّم المباريات يعلن نتائج', W / 2, 118);
+  c.fillStyle = '#f6e7c2'; c.font = `700 64px ${FH}`; c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 18; c.fillText(h.title || 'بطولة الفرسان', W / 2, 196); c.shadowBlur = 0;
+  c.fillStyle = '#c7ccd4'; c.font = `500 24px ${FB}`;
+  c.fillText([h.at ? new Date(h.at).toLocaleDateString('ar', { weekday:'long', day:'numeric', month:'long', year:'numeric' }) : '', h.n ? arN(h.n) + ' فارساً في الساحة' : ''].filter(Boolean).join('   ·   '), W / 2, 246);
+  // البطل
+  if(champ){
+    const cw = 620, ch = 230, cx = (W - cw) / 2, cy = 288;
+    const gc = c.createLinearGradient(cx, cy, cx, cy + ch); gc.addColorStop(0, 'rgba(232,196,126,.24)'); gc.addColorStop(1, 'rgba(20,24,34,.92)');
+    c.fillStyle = gc; tzRR(c, cx, cy, cw, ch, 26); c.fill(); c.strokeStyle = 'rgba(246,220,142,.85)'; c.lineWidth = 2.5; c.stroke();
+    const si = imgs[champ.family_code]; const sx = cx + cw - 52 - 130, sy = cy + 50;
+    c.fillStyle = 'rgba(0,0,0,.35)'; tzRR(c, sx, sy, 130, 130, 26); c.fill(); c.strokeStyle = 'rgba(232,196,126,.5)'; c.lineWidth = 1.5; c.stroke();
+    if(si){ const r = Math.min(104 / si.width, 104 / si.height); c.drawImage(si, sx + (130 - si.width * r) / 2, sy + (130 - si.height * r) / 2, si.width * r, si.height * r); }
+    c.textAlign = 'right'; const tx = sx - 30;
+    c.fillStyle = '#e8c46a'; c.font = `600 24px ${FH}`; c.fillText('بطل الدورة', tx, cy + 74);
+    c.fillStyle = '#fff3cf'; c.font = `700 46px ${FH}`; c.fillText(tzFit(c, champ.knight || tzUnit(champ.unit), tx - cx - 40), tx, cy + 132);
+    c.fillStyle = '#c7ccd4'; c.font = `500 24px ${FB}`; c.fillText(tzFit(c, champ.username, tx - cx - 40), tx, cy + 174);
+    c.fillStyle = '#e8c46a'; c.font = `600 22px ${FB}`; c.fillText('الجائزة: ' + formatCoins(champ.prize), tx, cy + 208);
+  }
+  // الشجرة
+  const top = TOPH + 40, colX = k => W - MX - CW - k * (CW + GAP);
+  c.textAlign = 'center';
+  cols.forEach((cl, k) => { const x = colX(k);
+    c.fillStyle = 'rgba(232,196,126,.1)'; tzRR(c, x, top - 6, CW, 50, 14); c.fill();
+    c.fillStyle = '#e8c46a'; c.font = `600 24px ${FH}`; c.fillText(tnRoundName(k + 1, max), x + CW / 2, top + 28); });
+  const by = top + 70, bh = n1 * SLOT, cy = (k, j) => by + (j + .5) * bh / cols[k].length;
+  // الخطوط
+  c.strokeStyle = 'rgba(232,196,126,.42)'; c.lineWidth = 2.5; c.lineCap = 'round';
+  cols.forEach((cl, k) => { if(k === cols.length - 1) return; const x = colX(k), xm = x - GAP / 2, nx = colX(k + 1) + CW;
+    for(let j = 0; j < cl.length; j += 2){ const y1 = cy(k, j), y2 = j + 1 < cl.length ? cy(k, j + 1) : y1, py = cy(k + 1, Math.floor(j / 2));
+      c.beginPath(); c.moveTo(x, y1); c.lineTo(xm, y1); c.moveTo(x, y2); c.lineTo(xm, y2); c.moveTo(xm, y1); c.lineTo(xm, y2); c.moveTo(xm, py); c.lineTo(nx, py); c.stroke(); } });
+  // المبارزات
+  const side = (m, s, x, y, last) => { const id = m[s];
+    if(!id){ c.textAlign = 'center'; c.fillStyle = '#6f7785'; c.font = `500 20px ${FB}`; c.fillText('استراحة', x + BW / 2, y + 40); return; }
+    const w = m.winner === id, bye = m.a === null || m.b === null;
+    if(w){ const gw = c.createLinearGradient(x + BW, 0, x, 0); gw.addColorStop(0, 'rgba(232,196,126,.2)'); gw.addColorStop(1, 'rgba(232,196,126,0)'); c.fillStyle = gw;
+      c.save(); tzRR(c, x, y, BW, BH / 2, 0); c.clip(); c.fillRect(x, y, BW, BH / 2); c.restore(); }
+    c.globalAlpha = w ? 1 : .55;
+    const si = imgs[m[s + 'f']], ix = x + BW - 16 - 44, iy = y + (BH / 2 - 44) / 2;
+    c.fillStyle = 'rgba(255,255,255,.06)'; tzRR(c, ix, iy, 44, 44, 10); c.fill();
+    if(si){ const r = Math.min(36 / si.width, 36 / si.height); c.drawImage(si, ix + (44 - si.width * r) / 2, iy + (44 - si.height * r) / 2, si.width * r, si.height * r); }
+    c.textAlign = 'right'; const kn = m[s + 'k'];
+    c.fillStyle = w ? '#f6d68a' : '#e6e9ee'; c.font = `600 23px ${FH}`; c.fillText(tzFit(c, kn || m[s + 'n'], BW - 150), ix - 14, y + (kn ? 30 : 42));
+    if(kn){ c.fillStyle = '#9aa3af'; c.font = `500 17px ${FB}`; c.fillText(tzFit(c, m[s + 'n'], BW - 150), ix - 14, y + 54); }
+    if(!bye){ c.textAlign = 'center'; c.fillStyle = w ? '#f6d68a' : '#8b93a0'; c.font = `700 30px ${FH}`; c.fillText(arN(s === 'a' ? m.sa : m.sb), x + 36, y + 44); }
+    c.globalAlpha = 1; };
+  cols.forEach((cl, k) => cl.forEach((m, j) => { const x = colX(k), y = cy(k, j) - BH / 2, fin = k === cols.length - 1;
+    c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 16; c.shadowOffsetY = 6; c.fillStyle = '#121824'; tzRR(c, x, y, BW, BH, 18); c.fill(); c.shadowBlur = 0; c.shadowOffsetY = 0;
+    c.strokeStyle = fin ? 'rgba(246,220,142,.9)' : 'rgba(232,196,126,.3)'; c.lineWidth = fin ? 2.5 : 1.5; c.stroke();
+    c.save(); tzRR(c, x, y, BW, BH, 18); c.clip(); side(m, 'a', x, y); side(m, 'b', x, y + BH / 2); c.restore();
+    c.strokeStyle = 'rgba(255,255,255,.07)'; c.lineWidth = 1; c.beginPath(); c.moveTo(x + 14, y + BH / 2); c.lineTo(x + BW - 14, y + BH / 2); c.stroke(); }));
+  // التذييل
+  const fy = H - 92; c.strokeStyle = 'rgba(232,196,126,.25)'; c.beginPath(); c.moveTo(W / 2 - 260, fy - 34); c.lineTo(W / 2 + 260, fy - 34); c.stroke();
+  c.textAlign = 'center'; c.fillStyle = '#e8c46a'; c.font = `400 40px Rakkas, ${FH}`; c.fillText('عالم الجليد والنار', W / 2, fy + 6);
+  c.fillStyle = '#8b93a0'; c.font = `500 19px ${FB}`; c.fillText('westeros-world.pages.dev', W / 2, fy + 40);
+  const url = cv.toDataURL('image/png'), fn = 'شجرة المبارزات - ' + (h.title || 'بطولة الفرسان') + '.png';
+  const v = await uiModal({ title: 'شجرة المبارزات', sub: 'صورة بدقة عالية جاهزة للنشر', iconName: 'trophy', wide: true,
+    html: `<img src="${url}" alt="" style="width:100%;border-radius:14px;border:1px solid var(--line);display:block">`,
+    buttons: [{ label: 'إغلاق', value: false, kind: 'ghost' }, { label: 'تنزيل الصورة', value: true }] });
+  if(v){ const a = document.createElement('a'); a.href = url; a.download = fn; document.body.appendChild(a); a.click(); a.remove(); }
 }
 function tzHistory(){
   const hs = TNA.hist || [];
