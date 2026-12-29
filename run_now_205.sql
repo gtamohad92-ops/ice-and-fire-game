@@ -15,7 +15,7 @@ begin
     if kp < gs('wr_min_keys') then r := r || ('ضغطاته '::text || round(kp)::text || '٪ فقط من حروفه'); end if;
   end if;
   return json_build_object('secs', secs, 'keys', a.write_keys, 'pastes', coalesce(a.write_pastes, 0), 'chars', a.write_chars, 'words', w,
-    'sus', array_length(r, 1) > 0, 'why', to_json(r));
+    'sus', coalesce(array_length(r, 1), 0) > 0, 'why', to_json(r));
 end $$;
 revoke execute on function write_verdict(articles) from public, anon, authenticated;
 select 'تم' as "تصحيح الحكم";
