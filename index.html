@@ -3522,7 +3522,7 @@ async function openDrafts(pre){
   const ta = wSheets()[0]; ta.value = d.body || ''; flowPage(ta);
   if(d.category && CATS[d.category]){ wCat = d.category; $('wCatName').innerHTML = `<b>${icon(CATS[d.category][1])} ${CATS[d.category][0]}</b>`; } else pickCategory();
   WR = { keys: Number(d.keys) || 0, pastes: WR.pastes || 0 }; wrSave();
-  if(!me.is_admin){ WR_BEGAN = true; sb.rpc('write_begin'); }
+  if(!me.is_admin){ WR_BEGAN = true; sb.rpc('write_begin').then(() => {}); }
   wdStatus('فُتحت المسودة. يُحفظ ما تكتبه تلقائياً.');
 }
 async function wdLeave(){ if(WD_DIRTY && wHasText()) await saveDraft(true); }
@@ -3592,7 +3592,7 @@ function wrPaste(e){
 document.addEventListener('beforeinput', e => { if(/^insertFrom(Paste|Drop|Yank)/.test(e.inputType || '')) wrPaste(e); }, true);
 document.addEventListener('input', e => {
   if(!wrOn(e.target)) return;
-  if(!WR_BEGAN){ WR_BEGAN = true; wrLoad(); sb.rpc('write_begin'); }
+  if(!WR_BEGAN){ WR_BEGAN = true; wrLoad(); sb.rpc('write_begin').then(() => {}); }
   WR.keys++; wrSave();
 }, true);
 
@@ -3613,7 +3613,7 @@ async function submitArticle(){
   $('wBtn').disabled = false;
   if(error){ m.textContent = cleanErr(error); m.className='msg err'; return; }
   WR = { keys:0, pastes:0 }; WR_BEGAN = false; try { localStorage.removeItem('wr_' + me.id); } catch(e){}
-  if(WDRAFT){ sb.rpc('delete_draft', { p_id: WDRAFT }); WDRAFT = null; } WD_DIRTY = false; wdStatus('');
+  if(WDRAFT){ sb.rpc('delete_draft', { p_id: WDRAFT }).then(() => {}); WDRAFT = null; } WD_DIRTY = false; wdStatus('');
   $('wTitle').value=''; $('wPages').innerHTML=''; addPage(false);
   await Promise.all([refreshMe(), loadRes()]);
   const gained = (me?.treasury_stars || 0) - before;
@@ -6699,7 +6699,7 @@ async function openAdminAlliance(fam, name){
     c.innerHTML = alliMsgsHtml(data || [], null);
     if(nwN){ const ms = [...c.querySelectorAll('.amr')], k = nwN + Math.max(0, ms.length - had), f = ms[Math.max(0, ms.length - k)];
       if(f){ const dv = document.createElement('div'); dv.className = 'alnew'; dv.id = 'aalNew'; dv.innerHTML = `<span>${arN(k)} ${k === 1 ? 'رسالة جديدة' : 'رسائل جديدة'}</span>`; f.before(dv); } }
-    if(bottom) c.scrollTop = c.scrollHeight; sb.rpc('admin_chat_seen', { p_kind: 'ally', p_a: fam }); }, 20000);
+    if(bottom) c.scrollTop = c.scrollHeight; sb.rpc('admin_chat_seen', { p_kind: 'ally', p_a: fam }).then(() => {}); }, 20000);
 }
 function closeAdminAlliance(){ clearInterval(AAL_T); const ov = $('aalOv'); if(ov) ov.remove(); document.body.classList.remove('alx-open'); }
 
@@ -6724,7 +6724,7 @@ let ADM_WR = {};
 async function loadWr(){ if(!me || !me.is_admin) return; const { data } = await sb.rpc('admin_write_map'); if(data) ADM_WR = data; }
 function wrDur(s){ if(s == null) return '—'; if(s < 60) return arN(s) + ' ثانية'; const m = Math.round(s / 60); if(m < 60) return m === 1 ? 'دقيقة' : m === 2 ? 'دقيقتين' : arN(m) + (m <= 10 ? ' دقائق' : ' دقيقة'); const h = Math.floor(m / 60), r = m % 60; return (h === 1 ? 'ساعة' : h === 2 ? 'ساعتين' : arN(h) + ' ساعات') + (r ? ' و' + arN(r) + ' دقيقة' : ''); }
 function wrTag(id){ const w = me && me.is_admin && ADM_WR[id]; return w && w.sus ? `<span class="wrsus" title="${esc(w.why.join('، '))}">مشبوه</span>` : ''; }
-function wrLine(id){ const w = me && me.is_admin && ADM_WR[id]; if(!w) return ''; return `<span class="wrln ${w.sus ? 'sus' : ''}">${w.secs == null ? 'لم تُسجَّل كتابته' : 'كُتب في ' + wrDur(w.secs)}${w.pastes ? ' · حاول اللصق ' + (w.pastes === 1 ? 'مرة' : w.pastes === 2 ? 'مرتين' : arN(w.pastes) + (w.pastes <= 10 ? ' مرات' : ' مرة')) : ''}${w.sus ? ' · ' + esc(w.why.join('، ')) : ''}</span>`; }
+function wrLine(id){ const w = me && me.is_admin && ADM_WR[id]; if(!w) return ''; return `<span class="wrln ${w.sus ? 'sus' : ''}">${w.secs == null ? (w.keys == null ? 'لم تُسجَّل كتابته' : 'لم تُسجَّل مدته') : 'كُتب في ' + wrDur(w.secs)}${w.pastes ? ' · حاول اللصق ' + (w.pastes === 1 ? 'مرة' : w.pastes === 2 ? 'مرتين' : arN(w.pastes) + (w.pastes <= 10 ? ' مرات' : ' مرة')) : ''}${w.sus ? ' · ' + esc(w.why.join('، ')) : ''}</span>`; }
 function wrBox(id){
   const w = me && me.is_admin && ADM_WR[id]; if(!w) return '';
   const wpm = w.secs ? Math.round(w.words / Math.max(w.secs / 60, 0.1)) : null, kp = w.chars ? Math.round(100 * (w.keys || 0) / w.chars) : null;
