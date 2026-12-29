@@ -1982,6 +1982,8 @@
   .rgst{margin-top:12px;padding:10px 14px;border-radius:12px;background:rgba(232,196,126,.08);color:#e8c46a;text-align:center} .rgst b{font-size:18px}
   .rgal{display:grid;gap:8px} .rgar{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(232,196,126,.3);border-radius:14px;background:rgba(232,196,126,.05)} .rgar div{flex:1;min-width:0} .rgar b{display:block;font-family:var(--fh);color:#f3e2b8} .rgar small{color:var(--muted);font-size:12px}
   .rglg{padding:8px 4px;border-top:1px solid var(--line)} .rglg b{display:block;font-size:13.5px} .rglg.fall b{color:#ff9b9b} .rglg small{color:var(--muted);font-size:12px}
+  .unstd{display:inline-flex;padding:1px 9px;border-radius:999px;background:rgba(90,180,120,.14);border:1px solid rgba(90,180,120,.45);color:#9fe0b4;font-size:11.5px;font-weight:700}
+  .unst{margin-inline-start:7px;padding:0 8px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#e6e9ee;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;line-height:1.7} .unst:hover{background:rgba(255,255,255,.14)}
   .apst{display:flex;flex-direction:column;gap:12px;text-align:right}
   .apst div{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);line-height:1.7}
   .apst i{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(201,162,78,.16);color:#e8c46a;font-style:normal;font-weight:700}
@@ -4205,7 +4207,7 @@ loadArticle = async function(id){
     $('aActions').insertAdjacentHTML('beforeend', `<button class="btn small" onclick="awardBest(${id})">${icon('trophy')} اختيار أفضل مقال للأسبوع</button>`);
   }
   if(a && a.status === 'approved') $('aActions').insertAdjacentHTML('beforeend', `<button class="btn small ghost danger" onclick="removeArticle(${id})">${icon('skull')} حذف المقال</button>`);
-  if(a && a.status === 'approved') $('aActions').insertAdjacentHTML('beforeend', a.stripped ? `<span class="nostrip">${icon('coin')} بلا مكافأة</span>` : `${a.inf_stripped ? `<span class="nostrip">سُحب نفوذه: ${arN(a.inf_amount)}</span> ` : ''}<button class="btn small ghost" id="stripBtn" onclick="stripArticle(${id})">${icon('coin')} اعتماد بلا مكافأة</button>`);
+  if(a && a.status === 'approved') $('aActions').insertAdjacentHTML('beforeend', a.stripped ? `<span class="nostrip">${icon('coin')} بلا مكافأة<button type="button" class="unst" onclick="event.preventDefault();event.stopPropagation();unstripArticle(${id}, this)">تراجع</button></span>` : `${a.inf_stripped ? `<span class="nostrip">سُحب نفوذه: ${arN(a.inf_amount)}</span> ` : ''}<button class="btn small ghost" id="stripBtn" onclick="stripArticle(${id})">${icon('coin')} اعتماد بلا مكافأة</button>`);
 };
 async function stripArticle(id, title, after){
   if(!(await uiConfirm('يبقى المقال منشوراً، وتُسحب من كاتبه كل مكافآته: النجوم والموارد والنفوذ، ولا يكسب بعدها شيئاً من القراءة أو الإعجاب أو التعليق. ولا تصله أي رسالة.', 'اعتماد بلا مكافأة' + (title ? ': «' + title + '»' : ''), 'اسحب المكافأة'))) return false;
@@ -4214,7 +4216,7 @@ async function stripArticle(id, title, after){
   await uiModal({ title: 'اعتُمد بلا مكافأة', sub: 'بقي المقال منشوراً، وسُحب من ' + (r.name || 'كاتبه') + ' دون إشعاره:', iconName: 'coin',
     html: `<div class="aipen"><div><span>الخزينة</span><b>${coinsHtml(r.coins)}</b></div><div><span>النفوذ</span><b>${arN(r.influence)}</b></div><div><span>الخشب</span><b>${arN(r.wood)}</b></div><div><span>الحديد</span><b>${arN(r.iron)}</b></div><div><span>الحبوب</span><b>${arN(r.grain)}</b></div><div><span>الخيول</span><b>${arN(r.horses)}</b></div></div>`,
     buttons: [{ label: 'حسناً', value: true }] });
-  const b = $('stripBtn'); if(b) b.outerHTML = `<span class="nostrip">${icon('coin')} بلا مكافأة</span>`;
+  const b = $('stripBtn'); if(b) b.outerHTML = `<span class="nostrip">${icon('coin')} بلا مكافأة<button type="button" class="unst" onclick="unstripArticle(${id}, this)">تراجع</button></span>`;
   const pa = PUB.find(x => x.id === id); if(pa){ pa.stripped = true; pa.reward_stars = 0; pa.seen = true; if($('pbList') && $('pbList').offsetParent) renderPub(); }
   if(!ADM_STRIP.full.includes(id)) ADM_STRIP.full.push(id);
   updateNewArts(); if(after) after();
@@ -5038,7 +5040,7 @@ async function aplArtsRender(id, boxId){
           <small>${[CATS[a.category] ? CATS[a.category][0] : '', a.topic ? 'موضوع الأسبوع' : '', a.best ? 'أفضل مقال' : '', fmtDate(a.approved_at), arN(a.words) + ' كلمة'].filter(Boolean).join(' · ')}${wrTag(a.id)}</small>
           <span class="pac-s"><span>${icon('heart')}${arN(a.likes)}</span><span>${icon('eye')}${arN(a.views)}</span><span>${icon('mail')}${arN(a.comments)}</span></span></a>
         <div class="pac-i"><em>${arN(a.influence)}</em><small>نفوذ</small></div>
-        <div class="pac-a">${a.stripped ? '<span class="nostrip">بلا مكافأة</span>' : a.inf_stripped_at ? `<span class="nostrip">سُحب نفوذه: ${arN(a.inf_stripped)}</span>` : `<button type="button" class="btn small ghost danger" onclick="aplStripInf('${id}', ${a.id}, this)">${icon('crown')} اسحب النفوذ</button>`}</div>
+        <div class="pac-a">${a.stripped ? `<span class="nostrip">بلا مكافأة<button type="button" class="unst" onclick="event.preventDefault();event.stopPropagation();unstripArticle(${a.id}, this)">تراجع</button></span>` : a.inf_stripped_at ? `<span class="nostrip">سُحب نفوذه: ${arN(a.inf_stripped)}</span>` : `<button type="button" class="btn small ghost danger" onclick="aplStripInf('${id}', ${a.id}, this)">${icon('crown')} اسحب النفوذ</button>`}</div>
       </div>`).join('')}</div>` : '<div class="meta" style="padding:8px 4px">لا مقالات معتمدة بعد</div>');
 }
 async function aplStripInf(pid, aid, btn){
@@ -6349,7 +6351,7 @@ function renderPub(){
       <div class="pbt"><a href="#article/${a.id}"><b>${a.seen ? '' : '<em>جديد</em>'}${esc(a.title)}</b></a>
         <small><a href="#" onclick="playerCard('${a.author_id}');return false">${esc(a.author)}</a>${kb(a.author_id)} · ${[CATS[a.category] ? CATS[a.category][0] : '', a.topic ? 'موضوع الأسبوع' : ''].filter(Boolean).join(' · ')} · ${arN(a.word_count)} كلمة · ${agoAr(a.approved_at)}${wrTag(a.id)}</small>${wrLine(a.id)}
         <p>${esc(a.excerpt || '')}…</p></div>
-      <div class="pbs"><span>${icon('heart')}${arN(a.likes)}</span><span>${icon('eye')}${arN(a.view_count)}</span><span>${icon('mail')}${arN(a.comments)}</span>${a.stripped ? `<span class="nostrip">بلا مكافأة</span>` : `<span class="gfst">${coinsHtml(a.reward_stars)}</span>`}</div>
+      <div class="pbs"><span>${icon('heart')}${arN(a.likes)}</span><span>${icon('eye')}${arN(a.view_count)}</span><span>${icon('mail')}${arN(a.comments)}</span>${a.stripped ? `<span class="nostrip">بلا مكافأة<button type="button" class="unst" onclick="event.preventDefault();event.stopPropagation();unstripArticle(${a.id}, this)">تراجع</button></span>` : `<span class="gfst">${coinsHtml(a.reward_stars)}</span>`}</div>
       <div class="pba"><a class="btn small ghost" href="#article/${a.id}">قراءة</a>${a.stripped ? '' : `<button type="button" class="btn small ghost" onclick="stripArticle(${a.id}, PUB.find(x => x.id === ${a.id}).title)">بلا مكافأة</button>`}<button type="button" class="btn small danger" onclick="removePub(${a.id})">حذف</button></div></div>`).join('')}</div>`
     : '<div class="empty">لا مقالات بهذا الشرط</div>';
 }
@@ -7080,7 +7082,18 @@ function wrBox(id){
     <div><small>الضغطات</small><b>${w.keys == null ? '—' : arN(w.keys)}</b></div><div><small>حروف المقال</small><b>${arN(w.chars || 0)}</b></div>
     <div><small>الضغطات من الحروف</small><b>${kp == null || w.keys == null ? '—' : arN(kp) + '٪'}</b></div><div><small>محاولات اللصق</small><b>${arN(w.pastes || 0)}</b></div></div></div>`;
 }
-function stripTag(id){ if(!me || !me.is_admin) return ''; return wrTag(id) + (ADM_STRIP.full.includes(id) ? '<span class="nostrip">بلا مكافأة</span>' : ADM_STRIP.inf.includes(id) ? '<span class="nostrip">سُحب نفوذه</span>' : ''); }
+async function unstripArticle(id, el){
+  if(!(await uiConfirm('يعود للكاتب كل ما سُحب منه بسبب هذا المقال: النجوم والموارد والنفوذ، ويعود المقال يكسب من الإعجابات والردود كغيره. ولا تصله أي رسالة.', 'التراجع عن «بلا مكافأة»', 'تراجع'))) return;
+  const { data: d, error } = await sb.rpc('admin_unstrip_article', { p_id: id });
+  if(error){ uiAlert(cleanErr(error)); return; }
+  ADM_STRIP.full = ADM_STRIP.full.filter(x => x !== id);
+  const parts = [d.coins ? coinsHtml(d.coins) : '', d.influence ? arN(d.influence) + ' نفوذ' : '', ['wood','iron','grain','horses'].filter(k => d[k]).map(k => arN(d[k]) + ' ' + ({ wood:'خشب', iron:'حديد', grain:'حبوب', horses:'خيول' })[k]).join('، ')].filter(Boolean);
+  toast('عاد إلى ' + (d.name || 'الكاتب') + (parts.length ? ': ' : ' ما سُحب منه'));
+  await uiModal({ title:'تم التراجع', iconName:'coin', html:`<p>عاد إلى ${esc(d.name || 'الكاتب')} دون إشعاره:</p><div style="margin-top:8px">${parts.join(' · ') || 'لا شيء، فلم يكن قد سُحب منه شيء'}</div>`, buttons:[{ label:'حسناً', value:true }] });
+  const tag = el && el.closest ? el.closest('.nostrip') : null; if(tag) tag.outerHTML = '<span class="unstd">عادت المكافأة</span>';
+  if(document.querySelector('#pbList') && location.hash === '#admin' && ADM_PANE === 'pub') loadPub();
+}
+function stripTag(id){ if(!me || !me.is_admin) return ''; return wrTag(id) + (ADM_STRIP.full.includes(id) ? `<span class="nostrip">بلا مكافأة<button type="button" class="unst" onclick="event.preventDefault();event.stopPropagation();unstripArticle(${id}, this)">تراجع</button></span>` : ADM_STRIP.inf.includes(id) ? '<span class="nostrip">سُحب نفوذه</span>' : ''); }
 async function naAct(id, k){
   const a = NA_ROWS.find(x => x.id === id) || {};
   closeModal(false); await new Promise(r => setTimeout(r, 60));
