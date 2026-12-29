@@ -8273,6 +8273,25 @@ async function loadNews(){
   $('ticker').classList.remove('hidden');
 }
 setInterval(() => { if(!document.hidden) loadNews(); }, 300000);
+// التحديث الإجباري: إذا رُفع تحديث جديد للموقع والصفحة مفتوحة، يُطلب من اللاعب تحديثها
+let APP_TAG = null, APP_ASKED = null;
+async function appTag(){ try { const r = await fetch('/version.json?t=' + Date.now(), { cache:'no-store' }); if(!r.ok) return null; const j = await r.json(); return j && j.v ? String(j.v) : null; } catch(e){ return null; } }
+async function appCheck(){
+  if(document.hidden) return; const tg = await appTag(); if(!tg) return;
+  if(APP_TAG === null){ APP_TAG = tg; return; }
+  if(tg === APP_TAG || tg === APP_ASKED) return;
+  APP_ASKED = tg;
+  if(typeof modalFree === 'function') await modalFree();
+  const go = await uiModal({ title:'يوجد تحديث جديد للعبة', iconName:'crown', text:'رُفع تحديث جديد لعالم الجليد والنار. حدّث الصفحة لتعمل عندك آخر نسخة.' + (location.hash === '#write' && typeof wHasText === 'function' && wHasText() ? ' ما كتبته يُحفظ في «مسوداتي» قبل التحديث.' : ''),
+    buttons:[{ label:'لاحقاً', value:false, kind:'ghost' }, { label:'حدّث الآن', value:true }] });
+  if(!go){ setTimeout(() => { APP_ASKED = null; }, 600000); return; }
+  if(location.hash === '#write' && typeof wHasText === 'function' && wHasText()) await saveDraft(true);
+  location.reload();
+}
+appCheck();
+setInterval(appCheck, 120000);
+document.addEventListener('visibilitychange', () => { if(!document.hidden) appCheck(); });
+window.addEventListener('hashchange', () => { if(location.hash === '#write') appCheck(); });
 // التطبيق: تثبيت الموقع على الشاشة الرئيسية
 let APP_PROMPT = null;
 const appInstalled = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
