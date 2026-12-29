@@ -1975,6 +1975,7 @@
   .tzlk{font-size:11px;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--muted)} .tzle.buy .tzlk{color:#9fe0b4} .tzle.up .tzlk{color:#f3d27e} .tzle.rn .tzlk{color:#a9cff5} .tzle.adm .tzlk{color:#ffb1b1}
   .tzlb p{margin:5px 0 0;font-size:13.5px;color:#c7ccd4;line-height:1.7}
   @media (max-width:760px){ .tzpod{grid-template-columns:1fr 1fr} .tzp.p1{grid-column:1/-1} .tzst{width:100%} .tzst div{flex:1 1 auto;min-width:96px} .tzm{grid-template-columns:1fr auto 1fr;gap:6px;padding:8px} .tzs .tzsg{display:none} .tzkg,.tzhg{grid-template-columns:1fr} }
+  .royals{display:inline-flex;align-items:center;gap:5px;color:#f3d27e} .royals .ic{width:15px;height:15px;color:#e8c46a}
   .apst{display:flex;flex-direction:column;gap:12px;text-align:right}
   .apst div{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);line-height:1.7}
   .apst i{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(201,162,78,.16);color:#e8c46a;font-style:normal;font-weight:700}
@@ -3211,6 +3212,8 @@ function decOn(k){ return DECS.find(d => d.kind === k) || null; }
 function kc(id){ return ''; }
 // ألقاب اللاعب بلا لقب الملك إذا كانت شارة الملك ظاهرة بجانب اسمه
 function honorNoKing(id){ return honorList(id).filter(t => !(id && id === KING_ID && t[0] === 'court' && /^ملك/.test(t[1]))); }
+// معقل العائلة الذي يحميه الملك يُسمّى «المقر الملكي»
+const ROYAL = (holder, name) => holder && holder === KING_ID ? `<span class="royals">${icon('crown')}المقر الملكي (${esc(name || '')})</span>` : esc(name || '');
 function kb(id){ return id && id === KING_ID ? `<span class="kbadge">${icon('crown')}${KING_F ? 'ملكة' : 'ملك'} الممالك السبع</span>` : id && KPEN.has(id) ? `<span class="kbadge kpen">${icon('pen')}قلم الملك</span>` : ''; }
 function nameWithTitle(id, name){
   const t = honorList(id)[0];
@@ -4406,7 +4409,7 @@ async function loadCastles(){
   await Promise.all([loadUnits(), loadTitles(true), sigilColors()]);
   const pl = me && !me.is_admin, none = Promise.resolve({ data: null });
   if(pl) await loadAtk('castle');
-  const [{ data, error }, { data: rules }, { data: crules }, { data: camps }] = await Promise.all([sb.rpc('castles_list'), pl ? sb.rpc('castle_rules') : none, sb.rpc('campaign_rules'), pl ? sb.rpc('my_campaigns') : none]);
+  const [{ data, error }, { data: rules }, { data: crules }, { data: camps }] = await Promise.all([sb.rpc('castles_list'), pl ? sb.rpc('castle_rules') : none, sb.rpc('campaign_rules'), pl ? sb.rpc('my_campaigns') : none, loadTitles()]);
   CAMPR = crules || CAMPR; MYCAMPS = camps || [];
   HCM = pl ? ((await sb.rpc('head_castle_members')).data || null) : null;
   if(error){ $('castlesList').innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
@@ -4444,8 +4447,8 @@ function renderCastles(){
       const defTxt = awayB + lvl + (c.defense == null ? 'الدفاع <span class="unk">؟؟؟</span>'
         : 'الدفاع ' + Number(c.defense).toLocaleString('ar') + (left ? ` <span class="spied">(كشفها جواسيسك · ${left === 1 ? 'ساعة واحدة باقية' : 'باقي ' + left + ' ساعة'})</span>` : ''));
       return `<div class="castle ${c.mine?'mine':''}"><div class="who">${medal(c.owner_family)}<div>
-        <b class="cn">${esc(c.name_ar)}</b> <span class="meta">· ${esc(c.owner_name||'')}</span> ${lost ? `<span class="lost">(مقر ${esc(c.home_name)} الأصلي)</span>` : ''}
-        <div class="meta">${c.holder_id ? 'الحامي: ' + esc(c.holder_name) : 'بلا حامٍ، يحرسها حرس ' + esc(c.owner_name||'')} · ${defTxt}</div>
+        <b class="cn">${ROYAL(c.holder_id, c.name_ar)}</b> <span class="meta">· ${esc(c.owner_name||'')}</span> ${lost ? `<span class="lost">(مقر ${esc(c.home_name)} الأصلي)</span>` : ''}
+        <div class="meta">${c.holder_id && c.holder_id === KING_ID ? (KING_F ? 'مقر الملكة ' : 'مقر الملك ') + esc(c.holder_name) : c.holder_id ? 'الحامي: ' + esc(c.holder_name) : 'بلا حامٍ، يحرسها حرس ' + esc(c.owner_name||'')} · ${defTxt}</div>
       </div></div>${btn}</div>`;
     }).join('');
   }).join('') || '<div class="empty">لا نتائج</div>';
@@ -4588,7 +4591,8 @@ function spyLetter(r){
 async function loadMyCastles(){
   const { data } = await sb.rpc('castles_list');
   const mine = (data||[]).filter(c => c.mine);
-  $('pCastles').innerHTML = mine.length ? mine.map(c => `<div class="row"><span>${esc(c.name_ar)} <span class="meta">· ${esc(c.region)}</span></span>
+  await loadTitles();
+  $('pCastles').innerHTML = mine.length ? mine.map(c => `<div class="row"><span>${ROYAL(c.holder_id, c.name_ar)} <span class="meta">· ${esc(c.region)}</span></span>
       <span class="meta">${c.holder_id === me.id ? (me.gender==='f'?'أنتِ حاميتها':'أنت حاميها') : c.holder_id ? 'الحامي: ' + esc(c.holder_name) : 'بلا حامٍ'}</span></div>`).join('')
       + '<div class="hint">نصيبك من دخل قلاع عائلتك يُصرف يومياً مع مكافأة الدخول</div>'
     : '<div class="empty">عائلتك لا تملك قلاعاً الآن. <a href="#castles" style="color:var(--gold)">تصفّح القلاع</a></div>';
@@ -5481,7 +5485,7 @@ async function loadAlliance(){
   }
   const mrow = m => `<div class="mbr ${m.online || m.id === me.id ? '' : 'off'}">${alAv(m, m.online || m.id === me.id)}<div><b>${esc(m.name)}${m.id === me.id ? ' (أنت)' : ''}</b><small>${m.castle ? 'يحمي ' + esc(m.castle) : (m.online || m.id === me.id) ? 'متصل الآن' : m.seen ? 'آخر ظهور ' + agoAr(m.seen) : 'لم يظهر بعد'}</small></div>${m.head ? `<em>${m.gender === 'f' ? 'السيدة' : 'السيد'}</em>` : data.am_head ? `<button type="button" class="mbx" title="إخراج من التحالف" onclick="alRemove('${m.id}','${esc(m.name)}')">×</button>` : ''}</div>`;
   const onl = list.filter(m => m.online || m.id === me.id), off = list.filter(m => !(m.online || m.id === me.id));
-  const castles = (data.castles || []).map(c => `<div class="alc"><div><b>${esc(c.name)}</b>${c.seat ? '<em>المقر</em>' : ''}<small>${c.holder ? 'الحامي: ' + esc(c.holder) : 'بلا حامٍ'}</small></div>
+  const castles = (data.castles || []).map(c => `<div class="alc"><div><b>${ROYAL(c.holder_id, c.name)}</b>${c.seat && c.holder_id !== KING_ID ? '<em>المقر</em>' : ''}<small>${c.holder ? 'الحامي: ' + esc(c.holder) : 'بلا حامٍ'}</small></div>
       ${data.am_head ? `<select onchange="assignHolder(${c.id}, this.value)" aria-label="حامي ${esc(c.name)}"><option value="">${c.holder ? 'إزالة الحامي' : 'اختر حامياً'}</option>${list.map(m => `<option value="${m.id}" ${m.id === c.holder_id ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select>` : ''}</div>`).join('') || '<div class="meta">لا تملك العائلة قلاعاً الآن</div>';
   const power = pw ? `<div class="alpw"><span><b>${arN(pw.atk)}</b>هجوم</span><span><b>${arN(pw.def)}</b>دفاع</span><span><b>${arN(pw.castles)}</b>قلاع</span></div>` : '';
   box.innerHTML = `<div class="alx">${top}
@@ -6673,7 +6677,7 @@ async function loadKwar(){
   if(error || !data){ box.innerHTML = `<div class="empty">${esc(error ? cleanErr(error) : '…')}</div>`; return; }
   KW = data; const s = data.season, ks = data.kingdoms || [], bs = data.battles || [], my = ks.find(k => k.region === data.region) || {};
   let role = '';
-  if(me && (me.id === KING_ID || PV)) role += `<div class="kwcard"><h3>${icon('crown')} ${KING_F ? 'الملكة' : 'الملك'} فوق الممالك</h3><p>العرش الحديدي فوق الممالك كلها، فلا ${KING_F ? 'تشارك الملكة' : 'يشارك الملك'} في حرب الممالك ولا ${KING_F ? 'تتبرع' : 'يتبرع'} بالجنود. لكن ${KING_F ? 'لكِ' : 'لك'} أن ${KING_F ? 'تكرّمي' : 'تكرّم'} كل مملكة منتصرة من قائمة المعارك أدناه، فيصل متبرعيها مرسوم ملكي وهدية من خزينة التاج.</p></div>`;
+  if(me && (me.id === KING_ID || PV)) role += `<div class="kwcard"><h3>${icon('crown')} ${KING_F ? 'الملكة' : 'الملك'} فوق الممالك</h3><p>العرش الحديدي فوق الممالك كلها، فلا ${KING_F ? 'تقود الملكة' : 'يقود الملك'} جيش مملكة، ${KING_F ? 'لكن لها أن تدعم' : 'لكن له أن يدعم'} جيش مملكة عائلته بجنود ${KING_F ? 'تهبها' : 'يهبها'} هدية ملكية لا تعود. و ${KING_F ? 'لكِ' : 'لك'} أن ${KING_F ? 'تكرّمي' : 'تكرّم'} كل مملكة منتصرة من قائمة المعارك أدناه، فيصل متبرعيها مرسوم ملكي وهدية من خزينة التاج.</p></div>`;
   if(s && data.invite){ const i = data.invite;
     role += `<div class="kwcard kwact"><h3>${icon('crown')} دعوة إلى المجلس الحربي</h3><p>${esc(i.lord)}، سيد ${esc(i.region)}، يدعوك إلى مجلسه الحربي. إذا قبلت واكتمل المجلس، فُتح التجنيد في تحالف عائلتك يوماً كاملاً.</p>
       <div class="kwrow"><span class="meta2">تنقضي الدعوة بعد</span>${cdx(i.expires_at, 'kwar')}</div>
@@ -6704,7 +6708,7 @@ async function loadKwar(){
   }
   if(s && data.recruit){ const r = data.recruit;
     role += `<div class="kwcard kwact kwmuster"><div class="kwmimg" style="background-image:url(art/kwar/muster.webp)"></div><div class="kwmb"><h3>التجنيد لجيش ${esc(r.region)}</h3>
-      <p>سيد عائلتك في المجلس الحربي، ويدعوك إلى التبرع بما تستطيع من جنودك. يعودون إليك بعد الحرب ناقصين من سقط منهم، وإن انتصرت مملكتك نلت مكافأة من خزينة التاج.</p>
+      <p>${r.royal ? `جيش مملكة عائلتك يُحشد للحرب، و${KING_F ? 'لكِ أن تدعميه' : 'لك أن تدعمه'} بجنودك. ما ${KING_F ? 'تهبينه' : 'تهبه'} هدية ملكية لجيش المملكة، فلا يعود إلى جيشك بعد الحرب.` : 'سيد عائلتك في المجلس الحربي، ويدعوك إلى التبرع بما تستطيع من جنودك. يعودون إليك بعد الحرب ناقصين من سقط منهم، وإن انتصرت مملكتك نلت مكافأة من خزينة التاج.'}</p>
       <div class="kwrow"><span class="meta2">ينتهي التجنيد بعد</span>${cdx(r.until, 'kwar')}</div>
       <div class="kwdon">${(r.army || []).map(u => `<div class="kwd"><b>${esc(u.name)}</b><small>تملك ${arN(u.qty)}${r.mine && r.mine[u.unit] ? ' · تبرعت بـ ' + arN(r.mine[u.unit]) : ''}</small><input type="number" min="1" max="${u.qty}" value="${u.qty}" id="kwq_${u.unit}"><button class="btn small" onclick="kwDonate('${u.unit}', this.dataset.n)" data-n="${esc(u.name)}">تبرّع</button></div>`).join('') || '<p class="meta2">لا جنود في جيشك يصلحون للحرب.</p>'}</div>
       <div class="meta2">جيش المملكة حتى الآن: ${arN(r.total)} جندي</div></div></div>`; }
@@ -6744,7 +6748,8 @@ async function kwRespond(id, ok){ if(!ok && !(await uiConfirm('تعتذر عن �
 async function kwTarget(r){ if(await uiConfirm('يزحف جيش مملكتك على ' + r + '، وتقع المعركة بعد ساعة. لا تراجع عن هذا الأمر، ولا تشن مملكتك حرباً أخرى هذا الأسبوع.', 'شن الحرب', 'ازحف')) kwCall('kw_target', { p_region: r }, 'خرج الجيش زاحفاً على ' + r); }
 async function kwMeet(id){ if(await uiConfirm('يخرج جيش مملكتك للقاء المهاجمين في الميدان.', 'الخروج للقاء', 'اخرج')) kwCall('kw_meet', { p_battle: id }, 'خرج جيشك للقائهم'); }
 async function kwDonate(u, name){ const q = Number(($('kwq_' + u) || {}).value) || 0; if(q < 1) return;
-  if(await uiConfirm('تتبرع بـ ' + arN(q) + ' من ' + name + ' لجيش المملكة. يخرجون من جيشك الآن، ويعود من ينجو منهم بعد الحرب.', 'التبرع بالجنود', 'تبرّع')){ if(await kwCall('kw_donate', { p_unit: u, p_qty: q }, 'تبرعت بـ ' + arN(q) + ' ' + name)){ await refreshMe(); renderHeaderMe(); } } }
+  const royal = KW && KW.recruit && KW.recruit.royal;
+  if(await uiConfirm(royal ? 'تهب ' + arN(q) + ' من ' + name + ' هدية ملكية لجيش المملكة. يخرجون من جيشك الآن ولا يعودون إليك بعد الحرب.' : 'تتبرع بـ ' + arN(q) + ' من ' + name + ' لجيش المملكة. يخرجون من جيشك الآن، ويعود من ينجو منهم بعد الحرب.', royal ? 'دعم ملكي' : 'التبرع بالجنود', royal ? 'اهبهم' : 'تبرّع')){ if(await kwCall('kw_donate', { p_unit: u, p_qty: q }, 'تبرعت بـ ' + arN(q) + ' ' + name)){ await refreshMe(); renderHeaderMe(); } } }
 async function loadAdminKwar(){
   const box = $('kwaBox'); if(!box) return;
   const [{ data: d, error }] = await Promise.all([sb.rpc('admin_kwar'), sigilColors()]);
