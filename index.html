@@ -3671,9 +3671,25 @@ function wrPaste(e){
   WR.pastes++; wrSave(); toast('اللصق غير مسموح في المقالات. اكتب مقالك هنا، واحفظه في «مسوداتي» لتكمله متى شئت.');
 }
 ['paste', 'drop'].forEach(k => document.addEventListener(k, wrPaste, true));
-document.addEventListener('beforeinput', e => { if(/^insertFrom(Paste|Drop|Yank)/.test(e.inputType || '')) wrPaste(e); }, true);
+// أي إدخال يضيف أكثر من بضع كلمات دفعة واحدة (حافظة لوحة المفاتيح، الإملاء الصوتي، الإكمال التلقائي) يُعدّ لصقاً ويُرفض
+const WR_MAX = 24, WR_PREV = new WeakMap();
+document.addEventListener('beforeinput', e => {
+  if(/^insertFrom(Paste|Drop|Yank)/.test(e.inputType || '')){ wrPaste(e); return; }
+  if(!wrOn(e.target)) return;
+  const el = e.target, dt = e.data != null ? e.data : (e.dataTransfer ? e.dataTransfer.getData('text/plain') : '');
+  if(/^insert/.test(e.inputType || '') && e.inputType !== 'insertCompositionText' && (dt || '').length > WR_MAX){ wrPaste(e); return; }
+  WR_PREV.set(el, { v: el.value, s: el.selectionStart, e: el.selectionEnd });
+}, true);
+document.addEventListener('compositionend', e => { if(wrOn(e.target)) setTimeout(() => WR_PREV.set(e.target, { v: e.target.value, s: e.target.selectionStart, e: e.target.selectionEnd }), 0); }, true);
+document.addEventListener('compositionstart', e => { if(wrOn(e.target)) WR_PREV.set(e.target, { v: e.target.value, s: e.target.selectionStart, e: e.target.selectionEnd }); }, true);
 document.addEventListener('input', e => {
   if(!wrOn(e.target)) return;
+  const el = e.target, pv = WR_PREV.get(el);
+  if(pv && !/^(delete|history)/.test(e.inputType || '') && el.value.length - (pv.v.length - Math.max(0, (pv.e || 0) - (pv.s || 0))) > WR_MAX){
+    el.value = pv.v; try { el.setSelectionRange(pv.s, pv.e); } catch(x){}
+    e.stopImmediatePropagation(); WR.pastes++; wrSave(); toast('اللصق غير مسموح في المقالات. اكتب مقالك هنا، واحفظه في «مسوداتي» لتكمله متى شئت.'); return;
+  }
+  if(e.inputType !== 'insertCompositionText') WR_PREV.set(el, { v: el.value, s: el.selectionStart, e: el.selectionEnd });
   if(!WR_BEGAN){ WR_BEGAN = true; wrLoad(); sb.rpc('write_begin').then(() => {}); }
   WR.keys++; wrSave();
 }, true);
