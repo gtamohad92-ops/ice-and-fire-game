@@ -1887,6 +1887,12 @@
   .wrbh{display:flex;align-items:center;justify-content:space-between;gap:10px} .wrbh b{font-family:var(--fh);color:#f3e2b8;display:flex;align-items:center;gap:6px} .wrbh .ic{width:17px;height:17px}
   .wrwhy{margin:8px 0 0;color:#ff9b9b;font-size:13.5px}
   .wrg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px} .wrg div{padding:9px 11px;border-radius:10px;background:rgba(0,0,0,.22)} .wrg small{display:block;color:var(--muted);font-size:11.5px} .wrg b{font-size:14px}
+  .wdbar{display:flex;gap:8px;flex-wrap:wrap}
+  .wdst{margin-top:8px;font-size:12.5px;color:var(--muted);min-height:18px} .wdst.bad{color:#ff9b9b}
+  .wdl{display:grid;gap:10px;text-align:right} .wdr{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)} .wdr.on{border-color:rgba(201,162,78,.6)}
+  .wdr .wdo{flex:1;min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:0;height:auto;min-height:0;text-align:right;background:none;border:0;box-shadow:none;color:inherit;font:inherit;padding:8px 8px;cursor:pointer;margin:0}
+  .wdo b{display:flex;align-items:center;gap:8px;font-family:var(--fh);font-size:16px;color:#f3e2b8} .wdo b i{color:var(--muted);font-style:normal} .wdo b em{font-style:normal;font-size:11px;padding:1px 8px;border-radius:999px;background:rgba(201,162,78,.18);color:#e8c46a}
+  .wdo small{display:block;margin-top:3px;color:var(--muted);font-size:12.5px} .wdo p{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .apst{display:flex;flex-direction:column;gap:12px;text-align:right}
   .apst div{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);line-height:1.7}
   .apst i{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(201,162,78,.16);color:#e8c46a;font-style:normal;font-weight:700}
@@ -2157,9 +2163,12 @@
   <label>المقال</label>
   <div id="wPages"></div>
   <div class="actions" style="justify-content:space-between">
-    <button class="btn ghost" onclick="addPage(true, true)"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> صفحة جديدة</button>
+    <div class="wdbar"><button class="btn ghost" onclick="addPage(true, true)"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> صفحة جديدة</button>
+      <button class="btn ghost" type="button" onclick="saveDraft(false)"><svg class="ic" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg> احفظ المسودة</button>
+      <button class="btn ghost" type="button" onclick="openDrafts()"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg> مسوداتي</button></div>
     <button class="btn" id="wBtn" onclick="submitArticle()">نشر المقال</button>
   </div>
+  <div class="wdst" id="wdSt"></div>
   <div class="msg" id="wMsg"></div>
 </section>
 
@@ -3465,7 +3474,63 @@ function catName(c){ return CATS[c] ? CATS[c][0] : ''; }
 async function initWrite(){
   if(!document.querySelector('#wPages textarea')) addPage(false);
   if(await loadArtGate() === 'locked') return;
-  if(!wCat && location.hash === '#write') pickCategory();
+  if(!wCat && location.hash === '#write' && !wHasText()){
+    const { data } = await sb.rpc('my_drafts');
+    if((data || []).length){ openDrafts(data); return; }
+    pickCategory();
+  }
+}
+// ===== مسودات المقالات =====
+let WDRAFT = null, WD_DIRTY = false, WD_BUSY = false;
+const wHasText = () => !!(($('wTitle').value || '').trim() || wSheets().some(t => t.value.trim()));
+function wdStatus(s, bad){ const e = $('wdSt'); if(e){ e.textContent = s; e.classList.toggle('bad', !!bad); } }
+async function saveDraft(auto){
+  if(WD_BUSY) return; if(!wHasText()){ if(!auto) wdStatus('لا يوجد ما يُحفظ بعد.', true); return; }
+  WD_BUSY = true; wrLoad();
+  const { data, error } = await sb.rpc('save_draft', { p_id: WDRAFT, p_title: $('wTitle').value, p_body: wSheets().map(t => t.value).join(''), p_category: wCat || null, p_keys: WR.keys });
+  WD_BUSY = false;
+  if(error){ wdStatus(cleanErr(error), true); if(!auto) uiModal({ title:'تعذر حفظ المسودة', iconName:'pen', text: cleanErr(error), buttons:[{ label:'مسوداتي', value:true, kind:'ghost' }, { label:'حسناً', value:false }] }).then(v => { if(v) openDrafts(); }); return; }
+  WDRAFT = data; WD_DIRTY = false;
+  wdStatus('حُفظت المسودة ' + new Date().toLocaleTimeString('ar', { hour:'numeric', minute:'2-digit' }));
+  if(!auto) toast('حُفظت المسودة في «مسوداتي»');
+}
+document.addEventListener('input', e => { if(wrField(e.target)){ WD_DIRTY = true; wdStatus('تغييرات لم تُحفظ بعد'); } }, true);
+setInterval(() => { if(me && location.hash === '#write' && WD_DIRTY && !document.hidden) saveDraft(true); }, 30000);
+async function openDrafts(pre){
+  let rows = Array.isArray(pre) ? pre : null;
+  if(!rows){ const { data, error } = await sb.rpc('my_drafts'); if(error){ uiAlert(cleanErr(error)); return; } rows = data || []; }
+  const v = await uiModal({ title:'مسوداتي', sub: rows.length ? arN(rows.length) + ' من 5 مسودات' : 'لا مسودات بعد', iconName:'book', wide:true,
+    html: rows.length ? `<div class="wdl">${rows.map(d => `<div class="wdr ${d.id === WDRAFT ? 'on' : ''}"><button type="button" class="wdo" onclick="closeModal('o${d.id}')">
+        <b>${d.title ? esc(d.title) : '<i>بلا عنوان</i>'}${d.id === WDRAFT ? '<em>مفتوحة الآن</em>' : ''}</b>
+        <small>${[CATS[d.category] ? CATS[d.category][0] : '', arN(d.words) + ' كلمة', 'آخر تعديل ' + agoAr(d.updated_at)].filter(Boolean).join(' · ')}</small>
+        ${d.excerpt ? `<p>${esc(d.excerpt)}…</p>` : ''}</button>
+        <button type="button" class="btn small ghost danger" onclick="closeModal('d${d.id}')">حذف</button></div>`).join('')}</div>`
+      : '<div class="empty">احفظ ما تكتبه بزر «احفظ المسودة»، أو انتظر الحفظ التلقائي، لتكمله لاحقاً من أي جهاز.</div>',
+    buttons:[{ label:'إغلاق', value:false, kind:'ghost' }, { label:'مقال جديد', value:'new' }] });
+  if(!v) return;
+  if(v === 'new'){ await wdLeave(); wdClear(); pickCategory(); return; }
+  const id = Number(String(v).slice(1));
+  if(String(v)[0] === 'd'){
+    if(!(await uiConfirm('ستُحذف هذه المسودة نهائياً.', 'حذف المسودة؟', 'حذف', true))) return openDrafts();
+    await sb.rpc('delete_draft', { p_id: id }); if(id === WDRAFT){ WDRAFT = null; wdStatus(''); } toast('حُذفت المسودة'); return openDrafts();
+  }
+  if(id === WDRAFT) return;
+  await wdLeave();
+  const { data: d, error } = await sb.rpc('get_draft', { p_id: id }); if(error || !d){ uiAlert('تعذر فتح المسودة'); return; }
+  wdClear(); WDRAFT = d.id;
+  $('wTitle').value = d.title || '';
+  const ta = wSheets()[0]; ta.value = d.body || ''; flowPage(ta);
+  if(d.category && CATS[d.category]){ wCat = d.category; $('wCatName').innerHTML = `<b>${icon(CATS[d.category][1])} ${CATS[d.category][0]}</b>`; } else pickCategory();
+  WR = { keys: Number(d.keys) || 0, pastes: WR.pastes || 0 }; wrSave();
+  if(!me.is_admin){ WR_BEGAN = true; sb.rpc('write_begin'); }
+  wdStatus('فُتحت المسودة. يُحفظ ما تكتبه تلقائياً.');
+}
+async function wdLeave(){ if(WD_DIRTY && wHasText()) await saveDraft(true); }
+function wdClear(){
+  WDRAFT = null; WD_DIRTY = false; wCat = null; $('wCatName').textContent = 'اختر الفئة';
+  $('wTitle').value = ''; $('wPages').innerHTML = ''; addPage(false);
+  WR = { keys:0, pastes:0 }; try { localStorage.removeItem('wr_' + me.id); } catch(e){}
+  wdStatus('');
 }
 async function pickCategory(){
   const k = await uiModal({ title:'أين سيكون مقالك؟', sub:'اختر القسم الذي يناسب ما ستكتبه', iconName:'pen', wide:true,
@@ -3521,7 +3586,7 @@ const wrField = el => el && el.closest && (el.id === 'wTitle' || el.closest('#wP
 const wrOn = el => me && !me.is_admin && wrField(el);
 function wrPaste(e){
   if(!wrOn(e.target)) return; e.preventDefault(); e.stopPropagation();
-  WR.pastes++; wrSave(); toast('اللصق غير مسموح في المقالات. اكتب مقالك بنفسك.');
+  WR.pastes++; wrSave(); toast('اللصق غير مسموح في المقالات. اكتب مقالك هنا، واحفظه في «مسوداتي» لتكمله متى شئت.');
 }
 ['paste', 'drop'].forEach(k => document.addEventListener(k, wrPaste, true));
 document.addEventListener('beforeinput', e => { if(/^insertFrom(Paste|Drop|Yank)/.test(e.inputType || '')) wrPaste(e); }, true);
@@ -3548,6 +3613,7 @@ async function submitArticle(){
   $('wBtn').disabled = false;
   if(error){ m.textContent = cleanErr(error); m.className='msg err'; return; }
   WR = { keys:0, pastes:0 }; WR_BEGAN = false; try { localStorage.removeItem('wr_' + me.id); } catch(e){}
+  if(WDRAFT){ sb.rpc('delete_draft', { p_id: WDRAFT }); WDRAFT = null; } WD_DIRTY = false; wdStatus('');
   $('wTitle').value=''; $('wPages').innerHTML=''; addPage(false);
   await Promise.all([refreshMe(), loadRes()]);
   const gained = (me?.treasury_stars || 0) - before;
