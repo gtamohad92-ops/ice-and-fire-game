@@ -387,6 +387,8 @@
   .tk-item{direction:rtl;display:inline-flex;align-items:center;gap:14px;white-space:nowrap;padding:0 24px;font-size:15px;color:#d8e2ea}
   .tk-item::before{content:"";width:7px;height:7px;transform:rotate(45deg);background:#e0a24a;flex:none}
   .tk-item.maester{color:var(--royal)}
+  .tk-item.mreply{display:inline-flex;align-items:center;gap:10px;color:#f3d27e;font-weight:700;text-decoration:none;text-shadow:0 0 12px rgba(232,196,126,.35)} .tk-item.mreply:hover{color:#fff0c2;text-decoration:underline}
+  .tk-mm{display:inline-flex;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;background:linear-gradient(135deg,#e8c47e,#5a4318);flex:none} .tk-mm svg{width:13px;height:13px}
   @keyframes tk{from{transform:translateX(-50%)}to{transform:translateX(0)}}
   @media (max-width:640px){.ticker{height:62px}.tk-art{height:62px}.tk-word{font-size:21px}.tk-label{gap:8px;padding-right:12px}}
   @media (prefers-reduced-motion:reduce){.tk-track{animation:none}.tk-view{overflow-x:auto}}
@@ -8566,9 +8568,21 @@ function loadHowto(){
 // ===== شريط الأخبار =====
 async function loadNews(){
   if(!me){ $('ticker').classList.add('hidden'); return; }
-  const { data } = await sb.from('news').select('body,kind').gte('created_at', new Date(Date.now() - 48*36e5).toISOString()).order('created_at', { ascending:false }).limit(12);
-  if(!data || !data.length){ $('ticker').classList.add('hidden'); return; }
-  const items = data.map(n => `<span class="tk-item ${n.kind==='maester'?'maester':''}">${esc(n.body)}</span>`).join('');
+  const since = new Date(Date.now() - 48*36e5).toISOString();
+  const [{ data: d0 }, { data: mr }] = await Promise.all([
+    sb.from('news').select('body,kind,article_id,comment_id').neq('kind', 'mreply').gte('created_at', since).order('created_at', { ascending:false }).limit(12),
+    sb.from('news').select('body,kind,article_id,comment_id').eq('kind', 'mreply').gte('created_at', since).order('created_at', { ascending:false }).limit(6)]);
+  const rest = d0 || [], reps = mr || [];
+  if(!rest.length && !reps.length){ $('ticker').classList.add('hidden'); return; }
+  // ردود المايستر تتكرر بين الأخبار: بعد كل خبرين يمر رد
+  const data = []; let k = 0;
+  if(!rest.length) reps.forEach(r => data.push(r));
+  rest.forEach((n, i) => { data.push(n); if(reps.length && i % 2 === 1) data.push(reps[k++ % reps.length]); });
+  if(rest.length && reps.length && rest.length < 2) data.push(reps[0]);
+  const one = n => n.kind === 'mreply'
+    ? `<a class="tk-item mreply" href="#article/${n.article_id}" onclick="SCROLL_CMT=${Number(n.comment_id) || 'null'};if(location.hash==='#article/${n.article_id}'){event.preventDefault();loadArticle(${n.article_id});}"><span class="tk-mm">${maesterMark()}</span>${esc(n.body)}</a>`
+    : `<span class="tk-item ${n.kind==='maester'?'maester':''}">${esc(n.body)}</span>`;
+  const items = data.map(one).join('');
   $('tkTrack').innerHTML = items + items;   // نسختان لحركة متصلة
   $('tkTrack').style.setProperty('--tk-dur', Math.max(25, data.length * 7) + 's');
   $('ticker').classList.remove('hidden');
