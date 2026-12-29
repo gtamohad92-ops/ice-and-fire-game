@@ -1984,6 +1984,33 @@
   .rglg{padding:8px 4px;border-top:1px solid var(--line)} .rglg b{display:block;font-size:13.5px} .rglg.fall b{color:#ff9b9b} .rglg small{color:var(--muted);font-size:12px}
   .unstd{display:inline-flex;padding:1px 9px;border-radius:999px;background:rgba(90,180,120,.14);border:1px solid rgba(90,180,120,.45);color:#9fe0b4;font-size:11.5px;font-weight:700}
   .unst{margin-inline-start:7px;padding:0 8px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#e6e9ee;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;line-height:1.7} .unst:hover{background:rgba(255,255,255,.14)}
+  .mapcard{padding:0;overflow:hidden} .mph{padding:22px 24px 12px} .mph h2{margin:0;font-family:var(--fh);color:#f3e2b8} .mph p{margin:6px 0 0;color:var(--muted)}
+  .mpw{display:flex;flex-direction:column;gap:10px}
+  .mptb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}
+  .mpsel{flex:1;min-width:120px;color:#f3e2b8;font-size:13.5px} .mpgrp{display:inline-flex;gap:6px;align-items:center} .mpgrp.hidden,.mptb .hidden{display:none}
+  .mptb select{padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--text);font:inherit;font-size:13px}
+  .mpv{position:relative;height:min(82vh,1100px);min-height:420px;overflow:hidden;background:#070f18;border-radius:16px;touch-action:none;cursor:grab;user-select:none}
+  .mapcard .mpv{border-radius:0}
+  .mpv:active{cursor:grabbing}
+  .mpi{position:absolute;left:0;top:0;width:763.4px;height:1415.74px;transform-origin:0 0;will-change:transform}
+  .mpbg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+  .mpl{position:absolute;transform:translate(-50%,-50%);font-family:var(--fh);color:#e8c46a;opacity:.2;white-space:nowrap;pointer-events:none;letter-spacing:1px}
+  .mpv.edit .mpl{pointer-events:auto;cursor:move;opacity:.45;outline:1px dashed rgba(232,196,126,.35);padding:0 4px}
+  .mpc{position:absolute;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-14px) scale(var(--ms,1));transform-origin:50% 14px;cursor:pointer;z-index:2}
+  .mpm{position:relative;width:calc(22px * var(--s,1));height:calc(22px * var(--s,1));border-radius:50%;background:#0d1520;border:1.5px solid #c9a24e;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.6);margin-top:calc(14px - 11px * var(--s,1))}
+  .mpm img{width:78%;height:78%;object-fit:contain}
+  .mpc.royal .mpm{border-color:#f6dc8e;box-shadow:0 0 0 2px rgba(246,220,142,.35),0 2px 8px rgba(0,0,0,.6)}
+  .mpm i{position:absolute;top:-9px;left:50%;transform:translateX(-50%);color:#f6dc8e;display:flex} .mpm i .ic{width:11px;height:11px}
+  .mpc b{margin-top:2px;font-size:calc(9.5px + 2px * (var(--s,1) - 1));font-weight:700;color:#efe2c0;white-space:nowrap;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 2px #000}
+  .mpc.l-zoom b{display:none} .mpv.zin .mpc.l-zoom b{display:block} .mpc.l-hide b{display:none} .mpv.edit .mpc.l-hide b{display:block;opacity:.45}
+  .mpc:hover{z-index:5} .mpc:hover .mpm{border-color:#fff}
+  .mpv.edit .mpc{cursor:move} .mpc.sel .mpm,.mpl.sel{outline:2px solid #6fc3ff;outline-offset:2px}
+  .mpc.nu .mpm{border-color:#ff9b9b}
+  .mpz{position:absolute;bottom:14px;left:14px;display:flex;flex-direction:column;gap:6px;z-index:6}
+  .mpz button{width:38px;height:38px;border-radius:12px;border:1px solid rgba(232,196,126,.4);background:rgba(13,21,32,.9);color:#f3e2b8;font-size:20px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center} .mpz .ic{width:17px;height:17px}
+  .mpun{position:absolute;top:10px;right:10px;z-index:6;padding:6px 10px;border-radius:10px;background:rgba(122,52,52,.9);color:#fff;font-size:12.5px}
+  .mpcard{display:flex;align-items:center;gap:14px;text-align:right} .mpcard div{display:flex;flex-direction:column;gap:4px} .mpcard b{font-family:var(--fh);font-size:17px;color:#f3e2b8}
+  .castle.flash{animation:cflash 2s ease} @keyframes cflash{0%,60%{box-shadow:0 0 0 3px rgba(232,196,126,.8)}100%{box-shadow:none}}
   .apst{display:flex;flex-direction:column;gap:12px;text-align:right}
   .apst div{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);line-height:1.7}
   .apst i{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(201,162,78,.16);color:#e8c46a;font-style:normal;font-weight:700}
@@ -2070,6 +2097,7 @@
   <a href="#tourney" data-r="tourney" class="player-only hidden">البطولة</a>
   <a href="#estates" data-r="estates" class="player-only hidden">الإقطاعيات</a>
   <a href="#essos" data-r="essos" class="player-only hidden">التجارة مع إيسوس</a>
+  <a href="#map" data-r="map" class="hidden" id="navMap">الخريطة</a>
   <a href="#kwar" data-r="kwar" class="player-only hidden">حرب الممالك</a>
   <a href="#prison" data-r="prison" class="player-only hidden">السجن <span id="prisonN" class="badge pending hidden"></span></a>
   <a href="#alliance" data-r="alliance" class="player-only hidden">التحالف <span id="alN" class="badge hidden"></span></a>
@@ -2366,6 +2394,7 @@
 <section id="v-tourney" class="card hidden"><div id="tnBox"></div></section>
 <section id="v-estates" class="card hidden"><div id="esBox"></div></section>
 <section id="v-essos" class="card hidden"><div id="eoBox"></div></section>
+<section id="v-map" class="card hidden mapcard"><div class="mph"><h2>خريطة الممالك السبع</h2><p>اضغط على أي قلعة لتعرف من يملكها. قرّب بعجلة الفأرة أو بإصبعين، واسحب للتحريك.</p></div><div id="mapPub"></div></section>
 <section id="v-kwar" class="card hidden"><div id="kwBox"></div></section>
 <section id="v-prison" class="card hidden"><div id="prBox"></div></section>
 
@@ -2462,6 +2491,7 @@
       <button data-p="estates" onclick="admPane('estates')"><i class="aic" data-ic="castle"></i><span>الإقطاعيات</span><em class="anb hidden" id="admEsN"></em></button>
       <button data-p="merc" onclick="admPane('merc')"><i class="aic" data-ic="swords"></i><span>الجماعات المرتزقة</span><em class="anb hidden" id="admMercN"></em></button>
       <button data-p="essos" onclick="admPane('essos')"><i class="aic" data-ic="ship"></i><span>التجارة مع إيسوس</span></button>
+      <button data-p="map" onclick="admPane('map')"><i class="aic" data-ic="flag"></i><span>الخريطة</span></button>
       <button data-p="push" onclick="admPane('push')"><i class="aic" data-ic="bell"></i><span>إشعارات الهاتف</span></button>
       <button data-p="prison" onclick="admPane('prison')"><i class="aic" data-ic="key"></i><span>السجون</span><em class="anb hidden" id="admPrN"></em></button>
       <button data-p="pub" onclick="admPane('pub')"><i class="aic" data-ic="book"></i><span>المقالات المنشورة</span></button>
@@ -2551,6 +2581,7 @@
    <div class="apane" data-p="famreq"><h3 class="aph">طلبات تغيير العائلة</h3><div class="sub">اللاعبون الذين يطلبون الانتقال إلى عائلة أخرى. الرسوم ونسبة النفوذ والمهلة في الإعدادات ← العائلات</div><div id="frBox"></div></div>
    <div class="apane" data-p="merc"><h3 class="aph">الجماعات المرتزقة</h3><div class="sub">أطلق جماعاتك على من تشاء، ويصل للهدف تقرير الكشّافة قبل الهجوم</div><div id="mcBox"></div></div>
    <div class="apane" data-p="push"><h3 class="aph">إشعارات الهاتف</h3><div class="sub">من فعّل الإشعارات، وما أُرسل إلى هواتف اللاعبين</div><div id="pushBox"></div></div>
+   <div class="apane" data-p="map"><h3 class="aph">الخريطة</h3><div class="sub" id="mapAdmSub">مخفية عن اللاعبين حتى تنشرها</div><div id="mapAdm"></div></div>
    <div class="apane" data-p="essos"><h3 class="aph">التجارة مع إيسوس</h3><div class="sub">السفن في البحر، وسجل الرحلات ونتائجها، وأرقام التجارة</div><div id="eoaBox"></div></div>
    <div class="apane" data-p="estates"><h3 class="aph">الإقطاعيات</h3><div class="sub">إقطاعيات اللاعبين وأسماؤها، والشراء والترقية والجمع وبيع الموارد</div><div id="esaBox"></div></div>
    <div class="apane" data-p="tourney"><h3 class="aph">بطولة الفرسان</h3><div class="sub">أعلن البطولة وحدد موعدها، وتابع مشاركيها ومبارزاتها وسجلها</div><div id="tnaBox"></div></div>
@@ -2732,6 +2763,7 @@ async function route(){
   if(r === 'tourney') loadTourney();
   if(r === 'estates') loadEstates();
   if(r === 'essos') loadEssos();
+  if(r === 'map') loadMapPage();
   if(r === 'kwar') loadKwar();
   if(r === 'prison') loadPrison();
   if(r === 'lords')    loadLords();
@@ -3222,6 +3254,148 @@ function kc(id){ return ''; }
 function honorNoKing(id){ return honorList(id).filter(t => !(id && id === KING_ID && t[0] === 'court' && /^ملك/.test(t[1]))); }
 // معقل العائلة الذي يحميه الملك يُسمّى «المقر الملكي»
 const ROYAL = (holder, name) => holder && holder === KING_ID ? `<span class="royals">${icon('crown')}المقر الملكي (${esc(name || '')})</span>` : esc(name || '');
+// ===== خريطة وستروس =====
+const MAP_W = 763.4, MAP_H = 1415.74, MAP_OX = 20, MAP_OY = 10;
+let MP = null;
+async function mapFetch(){
+  const [{ data: d }, { data: cl }] = await Promise.all([sb.rpc('map_data'), sb.rpc('castles_list'), loadTitles()]);
+  return { d, cl: cl || [] };
+}
+async function mapNav(){ try { const { data } = await sb.rpc('map_data'); const on = !!(data && data.public); const a = $('navMap'); if(a) a.classList.toggle('hidden', !on); } catch(e){} }
+async function loadMapPage(){
+  const box = $('mapPub'); if(!box) return; box.innerHTML = '<div class="hint">جارٍ تحميل الخريطة…</div>';
+  const { d, cl } = await mapFetch();
+  if(!d || (!d.public && !(me && me.is_admin))){ box.innerHTML = '<div class="empty">الخريطة غير متاحة الآن.</div>'; return; }
+  mapMount(box, d, cl, false);
+}
+async function loadMapAdmin(){
+  const box = $('mapAdm'); if(!box) return; box.innerHTML = '<div class="hint">جارٍ تحميل الخريطة…</div>';
+  const { d, cl } = await mapFetch();
+  if(!d){ box.innerHTML = '<div class="hint">شغّل ملف الخريطة في قاعدة البيانات أولاً.</div>'; return; }
+  $('mapAdmSub').textContent = d.public ? 'منشورة: يراها كل اللاعبين في صفحة «الخريطة»' : 'مخفية عن اللاعبين حتى تنشرها';
+  mapMount(box, d, cl, true);
+}
+function mapMount(box, d, cl, admin){
+  const pos = {}; (d.pos || []).forEach(p => { pos[p.id] = { x: p.x, y: p.y, s: p.s || 1, l: p.l || 'zoom' }; });
+  let un = 0; cl.forEach(c => { if(!pos[c.id]) pos[c.id] = { x: 30, y: 30 + (un++) * 14, s: 1, l: 'always', nu: true }; });
+  const labels = (d.labels || []).map(l => ({ ...l }));
+  MP = { box, d, cl, pos, labels, admin, edit: false, sel: null, z: 1, tx: 0, ty: 0, dirty: false, ptr: new Map() };
+  box.innerHTML = `<div class="mpw ${admin ? 'adm' : ''}">
+    ${admin ? `<div class="mptb">
+      <button type="button" class="btn small" id="mpEdit" onclick="mapEditToggle()">${icon('pen')} تحرير الخريطة</button>
+      <span class="mpsel" id="mpSel"></span>
+      <span class="mpgrp hidden" id="mpTools"><button type="button" class="btn small ghost" onclick="mapSize(-0.15)">تصغير</button><button type="button" class="btn small ghost" onclick="mapSize(0.15)">تكبير</button>
+        <select id="mpLbl" onchange="mapLabelMode(this.value)"><option value="always">الاسم ظاهر دائماً</option><option value="zoom">الاسم عند التقريب</option><option value="hide">بلا اسم</option></select></span>
+      <span class="mpgrp"><button type="button" class="btn small ghost hidden" id="mpUndo" onclick="loadMapAdmin()">تراجع</button><button type="button" class="btn small hidden" id="mpSave" onclick="mapSave()">حفظ</button></span>
+      <button type="button" class="btn small ${d.public ? 'ghost danger' : 'ghost'}" onclick="mapPublish(${!d.public})">${d.public ? 'إخفاء الخريطة عن اللاعبين' : 'انشر الخريطة للاعبين'}</button></div>` : ''}
+    <div class="mpv" id="mpv"><div class="mpi" id="mpi"><img src="map/westeros.svg" alt="" draggable="false" class="mpbg">
+      ${labels.map((l, i) => `<div class="mpl" data-i="${i}" style="left:${l.x + MAP_OX}px;top:${l.y + MAP_OY}px;font-size:${l.s}px">${esc(l.k)}</div>`).join('')}
+      ${cl.map(c => mapMarker(c)).join('')}</div>
+      <div class="mpz"><button type="button" onclick="mapZoomBy(1.4)">+</button><button type="button" onclick="mapZoomBy(1/1.4)">−</button><button type="button" onclick="mapFit()" title="الخريطة كاملة">${icon('eye')}</button></div>
+      ${un ? `<div class="mpun">${arN(un)} قلعة بلا موقع في الزاوية العليا. اسحبها إلى مكانها.</div>` : ''}</div></div>`;
+  mapFit(); mapBind();
+}
+function mapMarker(c){
+  const p = MP.pos[c.id], royal = c.holder_id && c.holder_id === KING_ID;
+  return `<div class="mpc l-${p.l}${royal ? ' royal' : ''}${p.nu ? ' nu' : ''}" data-id="${c.id}" style="left:${p.x + MAP_OX}px;top:${p.y + MAP_OY}px;--s:${p.s}">
+    <span class="mpm">${c.owner_family ? `<img src="sigils/${c.owner_family}.webp" alt="" draggable="false" onerror="this.remove()">` : ''}${royal ? `<i>${icon('crown')}</i>` : ''}</span><b>${esc(c.name_ar)}</b></div>`;
+}
+function mapApply(){
+  const i = $('mpi'); if(!i) return;
+  i.style.transform = `translate(${MP.tx}px,${MP.ty}px) scale(${MP.z})`;
+  const ms = Math.max(0.75, Math.min(1.7, 0.55 + 0.42 * MP.z)) / MP.z;
+  i.style.setProperty('--ms', ms);
+  $('mpv').classList.toggle('zin', MP.z >= 1.7);
+}
+function mapClamp(){
+  const v = $('mpv'); if(!v) return; const w = v.clientWidth, h = v.clientHeight, mw = MAP_W * MP.z, mh = MAP_H * MP.z;
+  MP.tx = mw <= w ? (w - mw) / 2 : Math.min(0, Math.max(w - mw, MP.tx));
+  MP.ty = mh <= h ? (h - mh) / 2 : Math.min(0, Math.max(h - mh, MP.ty));
+}
+function mapFit(){ const v = $('mpv'); if(!v) return; MP.z = Math.min(v.clientWidth / MAP_W, v.clientHeight / MAP_H); MP.zmin = MP.z * 0.9; MP.tx = 0; MP.ty = 0; mapClamp(); mapApply(); }
+function mapZoomAt(nz, cx, cy){ nz = Math.max(MP.zmin || 0.2, Math.min(8, nz)); MP.tx = cx - (cx - MP.tx) * (nz / MP.z); MP.ty = cy - (cy - MP.ty) * (nz / MP.z); MP.z = nz; mapClamp(); mapApply(); }
+function mapZoomBy(f){ const v = $('mpv'); mapZoomAt(MP.z * f, v.clientWidth / 2, v.clientHeight / 2); }
+function mapBind(){
+  const v = $('mpv');
+  v.addEventListener('wheel', e => { e.preventDefault(); const r = v.getBoundingClientRect(); mapZoomAt(MP.z * Math.exp(-e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+  v.addEventListener('pointerdown', e => {
+    const r = v.getBoundingClientRect(); v.setPointerCapture(e.pointerId);
+    const mk = e.target.closest('.mpc'), lb = e.target.closest('.mpl');
+    MP.ptr.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if(MP.ptr.size === 2){ const [a, b] = [...MP.ptr.values()]; MP.pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: MP.z, cx: (a.x + b.x) / 2 - r.left, cy: (a.y + b.y) / 2 - r.top }; MP.drag = null; return; }
+    MP.drag = { x: e.clientX, y: e.clientY, tx: MP.tx, ty: MP.ty, moved: false, mk: mk ? Number(mk.dataset.id) : null, lb: lb ? Number(lb.dataset.i) : null };
+    if(MP.edit && mk){ const p = MP.pos[MP.drag.mk]; MP.drag.ox = p.x; MP.drag.oy = p.y; }
+    if(MP.edit && lb){ const l = MP.labels[MP.drag.lb]; MP.drag.ox = l.x; MP.drag.oy = l.y; }
+  });
+  v.addEventListener('pointermove', e => {
+    if(!MP.ptr.has(e.pointerId)) return; MP.ptr.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if(MP.pinch && MP.ptr.size === 2){ const [a, b] = [...MP.ptr.values()]; const dd = Math.hypot(a.x - b.x, a.y - b.y); mapZoomAt(MP.pinch.z * dd / MP.pinch.d, MP.pinch.cx, MP.pinch.cy); return; }
+    const g = MP.drag; if(!g) return; const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if(Math.abs(dx) + Math.abs(dy) > 4) g.moved = true; if(!g.moved) return;
+    if(MP.edit && g.mk != null){ const p = MP.pos[g.mk]; p.x = g.ox + dx / MP.z; p.y = g.oy + dy / MP.z; p.nu = false; const el = document.querySelector(`.mpc[data-id="${g.mk}"]`); el.style.left = (p.x + MAP_OX) + 'px'; el.style.top = (p.y + MAP_OY) + 'px'; el.classList.remove('nu'); mapDirty(); mapSelect(g.mk); return; }
+    if(MP.edit && g.lb != null){ const l = MP.labels[g.lb]; l.x = g.ox + dx / MP.z; l.y = g.oy + dy / MP.z; const el = document.querySelector(`.mpl[data-i="${g.lb}"]`); el.style.left = (l.x + MAP_OX) + 'px'; el.style.top = (l.y + MAP_OY) + 'px'; mapDirty(); mapSelectLabel(g.lb); return; }
+    MP.tx = g.tx + dx; MP.ty = g.ty + dy; mapClamp(); mapApply();
+  });
+  const up = e => {
+    MP.ptr.delete(e.pointerId); if(MP.ptr.size < 2) MP.pinch = null;
+    const g = MP.drag; MP.drag = null; if(!g || g.moved) return;
+    if(g.mk != null){ if(MP.edit) mapSelect(g.mk); else mapCastle(g.mk); }
+    else if(g.lb != null && MP.edit) mapSelectLabel(g.lb);
+  };
+  v.addEventListener('pointerup', up); v.addEventListener('pointercancel', up);
+  window.addEventListener('resize', () => { if(MP && document.body.contains(v)){ mapClamp(); mapApply(); } });
+}
+function mapDirty(){ MP.dirty = true; ['mpSave', 'mpUndo'].forEach(i => $(i) && $(i).classList.remove('hidden')); }
+function mapEditToggle(){
+  MP.edit = !MP.edit; $('mpv').classList.toggle('edit', MP.edit);
+  $('mpEdit').innerHTML = MP.edit ? icon('eye') + ' إنهاء التحرير' : icon('pen') + ' تحرير الخريطة';
+  if(!MP.edit){ MP.sel = null; document.querySelectorAll('.mpc.sel,.mpl.sel').forEach(e => e.classList.remove('sel')); $('mpTools').classList.add('hidden'); $('mpSel').textContent = ''; }
+  else $('mpSel').textContent = 'اسحب أي قلعة أو اسم مملكة إلى مكانه، أو اضغط عليه لتعدّله';
+}
+function mapSelect(id){
+  MP.sel = { t: 'c', id }; document.querySelectorAll('.mpc.sel,.mpl.sel').forEach(e => e.classList.remove('sel'));
+  const el = document.querySelector(`.mpc[data-id="${id}"]`); el && el.classList.add('sel');
+  const c = MP.cl.find(x => x.id === id); $('mpSel').textContent = c ? c.name_ar : '';
+  $('mpTools').classList.remove('hidden'); $('mpLbl').classList.remove('hidden'); $('mpLbl').value = MP.pos[id].l;
+}
+function mapSelectLabel(i){
+  MP.sel = { t: 'l', i }; document.querySelectorAll('.mpc.sel,.mpl.sel').forEach(e => e.classList.remove('sel'));
+  const el = document.querySelector(`.mpl[data-i="${i}"]`); el && el.classList.add('sel');
+  $('mpSel').textContent = MP.labels[i].k; $('mpTools').classList.remove('hidden'); $('mpLbl').classList.add('hidden');
+}
+function mapSize(dv){
+  const s = MP.sel; if(!s) return;
+  if(s.t === 'c'){ const p = MP.pos[s.id]; p.s = Math.max(0.5, Math.min(3, +(p.s + dv).toFixed(2))); document.querySelector(`.mpc[data-id="${s.id}"]`).style.setProperty('--s', p.s); }
+  else { const l = MP.labels[s.i]; l.s = Math.max(6, Math.min(60, Math.round(l.s * (1 + dv)))); document.querySelector(`.mpl[data-i="${s.i}"]`).style.fontSize = l.s + 'px'; }
+  mapDirty();
+}
+function mapLabelMode(v){ const s = MP.sel; if(!s || s.t !== 'c') return; MP.pos[s.id].l = v; const el = document.querySelector(`.mpc[data-id="${s.id}"]`); el.classList.remove('l-always', 'l-zoom', 'l-hide'); el.classList.add('l-' + v); mapDirty(); }
+async function mapSave(){
+  const pos = Object.entries(MP.pos).map(([id, p]) => ({ id: Number(id), x: +p.x.toFixed(1), y: +p.y.toFixed(1), s: p.s, l: p.l }));
+  const { error } = await sb.rpc('admin_map_save', { p_pos: pos, p_labels: MP.labels.map(l => ({ k: l.k, x: +l.x.toFixed(1), y: +l.y.toFixed(1), s: l.s })) });
+  if(error){ uiAlert(cleanErr(error)); return; }
+  MP.dirty = false; ['mpSave', 'mpUndo'].forEach(i => $(i) && $(i).classList.add('hidden')); toast('حُفظت الخريطة');
+}
+async function mapPublish(on){
+  if(MP && MP.dirty && !(await uiConfirm('عندك تعديلات لم تحفظها. احفظها أولاً، وإلا ضاعت.', 'تعديلات غير محفوظة', 'تابع دون حفظ'))) return;
+  if(!(await uiConfirm(on ? 'ستظهر صفحة «الخريطة» لكل اللاعبين في القائمة العلوية، دون أدوات التحرير.' : 'ستختفي صفحة «الخريطة» عن اللاعبين.', on ? 'نشر الخريطة' : 'إخفاء الخريطة', on ? 'انشرها' : 'أخفها'))) return;
+  const { error } = await sb.rpc('admin_map_publish', { p_on: on }); if(error){ uiAlert(cleanErr(error)); return; }
+  toast(on ? 'نُشرت الخريطة للاعبين' : 'أُخفيت الخريطة'); mapNav(); loadMapAdmin();
+}
+function mapCastle(id){
+  const c = MP.cl.find(x => x.id === id); if(!c) return;
+  const royal = c.holder_id && c.holder_id === KING_ID;
+  uiModal({ title: c.name_ar, sub: c.region || '', iconName: 'castle', html: `<div class="mpcard">${medal(c.owner_family, 54)}<div>
+      <b>${royal ? (KING_F ? 'مقر الملكة' : 'المقر الملكي') : 'لـ' + esc(c.owner_name || '')}</b>
+      <span>${c.holder_id ? (royal ? esc(c.holder_name) : 'الحامي: ' + esc(c.holder_name)) : 'بلا حامٍ، يحرسها حرس ' + esc(c.owner_name || '')}</span>
+      ${c.home_name && c.home_name !== c.owner_name ? `<span class="meta">معقل ${esc(c.home_name)} الأصلي</span>` : ''}
+      ${c.defense != null ? `<span>الدفاع ${Number(c.defense).toLocaleString('ar')}</span>` : ''}</div></div>`,
+    buttons: [{ label: 'إغلاق', value: false, kind: 'ghost' }, ...(me ? [{ label: 'افتحها في صفحة القلاع', value: true }] : [])] }).then(go => {
+      if(!go) return; location.hash = '#castles';
+      const tryJump = (n) => { const el = $('cst' + id); if(el){ el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2200); } else if(n > 0) setTimeout(() => tryJump(n - 1), 300); };
+      setTimeout(() => tryJump(12), 300);
+    });
+}
 function kb(id){ return id && id === KING_ID ? `<span class="kbadge">${icon('crown')}${KING_F ? 'ملكة' : 'ملك'} الممالك السبع</span>` : id && KPEN.has(id) ? `<span class="kbadge kpen">${icon('pen')}قلم الملك</span>` : ''; }
 function nameWithTitle(id, name){
   const t = honorList(id)[0];
@@ -3916,6 +4090,7 @@ function admPane(p){
   if(p === 'treas') loadAdminTreas();
   if(p === 'threats'){ loadThreatReports(); if(CHATN.threats){ CHATN.threats = 0; sb.rpc('admin_chat_seen', { p_kind: 'threats', p_a: null }).then(() => updateAdmBadges()); } }
   if(p === 'essos') loadAdminEssos();
+  if(p === 'map') loadMapAdmin();
   if(p === 'push') loadAdminPush();
   if(p === 'merc') loadMerc();
   if(p === 'estates'){ loadAdminEstates(); if(CHATN.estates){ CHATN.estates = 0; sb.rpc('admin_chat_seen', { p_kind: 'estates', p_a: null }).then(() => updateAdmBadges()); } }
@@ -4485,7 +4660,7 @@ function renderCastles(){
       const rgB = RGAR[c.id] ? ` <span class="rgarb" title="جنود أرسلهم ${KING_F ? 'الملكة' : 'الملك'} إلى حرس القلعة">${icon('crown')} حامية ملكية ${Number(RGAR[c.id]).toLocaleString('ar')}</span>` : '';
       const defTxt = awayB + rgB + lvl + (c.defense == null ? 'الدفاع <span class="unk">؟؟؟</span>'
         : 'الدفاع ' + Number(c.defense).toLocaleString('ar') + (left ? ` <span class="spied">(كشفها جواسيسك · ${left === 1 ? 'ساعة واحدة باقية' : 'باقي ' + left + ' ساعة'})</span>` : ''));
-      return `<div class="castle ${c.mine?'mine':''}"><div class="who">${medal(c.owner_family)}<div>
+      return `<div class="castle ${c.mine?'mine':''}" id="cst${c.id}"><div class="who">${medal(c.owner_family)}<div>
         <b class="cn">${ROYAL(c.holder_id, c.name_ar)}</b> <span class="meta">· ${esc(c.owner_name||'')}</span> ${lost ? `<span class="lost">(مقر ${esc(c.home_name)} الأصلي)</span>` : ''}
         <div class="meta">${c.holder_id && c.holder_id === KING_ID ? (KING_F ? 'مقر الملكة ' : 'مقر الملك ') + esc(c.holder_name) : c.holder_id ? 'الحامي: ' + esc(c.holder_name) : 'بلا حامٍ، يحرسها حرس ' + esc(c.owner_name||'')} · ${defTxt}</div>
       </div></div>${btn}</div>`;
@@ -8295,6 +8470,7 @@ let SCHED_ERR = '';
 async function loadSched(){ const { data, error } = await sb.rpc('events_schedule'); SCHED = data || null; SCHED_ERR = error ? (error.message || String(error)) : ''; return SCHED; }
 function schedErrHtml(seal, title){ return `${seal}<div class="tt"><b>${title}</b><span>تعذر تحميل المواعيد: ${esc(SCHED_ERR || 'لا رد من قاعدة البيانات')}</span></div>`; }
 let PUSH_OPENED = false;
+setTimeout(mapNav, 1500);
 async function runAutoEvents(){ if(!me) return; pushSync(); if(PUSH_OPEN && !PUSH_OPENED){ PUSH_OPENED = true; setTimeout(() => openFromPush(PUSH_OPEN), 900); } await sb.rpc('auto_events'); updateUnread(); loadWatch(); await loadSale(); setTimeout(threatAlert, 1200); setTimeout(courtAlert, 2600); setTimeout(feastInvite, 4200); setTimeout(mercAlert, 1800); }
 let MC_ALERTED = {};
 const modalFree = () => new Promise(r => { const t = () => $('modal').classList.contains('hidden') ? r() : setTimeout(t, 1500); t(); });
