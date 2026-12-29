@@ -4090,6 +4090,7 @@ loadArticle = async function(id){
   await _loadArticle(id);
   if(!me || !me.is_admin) return;
   const [{ data: a }] = await Promise.all([sb.rpc('admin_article_flags', { p_id: id }), loadWr()]);
+  document.querySelectorAll('#v-article .wrbox').forEach(e => e.remove());
   if(ADM_WR[id] && $('aActions')) $('aActions').insertAdjacentHTML('afterend', wrBox(id));
   if(a && a.status === 'approved' && !a.best_award){
     $('aActions').insertAdjacentHTML('beforeend', `<button class="btn small" onclick="awardBest(${id})">${icon('trophy')} اختيار أفضل مقال للأسبوع</button>`);
