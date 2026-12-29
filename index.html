@@ -1976,6 +1976,12 @@
   .tzlb p{margin:5px 0 0;font-size:13.5px;color:#c7ccd4;line-height:1.7}
   @media (max-width:760px){ .tzpod{grid-template-columns:1fr 1fr} .tzp.p1{grid-column:1/-1} .tzst{width:100%} .tzst div{flex:1 1 auto;min-width:96px} .tzm{grid-template-columns:1fr auto 1fr;gap:6px;padding:8px} .tzs .tzsg{display:none} .tzkg,.tzhg{grid-template-columns:1fr} }
   .royals{display:inline-flex;align-items:center;gap:5px;color:#f3d27e} .royals .ic{width:15px;height:15px;color:#e8c46a}
+  .rgarb{display:inline-flex;align-items:center;gap:4px;padding:1px 9px;border-radius:999px;background:rgba(232,196,126,.14);border:1px solid rgba(232,196,126,.45);color:#f3d27e;font-size:12px;font-weight:700} .rgarb .ic{width:13px;height:13px}
+  .royalb{border-color:rgba(232,196,126,.55)!important;color:#f3d27e!important}
+  .rgsl{display:grid;gap:8px;text-align:right} .rgsr{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)} .rgsr div{flex:1;min-width:0} .rgsr b{display:block} .rgsr small{color:var(--muted);font-size:12px} .rgsr input{width:96px}
+  .rgst{margin-top:12px;padding:10px 14px;border-radius:12px;background:rgba(232,196,126,.08);color:#e8c46a;text-align:center} .rgst b{font-size:18px}
+  .rgal{display:grid;gap:8px} .rgar{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(232,196,126,.3);border-radius:14px;background:rgba(232,196,126,.05)} .rgar div{flex:1;min-width:0} .rgar b{display:block;font-family:var(--fh);color:#f3e2b8} .rgar small{color:var(--muted);font-size:12px}
+  .rglg{padding:8px 4px;border-top:1px solid var(--line)} .rglg b{display:block;font-size:13.5px} .rglg.fall b{color:#ff9b9b} .rglg small{color:var(--muted);font-size:12px}
   .apst{display:flex;flex-direction:column;gap:12px;text-align:right}
   .apst div{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);line-height:1.7}
   .apst i{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(201,162,78,.16);color:#e8c46a;font-style:normal;font-weight:700}
@@ -4404,12 +4410,41 @@ async function loadBattleLog(){
 }
 
 // ===== القلاع =====
-let CASTLES = [];
+let CASTLES = [], RGAR = {};
+// الحامية الملكية: الملك يرسل جنوداً إلى قلاع عائلته ولا يعودون
+async function kingSend(id){
+  const c = CASTLES.find(x => x.id === id); if(!c) return;
+  const { data: army, error } = await sb.rpc('king_send_army'); if(error){ uiAlert(cleanErr(error)); return; }
+  if(!army || !army.length){ uiAlert('لا جنود في جيشك يمكن إرسالهم.'); return; }
+  const v = await uiModal({ title:'الحامية الملكية في ' + c.name_ar, sub:'ينضم الجنود إلى حرس القلعة ويُضاف دفاعهم إليها، ولا يعودون إلى جيشك', iconName:'crown', wide:true,
+    html:`<div class="rgsl">${army.map(u => `<div class="rgsr"><div><b>${esc(u.name)}</b><small>تملك ${arN(u.qty)} · دفاع الواحد ${arN(u.def)}</small></div>
+      <input type="number" min="0" max="${u.qty}" value="0" data-u="${u.unit}" data-d="${u.def}" oninput="rgsTot()"><button type="button" class="btn small ghost" onclick="this.previousElementSibling.value=${u.qty};rgsTot()">الكل</button></div>`).join('')}</div>
+      <div class="rgst">يُضاف إلى دفاع القلعة: <b id="rgsT">0</b></div>${RGAR[id] ? `<div class="meta" style="margin-top:6px">الحامية الملكية فيها الآن: ${Number(RGAR[id]).toLocaleString('ar')}</div>` : ''}`,
+    buttons:[{ label:'إلغاء', value:false, kind:'ghost' }, { label:'أرسل الجنود', value:true }],
+    onOpen:() => {} });
+  if(!v) return;
+  const units = {}; document.querySelectorAll('.rgsr input').forEach(i => { const q = Math.max(0, Math.floor(Number(i.value) || 0)); if(q) units[i.dataset.u] = q; });
+  if(!Object.keys(units).length){ uiAlert('لم تختر جنوداً.'); return; }
+  if(!(await uiConfirm('يخرج هؤلاء الجنود من جيشك الآن إلى حامية ' + c.name_ar + '، ولا يعودون إليك أبداً. وإذا سقطت القلعة في يد عائلة أخرى سقطت حاميتها معها.', 'إرسال الحامية الملكية', 'أرسلهم'))) return;
+  const { data: r, error: e2 } = await sb.rpc('king_send_troops', { p_castle: id, p_units: units });
+  if(e2){ uiAlert(cleanErr(e2)); return; }
+  toast('وصل جنودك إلى ' + c.name_ar + '. أُضيف ' + arN(r.def) + ' إلى دفاعها');
+  loadCastles();
+}
+async function renderRgAdmin(){
+  const box = $('rgAdm'); if(!box) return;
+  const { data: d, error } = await sb.rpc('admin_royal_garrisons'); if(error){ box.innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
+  const un = u => Object.entries(u || {}).map(([k, v]) => esc(k) + ' ' + arN(v)).join('، ');
+  box.innerHTML = ((d.now || []).length ? `<div class="rgal">${d.now.map(x => `<div class="rgar">${medal(x.family_code, 34)}<div><b>${esc(x.castle)}</b><small>${un(x.units)}</small></div><span class="rgarb">${icon('crown')} ${arN(x.def)}</span></div>`).join('')}</div>` : '<div class="empty">لا حاميات ملكية الآن</div>')
+    + ((d.log || []).length ? `<details class="tzold" style="margin-top:10px"><summary>سجل الإرسال والسقوط (${arN(d.log.length)})</summary>${d.log.map(l => `<div class="rglg ${l.kind}"><b>${l.kind === 'fall' ? 'سقطت الحامية في ' : esc(l.king || 'الملك') + ' أرسل إلى '}${esc(l.castle || '')}</b><small>${un(l.units)} · دفاع ${arN(l.def)} · ${agoAr(l.at)}</small></div>`).join('')}</details>` : '');
+}
+function rgsTot(){ let s = 0; document.querySelectorAll('.rgsr input').forEach(i => { const m = Number(i.max) || 0; let q = Math.max(0, Math.floor(Number(i.value) || 0)); if(q > m){ q = m; i.value = m; } s += q * (Number(i.dataset.d) || 0); }); const e = $('rgsT'); if(e) e.textContent = arN(s); }
 async function loadCastles(){
   await Promise.all([loadUnits(), loadTitles(true), sigilColors()]);
   const pl = me && !me.is_admin, none = Promise.resolve({ data: null });
   if(pl) await loadAtk('castle');
-  const [{ data, error }, { data: rules }, { data: crules }, { data: camps }] = await Promise.all([sb.rpc('castles_list'), pl ? sb.rpc('castle_rules') : none, sb.rpc('campaign_rules'), pl ? sb.rpc('my_campaigns') : none, loadTitles()]);
+  const [{ data, error }, { data: rules }, { data: crules }, { data: camps }, , { data: rgs }] = await Promise.all([sb.rpc('castles_list'), pl ? sb.rpc('castle_rules') : none, sb.rpc('campaign_rules'), pl ? sb.rpc('my_campaigns') : none, loadTitles(), sb.rpc('royal_garrisons')]);
+  RGAR = rgs || {};
   CAMPR = crules || CAMPR; MYCAMPS = camps || [];
   HCM = pl ? ((await sb.rpc('head_castle_members')).data || null) : null;
   if(error){ $('castlesList').innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
@@ -4439,12 +4474,14 @@ function renderCastles(){
         else if(!c.mine && myCastles < (CRULES ? CRULES.cap : 2)) btn = (underCamp(c.id) || myGathering() ? '' : `<button class="btn small ghost" onclick="declareCampaign(${c.id})">${icon('flag')} حملة</button>`) + (c.holder_id && atkWait(c.holder_id) ? `<span class="cdchip">تهاجم سيدها بعد ${cdx(atkWait(c.holder_id), 'castles')}</span>` : `<button class="btn small" onclick="attackCastle(${c.id})">${icon('swords')} هجوم</button>`);
         else if(!c.mine) btn = `<button class="btn small ghost locked" onclick="whyNoAttack()" title="لماذا لا أستطيع الهجوم؟">${icon('key')} هجوم</button>`;
         if(c.mine && HCM) btn = `<div class="cbtns"><button class="btn small ghost" onclick="hcmOpen(${c.id}, this)">${icon('crown')} تعيين الحامي</button>${btn}</div>`;
+        if(c.mine && me.id === KING_ID) btn = `<div class="cbtns"><button class="btn small ghost royalb" onclick="kingSend(${c.id})">${icon('crown')} أرسل جنوداً</button>${btn}</div>`;
         if(!c.mine) btn = `<div class="cbtns"><button class="btn small ghost" onclick="spyCastle(${c.id})">${icon('spies')} أرسل جواسيس</button>${btn}</div>`;
       }
       const left = c.spied_until ? Math.max(1, Math.ceil((new Date(c.spied_until) - new Date()) / 36e5)) : 0;
       const lvl = c.level ? `<span class="clv l${c.level}">${CASTLE_LEVELS[c.level]}</span> ` : '';
       const awayB = (c.away_until && new Date(c.away_until) > new Date() ? ' <span class="awayb">حاميها غائب</span>' : '') + (underCamp(c.id) ? ' <span class="campb">تُحشد عليها حملة</span>' : '');
-      const defTxt = awayB + lvl + (c.defense == null ? 'الدفاع <span class="unk">؟؟؟</span>'
+      const rgB = RGAR[c.id] ? ` <span class="rgarb" title="جنود أرسلهم ${KING_F ? 'الملكة' : 'الملك'} إلى حرس القلعة">${icon('crown')} حامية ملكية ${Number(RGAR[c.id]).toLocaleString('ar')}</span>` : '';
+      const defTxt = awayB + rgB + lvl + (c.defense == null ? 'الدفاع <span class="unk">؟؟؟</span>'
         : 'الدفاع ' + Number(c.defense).toLocaleString('ar') + (left ? ` <span class="spied">(كشفها جواسيسك · ${left === 1 ? 'ساعة واحدة باقية' : 'باقي ' + left + ' ساعة'})</span>` : ''));
       return `<div class="castle ${c.mine?'mine':''}"><div class="who">${medal(c.owner_family)}<div>
         <b class="cn">${ROYAL(c.holder_id, c.name_ar)}</b> <span class="meta">· ${esc(c.owner_name||'')}</span> ${lost ? `<span class="lost">(مقر ${esc(c.home_name)} الأصلي)</span>` : ''}
@@ -6880,9 +6917,10 @@ async function loadAdminCourt(){
     <div class="ctc">${(d.council || []).map(c => `<div class="ctr ${c.rank === 2 && h ? 'hand' : ''}"><small>${esc(c.title)}</small>${c.name ? `<div class="ctn">${sg(c.family_code)}<div><b>${esc(c.name)}</b><span>${esc(c.family || '')}</span></div></div>` : '<div class="ctn"><b class="meta">شاغر</b></div>'}${c.rank === 2 && h ? '<em>بتعيين الملك</em>' : ''}</div>`).join('')}</div>
     ${salHtml(d)}
     <div class="tnsec"><h3>مراسيم الملك</h3><span>كل مرسوم بنتيجته</span></div><div id="dcCourt"></div>
+    <div class="tnsec"><h3>الحاميات الملكية</h3><span>جنود أرسلهم الملك إلى قلاع عائلته</span></div><div id="rgAdm"></div>
     <div class="tnsec"><h3>سجل يد الملك</h3><span></span></div>
     <div class="esal">${(d.log || []).map(l => `<div class="esa-g"><time>${agoAr(l.at)}</time><span>${l.action === 'set' ? `عيّن الملك <b>${esc(l.king || '')}</b> ${esc(l.hand || '')} يداً له` : `أعفى الملك <b>${esc(l.king || '')}</b> يده ${esc(l.hand || '')}`}</span></div>`).join('') || '<div class="empty">لا تعيينات بعد</div>'}</div>`;
-  renderDecreesAdmin('dcCourt');
+  renderDecreesAdmin('dcCourt'); renderRgAdmin();
   if(CHATN.court){ CHATN.court = 0; sb.rpc('admin_chat_seen', { p_kind: 'court', p_a: null }).then(() => updateAdmBadges()); }
 }
 // ===== إدارة سيادة الممالك =====
