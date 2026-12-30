@@ -1982,6 +1982,7 @@
   .rgst{margin-top:12px;padding:10px 14px;border-radius:12px;background:rgba(232,196,126,.08);color:#e8c46a;text-align:center} .rgst b{font-size:18px}
   .rgal{display:grid;gap:8px} .rgar{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(232,196,126,.3);border-radius:14px;background:rgba(232,196,126,.05)} .rgar div{flex:1;min-width:0} .rgar b{display:block;font-family:var(--fh);color:#f3e2b8} .rgar small{color:var(--muted);font-size:12px}
   .rglg{padding:8px 4px;border-top:1px solid var(--line)} .rglg b{display:block;font-size:13.5px} .rglg.fall b{color:#ff9b9b} .rglg small{color:var(--muted);font-size:12px}
+  .wrheld{display:inline-flex;align-items:center;margin-inline-start:6px;padding:1px 4px 1px 9px;border-radius:999px;background:rgba(227,176,74,.14);border:1px solid rgba(227,176,74,.5);color:#f1cf7e;font-size:11.5px;font-weight:700;vertical-align:middle}
   .unstd{display:inline-flex;padding:1px 9px;border-radius:999px;background:rgba(90,180,120,.14);border:1px solid rgba(90,180,120,.45);color:#9fe0b4;font-size:11.5px;font-weight:700}
   .unst{margin-inline-start:7px;padding:0 8px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#e6e9ee;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;line-height:1.7} .unst:hover{background:rgba(255,255,255,.14)}
   .mapcard{padding:0;overflow:hidden} .mph{padding:22px 24px 12px} .mph h2{margin:0;font-family:var(--fh);color:#f3e2b8} .mph p{margin:6px 0 0;color:var(--muted)}
@@ -4340,7 +4341,7 @@ function renderAdminList(){
       <div><a class="t" href="#article/${a.id}">${esc(a.title)}</a>
         <div class="m">${esc(a.profiles?.username || '')} · ${catName(a.category) ? catName(a.category) + ' · ' : ''}${fmtDate(a.created_at)}</div></div>
       <div class="acts">
-        ${stripTag(a.id) || `<button class="btn small ghost" onclick="stripArticle(${a.id}, ADM_ARTS.find(x => x.id === ${a.id}).title, () => renderAdminList && renderAdminList())">بلا مكافأة</button>`}
+        ${stripTag(a.id) || (isHeld(a.id) ? '' : `<button class="btn small ghost" onclick="stripArticle(${a.id}, ADM_ARTS.find(x => x.id === ${a.id}).title, () => renderAdminList && renderAdminList())">بلا مكافأة</button>`)}
         ${a.best_award ? `<span class="won-b">${icon('trophy')} أفضل مقال</span>` : `<button class="btn small" onclick="awardBest(${a.id})">${icon('trophy')} اختيار</button>`}
         <button class="icobtn" aria-label="حذف المقال" title="حذف المقال" onclick="removeArticle(${a.id})"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
       </div>
@@ -4383,7 +4384,7 @@ loadArticle = async function(id){
     $('aActions').insertAdjacentHTML('beforeend', `<button class="btn small" onclick="awardBest(${id})">${icon('trophy')} اختيار أفضل مقال للأسبوع</button>`);
   }
   if(a && a.status === 'approved') $('aActions').insertAdjacentHTML('beforeend', `<button class="btn small ghost danger" onclick="removeArticle(${id})">${icon('skull')} حذف المقال</button>`);
-  if(a && a.status === 'approved') $('aActions').insertAdjacentHTML('beforeend', a.stripped ? `<span class="nostrip">${icon('coin')} بلا مكافأة<button type="button" class="unst" onclick="event.preventDefault();event.stopPropagation();unstripArticle(${id}, this)">تراجع</button></span>` : `${a.inf_stripped ? `<span class="nostrip">سُحب نفوذه: ${arN(a.inf_amount)}</span> ` : ''}<button class="btn small ghost" id="stripBtn" onclick="stripArticle(${id})">${icon('coin')} اعتماد بلا مكافأة</button>`);
+  if(a && a.status === 'approved' && !isHeld(id)) $('aActions').insertAdjacentHTML('beforeend', a.stripped ? `<span class="nostrip">${icon('coin')} بلا مكافأة<button type="button" class="unst" onclick="event.preventDefault();event.stopPropagation();unstripArticle(${id}, this)">تراجع</button></span>` : `${a.inf_stripped ? `<span class="nostrip">سُحب نفوذه: ${arN(a.inf_amount)}</span> ` : ''}<button class="btn small ghost" id="stripBtn" onclick="stripArticle(${id})">${icon('coin')} اعتماد بلا مكافأة</button>`);
 };
 async function stripArticle(id, title, after){
   if(!(await uiConfirm('يبقى المقال منشوراً، وتُسحب من كاتبه كل مكافآته: النجوم والموارد والنفوذ، ولا يكسب بعدها شيئاً من القراءة أو الإعجاب أو التعليق. ولا تصله أي رسالة.', 'اعتماد بلا مكافأة' + (title ? ': «' + title + '»' : ''), 'اسحب المكافأة'))) return false;
@@ -5216,7 +5217,7 @@ async function aplArtsRender(id, boxId){
           <small>${[CATS[a.category] ? CATS[a.category][0] : '', a.topic ? 'موضوع الأسبوع' : '', a.best ? 'أفضل مقال' : '', fmtDate(a.approved_at), arN(a.words) + ' كلمة'].filter(Boolean).join(' · ')}${wrTag(a.id)}</small>
           <span class="pac-s"><span>${icon('heart')}${arN(a.likes)}</span><span>${icon('eye')}${arN(a.views)}</span><span>${icon('mail')}${arN(a.comments)}</span></span></a>
         <div class="pac-i"><em>${arN(a.influence)}</em><small>نفوذ</small></div>
-        <div class="pac-a">${a.stripped ? `<span class="nostrip">بلا مكافأة<button type="button" class="unst" onclick="event.preventDefault();event.stopPropagation();unstripArticle(${a.id}, this)">تراجع</button></span>` : a.inf_stripped_at ? `<span class="nostrip">سُحب نفوذه: ${arN(a.inf_stripped)}</span>` : `<button type="button" class="btn small ghost danger" onclick="aplStripInf('${id}', ${a.id}, this)">${icon('crown')} اسحب النفوذ</button>`}</div>
+        <div class="pac-a">${a.stripped ? `<span class="nostrip">بلا مكافأة<button type="button" class="unst" onclick="event.preventDefault();event.stopPropagation();unstripArticle(${a.id}, this)">تراجع</button></span>` : a.inf_stripped_at ? `<span class="nostrip">سُحب نفوذه: ${arN(a.inf_stripped)}</span>` : isHeld(a.id) ? '' : `<button type="button" class="btn small ghost danger" onclick="aplStripInf('${id}', ${a.id}, this)">${icon('crown')} اسحب النفوذ</button>`}</div>
       </div>`).join('')}</div>` : '<div class="meta" style="padding:8px 4px">لا مقالات معتمدة بعد</div>');
 }
 async function aplStripInf(pid, aid, btn){
@@ -6527,8 +6528,8 @@ function renderPub(){
       <div class="pbt"><a href="#article/${a.id}"><b>${a.seen ? '' : '<em>جديد</em>'}${esc(a.title)}</b></a>
         <small><a href="#" onclick="playerCard('${a.author_id}');return false">${esc(a.author)}</a>${kb(a.author_id)} · ${[CATS[a.category] ? CATS[a.category][0] : '', a.topic ? 'موضوع الأسبوع' : ''].filter(Boolean).join(' · ')} · ${arN(a.word_count)} كلمة · ${agoAr(a.approved_at)}${wrTag(a.id)}</small>${wrLine(a.id)}
         <p>${esc(a.excerpt || '')}…</p></div>
-      <div class="pbs"><span>${icon('heart')}${arN(a.likes)}</span><span>${icon('eye')}${arN(a.view_count)}</span><span>${icon('mail')}${arN(a.comments)}</span>${a.stripped ? `<span class="nostrip">بلا مكافأة<button type="button" class="unst" onclick="event.preventDefault();event.stopPropagation();unstripArticle(${a.id}, this)">تراجع</button></span>` : `<span class="gfst">${coinsHtml(a.reward_stars)}</span>`}</div>
-      <div class="pba"><a class="btn small ghost" href="#article/${a.id}">قراءة</a>${a.stripped ? '' : `<button type="button" class="btn small ghost" onclick="stripArticle(${a.id}, PUB.find(x => x.id === ${a.id}).title)">بلا مكافأة</button>`}<button type="button" class="btn small danger" onclick="removePub(${a.id})">حذف</button></div></div>`).join('')}</div>`
+      <div class="pbs"><span>${icon('heart')}${arN(a.likes)}</span><span>${icon('eye')}${arN(a.view_count)}</span><span>${icon('mail')}${arN(a.comments)}</span>${a.stripped ? `<span class="nostrip">بلا مكافأة<button type="button" class="unst" onclick="event.preventDefault();event.stopPropagation();unstripArticle(${a.id}, this)">تراجع</button></span>` : isHeld(a.id) ? '' : `<span class="gfst">${coinsHtml(a.reward_stars)}</span>`}</div>
+      <div class="pba"><a class="btn small ghost" href="#article/${a.id}">قراءة</a>${a.stripped || isHeld(a.id) ? '' : `<button type="button" class="btn small ghost" onclick="stripArticle(${a.id}, PUB.find(x => x.id === ${a.id}).title)">بلا مكافأة</button>`}<button type="button" class="btn small danger" onclick="removePub(${a.id})">حذف</button></div></div>`).join('')}</div>`
     : '<div class="empty">لا مقالات بهذا الشرط</div>';
 }
 async function removePub(id){
@@ -7247,12 +7248,27 @@ async function loadStrip(){ if(!me || !me.is_admin) return; const [{ data }] = a
 let ADM_WR = {};
 async function loadWr(){ if(!me || !me.is_admin) return; const { data } = await sb.rpc('admin_write_map'); if(data) ADM_WR = data; }
 function wrDur(s){ if(s == null) return '—'; if(s < 60) return arN(s) + ' ثانية'; const m = Math.round(s / 60); if(m < 60) return m === 1 ? 'دقيقة' : m === 2 ? 'دقيقتين' : arN(m) + (m <= 10 ? ' دقائق' : ' دقيقة'); const h = Math.floor(m / 60), r = m % 60; return (h === 1 ? 'ساعة' : h === 2 ? 'ساعتين' : arN(h) + ' ساعات') + (r ? ' و' + arN(r) + ' دقيقة' : ''); }
-function wrTag(id){ const w = me && me.is_admin && ADM_WR[id]; return w && w.sus ? `<span class="wrsus" title="${esc(w.why.join('، '))}">مشبوه</span>` : ''; }
+function isHeld(id){ const w = me && me.is_admin && ADM_WR[id]; return !!(w && w.held); }
+function heldBtn(id){ return isHeld(id) ? `<span class="wrheld">المكافأة محجوزة<button type="button" class="unst" onclick="event.preventDefault();event.stopPropagation();releaseReward(${id}, this)">أرسل المكافأة</button></span>` : ''; }
+function wrTag(id){ const w = me && me.is_admin && ADM_WR[id]; return w && w.sus ? `<span class="wrsus" title="${esc(w.why.join('، '))}">مشبوه</span>${heldBtn(id)}` : ''; }
+async function releaseReward(id, el){
+  if(!(await uiConfirm('تصل كاتب هذا المقال مكافأته كاملة كأي مقال: النجوم حسب طوله، والموارد، والنفوذ، ومعها رسالة المكافأة المعتادة. ويعود المقال يكسب من الإعجابات والردود والقراءات كغيره. وتبقى المراقبة ومنع اللصق كما هي.', 'أرسل المكافأة', 'أرسل المكافأة'))) return;
+  const { data: d, error } = await sb.rpc('admin_release_reward', { p_id: id });
+  if(error){ uiAlert(cleanErr(error), 'تعذّر'); return; }
+  if(ADM_WR[id]) ADM_WR[id].held = false;
+  document.querySelectorAll('.wrheld').forEach(e => { if(e.querySelector('[onclick*="releaseReward(' + id + ',"]')) e.outerHTML = '<span class="unstd">أُرسلت المكافأة</span>'; });
+  if(el && el.isConnected){ const tag = el.closest('.wrheld'); if(tag) tag.outerHTML = '<span class="unstd">أُرسلت المكافأة</span>'; }
+  await uiModal({ title: 'أُرسلت المكافأة', sub: 'وصلت إلى ' + (d.name || 'الكاتب') + ' مع رسالة المكافأة المعتادة:', iconName: 'coin',
+    html: `<div class="aipen"><div><span>الخزينة</span><b>${coinsHtml(d.coins)}</b></div><div><span>النفوذ</span><b>${arN(d.influence)}</b></div><div><span>الخشب</span><b>${arN(d.wood)}</b></div><div><span>الحديد</span><b>${arN(d.iron)}</b></div><div><span>الحبوب</span><b>${arN(d.grain)}</b></div><div><span>الخيول</span><b>${arN(d.horses)}</b></div></div>`,
+    buttons: [{ label: 'حسناً', value: true }] });
+  if(location.hash.startsWith('#article/') && typeof route === 'function') route();
+  else if(document.querySelector('#pbList') && location.hash === '#admin' && ADM_PANE === 'pub') loadPub();
+}
 function wrLine(id){ const w = me && me.is_admin && ADM_WR[id]; if(!w) return ''; return `<span class="wrln ${w.sus ? 'sus' : ''}">${w.secs == null ? (w.keys == null ? 'لم تُسجَّل كتابته' : 'لم تُسجَّل مدته') : 'كُتب في ' + wrDur(w.secs)}${w.pastes ? ' · حاول اللصق ' + (w.pastes === 1 ? 'مرة' : w.pastes === 2 ? 'مرتين' : arN(w.pastes) + (w.pastes <= 10 ? ' مرات' : ' مرة')) : ''}${w.sus ? ' · ' + esc(w.why.join('، ')) : ''}</span>`; }
 function wrBox(id){
   const w = me && me.is_admin && ADM_WR[id]; if(!w) return '';
   const wpm = w.secs ? Math.round(w.words / Math.max(w.secs / 60, 0.1)) : null, kp = w.chars ? Math.round(100 * (w.keys || 0) / w.chars) : null;
-  return `<div class="wrbox ${w.sus ? 'sus' : ''}"><div class="wrbh"><b>${icon('pen')} مراقبة الكتابة</b>${w.sus ? '<span class="wrsus">مشبوه</span>' : '<span class="wrok">طبيعي</span>'}</div>
+  return `<div class="wrbox ${w.sus ? 'sus' : ''}"><div class="wrbh"><b>${icon('pen')} مراقبة الكتابة</b><span>${w.sus ? '<span class="wrsus">مشبوه</span>' : '<span class="wrok">طبيعي</span>'}${heldBtn(id)}</span></div>
     ${w.sus ? `<p class="wrwhy">${w.why.map(esc).join('، ')}</p>` : ''}
     <div class="wrg"><div><small>مدة الكتابة</small><b>${wrDur(w.secs)}</b></div><div><small>السرعة</small><b>${wpm == null ? '—' : arN(wpm) + ' كلمة في الدقيقة'}</b></div>
     <div><small>الضغطات</small><b>${w.keys == null ? '—' : arN(w.keys)}</b></div><div><small>حروف المقال</small><b>${arN(w.chars || 0)}</b></div>
@@ -7274,6 +7290,7 @@ async function naAct(id, k){
   const a = NA_ROWS.find(x => x.id === id) || {};
   closeModal(false); await new Promise(r => setTimeout(r, 60));
   if(k === 'strip') await stripArticle(id, a.title);
+  else if(k === 'rel') await releaseReward(id);
   else { if(!PUB.some(x => x.id === id)) PUB.push({ id, title: a.title }); await removePub(id); updateNewArts(); }
   openNewArticles();
 }
@@ -7287,7 +7304,7 @@ async function openNewArticles(){
     <a class="narow" href="#article/${a.id}" onclick="closeModal(false)" style="--grad:${gradFor(a.family_code)}">
       <span class="nasg">${a.family_code ? `<img src="sigils/${a.family_code}.webp" alt="" onerror="this.remove()">` : ''}</span>
       <span class="nat"><b>${a.status === 'pending' ? '<em class="pendc">بانتظار اعتمادك</em>' : ''}${esc(a.title)}</b><small>${esc(a.author)}${catName(a.category) ? ` · ${esc(catName(a.category))}` : ''} · ${agoAr(a.at)}${a.words ? ' · ' + arN(a.words) + ' كلمة' : ''}</small>${wrLine(a.id)}</span>
-    </a>${a.status !== 'pending' ? `<div class="naact"><button type="button" class="btn small ghost" onclick="naAct(${a.id}, 'strip')">بلا مكافأة</button><button type="button" class="btn small danger" onclick="naAct(${a.id}, 'del')">حذف</button></div>` : ''}</div>`;
+    </a>${a.status !== 'pending' ? `<div class="naact">${isHeld(a.id) ? `<button type="button" class="btn small" onclick="naAct(${a.id}, 'rel')">أرسل المكافأة</button>` : `<button type="button" class="btn small ghost" onclick="naAct(${a.id}, 'strip')">بلا مكافأة</button>`}<button type="button" class="btn small danger" onclick="naAct(${a.id}, 'del')">حذف</button></div>` : ''}</div>`;
   const html0 = (pendR.length ? `<h4 class="nah">بانتظار اعتمادك (${arN(pendR.length)})</h4><div class="nalist">${pendR.map(row).join('')}</div>` : '<h4 class="nah">لا مقالات بانتظار اعتمادك</h4>')
     + (doneR.length ? `<h4 class="nah">منشورة لم تقرأها (${arN(doneR.length)})</h4><div class="nalist">${doneR.map(row).join('')}</div>` : '');
   const html = rows.length ? html0 : '<div class="empty">قرأت كل المقالات</div>';
