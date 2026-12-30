@@ -3849,6 +3849,7 @@ function flowPage(ta){
 function updateCounter(){}
 // مراقبة الكتابة: منع اللصق، وعدّ الضغطات، وبدء تسجيل المدة في قاعدة البيانات
 let WR = { keys:0, pastes:0 }, WR_BEGAN = false, WR_T = null;
+const WR_V = 2; // رقم نسخة صفحة الكتابة: ارفعه مع كل تشديد في المراقبة
 function wrLoad(){ if(!me) return; try { const o = JSON.parse(localStorage.getItem('wr_' + me.id) || 'null'); if(o) WR = { keys: Number(o.keys) || 0, pastes: Number(o.pastes) || 0 }; } catch(e){} }
 function wrSave(){ clearTimeout(WR_T); WR_T = setTimeout(() => { try { localStorage.setItem('wr_' + me.id, JSON.stringify(WR)); } catch(e){} }, 400); }
 const wrField = el => el && el.closest && (el.id === 'wTitle' || el.closest('#wPages'));
@@ -3893,7 +3894,7 @@ async function submitArticle(){
   const row = { title, body, author_id: me.id, category: wCat };
   if(TOPIC && $('wTopicCheck').checked) row.topic_id = TOPIC.id;
   if(!$('wRoyal').classList.contains('hidden') && $('wRoyalCheck').checked) row.royal_topic = true;
-  if(!me.is_admin){ wrLoad(); await sb.rpc('write_stats', { p_keys: WR.keys, p_pastes: WR.pastes }); }
+  if(!me.is_admin){ wrLoad(); await sb.rpc('write_stats', { p_keys: WR.keys, p_pastes: WR.pastes, p_v: WR_V }); }
   const { error } = await sb.from('articles').insert(row);
   $('wBtn').disabled = false;
   if(error){ m.textContent = cleanErr(error); m.className='msg err'; return; }
