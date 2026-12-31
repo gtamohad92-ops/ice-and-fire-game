@@ -599,6 +599,26 @@
     .nwtask{margin-inline:14px;min-height:340px;padding:18px;background:linear-gradient(0deg,rgba(6,8,11,.96) 45%,rgba(6,8,11,.2)),var(--img) center/cover}
     .nwopts{grid-template-columns:1fr;margin-inline:14px} .nwsec{margin-inline:14px} .nwrules{grid-template-columns:1fr;margin-inline:14px} .nwlog{margin-inline:14px} .nwlog div{grid-template-columns:1fr auto} .nwlog time{grid-column:2} .nwa-g{grid-template-columns:1fr}
     .nwband{margin-inline:10px;flex-wrap:wrap} .nwb-go{display:none} }
+
+  .nwg{background:#0a0d12!important;border-color:rgba(200,214,226,.16)!important}
+  .nwg .kwg-hero{background:linear-gradient(270deg,rgba(6,8,11,.96) 32%,rgba(6,8,11,.5) 62%,rgba(6,8,11,.15)),var(--img) left center/cover}
+  .nwg .kwg-k{color:#9fb0c0} .nwg .kwg-hero h2,.nwg .kwg-sec h3,.nwg .kwg-steps h4,.nwg .kwg-band b,.nwg .kwg-end b{color:#eef3f7} .nwg .kwg-hero p,.nwg .kwg-band p,.nwg .kwg-end p{color:#cbd5de}
+  .nwg .kwg-sec{border-bottom-color:rgba(200,214,226,.16)} .nwg .kwg-steps::before{background:linear-gradient(180deg,rgba(200,214,226,.5),rgba(200,214,226,.06))}
+  .nwg .kwg-n{color:#0e1620;background:radial-gradient(circle at 35% 30%,#f4f8fb,#a9bccb 70%,#6f8598);box-shadow:0 0 0 4px rgba(8,10,14,.95),0 0 0 5px rgba(200,214,226,.3)}
+  .nwg .kwg-i{background:rgba(200,214,226,.06);border-color:rgba(200,214,226,.18)} .nwg .kwg-i .ic{color:#c8d6e2} .nwg .kwg-steps p,.nwg .kwg-faq p{color:#c3ced8}
+  .nwg .kwg-band,.nwg .kwg-end{border-color:rgba(200,214,226,.18);background:linear-gradient(270deg,rgba(6,8,11,.95) 40%,rgba(6,8,11,.3)),var(--img) left center/cover}
+  .nwg .kwg-faq details{border-color:rgba(200,214,226,.12)} .nwg .kwg-faq details[open]{border-color:rgba(200,214,226,.35);background:rgba(200,214,226,.04)} .nwg .kwg-faq summary{color:#e6edf3} .nwg .kwg-faq summary::after{color:#9fb0c0}
+  .nwg .kwg-hero .btn,.nwg .kwg-end .btn{background:linear-gradient(180deg,#e3ebf2,#aebfcd);color:#0e1620;border:0}
+  .nwg-tasks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 32px}
+  .nwg-task{border-radius:18px;overflow:hidden;border:1px solid rgba(200,214,226,.16);background:rgba(255,255,255,.02)}
+  .nwg-ti{min-height:200px;display:flex;align-items:flex-end;padding:16px;background:linear-gradient(0deg,rgba(6,8,11,.95) 10%,rgba(6,8,11,.05)),var(--img) center/cover} .nwg-ti b{font-family:var(--fh);font-size:21px;color:#eef3f7}
+  .nwg-tb{padding:16px} .nwg-tb p{margin:0 0 12px;font-size:14px;line-height:1.95;color:#c3ced8}
+  .nwg-rs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .nwg-r{min-height:92px;border-radius:12px;overflow:hidden;display:flex;align-items:flex-end;padding:8px 10px;border:1px solid rgba(200,214,226,.14);background:linear-gradient(0deg,rgba(6,8,11,.92) 15%,rgba(6,8,11,.1)),var(--img) center/cover}
+  .nwg-r span{font-size:12.5px;color:#e6edf3}
+  .nwglink{margin:0 0 0;border-radius:0;border:0;border-bottom:1px solid rgba(200,214,226,.14);background:rgba(200,214,226,.04)} .nwglink .ic{color:#c8d6e2} .nwglink span{color:#e6edf3}
+  @media (max-width:760px){ .nwg .kwg-hero{background:linear-gradient(0deg,rgba(6,8,11,.97) 45%,rgba(6,8,11,.25)),var(--img) 30% center/cover} .nwg-tasks{grid-template-columns:1fr;margin-inline:16px}
+    .nwg .kwg-band,.nwg .kwg-end{background:linear-gradient(0deg,rgba(6,8,11,.95) 45%,rgba(6,8,11,.3)),var(--img) center/cover} }
   /* عهد الأمان */
   .pcx{--pc:#bcd3e6;--pc2:#e6f0f8;position:relative;margin:14px 0 18px;border-radius:18px;overflow:hidden;border:1px solid rgba(188,211,230,.28);background:radial-gradient(700px 240px at 85% -40%,rgba(188,211,230,.16),transparent 70%),linear-gradient(180deg,rgba(18,26,36,.92),rgba(11,16,23,.92))}
   .pcx::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(255,255,255,.012) 22px 23px)}
@@ -2243,7 +2263,7 @@
 <div class="hbar" id="hbar">
   <span class="wclock" id="wClock" tabindex="0"></span>
   <div class="hbgrp">
-    <div class="hbseg"><a class="htool howbtn" href="#howto">كيف تلعب</a><button class="htool" type="button" onclick="coinGuide()">دليل الممالك</button><a class="htool kwgbtn" href="#kwguide">دليل حرب الممالك</a></div>
+    <div class="hbseg"><a class="htool howbtn" href="#howto">كيف تلعب</a><button class="htool" type="button" onclick="coinGuide()">دليل الممالك</button><a class="htool kwgbtn" href="#kwguide">دليل حرب الممالك</a><a class="htool nwgbtn" href="#nwguide">دليل الحرس الليلي</a></div>
     <div class="hbseg crtools"><button type="button" class="htool" onclick="openCouncil()">المجلس المصغر</button><button type="button" class="htool" onclick="openRealms()">سادة الممالك</button><button type="button" class="htool" onclick="openHouseLords()">سادة العائلات</button></div>
     <button type="button" class="hbapp hidden" id="pushBtn" onclick="enablePush()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>فعّل الإشعارات</button>
     <button type="button" class="hbapp hidden" id="appBtn" onclick="installApp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10.5 18.5h3"/></svg>ثبّت التطبيق</button>
@@ -2567,6 +2587,7 @@
 <section id="v-kwar" class="card hidden"><div id="kwBox"></div></section>
 <section id="v-kwguide" class="card hidden kwg"><div id="kwgBox"></div></section>
 <section id="v-wall" class="card hidden nwp"><div id="nwBox"></div></section>
+<section id="v-nwguide" class="card hidden kwg nwg"><div id="nwgBox"></div></section>
 <section id="v-prison" class="card hidden"><div id="prBox"></div></section>
 
 <!-- العائلات وأفرادها -->
@@ -2925,6 +2946,8 @@ async function route(){
   document.querySelectorAll('.kwgbtn').forEach(a => a.classList.toggle('on', r === 'kwguide'));
   if(r === 'kwguide') renderKwGuide();
   if(r === 'wall') renderWall();
+  document.querySelectorAll('.nwgbtn').forEach(a => a.classList.toggle('on', r === 'nwguide'));
+  if(r === 'nwguide') renderNwGuide();
   if(r === 'howto') loadHowto();
   if(r === 'articles') loadArticles();
   if(r === 'article')  loadArticle(id);
@@ -7344,7 +7367,7 @@ async function renderWall(){
       </div>`;
   }
   const log = (s.log || []);
-  box.innerHTML = `<div class="nwh" style="--img:url(art/watch/wall.webp)"><div><span class="nwk">القلعة السوداء</span><h2>أخ في الحرس الليلي</h2>
+  box.innerHTML = `<a class="kwglink nwglink" href="#nwguide">${icon('book')}<span>دليل الحرس الليلي</span><small>كل ما يجري على الجدار</small></a><div class="nwh" style="--img:url(art/watch/wall.webp)"><div><span class="nwk">القلعة السوداء</span><h2>أخ في الحرس الليلي</h2>
       <p>${s.by === 'king' ? 'بحكم ملكي من ' + esc(s.by_name || '') : 'بأمر المايستر الأكبر'}، تخدم على الجدار ${nwDays(s.days)}.${s.reason ? ' السبب: ' + esc(s.reason) : ''}</p>
       <div class="nwend"><small>تنتهي خدمتك بعد</small>${cdx(s.ends_at, 'wall')}</div></div></div>
     ${task}
@@ -7360,6 +7383,42 @@ async function nwStart(k){
   const { error } = await sb.rpc('nw_start', { p_kind: k });
   if(error){ uiAlert(cleanErr(error), 'تعذّر'); return; }
   renderWall();
+}
+function renderNwGuide(){
+  const box = $('nwgBox'); if(!box) return;
+  const steps = [
+    ['tower', 'الإرسال إلى الجدار', 'يُرسل اللاعب إلى الحرس الليلي بأحد أمرين: عقوبة من المايستر الأكبر بمدة يقدّرها بحسب المخالفة، أو حكم من الملك على لاعب واحد في الأسبوع يُعلن في المراسيم. ويصل المرسَل خطاب من القائد الأعلى للحرس الليلي فيه مدة خدمته وسببها.', 'sent'],
+    ['swords', 'خارج حروب الممالك', 'ما دام الأخ على الجدار فهو خارج حروب الممالك كلها: لا يهاجم أحداً ولا يهاجمه أحد، ولا تُهاجَم قلعته، ولا يقود حملة ولا ينضم إليها، ولا يشتري جنوداً من السوق، ولا تصيب التهديدات قلعته.', 'guard'],
+    ['flag', 'التحالف والسيادة', 'يخرج الأخ من تحالف عائلته ما دام في الحرس، فلا يتبرع بجنوده في حرب الممالك. وإن كان سيد عائلة أو سيد مملكة انتقلت السيادة إلى غيره، ويستعيدها عند عودته إن بقي الأحق بها.', 'wall'],
+    ['castle', 'الأملاك محفوظة', 'لا يُؤخذ من الأخ شيء وهو على الجدار. جيشه وخزينته وقلعته وموارده تبقى كما هي، وتعود إليه كاملة حين تنتهي خدمته.', 'return'],
+    ['map', 'مهمة كل يوم', 'للأخ على الجدار مهمة واحدة كل يوم يختارها بنفسه من صفحة «الجدار»: الحراسة على الجدار، أو الاستطلاع خلف الجدار. وتصله نتيجة مهمته في رسالة من القائد الأعلى.', 'ranging'],
+    ['pen', 'المقالات', 'يكتب الأخ مقالاته كعادته وهو على الجدار، ويتفاعل معه القراء كالعادة. لكن مكافأة مقالاته وما يكسبه من الإعجابات والردود والقراءات أقل ما دام في الحرس.', 'watch_bc'],
+    ['trophy', 'العودة ولقب «أخ الجدار»', 'حين تنتهي المدة يعود الأخ تلقائياً إلى عائلته وكل ما يملك. ومن أتم خدمته كلها دون أن يُجرح نال لقب «أخ الجدار»، ويبقى وسماً بجانب اسمه في الممالك.', 'return']];
+  const tasks = [
+    ['guard', 'الحراسة على الجدار', 'نوبة آمنة يقف فيها الأخ على الجدار وعيناه على الشمال، لا خطر فيها ولا جرح، ومكافأتها صغيرة ثابتة. وقد يرى في نوبته أحداً من الشعب الحر أو أثراً من «الآخرون»، فيضاعف قائده مكافأته على يقظته.', [['sight_free', 'أحد من الشعب الحر'], ['sight_others', 'أثر من «الآخرون»']]],
+    ['ranging', 'الاستطلاع خلف الجدار', 'يخرج الأخ من البوابة إلى الغابة المسكونة، استطلاعاً قصيراً أو طويلاً. والطويل غنيمته أكبر وخطره أعلى. ونتيجته واحدة من أربع:', [['loot', 'غنيمة من الغابة'], ['rare', 'كنز نادر بأضعاف الغنيمة'], ['empty', 'عودة خالي اليدين'], ['wounded', 'جرح يمنعه من مهمة الغد']]]];
+  const faq = [
+    ['هل أخسر جيشي أو قلعتي إذا أُرسلت إلى الجدار؟', 'لا. أملاكك كلها محفوظة، ولا يستطيع أحد أن يهاجمك أو يهاجم قلعتك ما دمت على الجدار، وتعود إليك كاملة.'],
+    ['هل أستطيع أن أهاجم وأنا في الحرس؟', 'لا. الأخ على الجدار خارج حروب الممالك، فلا يهاجم ولا يقود حملة ولا ينضم إليها حتى تنتهي خدمته.'],
+    ['لماذا اختفت صفحتا المعارك والسوق؟', 'لأنهما مغلقتان على من في الحرس، وتعودان إليك حين تنتهي خدمتك. وتظهر لك مكانهما صفحة «الجدار».'],
+    ['هل أستطيع الكتابة وأنا على الجدار؟', 'نعم، تكتب مقالاتك كعادتك. لكن مكافأتها أقل ما دمت في الحرس.'],
+    ['ماذا يحدث إذا جُرحت في الاستطلاع؟', 'تعود جريحاً، فلا مهمة لك في اليوم التالي حتى يندمل جرحك، ولا تنال لقب «أخ الجدار» في هذه الخدمة.'],
+    ['هل أستطيع أن أؤدي أكثر من مهمة في اليوم؟', 'لا. للأخ مهمة واحدة كل يوم، فاختر بين الحراسة الآمنة والاستطلاع ذي الغنيمة والخطر.'],
+    ['هل أفقد سيادة عائلتي؟', 'تنتقل السيادة إلى غيرك ما دمت على الجدار، وتستعيدها عند عودتك إن بقيت الأحق بها.'],
+    ['من يستطيع أن يعيدني قبل انتهاء المدة؟', 'المايستر الأكبر وحده يستطيع أن يعيد الأخ من الجدار قبل انتهاء خدمته.'],
+    ['ما لقب «أخ الجدار»؟', 'لقب ينال من أتم خدمته في الحرس كلها دون أن يُجرح، ويبقى وسماً بجانب اسمه في الممالك.']];
+  box.innerHTML = `<div class="kwg-hero nwg-hero" style="--img:url(art/watch/wall.webp)"><div><span class="kwg-k">من القلعة السوداء</span><h2>دليل الحرس الليلي</h2>
+      <p>على حافة الممالك يقف الجدار، ويحرسه إخوة الحرس الليلي في السواد. ومن أُرسل إليهم ترك حروب الممالك خلفه، وخدم على الجدار مدته، ثم عاد. وهذا الدليل يشرح ما يجري هناك من أول يوم إلى يوم العودة.</p>
+      ${nwMine() ? `<a class="btn" href="#wall">${icon('tower')} إلى الجدار</a>` : ''}</div></div>
+    <div class="kwg-sec"><h3>الخدمة على الجدار</h3><span>من الإرسال إلى العودة</span></div>
+    <ol class="kwg-steps">${steps.map(([ic, h, x], i) => `<li><span class="kwg-n">${arN(i + 1)}</span><div class="kwg-i">${icon(ic)}</div><div><h4>${h}</h4><p>${x}</p></div></li>`).join('')}</ol>
+    <div class="kwg-sec"><h3>مهام الجدار</h3><span>مهمة واحدة كل يوم</span></div>
+    <div class="nwg-tasks">${tasks.map(([img, h, x, rs]) => `<div class="nwg-task"><div class="nwg-ti" style="--img:url(art/watch/${img}.webp)"><b>${h}</b></div><div class="nwg-tb"><p>${x}</p>
+      <div class="nwg-rs">${rs.map(([r, l]) => `<div class="nwg-r" style="--img:url(art/watch/${r}.webp)"><span>${l}</span></div>`).join('')}</div></div></div>`).join('')}</div>
+    <div class="kwg-band" style="--img:url(art/watch/sight_others.webp)"><div><b>الليل مظلم ومليء بالأهوال</b><p>ما يُرى خلف الجدار لا يُنسى. فمن وقف حارساً فليبق يقظاً، ومن خرج مستطلعاً فليعد قبل أن تبتلعه الغابة المسكونة.</p></div></div>
+    <div class="kwg-sec"><h3>أسئلة شائعة</h3><span>اضغط السؤال لترى جوابه</span></div>
+    <div class="kwg-faq">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
+    <div class="kwg-end" style="--img:url(art/watch/return.webp)"><div><b>كل خدمة تنتهي</b><p>يعود الأخ من الجدار إلى عائلته وكل ما يملك. ومن خدم بشرف عاد بلقب يحمله في الممالك.</p>${nwMine() ? `<a class="btn" href="#wall">${icon('tower')} إلى الجدار</a>` : `<a class="btn" href="#articles">إلى المقالات</a>`}</div></div>`;
 }
 function nwOf(b){ if(typeof b !== 'string' || !b.startsWith('§nw:')) return null; try { return JSON.parse(b.slice(4)); } catch(e){ return null; } }
 function nwLetter(v){
