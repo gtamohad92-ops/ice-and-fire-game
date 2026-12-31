@@ -550,6 +550,55 @@
   .apane[data-p="mail"].on{position:fixed;inset:0;z-index:930;margin:0;padding:12px 16px 14px;display:flex;flex-direction:column;background:radial-gradient(1200px 500px at 50% -10%,rgba(232,196,126,.1),transparent 60%),#0f141c;direction:rtl}
   .apane[data-p="mail"].on .amfh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px} .amfh .aph{margin:0;border:0;padding:0} .amfh .btn{width:auto;margin:0}
   body.amopen{overflow:hidden}
+  /* عهد الأمان */
+  .pcx{--pc:#bcd3e6;--pc2:#e6f0f8;position:relative;margin:14px 0 18px;border-radius:18px;overflow:hidden;border:1px solid rgba(188,211,230,.28);background:radial-gradient(700px 240px at 85% -40%,rgba(188,211,230,.16),transparent 70%),linear-gradient(180deg,rgba(18,26,36,.92),rgba(11,16,23,.92))}
+  .pcx::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(255,255,255,.012) 22px 23px)}
+  .pcx.on{border-color:rgba(188,211,230,.55);box-shadow:0 0 0 1px rgba(188,211,230,.12),0 10px 40px -18px rgba(188,211,230,.45)}
+  .pchd{display:flex;align-items:center;gap:14px;padding:18px 20px 14px;border-bottom:1px solid rgba(188,211,230,.14)}
+  .pcseal{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#10202e;background:radial-gradient(circle at 35% 30%,#f4f8fb,#9fbcd3 70%,#6f8ea8);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 0 0 4px rgba(188,211,230,.12)}
+  .pcseal .ic{width:26px;height:26px}
+  .pchd h3{margin:0;padding:0;border:0;font-family:var(--fh);font-size:21px;color:var(--pc2);letter-spacing:0}
+  .pchd>div>span{display:block;font-size:13px;color:#9fb2c3;margin-top:2px}
+  .pcgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0}
+  .pcgrid>div{padding:18px 20px}
+  .pcopts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .pcopt{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:14px;border:1px solid rgba(188,211,230,.22);background:rgba(188,211,230,.05)}
+  .pcopt:last-child{border-color:rgba(188,211,230,.4);background:rgba(188,211,230,.09)}
+  .pch b{display:block;font-family:var(--fh);font-size:19px;color:var(--pc2)} .pch small{color:#8ea3b6;font-size:12px}
+  .pcp{min-height:30px;display:flex;align-items:center}
+  .pcopt .btn{margin:0;width:100%;background:linear-gradient(180deg,#d9e6f1,#a9c2d7);color:#13212d;border:0}
+  .pcopt .btn:disabled{opacity:.45;cursor:not-allowed}
+  .pcblock{margin-top:12px;padding:9px 12px;border-radius:10px;background:rgba(214,120,96,.1);border:1px solid rgba(214,120,96,.35);color:#f0c2b4;font-size:13px}
+  .pcnote{margin-top:10px;font-size:12px;color:#8193a4}
+  .pcrules{list-style:none;margin:0;padding:18px 20px;display:flex;flex-direction:column;gap:12px;border-inline-start:1px solid rgba(188,211,230,.14);background:rgba(0,0,0,.14)}
+  .pcrules li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.75;color:#c9d6e1}
+  .pcrules .ic{flex:none;width:16px;height:16px;margin-top:4px;color:var(--pc)}
+  .pcrules li:last-child{color:#e7c8bd} .pcrules li:last-child .ic{color:#d99a86}
+  .pcact{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+  .pcact.wait b{font-family:var(--fh);font-size:15px;color:#c9d6e1;font-weight:400}
+  .pclive{display:inline-flex;align-items:center;gap:8px;font-family:var(--fh);font-size:15px;color:var(--pc2)}
+  .pcdot{width:9px;height:9px;border-radius:50%;background:#9fd3b0;box-shadow:0 0 0 4px rgba(159,211,176,.18)}
+  .pccd .cdx{display:inline-flex;gap:8px} .pccd .cdx i{font-style:normal;min-width:62px;padding:8px 6px;border-radius:12px;text-align:center;background:rgba(188,211,230,.08);border:1px solid rgba(188,211,230,.22)}
+  .pccd .cdx b{display:block;font-family:var(--fh);font-size:24px;color:var(--pc2)} .pccd .cdx small{font-size:11px;color:#8ea3b6}
+  .pcact>small{color:#9fb2c3;font-size:12.5px}
+  .pcbreak{margin:4px 0 0!important;width:auto!important;color:#e9b3a2!important;border-color:rgba(214,120,96,.45)!important}
+  .pcwarn{text-align:right} .pcwarn p{margin:0 0 8px;color:var(--text)} .pcwarn ul{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px;color:#cfd8e0;line-height:1.75}
+  .pcchip{display:inline-flex;align-items:center;gap:5px;margin-inline-start:6px;padding:2px 9px 2px 10px;border-radius:999px;font-size:11.5px;font-weight:600;color:#dfeaf3;background:rgba(188,211,230,.13);border:1px solid rgba(188,211,230,.4);vertical-align:middle;white-space:nowrap}
+  .pcchip .ic{width:12px;height:12px} .pcchip.broke{color:#f1c1b2;background:rgba(214,120,96,.12);border-color:rgba(214,120,96,.45)}
+  .pcchips{margin-top:6px} .pcchips .pcchip:first-child{margin-inline-start:0}
+  .pcgate{display:flex;align-items:center;gap:12px;margin-top:10px;padding:11px 14px;border-radius:14px;border:1px dashed rgba(188,211,230,.35);background:rgba(188,211,230,.05);color:var(--text);text-decoration:none}
+  .pcgate>.ic{flex:none;width:22px;height:22px;color:#bcd3e6} .pcgate>div{flex:1;min-width:0} .pcgate b{display:block;font-family:var(--fh);font-size:14.5px;color:#e6f0f8;font-weight:400} .pcgate small{font-size:12px;color:#93a6b7}
+  .pcgate.on{border-style:solid;border-color:rgba(188,211,230,.5);background:rgba(188,211,230,.09)} .pcgo{flex:none;font-size:12.5px;color:#bcd3e6}
+  .pcgate:hover:not(.on){background:rgba(188,211,230,.09)}
+  .mletter.pcl .mhero{background:linear-gradient(135deg,rgba(188,211,230,.28),rgba(20,30,42,.9))} .mletter.pcl .crest{color:#13212d;background:radial-gradient(circle at 35% 30%,#f4f8fb,#9fbcd3 70%,#6f8ea8)}
+  .mletter.pcl.broke .mhero,.mletter.pcl.revoked .mhero{background:linear-gradient(135deg,rgba(214,120,96,.3),rgba(30,18,16,.9))}
+  .pclrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)} .pclrow small{color:var(--muted)} .pclrow b{font-family:var(--fh);font-weight:400}
+  .tk-item.peace{color:#f0c9bc} .tk-pc .ic{width:13px;height:13px;vertical-align:-2px;margin-inline-end:6px;color:#e3a08b}
+  .pcst{font-style:normal;font-size:12px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)} .pcst.bad{color:#f0b7a6;border-color:rgba(214,120,96,.45)} .pcst.ok{color:#bfe3c8;border-color:rgba(159,211,176,.45)}
+  .esa-r.pca .cdx{transform:scale(.8);transform-origin:center}
+  .pcopt .btn{white-space:nowrap;padding:0 10px}
+  @media (max-width:720px){ .pcopt .btn{font-size:14px} .pcgate{flex-wrap:wrap} .pcgate>div{flex:1 1 calc(100% - 40px)} .pcgate>.cdx{margin-inline-start:34px} .pcgrid{grid-template-columns:1fr} .pcrules{border-inline-start:0;border-top:1px solid rgba(188,211,230,.14)} .pcopts{grid-template-columns:1fr 1fr;gap:8px} .pcopt{padding:12px} .pccd .cdx i{min-width:54px} }
+
   .amthread{position:relative}
   .amnew{display:flex;align-items:center;gap:10px;margin:6px 0;color:#f1cf7e;font-size:12px;font-family:var(--fh)} .amnew::before,.amnew::after{content:'';flex:1;height:1px;background:rgba(232,196,126,.55)}
   .ambub .amrp{position:absolute;top:6px;inset-inline-end:-46px;opacity:0;border:1px solid var(--line);background:rgba(15,20,28,.9);color:#e8c47e;font:inherit;font-size:12px;padding:3px 10px;border-radius:999px;cursor:pointer;transition:opacity .15s}
@@ -2355,6 +2404,7 @@
   <div class="mkhead"><h2>سوق الجيش</h2><div class="mktr"><span>خزينتك</span><b id="mkTreasury"></b></div></div>
   <div id="resBar"></div>
   <div id="saleBanner"></div>
+  <div id="peaceBox"></div>
   <div id="tkMarket"></div>
   <div id="marketList"></div>
   <div class="msg" id="mkMsg"></div>
@@ -2514,6 +2564,7 @@
       <button data-p="estates" onclick="admPane('estates')"><i class="aic" data-ic="castle"></i><span>الإقطاعيات</span><em class="anb hidden" id="admEsN"></em></button>
       <button data-p="merc" onclick="admPane('merc')"><i class="aic" data-ic="swords"></i><span>الجماعات المرتزقة</span><em class="anb hidden" id="admMercN"></em></button>
       <button data-p="essos" onclick="admPane('essos')"><i class="aic" data-ic="ship"></i><span>التجارة مع إيسوس</span></button>
+      <button data-p="peace" onclick="admPane('peace')"><i class="aic" data-ic="shield"></i><span>عهد الأمان</span><em class="anb hidden" id="admPeaceN"></em></button>
       <button data-p="map" onclick="admPane('map')"><i class="aic" data-ic="flag"></i><span>الخريطة</span></button>
       <button data-p="push" onclick="admPane('push')"><i class="aic" data-ic="bell"></i><span>إشعارات الهاتف</span></button>
       <button data-p="prison" onclick="admPane('prison')"><i class="aic" data-ic="key"></i><span>السجون</span><em class="anb hidden" id="admPrN"></em></button>
@@ -2605,6 +2656,7 @@
    <div class="apane" data-p="merc"><h3 class="aph">الجماعات المرتزقة</h3><div class="sub">أطلق جماعاتك على من تشاء، ويصل للهدف تقرير الكشّافة قبل الهجوم</div><div id="mcBox"></div></div>
    <div class="apane" data-p="push"><h3 class="aph">إشعارات الهاتف</h3><div class="sub">من فعّل الإشعارات، وما أُرسل إلى هواتف اللاعبين</div><div id="pushBox"></div></div>
    <div class="apane" data-p="map"><h3 class="aph">الخريطة</h3><div class="sub" id="mapAdmSub">مخفية عن اللاعبين حتى تنشرها</div><div id="mapAdm"></div></div>
+   <div class="apane" data-p="peace"><h3 class="aph">عهد الأمان</h3><div class="sub">من تحت العهد الآن، ومن نقض عهده، وسجل العهود. الأسعار والمدد في الإعدادات ← عهد الأمان</div><div id="pcaBox"></div></div>
    <div class="apane" data-p="essos"><h3 class="aph">التجارة مع إيسوس</h3><div class="sub">السفن في البحر، وسجل الرحلات ونتائجها، وأرقام التجارة</div><div id="eoaBox"></div></div>
    <div class="apane" data-p="estates"><h3 class="aph">الإقطاعيات</h3><div class="sub">إقطاعيات اللاعبين وأسماؤها، والشراء والترقية والجمع وبيع الموارد</div><div id="esaBox"></div></div>
    <div class="apane" data-p="tourney"><h3 class="aph">بطولة الفرسان</h3><div class="sub">أعلن البطولة وحدد موعدها، وتابع مشاركيها ومبارزاتها وسجلها</div><div id="tnaBox"></div></div>
@@ -2704,6 +2756,11 @@ let PV = null;
     if(r.error || x.error || !x.data || !x.data.length) return r;
     const sys = x.data.map((l, k) => ({ id: 'sys' + k, mine: true, sys: l.src, created_at: l.created_at, body: '§sys:' + JSON.stringify(l) }));
     return { data: (r.data || []).concat(sys).sort((p, q) => new Date(p.created_at) - new Date(q.created_at)), error: null }; });
+  if(!PV && n !== 'peace_break') return _rpc(n, a).then(async r => {
+    if(!r || !r.error || !/PEACE_BREAK/.test(r.error.message || '')) return r;
+    if(!(await peaceBreakAsk())) return { data: null, error: { message: 'بقي عهد الأمان قائماً، ولم يتحرك جيشك' } };
+    const b = await _rpc('peace_break', {}); if(b.error) return b;
+    MYPEACE = null; PEACE.at = 0; return _rpc(n, a); });
   if(PV){ if(n in PV) return Promise.resolve({ data: PV[n], error: null });
   if(/^(propose_decree|vote_decree|cancel_decree|feast_attend|king_pardon|king_set_hand|king_kw_honor|kw_|mark_)/.test(n)) return Promise.resolve({ data: null, error: { message: 'هذه معاينة للمشاهدة فقط' } }); } return _rpc(n, a); }; }
 
@@ -4114,6 +4171,7 @@ function admPane(p){
   if(p === 'treas') loadAdminTreas();
   if(p === 'threats'){ loadThreatReports(); if(CHATN.threats){ CHATN.threats = 0; sb.rpc('admin_chat_seen', { p_kind: 'threats', p_a: null }).then(() => updateAdmBadges()); } }
   if(p === 'essos') loadAdminEssos();
+  if(p === 'peace') loadAdminPeace();
   if(p === 'map') loadMapAdmin();
   if(p === 'push') loadAdminPush();
   if(p === 'merc') loadMerc();
@@ -4510,7 +4568,7 @@ function unitArt(code, fam, nameHtml, ownHtml){
 }
 async function loadMarket(){
   const adm = me && me.is_admin;
-  loadTkMarket();
+  loadTkMarket(); renderPeaceBox().then(() => { if(PC_SCROLL){ PC_SCROLL = 0; const s = $('peaceSec'); if(s) s.scrollIntoView({ behavior:'smooth', block:'start' }); } });
   await Promise.all([loadUnits(), refreshMe(), sigilColors(), loadSale(), adm ? null : loadRes(), loadWatch()]);
   document.querySelector('#v-market .mktr').classList.toggle('hidden', !!adm);
   $('resBar').innerHTML = adm ? '<div class="mkfam"><span class="hint" style="margin:0">هذا ما يراه اللاعبون في السوق. تحت كل وحدة: كم يملك منها اللاعبون جميعاً.</span><label>اعرض بألوان<select id="mkFam" onchange="try{localStorage.setItem(\'mkFam\',this.value)}catch(e){};loadMarket()"></select></label></div>' : resBarHtml();
@@ -4565,16 +4623,93 @@ async function loadWar(){
   await loadUnits();
   const { data: army } = await sb.from('armies').select('*').eq('user_id', me.id);
   $('warAtk').textContent = armyPower(army).atk.toLocaleString('ar');
-  const [{ data }] = await Promise.all([sb.rpc('battle_targets'), loadAtk()]);
+  const [{ data }] = await Promise.all([sb.rpc('battle_targets'), loadAtk(), loadPeace(true)]);
   targets = data || [];
   renderTargets();
 }
+// ===== عهد الأمان =====
+let MYPEACE = null; const PEACE = { active: {}, broke: {}, at: 0 };
+async function loadPeace(force){
+  if(!force && Date.now() - PEACE.at < 60000) return PEACE;
+  const { data } = await sb.rpc('peace_public'); if(data){ PEACE.active = data.active || {}; PEACE.broke = data.broke || {}; PEACE.at = Date.now(); }
+  return PEACE;
+}
+function peaceOf(id){ const e = PEACE.active[id]; return e && new Date(e) > Date.now() ? e : null; }
+function brokeOf(id){ const e = PEACE.broke[id]; return e && new Date(e) > Date.now() ? e : null; }
+function peaceLeft(to){ const m = Math.max(1, Math.ceil((new Date(to) - Date.now()) / 60000)), h = Math.floor(m / 60), r = m % 60;
+  const ar = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : n % 100 >= 3 && n % 100 <= 10 ? arN(n) + ' ' + few : arN(n) + ' ' + many;
+  return h ? ar(h, 'ساعة', 'ساعتين', 'ساعات', 'ساعة') + (r ? ' و' + ar(r, 'دقيقة', 'دقيقتين', 'دقائق', 'دقيقة') : '') : ar(m, 'دقيقة', 'دقيقتين', 'دقائق', 'دقيقة'); }
+function peaceChip(id){ const e = peaceOf(id), b = brokeOf(id);
+  return (e ? `<span class="pcchip" title="عهد الأمان يحميه، وينتهي بعد ${peaceLeft(e)}">${icon('shield')}تحت عهد الأمان</span>` : '')
+    + (b ? `<span class="pcchip broke" title="نقض عهد الأمان قبل انتهائه">${icon('shield')}ناقض العهد</span>` : ''); }
+async function loadMyPeace(){ const { data } = await sb.rpc('peace_state'); MYPEACE = data; return data; }
+async function peaceBreakAsk(){
+  const p = MYPEACE || await loadMyPeace().catch(() => null), e = p && p.active ? p.active.ends_at : null;
+  return await uiModal({ title: 'أنت تحت عهد الأمان', iconName: 'shield',
+    sub: e ? 'يبقى من عهدك ' + peaceLeft(e) : '',
+    html: `<div class="pcwarn"><p>إن تحرك جيشك الآن نقضتَ عهدك، وترتب على ذلك:</p><ul>
+      <li>يسقط العهد فوراً، ولا يُرد ثمنه.</li>
+      <li>لا يُختم لك عهد جديد قبل ${peaceHours(p ? p.break_cool_h : 72)}.</li>
+      <li>يُعلن نقضك في أخبار الممالك، ويبقى وسم «ناقض العهد» على بطاقتك ${peaceHours(p ? p.tag_h : 48)}.</li></ul></div>`,
+    buttons: [{ label: 'أبقِ على العهد', value: false, kind: 'ghost' }, { label: 'انقض العهد', value: true, kind: 'danger' }] });
+}
+function peaceHours(h){ h = Number(h) || 0; if(h % 24 === 0 && h >= 24){ const d = h / 24; return d === 1 ? 'يوم' : d === 2 ? 'يومين' : d <= 10 ? arN(d) + ' أيام' : arN(d) + ' يوماً'; }
+  return h === 1 ? 'ساعة' : h === 2 ? 'ساعتين' : h <= 10 ? arN(h) + ' ساعات' : arN(h) + ' ساعة'; }
+async function renderPeaceBox(){
+  const box = $('peaceBox'); if(!box) return;
+  if(!me || me.is_admin){ box.innerHTML = ''; return; }
+  const p = await loadMyPeace(); if(!p || !p.on){ box.innerHTML = ''; return; }
+  const rules = `<ul class="pcrules"><li>${icon('shield')}<span>لا يهاجمك أحد ولا يهاجم قلعتك، ولا تصيبك الحملات ولا المرتزقة ولا التهديدات</span></li>
+      <li>${icon('swords')}<span>ولا تهاجم أنت أحداً. وإن هاجمت نقضتَ عهدك</span></li>
+      <li>${icon('flag')}<span>من نقض عهده خسر ثمنه، ومُنع من عهد جديد ${peaceHours(p.break_cool_h)}، وأُعلن نقضه في أخبار الممالك</span></li></ul>`;
+  let body;
+  if(p.active){
+    body = `<div class="pcact"><div class="pclive"><span class="pcdot"></span>العهد قائم</div><div class="pccd">${cdx(p.active.ends_at, 'peace')}</div>
+        <small>خُتم لك عهد ${p.active.hours == 12 ? '12 ساعة' : '24 ساعة'}، وينتهي ${new Date(p.active.ends_at).toLocaleString('ar', { weekday:'long', hour:'numeric', minute:'2-digit' })}</small>
+        <button type="button" class="btn ghost small pcbreak" onclick="peaceBreakNow()">انقض العهد</button></div>`;
+  } else if(p.next_at){
+    body = `<div class="pcact wait"><b>تستطيع أن تختم عهداً جديداً بعد</b><div class="pccd">${cdx(p.next_at, 'peace')}</div></div>`;
+  } else {
+    body = `<div class="pcopts">${[[12, p.p12, 'نصف يوم'], [24, p.p24, 'يوم كامل']].map(([h, pr, l]) => `<div class="pcopt">
+        <div class="pch"><b>${h == 12 ? '12 ساعة' : '24 ساعة'}</b><small>${l}</small></div><div class="pcp">${coinsHtml(pr)}</div>
+        <button type="button" class="btn" ${p.block || me.treasury_stars < pr ? 'disabled' : ''} onclick="peaceBuy(${h})">اختم العهد</button></div>`).join('')}</div>
+      ${p.block ? `<div class="pcblock">${esc(p.block)}</div>` : ''}
+      <div class="pcnote">بعد انتهاء العهد تنتظر ${peaceHours(p.cool_h)} قبل أن تختم عهداً جديداً</div>`;
+  }
+  box.innerHTML = `<section class="pcx ${p.active ? 'on' : ''}" id="peaceSec"><div class="pchd"><span class="pcseal">${icon('shield')}</span><div><h3>عهد الأمان</h3><span>هدنة تختمها لنفسك، فتضع جيشك وقلعتك في مأمن مدة تختارها</span></div></div>
+    <div class="pcgrid"><div>${body}</div>${rules}</div></section>`;
+}
+async function peaceBuy(h){
+  const p = MYPEACE || {}, pr = h == 12 ? p.p12 : p.p24;
+  const ok = await uiModal({ title: 'ختم عهد الأمان', iconName: 'shield', sub: (h == 12 ? '12 ساعة' : '24 ساعة') + ' مقابل ' + formatCoins(pr),
+    html: `<div class="pcwarn"><p>طوال مدة العهد:</p><ul><li>لا يهاجمك أحد ولا يهاجم قلعتك.</li><li>ولا تهاجم أنت أحداً، فإن هاجمت نقضتَ عهدك وخسرت ثمنه.</li><li>ولا يُرد ثمن العهد بعد ختمه.</li></ul></div>`,
+    buttons: [{ label: 'إلغاء', value: false, kind: 'ghost' }, { label: 'اختم العهد', value: true }] });
+  if(!ok) return;
+  const { error } = await sb.rpc('peace_buy', { p_hours: h });
+  if(error){ uiAlert(cleanErr(error), 'تعذّر ختم العهد'); return; }
+  PEACE.at = 0; await Promise.all([refreshMe(), loadPeace(true)]);
+  if($('mkTreasury')) $('mkTreasury').innerHTML = coinsHtml(me.treasury_stars);
+  await renderPeaceBox(); toast('خُتم لك عهد الأمان');
+}
+async function peaceBreakNow(){
+  if(!(await peaceBreakAsk())) return;
+  const { error } = await sb.rpc('peace_break', {});
+  if(error){ uiAlert(cleanErr(error), 'تعذّر'); return; }
+  PEACE.at = 0; await loadPeace(true); renderPeaceBox();
+}
+function peaceGate(){
+  const p = MYPEACE; if(!p || !p.on || (me && me.is_admin)) return '';
+  if(p.active) return `<div class="pcgate on">${icon('shield')}<div><b>أنت تحت عهد الأمان</b><small>لا يهاجمك أحد. وإن هاجمت نقضتَ عهدك</small></div>${cdx(p.active.ends_at, 'war')}</div>`;
+  if(p.next_at) return '';
+  return `<a class="pcgate" href="#market" onclick="PC_SCROLL=1">${icon('shield')}<div><b>احمِ نفسك بعهد الأمان</b><small>هدنة تختمها لنفسك من السوق، فلا يهاجمك أحد مدة تختارها</small></div><span class="pcgo">إلى السوق ←</span></a>`;
+}
+let PC_SCROLL = 0;
 function renderTargets(){
   const q = $('warSearch').value.trim();
   const list = targets.filter(t => !q || [t.username, t.family, t.region].some(v => (v||'').includes(q)));
   $('targetsList').innerHTML = list.length ? list.map(t => `
-    <div class="row"><span>${sigilByName(t.family)}<b style="color:var(--gold2)">${esc(t.username)}</b>${kb(t.id)} <span class="meta">· ${esc(t.family||'')} · ${esc(t.region||'')} · دفاع تقريبي ${Number(t.defense).toLocaleString('ar')}</span></span>
-    ${t.protected ? '<span class="badge">محمي (جديد)</span>' : atkWait(t.id) ? `<span class="cdchip">تهاجمه بعد ${cdx(atkWait(t.id), 'war')}</span>` : `<button class="btn small" onclick="attack('${t.id}')">${icon('swords')} هجوم</button>`}</div>`).join('')
+    <div class="row"><span>${sigilByName(t.family)}<b style="color:var(--gold2)">${esc(t.username)}</b>${kb(t.id)}${brokeOf(t.id) ? `<span class="pcchip broke">${icon('shield')}ناقض العهد</span>` : ''} <span class="meta">· ${esc(t.family||'')} · ${esc(t.region||'')} · دفاع تقريبي ${Number(t.defense).toLocaleString('ar')}</span></span>
+    ${t.protected ? '<span class="badge">محمي (جديد)</span>' : peaceOf(t.id) ? `<span class="pcchip" title="ينتهي عهده بعد ${peaceLeft(peaceOf(t.id))}">${icon('shield')}تحت عهد الأمان</span>` : atkWait(t.id) ? `<span class="cdchip">تهاجمه بعد ${cdx(atkWait(t.id), 'war')}</span>` : `<button class="btn small" onclick="attack('${t.id}')">${icon('swords')} هجوم</button>`}</div>`).join('')
     : '<div class="empty">لا توجد أهداف</div>';
 }
 function lossesText(l){
@@ -4590,13 +4725,13 @@ async function attack(id){
   loadWar();
 }
 let ATK = null;
-async function loadAtk(where){ const { data } = await sb.rpc('attack_state'); ATK = data; renderGate(where); }
+async function loadAtk(where){ const [{ data }] = await Promise.all([sb.rpc('attack_state'), me && !me.is_admin ? loadMyPeace() : null]); ATK = data; renderGate(where); }
 function atkWait(id){ const u = ATK && ATK.targets && ATK.targets[id]; return u && new Date(u) > Date.now() ? u : null; }
 function cdx(to, done){ return `<span class="cdx" data-cd="${to}" data-done="${done || ''}">${cdxIn(to)}</span>`; }
 function cdxIn(to){ const s = Math.max(0, Math.floor((new Date(to) - Date.now()) / 1000)), z = n => String(n).padStart(2, '0');
   return [[Math.floor(s / 3600), 'ساعة'], [Math.floor(s % 3600 / 60), 'دقيقة'], [s % 60, 'ثانية']].map(([n, l]) => `<i><b>${z(n)}</b><small>${l}</small></i>`).join(''); }
 setInterval(() => { const fire = new Set(); document.querySelectorAll('.cdx[data-cd]').forEach(e => { if(!e.offsetParent) return; if(new Date(e.dataset.cd) <= Date.now()){ e.removeAttribute('data-cd'); if(e.dataset.done) fire.add(e.dataset.done); } else e.innerHTML = cdxIn(e.dataset.cd); });
-  fire.forEach(k => { if(k === 'war') loadWar(); else if(k === 'castles') loadCastles(); else if(k === 'write') loadArtGate(); else if(k === 'estates') loadEstates(); else if(k === 'essos') loadEssos(); else if(k === 'merc') sb.rpc('merc_check').then(() => { if($('mcBox') && $('mcBox').offsetParent) loadMerc(); updateUnread(); }); else if(k === 'court') renderCourt(); else if(k === 'kwar') loadKwar(); }); }, 1000);
+  fire.forEach(k => { if(k === 'peacea'){ if($('pcaBox') && $('pcaBox').offsetParent) loadAdminPeace(); } else if(k === 'peace'){ PEACE.at = 0; renderPeaceBox(); } else if(k === 'war') loadWar(); else if(k === 'castles') loadCastles(); else if(k === 'write') loadArtGate(); else if(k === 'estates') loadEstates(); else if(k === 'essos') loadEssos(); else if(k === 'merc') sb.rpc('merc_check').then(() => { if($('mcBox') && $('mcBox').offsetParent) loadMerc(); updateUnread(); }); else if(k === 'court') renderCourt(); else if(k === 'kwar') loadKwar(); }); }, 1000);
 function renderGate(where){
   const box = $(where === 'castle' ? 'castleGate' : 'warGate'); if(!box || !ATK) return;
   const left = Math.max(0, ATK.max - ATK.used), done = where === 'castle' ? 'castles' : 'war';
@@ -4604,7 +4739,7 @@ function renderGate(where){
   box.innerHTML = `<div class="gate ${rs || nx ? 'wait' : ''}"><span class="gate-i">${icon('swords')}</span><div class="gate-t">
       <b>${rs ? 'انتهت هجماتك اليوم' : nx ? 'هجمتك التالية بعد' : 'جيشك جاهز للهجوم'}</b>
       <small>${rs ? 'تتجدد هجماتك بعد هذا الوقت' : `بقي لك ${arN(left)} من ${arN(ATK.max)} هجمات اليوم`}</small></div>
-      ${rs ? cdx(rs, done) : nx ? cdx(nx, done) : ''}</div>`;
+      ${rs ? cdx(rs, done) : nx ? cdx(nx, done) : ''}</div>${peaceGate()}`;
 }
 async function renderWLock(){
   const box = $('wLockBox'); if(!box) return;
@@ -4684,7 +4819,7 @@ function rgsTot(){ let s = 0; document.querySelectorAll('.rgsr input').forEach(i
 async function loadCastles(){
   await Promise.all([loadUnits(), loadTitles(true), sigilColors()]);
   const pl = me && !me.is_admin, none = Promise.resolve({ data: null });
-  if(pl) await loadAtk('castle');
+  if(pl) await Promise.all([loadAtk('castle'), loadPeace(true)]);
   const [{ data, error }, { data: rules }, { data: crules }, { data: camps }, , { data: rgs }] = await Promise.all([sb.rpc('castles_list'), pl ? sb.rpc('castle_rules') : none, sb.rpc('campaign_rules'), pl ? sb.rpc('my_campaigns') : none, loadTitles(), sb.rpc('royal_garrisons')]);
   RGAR = rgs || {};
   CAMPR = crules || CAMPR; MYCAMPS = camps || [];
@@ -4713,7 +4848,7 @@ function renderCastles(){
       if(me && !me.is_admin){
         if(c.mine && c.holder_id !== me.id && !iHold) btn = `<button class="btn small ghost" onclick="claimCastle(${c.id})">تولّي الحماية</button>`;
         else if(c.holder_id === me.id) btn = `<button class="btn small ghost" onclick="releaseCastle()">التخلي عن السيادة</button>`;
-        else if(!c.mine && myCastles < (CRULES ? CRULES.cap : 2)) btn = (underCamp(c.id) || myGathering() ? '' : `<button class="btn small ghost" onclick="declareCampaign(${c.id})">${icon('flag')} حملة</button>`) + (c.holder_id && atkWait(c.holder_id) ? `<span class="cdchip">تهاجم سيدها بعد ${cdx(atkWait(c.holder_id), 'castles')}</span>` : `<button class="btn small" onclick="attackCastle(${c.id})">${icon('swords')} هجوم</button>`);
+        else if(!c.mine && myCastles < (CRULES ? CRULES.cap : 2)) btn = (underCamp(c.id) || myGathering() ? '' : `<button class="btn small ghost" onclick="declareCampaign(${c.id})">${icon('flag')} حملة</button>`) + (c.holder_id && peaceOf(c.holder_id) ? `<span class="pcchip" title="ينتهي عهده بعد ${peaceLeft(peaceOf(c.holder_id))}">${icon('shield')}سيدها تحت عهد الأمان</span>` : c.holder_id && atkWait(c.holder_id) ? `<span class="cdchip">تهاجم سيدها بعد ${cdx(atkWait(c.holder_id), 'castles')}</span>` : `<button class="btn small" onclick="attackCastle(${c.id})">${icon('swords')} هجوم</button>`);
         else if(!c.mine) btn = `<button class="btn small ghost locked" onclick="whyNoAttack()" title="لماذا لا أستطيع الهجوم؟">${icon('key')} هجوم</button>`;
         if(c.mine && HCM) btn = `<div class="cbtns"><button class="btn small ghost" onclick="hcmOpen(${c.id}, this)">${icon('crown')} تعيين الحامي</button>${btn}</div>`;
         if(c.mine && me.id === KING_ID) btn = `<div class="cbtns"><button class="btn small ghost royalb" onclick="kingSend(${c.id})">${icon('crown')} أرسل جنوداً</button>${btn}</div>`;
@@ -5677,6 +5812,16 @@ function mcLetter(m){
     ${m.k === 'warn' ? `<div class="eorow"><div><small>قوام الجماعة</small><div class="mcus">${mcUnits(m.units)}</div></div>${m.strike_at && new Date(m.strike_at) > Date.now() ? `<div><small>تصل بعد</small>${cdx(m.strike_at, 'merc')}</div>` : ''}</div>` : ''}
     ${m.k === 'raid' || m.k === 'repel' ? `<div class="eorow"><div><small>قوة الجماعة</small><b>${arN(m.atk)}</b></div><div><small>قوة جيشنا</small><b>${arN(m.def)}</b></div></div>
       <div class="eorow"><div><small>خسرنا من الجنود</small><div class="mcus">${mcUnits(m.lost_units) || '<span class="meta">لا شيء</span>'}</div></div><div><small>خسرنا من الموارد</small><div class="eocs">${mcRes(m.lost_res) || '<span class="meta">لا شيء</span>'}</div></div></div>` : ''}</div></article>`; }
+function pcOf(b){ if(typeof b !== 'string' || !b.startsWith('§peace:')) return null; try { return JSON.parse(b.slice(7)); } catch(e){ return null; } }
+function pcLetter(v){
+  const T = { buy: ['خُتم لك عهد الأمان', 'عهد ' + (v.hours == 12 ? '12 ساعة' : '24 ساعة')], end: ['انتهى عهد الأمان', 'انقضت مدته'], broke: ['نُقض عهد الأمان', 'سقط قبل موعده'], revoked: ['أُسقط عهد الأمان', 'بأمر المايستر الأكبر'] }[v.k] || ['عهد الأمان', ''];
+  const tx = v.k === 'buy' ? `خُتم لك عهد الأمان مدة ${v.hours == 12 ? '12 ساعة' : '24 ساعة'}، فلا يهاجمك أحد ولا يهاجم قلعتك حتى ينقضي.\n\nوطوال مدته لا تهاجم أنت أحداً. فإن هاجمت نقضتَ عهدك، فسقط ولم يُرد ثمنه، ومُنعت من عهد جديد ${peaceHours(v.break_h)}، وأُعلن نقضك في أخبار الممالك.`
+    : v.k === 'end' ? `انقضت مدة عهد الأمان، فعاد جيشك وقلعتك إلى ساحة القتال، وعاد لك أن تهاجم.\n\nوتستطيع أن تختم عهداً جديداً من السوق بعد ${peaceHours(v.cool_h)}.`
+    : v.k === 'broke' ? `نقضتَ عهد الأمان قبل انقضاء مدته، فسقط العهد ولم يُرد ثمنه.\n\nولا يُختم لك عهد جديد قبل ${peaceHours(v.break_h)}، وأُعلن نقضك في أخبار الممالك، ويبقى وسم «ناقض العهد» على بطاقتك ${peaceHours(v.tag_h)}.`
+    : `أسقط المايستر الأكبر عهد الأمان الذي خُتم لك، فعاد جيشك وقلعتك إلى ساحة القتال.`;
+  return `<article class="mletter pcl ${v.k}"><div class="mhero mlh"><div class="crest">${icon('shield')}</div><div><b>${T[0]}</b><div class="msub">${T[1]}</div></div></div>
+    <div class="mlb"><div class="mtx">${esc(tx)}</div>${v.k === 'buy' && v.ends_at ? `<div class="pclrow"><small>ينتهي العهد</small><b>${new Date(v.ends_at).toLocaleString('ar', { weekday:'long', day:'numeric', month:'long', hour:'numeric', minute:'2-digit' })}</b></div>` : ''}${v.k === 'buy' && v.price ? `<div class="pclrow"><small>ثمن العهد</small><b>${coinsHtml(v.price)}</b></div>` : ''}</div></article>`;
+}
 function eoOf(b){ if(typeof b !== 'string' || !b.startsWith('§essos:')) return null; try { return JSON.parse(b.slice(7)); } catch(e){ return null; } }
 function eoCargo(c){ return ['wood','grain','iron','horses'].filter(k => Number((c || {})[k]) > 0).map(k => `<span class="eoc">${resImg(k)}<b>${arN(c[k])}</b></span>`).join(''); }
 function eoLetter(v){ const ok = v.k === 'safe';
@@ -5697,7 +5842,7 @@ function lordLetter(f){
 const SYS_SRC = { tourney: ['trophy', 'قيّم المباريات'], gold: ['shield', 'قائد العباءات الذهبية'], war: ['swords', 'المجلس الحربي'], merc: ['swords', 'قائد الجيش'] };
 function amWho(m){ if(m.sys){ const s = SYS_SRC[m.sys] || ['mail', '']; return `<span class="amwho amsys">${icon(s[0])}${s[1]} <small>رسالة وصلت اللاعب</small></span>`; } return `<span class="amwho">${maesterMark()}المايستر الأكبر${dmDelBtn(m.id)}</span>`; }
 function dmCard(b, mine){ if(typeof b === 'string' && b.startsWith('§sys:')){ try{ const l = JSON.parse(b.slice(5)); const mc = mcOf(l.body); if(mc) return mcLetter(mc) + `<small class="amsyss">${l.seen ? 'قرأها' : 'لم يقرأها بعد'}</small>`; return `<div class="amsysb"><b>${esc(l.title || '')}</b><div>${esc(l.body || '').replace(/\n/g, '<br>')}</div><small>${l.seen ? 'قرأها' : 'لم يقرأها بعد'}</small></div>`; }catch(e){} }
-  const cp = capOf(b); if(cp) return capLetter(cp); const g = giftOf(b); if(g && g.best) return bestLetter(g); if(g) return giftBubble(g, mine); const f = fallOf(b); if(f) return fallLetter(f); const l = lordOf(b); if(l) return lordLetter(l); const sl = saleOf(b); if(sl) return saleLetter(sl); const eo = eoOf(b); if(eo) return eoLetter(eo); const mc = mcOf(b); if(mc) return mcLetter(mc); const kd = kdOf(b); if(kd) return kdLetter(kd); return esc(b); }
+  const cp = capOf(b); if(cp) return capLetter(cp); const g = giftOf(b); if(g && g.best) return bestLetter(g); if(g) return giftBubble(g, mine); const f = fallOf(b); if(f) return fallLetter(f); const l = lordOf(b); if(l) return lordLetter(l); const sl = saleOf(b); if(sl) return saleLetter(sl); const eo = eoOf(b); if(eo) return eoLetter(eo); const pc = pcOf(b); if(pc) return pcLetter(pc); const mc = mcOf(b); if(mc) return mcLetter(mc); const kd = kdOf(b); if(kd) return kdLetter(kd); return esc(b); }
 function fallLetter(f){
   return `<article class="mletter fall" style="--grad:${gradFor(f.family)};--fallimg:url(art/fall/${f.family}.webp)"><div class="mhero mlh mimg fallimg"><div class="crest"><img src="sigils/${f.family}.webp" alt="" onerror="this.remove()"></div><div><b>انهار التحالف</b><div class="msub">${esc(f.name)}</div></div></div>
     <div class="mlb"><h4>سقطت ${esc(f.castle)}</h4><div class="mtx">سقط مقرّ العائلة ${esc(f.castle)}${f.by ? ' بيد ' + esc(f.by) : ''}، فانهار معه تحالف «${esc(f.name)}».\n\nولا يقوم التحالف من جديد إلا إذا استعادت العائلة مقرّها، وافتتحه سيدها مرة أخرى.</div></div></article>`;
@@ -6893,6 +7038,26 @@ async function pushGenKeys(){
 }
 async function pushRegen(){ const ok = await uiModal({ title:'توليد مفاتيح جديدة', iconName:'bell', text:'سيتوقف وصول الإشعارات إلى كل الأجهزة حتى يفعّلها كل لاعب من جديد، وتحتاج إلى وضع المفتاحين الجديدين في Supabase. هل تريد المتابعة؟', buttons:[{ label:'إلغاء', value:false, kind:'ghost' }, { label:'ولّد المفاتيح', value:true }] }); if(ok) pushGenKeys(); }
 async function pushTest(){ const { error } = await sb.rpc('admin_push_test'); uiModal({ title: error ? 'تعذر الإرسال' : 'أُرسل الإشعار', iconName:'bell', text: error ? cleanErr(error) : 'سيصل إلى جهازك خلال ثوانٍ.', buttons:[{ label:'حسناً', value:true }] }); setTimeout(loadAdminPush, 4000); }
+async function loadAdminPeace(){
+  const box = $('pcaBox'); if(!box) return;
+  const [{ data: d, error }] = await Promise.all([sb.rpc('admin_peace'), sigilColors()]);
+  if(error){ box.innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
+  const s = d.stats || {}, nm = (u, n, f) => `<a class="esa-u" href="javascript:void(0)" onclick="adminPlayer('${u}')">${medal(f, 26)}<b>${esc(n)}</b></a>`;
+  const st = { expired: ['انقضى', ''], broken: ['نقضه', 'bad'], revoked: ['أسقطته', 'bad'], active: ['قائم', 'ok'] };
+  const n = (d.active || []).length, b = $('admPeaceN'); if(b){ b.textContent = n; b.classList.toggle('hidden', !n); }
+  box.innerHTML = `<div class="eost">${[[n, 'تحت العهد الآن'], [s.bought, 'عهد خُتم هذا الأسبوع'], [s.broken, 'عهد نُقض هذا الأسبوع']].map(([v, l]) => `<div><b>${arN(v || 0)}</b><small>${l}</small></div>`).join('')}<div><b>${coinsHtml(s.income || 0)}</b><small>دُفع ثمناً للعهود هذا الأسبوع</small></div></div>
+    <div class="tnsec"><h3>تحت العهد الآن</h3><span>${arN(n)} لاعب</span></div>
+    ${n ? `<div class="esal">${d.active.map(a => `<div class="esa-r pca">${nm(a.user_id, a.name, a.family)}<div class="esa-n"><b>عهد ${a.hours == 12 ? '12 ساعة' : '24 ساعة'}</b><small>خُتم ${agoAr(a.started_at)} · ${formatCoins(a.price)}</small></div>${cdx(a.ends_at, 'peacea')}<button type="button" class="btn small ghost danger" onclick="peaceRevoke(${a.id}, '${esc(a.name).replace(/'/g, '')}')">أسقط العهد</button></div>`).join('')}</div>` : '<div class="empty">لا أحد تحت عهد الأمان الآن</div>'}
+    <div class="tnsec"><h3>سجل العهود</h3><span>آخر 150 عهداً</span></div>
+    ${(d.hist || []).length ? `<div class="esal">${d.hist.map(a => `<div class="esa-r pca ${a.status}">${nm(a.user_id, a.name, a.family)}<div class="esa-n"><b>عهد ${a.hours == 12 ? '12 ساعة' : '24 ساعة'}</b><small>خُتم ${new Date(a.started_at).toLocaleString('ar', { day:'numeric', month:'long', hour:'numeric', minute:'2-digit' })} · ${formatCoins(a.price)}${a.status === 'broken' ? ' · نقضه بعد ' + peaceLeftBetween(a.started_at, a.ended_at) : ''}</small></div><em class="pcst ${(st[a.status] || ['', ''])[1]}">${(st[a.status] || [a.status])[0]}</em></div>`).join('')}</div>` : '<div class="empty">لم يُختم عهد بعد</div>'}`;
+}
+function peaceLeftBetween(a, b){ const m = Math.max(1, Math.round((new Date(b) - new Date(a)) / 60000)); return m >= 60 ? arN(Math.floor(m / 60)) + ' س ' + (m % 60 ? arN(m % 60) + ' د' : '') : arN(m) + ' د'; }
+async function peaceRevoke(id, name){
+  if(!(await uiConfirm('يسقط عهد الأمان عن ' + name + ' فوراً، فيعود قابلاً للهجوم، وتصله رسالة بذلك. ولا يُرد له ثمن العهد، ولا يُعد ناقضاً له.', 'أسقط العهد', 'أسقط العهد'))) return;
+  const { error } = await sb.rpc('admin_peace_revoke', { p_id: id });
+  if(error){ uiAlert(cleanErr(error), 'تعذّر'); return; }
+  loadAdminPeace();
+}
 async function loadAdminEssos(){
   const box = $('eoaBox'); if(!box) return;
   const [{ data: d, error }] = await Promise.all([sb.rpc('admin_essos'), sigilColors()]);
@@ -7919,7 +8084,7 @@ async function openThread(other){
     sb.rpc('my_threads'), sb.from('profiles').select('family_code').eq('id', other).maybeSingle()]);
   const t = (threads||[]).find(x => x.other_id === other);
   $('thHead').innerHTML = avatar('player', pr?.family_code) + `<b>${esc(t ? t.other_name : '')}</b>${kb(other)}`;
-  $('thMsgs').innerHTML = (msgs||[]).map(m => lordOf(m.body) || fallOf(m.body) || saleOf(m.body) || kdOf(m.body) || eoOf(m.body) || mcOf(m.body) ? `<div class="dmcw">${dmCard(m.body, false)}</div>` : `<div class="bubble ${m.from_id===me.id?'me':'them'}${giftOf(m.body) || fallOf(m.body) || lordOf(m.body) ? ' gift' : ''}">${dmCard(m.body, m.from_id===me.id)}<small>${new Date(m.created_at).toLocaleString('ar')}${m.from_id!==me.id ? ` · <a href="#" style="color:var(--muted)" onclick="reportMsg(${m.id});return false">إبلاغ</a>` : ''}</small></div>`).join('');
+  $('thMsgs').innerHTML = (msgs||[]).map(m => lordOf(m.body) || fallOf(m.body) || saleOf(m.body) || kdOf(m.body) || eoOf(m.body) || pcOf(m.body) || mcOf(m.body) ? `<div class="dmcw">${dmCard(m.body, false)}</div>` : `<div class="bubble ${m.from_id===me.id?'me':'them'}${giftOf(m.body) || fallOf(m.body) || lordOf(m.body) ? ' gift' : ''}">${dmCard(m.body, m.from_id===me.id)}<small>${new Date(m.created_at).toLocaleString('ar')}${m.from_id!==me.id ? ` · <a href="#" style="color:var(--muted)" onclick="reportMsg(${m.id});return false">إبلاغ</a>` : ''}</small></div>`).join('');
   thBottom(); $('thMsg').textContent = '';
   await sb.rpc('mark_thread_read', { p_other: other }); updateUnread();
 }
@@ -8124,7 +8289,7 @@ async function openMaester(){
     $('thReply').classList.remove('hidden'); $('giftBtn').classList.add('hidden');
     $('thBody').placeholder = 'اكتب رسالتك إلى المايستر الأكبر: سؤال، اقتراح، أو شكوى…';
     $('thMsgs').innerHTML = tabs + `<div class="msnote">${maesterMark()}<div><b>مراسلة خاصة</b><span>لا يقرأ هذه الرسائل أحد غير المايستر الأكبر. يمكنك أن ترسل حتى 10 رسائل في اليوم.</span></div></div>`
-      + ((mail||[]).map(m => lordOf(m.body) || fallOf(m.body) || saleOf(m.body) || kdOf(m.body) || eoOf(m.body) || mcOf(m.body) ? `<div class="dmcw">${dmCard(m.body, m.mine)}</div>` : `<div class="bubble ${m.mine ? 'me' : 'them ms'}${giftOf(m.body) || fallOf(m.body) || lordOf(m.body) ? ' gift' : ''}">${m.mine || lordOf(m.body) || fallOf(m.body) || saleOf(m.body) || kdOf(m.body) || eoOf(m.body) || mcOf(m.body) ? '' : '<b class="msby">المايستر الأكبر</b>'}${mqTag(m)}${dmCard(m.body, m.mine)}<small>${new Date(m.created_at).toLocaleString('ar')}</small></div>`).join('') || '<div class="empty" style="padding:18px">لم تراسل المايستر الأكبر بعد. اكتب رسالتك في الأسفل.</div>');
+      + ((mail||[]).map(m => lordOf(m.body) || fallOf(m.body) || saleOf(m.body) || kdOf(m.body) || eoOf(m.body) || pcOf(m.body) || mcOf(m.body) ? `<div class="dmcw">${dmCard(m.body, m.mine)}</div>` : `<div class="bubble ${m.mine ? 'me' : 'them ms'}${giftOf(m.body) || fallOf(m.body) || lordOf(m.body) ? ' gift' : ''}">${m.mine || lordOf(m.body) || fallOf(m.body) || saleOf(m.body) || kdOf(m.body) || eoOf(m.body) || pcOf(m.body) || mcOf(m.body) ? '' : '<b class="msby">المايستر الأكبر</b>'}${mqTag(m)}${dmCard(m.body, m.mine)}<small>${new Date(m.created_at).toLocaleString('ar')}</small></div>`).join('') || '<div class="empty" style="padding:18px">لم تراسل المايستر الأكبر بعد. اكتب رسالتك في الأسفل.</div>');
     thBottom();
   }
   updateUnread();
@@ -8422,7 +8587,7 @@ function approvedArtsHtml(rows){
 }
 async function playerCard(id, pub){
   if(me && me.is_admin && !pub) return adminPlayer(id);
-  const [{ data: p }, arts] = await Promise.all([sb.rpc('public_profile', { p_id: id }), approvedArts(id), loadTitles(), sigilColors()]);
+  const [{ data: p }, arts] = await Promise.all([sb.rpc('public_profile', { p_id: id }), approvedArts(id), loadTitles(), sigilColors(), loadPeace()]);
   if(!p){ uiAlert('لم يُعثر على هذا اللاعب.', 'بطاقة اللاعب'); return; }
   closeModal(false);
   const hs = honorNoKing(id), fc = p.family_code, adm = me && me.is_admin;
@@ -8433,7 +8598,7 @@ async function playerCard(id, pub){
   ov.innerHTML = `<div class="ppx" style="--grad:${gradFor(fc)}">
     <div class="ppx-h"><div class="ppx-wm">${fc ? `<img src="sigils/${fc}.webp" alt="" onerror="this.remove()">` : ''}</div>
       <button type="button" class="alx-x ppx-x" onclick="closePP()" aria-label="إغلاق">✕</button>
-      <div class="ppx-id">${fc ? `<img src="sigils/${fc}.webp" alt="" onerror="this.remove()">` : ''}<div><h2>${esc(p.name)}${kb(id)}</h2><span>${[p.family, p.region].filter(Boolean).map(esc).join(' · ')}</span>
+      <div class="ppx-id">${fc ? `<img src="sigils/${fc}.webp" alt="" onerror="this.remove()">` : ''}<div><h2>${esc(p.name)}${kb(id)}</h2><span>${[p.family, p.region].filter(Boolean).map(esc).join(' · ')}</span>${peaceChip(id) ? `<div class="pcchips">${peaceChip(id)}</div>` : ''}
         ${hs.length ? `<div class="tchips">${hs.map(t => titleChip(t)).join('')}</div>` : ''}</div></div>
       <div class="ppx-act">${me && !me.is_admin && me.id !== id ? `<button type="button" class="btn" onclick="closePP();messageAuthor('${id}', '${esc(p.name)}')">مراسلة</button>` : ''}
         ${adm ? `<button type="button" class="btn" onclick="closePP();adminPlayer('${id}')">لوحة اللاعب</button><button type="button" class="btn ghost" onclick="closePP();maesterWrite('${id}')">مراسلة</button><button type="button" class="btn ghost" onclick="closePP();renamePlayer('${id}')">تعديل الاسم</button>` : ''}</div>
@@ -8506,7 +8671,7 @@ function resImg(k){ return `<img class="rimg" src="resources/${k}.webp?v=1" alt=
 async function loadRes(){ if(!me || me.is_admin) return; const { data } = await sb.rpc('my_resources'); if(data) MYRES = data; }
 function resChips(o, short){ return RES.filter(r => (o[r.k]||0) > 0).map(r => `<span class="rchip ${short && short[r.k] ? 'short' : ''}">${resImg(r.k)}${Number(o[r.k]).toLocaleString('ar')} ${r.n}</span>`).join(''); }
 function giftOf(b){ if(!b || !b.startsWith('§gift:')) return null; try { return JSON.parse(b.slice(6)); } catch(e){ return null; } }
-function dmPreview(b){ const mc = mcOf(b); if(mc) return ({ warn:'تقرير الكشّافة: ', raid:'نهبت أراضيك ', repel:'صددت ', gone:'انسحبت ' }[mc.k] || '') + mc.group; const eo = eoOf(b); if(eo) return (eo.k === 'safe' ? 'عادت سفينتك سالمة: ' : 'هاجم القراصنة سفينتك: ') + formatCoins(eo.stars); const kd = kdOf(b); if(kd) return (KD_T[kd.k] || 'مرسوم ملكي') + (kd.stars ? ': ' + formatCoins(kd.stars) : ''); const sl = saleOf(b); if(sl) return 'بيع للتاج: ' + sl.qty + ' ' + ({ wood:'خشب', grain:'حبوب', iron:'حديد', horses:'خيول' }[sl.res] || '') + ' مقابل ' + formatCoins(sl.stars); const cp = capOf(b); if(cp) return cp.text.slice(0, 80); const l = lordOf(b); if(l) return l.gain ? 'صرت ' + l.title : 'انتقال سيادة ' + l.fam; const f = fallOf(b); if(f) return 'انهار تحالف «' + f.name + '»'; const g = giftOf(b); return g ? (g.maester ? 'هدية: ' + giftWords(g) : 'موارد: ' + resWords(g)) : (b || ''); }
+function dmPreview(b){ const pc = pcOf(b); if(pc) return ({ buy:'خُتم لك عهد الأمان', end:'انتهى عهد الأمان', broke:'نُقض عهد الأمان', revoked:'أُسقط عهد الأمان' }[pc.k] || 'عهد الأمان'); const mc = mcOf(b); if(mc) return ({ warn:'تقرير الكشّافة: ', raid:'نهبت أراضيك ', repel:'صددت ', gone:'انسحبت ' }[mc.k] || '') + mc.group; const eo = eoOf(b); if(eo) return (eo.k === 'safe' ? 'عادت سفينتك سالمة: ' : 'هاجم القراصنة سفينتك: ') + formatCoins(eo.stars); const kd = kdOf(b); if(kd) return (KD_T[kd.k] || 'مرسوم ملكي') + (kd.stars ? ': ' + formatCoins(kd.stars) : ''); const sl = saleOf(b); if(sl) return 'بيع للتاج: ' + sl.qty + ' ' + ({ wood:'خشب', grain:'حبوب', iron:'حديد', horses:'خيول' }[sl.res] || '') + ' مقابل ' + formatCoins(sl.stars); const cp = capOf(b); if(cp) return cp.text.slice(0, 80); const l = lordOf(b); if(l) return l.gain ? 'صرت ' + l.title : 'انتقال سيادة ' + l.fam; const f = fallOf(b); if(f) return 'انهار تحالف «' + f.name + '»'; const g = giftOf(b); return g ? (g.maester ? 'هدية: ' + giftWords(g) : 'موارد: ' + resWords(g)) : (b || ''); }
 function giftBubble(g, mine){
   const st = Number(g.stars || 0) > 0 ? `<span class="gfst">${coinsHtml(g.stars)}</span>` : '';
   const un = Object.entries(g.units || {}).map(([k, n]) => `<span>${Number(n).toLocaleString('ar')} ${esc(unitName(k))}</span>`).join('');
@@ -8896,7 +9061,7 @@ async function loadNews(){
   if(rest.length && reps.length && rest.length < 2) data.push(reps[0]);
   const one = n => n.kind === 'mreply'
     ? `<a class="tk-item mreply" href="#article/${n.article_id}" onclick="SCROLL_CMT=${Number(n.comment_id) || 'null'};if(location.hash==='#article/${n.article_id}'){event.preventDefault();loadArticle(${n.article_id});}"><span class="tk-mm">${maesterMark()}</span>${esc(n.body)}</a>`
-    : `<span class="tk-item ${n.kind==='maester'?'maester':''}">${esc(n.body)}</span>`;
+    : `<span class="tk-item ${n.kind==='maester'?'maester':n.kind==='peace'?'peace':''}">${n.kind==='peace' ? `<span class="tk-pc">${icon('shield')}</span>` : ''}${esc(n.body)}</span>`;
   const items = data.map(one).join('');
   $('tkTrack').innerHTML = items + items;   // نسختان لحركة متصلة
   $('tkTrack').style.setProperty('--tk-dur', Math.max(25, data.length * 7) + 's');
