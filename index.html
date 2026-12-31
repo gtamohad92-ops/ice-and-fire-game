@@ -552,7 +552,7 @@
   body.amopen{overflow:hidden}
 
   /* الحرس الليلي */
-  .kbadge.nwb{background:linear-gradient(180deg,#1b1f26,#0b0d11);color:#d9e2ea;border-color:rgba(200,214,226,.35)} .kbadge.nwb2{background:rgba(200,214,226,.08);color:#c8d6e2;border-color:rgba(200,214,226,.3)}
+  .kbadge.nwb{background:linear-gradient(180deg,#2a2f37,#0d0f13)!important;color:#e6edf3!important;border:1px solid rgba(200,214,226,.45)!important;box-shadow:none!important} .kbadge.nwb .ic{color:#c8d6e2!important} .kbadge.nwb2{background:rgba(200,214,226,.1)!important;color:#dfe8ef!important;border:1px solid rgba(200,214,226,.35)!important;box-shadow:none!important}
   .pcchip.nwc{color:#d9e2ea;background:rgba(10,12,16,.6);border-color:rgba(200,214,226,.35)}
   .nwband{display:flex;align-items:center;gap:12px;max-width:var(--wrap,1100px);margin:0 auto 14px;padding:10px 16px;border-radius:14px;background:linear-gradient(90deg,#07090c,#141a22);border:1px solid rgba(200,214,226,.22);color:#e6edf3;text-decoration:none}
   .nwband.hidden{display:none} .nwb-i .ic{width:22px;height:22px;color:#c8d6e2} .nwb-t{flex:1;min-width:0} .nwb-t b{display:block;font-family:var(--fh);font-size:15px} .nwb-t small{font-size:12px;color:#8fa0b0}
@@ -2872,6 +2872,22 @@ const SUPABASE_URL = 'https://tcuapzgefnybljgislrx.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_obdAeTTompNF83DDmX5VfQ_iBitlhA3';
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
 let PV = null;
+// شعار الحرس الليلي: من على الجدار يظهر بشعار الحرس بدل شعار عائلته في كل ما يصل من قاعدة البيانات، ويعود شعار عائلته عند عودته
+const NW_IDS = new Set();
+function nwSwap(x, d){
+  if(!NW_IDS.size || !x || typeof x !== 'object' || (d || 0) > 6) return x;
+  if(Array.isArray(x)){ for(const v of x) nwSwap(v, (d || 0) + 1); return x; }
+  const ids = [x.id, x.user_id, x.author_id, x.player, x.holder_id, x.player_id, x.lord_id];
+  if(typeof x.family_code === 'string' && ids.some(v => typeof v === 'string' && NW_IDS.has(v))) x.family_code = 'nightswatch';
+  if(x.profiles && typeof x.profiles === 'object' && !Array.isArray(x.profiles) && typeof x.author_id === 'string' && NW_IDS.has(x.author_id) && x.profiles.family_code) x.profiles.family_code = 'nightswatch';
+  for(const k in x){ const v = x[k]; if(v && typeof v === 'object' && k !== 'profiles') nwSwap(v, (d || 0) + 1); }
+  return x;
+}
+{ try { let pr = Object.getPrototypeOf(sb.from('profiles').select('id'));
+    while(pr && !Object.prototype.hasOwnProperty.call(pr, 'then')) pr = Object.getPrototypeOf(pr);
+    if(pr){ const _then = pr.then; pr.then = function(ok, bad){ const self = this;
+      return _then.call(this, r => { try { const u = self.url && String(self.url.href || self.url); if(r && r.data && NW_IDS.size && !/rpc\/(my_profile|nw_public|nw_state)/.test(u || '')) nwSwap(r.data); } catch(e){} return ok ? ok(r) : r; }, bad); }; }
+  } catch(e){} }
 { const _rpc = sb.rpc.bind(sb); sb.rpc = (n, a) => {
   if(n === 'admin_mail_thread' && !PV) return Promise.all([_rpc(n, a), _rpc('admin_player_letters', { p_player: a.p_player })]).then(([r, x]) => {
     if(r.error || x.error || !x.data || !x.data.length) return r;
@@ -3338,8 +3354,9 @@ async function renderHeaderMe(){
   const box = $('hdrMe');
   if(!me){ box.innerHTML = `<a class="btn small" href="#login">دخول / تسجيل</a>`; return; }
   await sigilColors();
-  const g = me.is_admin ? 'linear-gradient(135deg,#e8c47e,#5a4318)' : gradFor(me.family_code);
-  const av = me.family_code ? `<img src="sigils/${me.family_code}.webp" alt="">` : maesterMark();
+  const myf = nwMine() ? 'nightswatch' : me.family_code;
+  const g = me.is_admin ? 'linear-gradient(135deg,#e8c47e,#5a4318)' : gradFor(myf);
+  const av = myf ? `<img src="sigils/${myf}.webp" alt="">` : maesterMark();
   box.innerHTML = `<button class="mechip" style="--grad:${g}" onclick="toggleMePanel(event)" aria-haspopup="true" aria-expanded="false">
       <span class="av">${av}</span><span class="nm">${esc(me.username)}</span></button>
     <div class="mepanel hidden" id="mePanel" style="--grad:${g}"></div>`;
@@ -4133,10 +4150,11 @@ async function loadMe(){
   await Promise.all([loadTitles(true), loadUnits(), sigilColors()]);
   const hero = $('pHero');
   const fam = me.family_code ? (await sb.from('families').select('name_ar,region').eq('code', me.family_code).maybeSingle()).data : null;
-  const cols = (me.family_code && SIG_COLORS[me.family_code]) || ['#2f4a5e', '#1a2430'];
+  const myf = nwMine() ? 'nightswatch' : me.family_code;
+  const cols = (myf && SIG_COLORS[myf]) || ['#2f4a5e', '#1a2430'];
   hero.style.setProperty('--c1', cols[0]); hero.style.setProperty('--c2', cols[1]);
-  hero.style.setProperty('--sig', me.family_code ? `url(sigils/${me.family_code}.webp)` : 'none');
-  $('pCrest').innerHTML = me.family_code ? `<img src="sigils/${me.family_code}.webp" alt="">` : `<svg class="ic" viewBox="0 0 24 24" style="width:56px;height:56px">${ICONS.crown}</svg>`;
+  hero.style.setProperty('--sig', myf ? `url(sigils/${myf}.webp)` : 'none');
+  $('pCrest').innerHTML = myf ? `<img src="sigils/${myf}.webp" alt="">` : `<svg class="ic" viewBox="0 0 24 24" style="width:56px;height:56px">${ICONS.crown}</svg>`;
   $('pName').textContent = me.username;
   $('pFamily').textContent = fam ? fam.name_ar + ' · ' + fam.region : '';
   $('pChips').innerHTML = honorList(me.id).map(([k,v]) => `<span class="chip ${k==='court'?'royal':''}">${icon(TITLE_ICON[k])}${esc(v)}</span>`).join('');
@@ -4451,6 +4469,7 @@ async function openAdminMail(id){
   AM_PLAYER = id; if(was) was.unread = 0; renderAdminMail();
   const al = document.querySelector('.amail'); if(al && !al.classList.contains('thopen')){ AM_LSC = $('amList').scrollTop; al.classList.add('thopen'); }
   const [{ data }, { data: pr }, { data: qs }] = await Promise.all([sb.rpc('admin_mail_thread', { p_player: id }), sb.rpc('public_profile', { p_id: id }), sb.rpc('dm_quotes', { p_player: id })]);
+  if(pr && NW_IDS.has(id)) pr.family_code = 'nightswatch';
   if(AM_PLAYER !== id) return;
   const Q = {}; (qs || []).forEach(q => { Q[q.id] = q; });
   const rows = data || [], them = rows.filter(m => !m.mine && !m.sys), firstNew = unread ? them[Math.max(0, them.length - unread)] : null;
@@ -4839,7 +4858,7 @@ function renderTargets(){
   const q = $('warSearch').value.trim();
   const list = targets.filter(t => !q || [t.username, t.family, t.region].some(v => (v||'').includes(q)));
   $('targetsList').innerHTML = list.length ? list.map(t => `
-    <div class="row"><span>${sigilByName(t.family)}<b style="color:var(--gold2)">${esc(t.username)}</b>${kb(t.id)}${brokeOf(t.id) ? `<span class="pcchip broke">${icon('shield')}ناقض العهد</span>` : ''} <span class="meta">· ${esc(t.family||'')} · ${esc(t.region||'')} · دفاع تقريبي ${Number(t.defense).toLocaleString('ar')}</span></span>
+    <div class="row"><span>${NW_IDS.has(t.id) ? sigil('nightswatch') : sigilByName(t.family)}<b style="color:var(--gold2)">${esc(t.username)}</b>${kb(t.id)}${brokeOf(t.id) ? `<span class="pcchip broke">${icon('shield')}ناقض العهد</span>` : ''} <span class="meta">· ${esc(t.family||'')} · ${esc(t.region||'')} · دفاع تقريبي ${Number(t.defense).toLocaleString('ar')}</span></span>
     ${t.protected ? '<span class="badge">محمي (جديد)</span>' : NWP.active[t.id] ? `<span class="pcchip nwc">${icon('tower')}على الجدار</span>` : peaceOf(t.id) ? `<span class="pcchip" title="ينتهي عهده بعد ${peaceLeft(peaceOf(t.id))}">${icon('shield')}تحت عهد الأمان</span>` : atkWait(t.id) ? `<span class="cdchip">تهاجمه بعد ${cdx(atkWait(t.id), 'war')}</span>` : `<button class="btn small" onclick="attack('${t.id}')">${icon('swords')} هجوم</button>`}</div>`).join('')
     : '<div class="empty">لا توجد أهداف</div>';
 }
@@ -5485,6 +5504,7 @@ async function adminPlayer(id){
   $('aplBox').innerHTML = '<div class="empty" style="padding:60px">…</div>';
   $('aplOv').classList.remove('hidden'); document.body.classList.add('noscroll');
   const [{ data: p }, { data: x }, { data: th }, arts] = await Promise.all([sb.rpc('public_profile', { p_id: id }), sb.rpc('admin_player_extra', { p_id: id }), sb.rpc('admin_mail_thread', { p_player: id }), approvedArts(id), loadTitles(), sigilColors(), loadUnits()]);
+  if(p && NW_IDS.has(id)) p.family_code = 'nightswatch';
   if(!p){ closeApl(); uiAlert('لم يُعثر على هذا اللاعب.', 'لوحة اللاعب'); return; }
   const lord = p.gender === 'f' ? 'سيدتي' : 'سيدي', hs = honorNoKing(id), r = (x && x.res) || {};
   const conv = (th || []).map(m => `<div class="ambub ${m.mine ? 'me' : 'them'}" data-dm="${m.id}">${m.mine ? amWho(m) : ''}<div class="ambody">${dmCard(m.body, m.mine)}</div><time>${new Date(m.created_at).toLocaleString('ar', { day:'numeric', month:'short', hour:'numeric', minute:'2-digit' })}</time></div>`).join('')
@@ -7309,7 +7329,8 @@ function kwStatus(k, bs){
 const NWP = { active: {}, brothers: {}, at: 0 };
 async function loadNwPublic(force){
   if(!force && Date.now() - NWP.at < 60000) return NWP;
-  try { const { data } = await sb.rpc('nw_public'); if(data){ NWP.active = data.active || {}; NWP.brothers = data.brothers || {}; NWP.at = Date.now(); } } catch(e){}
+  try { const { data } = await sb.rpc('nw_public'); if(data){ NWP.active = data.active || {}; NWP.brothers = data.brothers || {}; NWP.at = Date.now();
+    NW_IDS.clear(); for(const [k, v] of Object.entries(NWP.active)) if(new Date(v) > Date.now()) NW_IDS.add(k); } } catch(e){}
   return NWP;
 }
 function nwMine(){ return !!(me && !me.is_admin && NWP.active[me.id] && new Date(NWP.active[me.id]) > Date.now()); }
@@ -8977,7 +8998,7 @@ async function playerCard(id, pub){
   const [{ data: p }, arts] = await Promise.all([sb.rpc('public_profile', { p_id: id }), approvedArts(id), loadTitles(), sigilColors(), loadPeace()]);
   if(!p){ uiAlert('لم يُعثر على هذا اللاعب.', 'بطاقة اللاعب'); return; }
   closeModal(false);
-  const hs = honorNoKing(id), fc = p.family_code, adm = me && me.is_admin;
+  const hs = honorNoKing(id), fc = NW_IDS.has(id) ? 'nightswatch' : p.family_code, adm = me && me.is_admin;
   let ov = $('ppOv'); if(!ov){ ov = document.createElement('div'); ov.id = 'ppOv'; document.body.appendChild(ov); }
   document.body.classList.add('alx-open');
   const fcs = p.family_castles || [];
@@ -9538,6 +9559,7 @@ sigilColors();
   const h = location.hash, cb = /access_token=|error_description=|type=(signup|recovery|email)/.test(h), recovery = /type=recovery/.test(h);
   const err = (h.match(/error_description=([^&]+)/) || [])[1];
   await Promise.all([refreshMe(), loadSite()]);
+  if(me) await loadNwPublic(true);
   if(window.turnstile) tsReady();
   if(cb){ RECOVERY = recovery; history.replaceState(null, '', location.pathname + location.search + (recovery && me ? '#changepw' : me ? '#articles' : '#login')); }
   updateNav(); route();
