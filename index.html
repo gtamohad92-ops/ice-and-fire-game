@@ -1024,6 +1024,17 @@
   .eoct-i{position:absolute;inset:0;background:var(--img) left center/cover;transition:transform .4s} .eoct:hover .eoct-i{transform:scale(1.04)} .eoct::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,11,16,.95) 15%,rgba(8,11,16,.25) 70%)}
   .eoct-b{position:relative;z-index:1;padding:14px 16px;display:block} .eoct-b b{display:block;font-family:var(--fh);font-size:22px} .eoct-b small{display:block;color:#cfd6dd;font-size:12.5px;margin:2px 0 8px}
   .eoct-s{display:flex;flex-wrap:wrap;gap:6px} .eoct-s i{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.15)} .eoct-s .ic{width:12px;height:12px}
+  .eoct-r{display:block;margin-top:6px;font-size:11px;color:#b9c4ce;text-shadow:0 1px 2px #000}
+  .eorkb{display:inline-flex;gap:3px;margin-bottom:4px} .eorkb i{width:14px;height:5px;border-radius:2px;background:#e8c47e} .eorkb i.off{background:rgba(255,255,255,.18)}
+  .eoship .eorkp{height:5px;border-radius:3px;background:rgba(255,255,255,.12);margin:8px 0 4px;overflow:hidden;min-width:180px} .eoship .eorkp div{height:100%;background:linear-gradient(90deg,#e8c47e,#f5dea5)}
+  .eoship .eorkn{display:block;font-size:11.5px;color:#c9b48a}
+  .eorks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:8px}
+  .eorks>div{padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);opacity:.7}
+  .eorks>div.done{opacity:.9} .eorks>div.on{opacity:1;border-color:#e8c47e;background:rgba(232,196,126,.08);box-shadow:0 0 0 3px rgba(232,196,126,.12)}
+  .eorks b{display:block;font-family:var(--fh);font-size:14.5px;color:#f0dcae} .eorks small{display:block;font-size:11.5px;color:var(--muted);margin-bottom:6px}
+  .eorks ul{list-style:none;margin:0;padding:0;font-size:12px;line-height:1.8} .eorks li.up{color:#8fd19e} .eorks em{font-style:normal;font-size:12px;color:var(--muted)}
+  .eorkh{display:flex;align-items:center;gap:10px;margin-bottom:8px} .eorkh b{font-family:var(--fh);font-size:17px;color:#f0dcae}
+  @media (max-width:760px){ .eorks{grid-template-columns:repeat(2,minmax(0,1fr))} }
   .eoct-s i.up,.eorow b.up{color:#8fd19e} .eoct-s i.rk,.eorow b.rk{color:#ee9a86} .eoct.on{border-color:#e8c47e;box-shadow:0 0 0 3px rgba(232,196,126,.18)}
   .eoload{display:grid;grid-template-columns:repeat(2,1fr);gap:8px} .eol-r{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.15)} .eol-r .rimg{width:34px;height:34px}
   .eol-r > div{flex:1;min-width:0} .eol-r b{display:block;font-family:var(--fh)} .eol-r small{color:var(--muted);font-size:12px} .eol-r input{width:84px;margin:0;height:38px;text-align:center}
@@ -5824,10 +5835,15 @@ function pcLetter(v){
 }
 function eoOf(b){ if(typeof b !== 'string' || !b.startsWith('§essos:')) return null; try { return JSON.parse(b.slice(7)); } catch(e){ return null; } }
 function eoCargo(c){ return ['wood','grain','iron','horses'].filter(k => Number((c || {})[k]) > 0).map(k => `<span class="eoc">${resImg(k)}<b>${arN(c[k])}</b></span>`).join(''); }
-function eoLetter(v){ const ok = v.k === 'safe';
+function eoLetter(v){ if(v.k === 'rank') return eoRankLetter(v); const ok = v.k === 'safe';
   return `<article class="mletter eol ${ok ? '' : 'raid'}"><div class="eoimg" style="--img:url(art/essos/${ok ? 'return' : 'pirates'}.webp)"><div><span>نقابة تجار براڤوس</span><b>${ok ? 'عادت سفينتك سالمة' : 'هاجم القراصنة سفينتك'}</b></div></div>
     <div class="mlb"><div class="mtx">${ok ? `عادت «${esc(v.ship)}» من ${esc(v.city_ar)} محمّلة بالبضائع، وبيعت حمولتها بربح، فأُضيف ثمنها إلى خزينتك.` : `اعترض القراصنة «${esc(v.ship)}» في طريقها إلى ${esc(v.city_ar)}، فنهبوا ${arN(v.loss)}% من حمولتها، وبيع ما نجا منها بربحه وأُضيف إلى خزينتك.`}${Number(v.guards) ? ` وعاد إليك ${arN(v.guards)} من حراسك.` : ''}</div>
     <div class="eorow"><div><small>الحمولة</small><div class="eocs">${eoCargo(v.cargo)}</div></div><div><small>أُضيف إلى خزينتك</small><b class="eopay">${coinsHtml(v.stars)}</b></div></div></div></article>`; }
+function eoRankLetter(v){
+  return `<article class="mletter eol rank"><div class="eoimg" style="--img:url(art/essos/return.webp)"><div><span>نقابة تجار براڤوس</span><b>ارتقت «${esc(v.ship)}»</b></div></div>
+    <div class="mlb"><div class="eorkh"><div class="eorkb">${'<i></i>'.repeat(Number(v.rank) || 1)}${'<i class="off"></i>'.repeat(5 - (Number(v.rank) || 1))}</div><b>${esc(v.name)}</b></div>
+    <div class="mtx">أتمّت «${esc(v.ship)}» رحلتها رقم ${arN(v.trips)}، فشهد لها بحّارة النقابة بالخبرة، وارتقت إلى رتبة «${esc(v.name)}».${v.next ? `\n\nوترتقي إلى «${esc(v.next_name)}» حين تبلغ ${tripsAr(v.next)}.` : '\n\nوهذه أعلى الرتب في البحر الضيق.'}</div>
+    <div class="eorow"><div><small>الربح</small><b class="up"><bdi dir="ltr">+${arN(v.profit)}%</bdi></b></div><div><small>خطر القراصنة</small><b class="up"><bdi dir="ltr">−${arN(v.risk)}%</bdi></b></div><div><small>مدة الإبحار</small><b class="up"><bdi dir="ltr">−${arN(v.time)}%</bdi></b></div></div></div></article>`; }
 function saleOf(b){ if(typeof b !== 'string' || !b.startsWith('§sale:')) return null; try { return JSON.parse(b.slice(6)); } catch(e){ return null; } }
 function saleLetter(s){ const n = Number(s.qty), nm = { wood:'خشب', grain:'حبوب', iron:'حديد', horses: n === 1 ? 'حصان' : 'خيول' }[s.res] || '';
   return `<article class="mletter sale"><div class="mhero mlh"><div class="crest">${TR_ICON}</div><div><b>بيع للتاج</b><div class="msub">إيصال من الخزانة الملكية</div></div></div>
@@ -6962,27 +6978,40 @@ async function loadEssos(){
   if(error || !data){ box.innerHTML = `<div class="empty">${esc(error ? cleanErr(error) : '…')}</div>`; return; }
   EO = data; const r = data.res || {};
   const head = `<div class="eoh" style="--img:url(art/essos/sail.webp)"><div><h2>التجارة مع إيسوس</h2><p>حمّل سفينتك بمواردك وأبحر بها عبر البحر الضيق إلى مدن إيسوس، فتعود بأكثر مما يدفعه التاج. وكلما بعدت المدينة زاد الربح، وزاد خطر القراصنة.</p></div>
-      ${data.ship ? `<div class="eoship"><small>سفينتك</small><b>${esc(data.ship.name)}</b><span>${arN(data.ship.trips)} رحلة · ${arN(data.ship.safe)} عادت سالمة</span></div>` : ''}</div>`;
+      ${data.ship ? eoShipBox(data.ship) : ''}</div>`;
   if(!data.on){ box.innerHTML = head + '<div class="bkclosed">التجارة مع إيسوس متوقفة الآن، وستعود قريباً.</div>'; return; }
   if(!data.ship){ box.innerHTML = head + `<div class="eobuy"><div><h3>اشترِ سفينتك أولاً</h3><p>سفينة تجارية تملكها وتسمّيها، تُشترى مرة واحدة، ثم تبحر بها متى شئت. سفينة واحدة في البحر في كل مرة.</p></div>
       <input id="eoName" maxlength="30" placeholder="سمِّ سفينتك"><button type="button" class="btn" onclick="eoBuy()">اشترِ السفينة · ${coinsHtml(data.price)}</button></div>`; return; }
   const v = data.voyage;
   if(v){ box.innerHTML = head + `<div class="eosail" style="--img:url(art/essos/${v.city}.webp)"><div class="eosail-t"><small>في البحر الآن</small><h3>«${esc(data.ship.name)}» في طريقها إلى ${esc(v.city_name)}</h3>
       <div class="eorow"><div><small>الحمولة</small><div class="eocs">${eoCargo(v.cargo)}</div></div><div><small>الحراس</small><b>${arN(v.guard_n)}</b></div><div><small>خطر القراصنة</small><b>${arN(Math.round(v.risk))}%</b></div><div><small>إن عادت سالمة</small><b>${coinsHtml(Math.round(v.value * (100 + v.profit) / 100))}</b></div></div>
-      <div class="eocd"><small>تصل بعد</small>${cdx(v.arrive_at, 'essos')}</div></div></div>` + eoLog(data); return; }
+      <div class="eocd"><small>تصل بعد</small>${cdx(v.arrive_at, 'essos')}</div></div></div>` + eoLog(data) + eoRanks(data.ship); return; }
   box.innerHTML = head + `<div class="eosec"><h3>اختر وجهتك</h3><span>المدة والربح والخطر لكل مدينة</span></div>
     <div class="eocity">${data.cities.map(c => `<button type="button" class="eoct ${EO_CITY === c.code ? 'on' : ''}" onclick="EO_CITY='${c.code}';loadEssos()" style="--img:url(art/essos/${c.code}.webp)">
       <span class="eoct-i"></span><span class="eoct-b"><b>${esc(c.name)}</b><small>${EO_DESC[c.code] || ''}</small>
-      <span class="eoct-s"><i>${icon('map')}${arN(c.hours)} ساعة</i><i class="up">+${arN(c.profit)}% ربح</i><i class="rk">${arN(c.risk)}% خطر</i></span></span></button>`).join('')}</div>
+      <span class="eoct-s"><i>${icon('map')}${eoDur(c.hours)}</i><i class="up">+${arN(c.profit)}% ربح</i><i class="rk">${arN(c.risk)}% خطر</i></span>${c.base_profit != null && Number(c.profit) !== Number(c.base_profit) ? `<span class="eoct-r">بمزايا رتبة سفينتك. وقبلها: ${eoDur(c.base_hours)}، وربح ${arN(c.base_profit)}%، وخطر ${arN(c.base_risk)}%</span>` : ''}</span></button>`).join('')}</div>
     <div class="eosec"><h3>حمّل السفينة</h3><span>تُباع الحمولة في ${esc(data.cities.find(c => c.code === EO_CITY).name)} بسعر التاج وفوقه الربح. أقل حمولة ${arN(data.min_load)}</span></div>
     <div class="eoload">${['wood','grain','iron','horses'].map(k => `<div class="eol-r">${resImg(k)}<div><b>${ES_RES[k]}</b><small>تملك ${arN(r[k] || 0)}</small></div>
       <input type="number" min="0" max="${Number(r[k] || 0)}" value="0" id="eoq_${k}" oninput="eoCalc()" ${Number(r[k] || 0) ? '' : 'disabled'}><button type="button" class="eoall" onclick="$('eoq_${k}').value=${Number(r[k] || 0)};eoCalc()" ${Number(r[k] || 0) ? '' : 'disabled'}>الكل</button></div>`).join('')}</div>
     <div class="eosec"><h3>الحراس</h3><span>كل ${arN(data.guard_per)} جنود ينقصون خطر القراصنة ${arN(data.guard_cut)}%، ويعودون مع السفينة. ويبقون بعيدين عن جيشك حتى تعود</span></div>
     <div class="eoload">${(data.army || []).length ? data.army.map(a => `<div class="eol-r g"><div><b>${esc(UNIT_NAMES[a.unit] || a.name)}</b><small>تملك ${arN(a.qty)}</small></div>
       <input type="number" min="0" max="${a.qty}" value="0" data-u="${a.unit}" class="eog" oninput="eoCalc()"></div>`).join('') : '<div class="meta" style="padding:6px">لا جنود عندك يصلحون للحراسة</div>'}</div>
-    <div class="eosum" id="eoSum"></div>` + eoLog(data);
+    <div class="eosum" id="eoSum"></div>` + eoLog(data) + eoRanks(data.ship);
   eoCalc();
 }
+function eoDur(h){ const m = Math.round(Number(h) * 60), hh = Math.floor(m / 60), r = m % 60;
+  const ar = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : n % 100 >= 3 && n % 100 <= 10 ? arN(n) + ' ' + few : arN(n) + ' ' + many;
+  return (hh ? ar(hh, 'ساعة', 'ساعتين', 'ساعات', 'ساعة') : '') + (hh && r ? ' و' : '') + (r ? ar(r, 'دقيقة', 'دقيقتين', 'دقائق', 'دقيقة') : ''); }
+function tripsAr(n){ n = Number(n) || 0; return n === 1 ? 'رحلة واحدة' : n === 2 ? 'رحلتين' : n % 100 >= 3 && n % 100 <= 10 ? arN(n) + ' رحلات' : arN(n) + ' رحلة'; }
+function eoShipBox(s){ const k = s.rank; if(!k) return `<div class="eoship"><small>سفينتك</small><b>${esc(s.name)}</b><span>${arN(s.trips)} رحلة · ${arN(s.safe)} عادت سالمة</span></div>`;
+  const pct = k.next ? Math.min(100, Math.round((s.trips - k.from) * 100 / Math.max(1, k.next - k.from))) : 100;
+  return `<div class="eoship rk${k.rank}"><div class="eorkb">${'<i></i>'.repeat(k.rank)}${'<i class="off"></i>'.repeat(5 - k.rank)}</div><small>${esc(k.name)}</small><b>${esc(s.name)}</b>
+    <span>${arN(s.trips)} رحلة · ${arN(s.safe)} عادت سالمة</span>
+    <div class="eorkp"><div style="width:${pct}%"></div></div><span class="eorkn">${k.next ? 'بقي ' + tripsAr(k.next - s.trips).replace('رحلتين', 'رحلتان') + ' على «' + esc(k.next_name) + '»' : 'بلغت أعلى الرتب'}</span></div>`; }
+function eoRanks(s){ const k = s && s.rank; if(!k || !k.ranks) return '';
+  return `<div class="eosec"><h3>رتب السفينة</h3><span>تتطور سفينتك بعدد رحلاتها، سالمة كانت أو منهوبة</span></div>
+    <div class="eorks">${k.ranks.map(r => `<div class="${r.rank === k.rank ? 'on' : r.rank < k.rank ? 'done' : ''}"><div class="eorkb">${'<i></i>'.repeat(r.rank)}</div><b>${esc(r.name)}</b><small>${r.trips ? 'بعد ' + tripsAr(r.trips) : 'من أول رحلة'}</small>
+      ${r.rank === 1 ? '<em>بلا زيادة</em>' : `<ul><li class="up">ربح +${arN(r.profit)}%</li><li class="up">خطر −${arN(r.risk)}%</li><li class="up">مدة −${arN(r.time)}%</li></ul>`}</div>`).join('')}</div>`; }
 function eoLog(d){ const l = d.log || []; if(!l.length) return '';
   return `<div class="eosec"><h3>رحلاتك الأخيرة</h3></div><div class="eolog">${l.map(x => `<div class="${x.status}"><b>${esc(x.city_name)}</b><span>${x.status === 'safe' ? 'عادت سالمة' : 'هاجمها القراصنة'}</span><em>${coinsHtml(x.payout)}</em><time>${agoAr(x.at)}</time></div>`).join('')}</div>`; }
 function eoCalc(){
@@ -6992,7 +7021,7 @@ function eoCalc(){
   let g = 0; document.querySelectorAll('.eog').forEach(i => { g += Math.max(0, Math.min(Number(i.max) || 0, Math.floor(Number(i.value) || 0))); });
   const risk = Math.max(0, Number(c.risk) - Math.floor(g / Number(EO.guard_per || 10)) * Number(EO.guard_cut || 0));
   const safe = Math.round(val * (100 + Number(c.profit)) / 100), raid = Math.round(val * (100 - Number(EO.loss || 50)) / 100 * (100 + Number(c.profit)) / 100), ok = n >= Number(EO.min_load || 10);
-  box.innerHTML = `<div class="eorow"><div><small>الوجهة</small><b>${esc(c.name)} · ${arN(c.hours)} ساعة</b></div><div><small>قيمتها عند التاج</small><b>${coinsHtml(val)}</b></div>
+  box.innerHTML = `<div class="eorow"><div><small>الوجهة</small><b>${esc(c.name)} · ${eoDur(c.hours)}</b></div><div><small>قيمتها عند التاج</small><b>${coinsHtml(val)}</b></div>
       <div><small>إن عادت سالمة</small><b class="eopay">${coinsHtml(safe)}</b></div><div><small>إن هاجمها القراصنة</small><b>${coinsHtml(raid)}</b></div><div><small>خطر القراصنة</small><b class="${risk ? 'rk' : 'up'}">${arN(risk)}%</b></div></div>
     <button type="button" class="btn eogo" ${ok ? '' : 'disabled'} onclick="eoSail()">${ok ? 'أبحر إلى ' + esc(c.name) : 'حمّل ' + arN(EO.min_load) + ' موارد على الأقل'}</button>`;
 }
@@ -7008,7 +7037,7 @@ async function eoSail(){
   const q = k => { const i = $('eoq_' + k); return i ? Math.max(0, Math.floor(Number(i.value) || 0)) : 0; };
   const gd = {}; document.querySelectorAll('.eog').forEach(i => { const n = Math.max(0, Math.floor(Number(i.value) || 0)); if(n) gd[i.dataset.u] = n; });
   const c = EO.cities.find(x => x.code === EO_CITY);
-  if(!(await uiConfirm('تبحر «' + EO.ship.name + '» إلى ' + c.name + '، وتعود بعد ' + arN(c.hours) + ' ساعة. تخرج الحمولة والحراس من مخزنك وجيشك حتى تعود.', 'الإبحار', 'أبحر'))) return;
+  if(!(await uiConfirm('تبحر «' + EO.ship.name + '» إلى ' + c.name + '، وتعود بعد ' + eoDur(c.hours) + '. تخرج الحمولة والحراس من مخزنك وجيشك حتى تعود.', 'الإبحار', 'أبحر'))) return;
   const { error } = await sb.rpc('essos_sail', { p_city: EO_CITY, p_wood: q('wood'), p_grain: q('grain'), p_iron: q('iron'), p_horses: q('horses'), p_guards: gd });
   if(error){ uiAlert(cleanErr(error), 'تعذر الإبحار'); return; }
   toast('أبحرت «' + EO.ship.name + '» إلى ' + c.name); loadEssos();
@@ -8671,7 +8700,7 @@ function resImg(k){ return `<img class="rimg" src="resources/${k}.webp?v=1" alt=
 async function loadRes(){ if(!me || me.is_admin) return; const { data } = await sb.rpc('my_resources'); if(data) MYRES = data; }
 function resChips(o, short){ return RES.filter(r => (o[r.k]||0) > 0).map(r => `<span class="rchip ${short && short[r.k] ? 'short' : ''}">${resImg(r.k)}${Number(o[r.k]).toLocaleString('ar')} ${r.n}</span>`).join(''); }
 function giftOf(b){ if(!b || !b.startsWith('§gift:')) return null; try { return JSON.parse(b.slice(6)); } catch(e){ return null; } }
-function dmPreview(b){ const pc = pcOf(b); if(pc) return ({ buy:'خُتم لك عهد الأمان', end:'انتهى عهد الأمان', broke:'نُقض عهد الأمان', revoked:'أُسقط عهد الأمان' }[pc.k] || 'عهد الأمان'); const mc = mcOf(b); if(mc) return ({ warn:'تقرير الكشّافة: ', raid:'نهبت أراضيك ', repel:'صددت ', gone:'انسحبت ' }[mc.k] || '') + mc.group; const eo = eoOf(b); if(eo) return (eo.k === 'safe' ? 'عادت سفينتك سالمة: ' : 'هاجم القراصنة سفينتك: ') + formatCoins(eo.stars); const kd = kdOf(b); if(kd) return (KD_T[kd.k] || 'مرسوم ملكي') + (kd.stars ? ': ' + formatCoins(kd.stars) : ''); const sl = saleOf(b); if(sl) return 'بيع للتاج: ' + sl.qty + ' ' + ({ wood:'خشب', grain:'حبوب', iron:'حديد', horses:'خيول' }[sl.res] || '') + ' مقابل ' + formatCoins(sl.stars); const cp = capOf(b); if(cp) return cp.text.slice(0, 80); const l = lordOf(b); if(l) return l.gain ? 'صرت ' + l.title : 'انتقال سيادة ' + l.fam; const f = fallOf(b); if(f) return 'انهار تحالف «' + f.name + '»'; const g = giftOf(b); return g ? (g.maester ? 'هدية: ' + giftWords(g) : 'موارد: ' + resWords(g)) : (b || ''); }
+function dmPreview(b){ const pc = pcOf(b); if(pc) return ({ buy:'خُتم لك عهد الأمان', end:'انتهى عهد الأمان', broke:'نُقض عهد الأمان', revoked:'أُسقط عهد الأمان' }[pc.k] || 'عهد الأمان'); const mc = mcOf(b); if(mc) return ({ warn:'تقرير الكشّافة: ', raid:'نهبت أراضيك ', repel:'صددت ', gone:'انسحبت ' }[mc.k] || '') + mc.group; const eo = eoOf(b); if(eo) return eo.k === 'rank' ? 'ارتقت سفينتك إلى «' + eo.name + '»' : (eo.k === 'safe' ? 'عادت سفينتك سالمة: ' : 'هاجم القراصنة سفينتك: ') + formatCoins(eo.stars); const kd = kdOf(b); if(kd) return (KD_T[kd.k] || 'مرسوم ملكي') + (kd.stars ? ': ' + formatCoins(kd.stars) : ''); const sl = saleOf(b); if(sl) return 'بيع للتاج: ' + sl.qty + ' ' + ({ wood:'خشب', grain:'حبوب', iron:'حديد', horses:'خيول' }[sl.res] || '') + ' مقابل ' + formatCoins(sl.stars); const cp = capOf(b); if(cp) return cp.text.slice(0, 80); const l = lordOf(b); if(l) return l.gain ? 'صرت ' + l.title : 'انتقال سيادة ' + l.fam; const f = fallOf(b); if(f) return 'انهار تحالف «' + f.name + '»'; const g = giftOf(b); return g ? (g.maester ? 'هدية: ' + giftWords(g) : 'موارد: ' + resWords(g)) : (b || ''); }
 function giftBubble(g, mine){
   const st = Number(g.stars || 0) > 0 ? `<span class="gfst">${coinsHtml(g.stars)}</span>` : '';
   const un = Object.entries(g.units || {}).map(([k, n]) => `<span>${Number(n).toLocaleString('ar')} ${esc(unitName(k))}</span>`).join('');
