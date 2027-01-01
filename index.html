@@ -1732,6 +1732,24 @@
   .admmain{padding:26px 30px} .apane{display:none} .apane.on{display:block} .apane > h3:first-child{margin-top:0}
   .nexts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} .nexts div{background:var(--field);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer} .nexts b{font-family:var(--fh);font-size:14px} .nexts span{font-size:12px;color:var(--muted)} .nexts .live{font-size:11px}
   .adm > *{min-width:0}
+  .adm{grid-template-columns:minmax(0,1fr)!important} .admside{display:none!important}
+  .abar{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)} .abar.hidden{display:none}
+  .abk{flex:none;border:1px solid rgba(232,196,126,.35);background:rgba(232,196,126,.08);color:#f0dcae;font:inherit;font-size:13.5px;padding:7px 14px;border-radius:999px;cursor:pointer} .abk:hover{background:rgba(232,196,126,.16)}
+  .abc{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);min-width:0} .abc .aic svg{width:16px;height:16px;display:block;color:#e8c47e} .abc em{font-style:normal;opacity:.6} .abc b{font-family:var(--fh);font-size:17px;color:#f6ead0;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ahome{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px;padding:18px 20px;border-radius:18px;border:1px solid rgba(232,196,126,.22);background:linear-gradient(270deg,rgba(16,13,9,.95) 45%,rgba(16,13,9,.55)),url(art/maester_admin.webp?v=1) left center/cover}
+  .ahome-t{display:flex;align-items:center;gap:12px} .ahome-t .hseal{width:48px;height:48px;flex:none} .ahome-t .hseal svg{width:28px;height:28px}
+  .ahome-t h2{margin:0;padding:0;border:0;font-family:'Rakkas',serif;font-weight:400;font-size:30px;color:#f6ead0} .ahome-t p{margin:2px 0 0;color:var(--muted);font-size:13px}
+  .ahome-l{display:flex;flex-wrap:wrap;gap:6px} .ahome-l a{font-size:12.5px;color:#e7dcc6;background:rgba(0,0,0,.35);border:1px solid var(--line);padding:6px 12px;border-radius:999px;text-decoration:none} .ahome-l a:hover{border-color:rgba(232,196,126,.45)}
+  .agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+  .agc{border:1px solid var(--line);border-radius:16px;padding:14px;background:rgba(255,255,255,.02)}
+  .agh{display:flex;align-items:center;gap:8px;margin-bottom:12px} .agh .aic svg{width:19px;height:19px;display:block;color:#e8c47e} .agh b{font-family:var(--fh);font-size:16.5px;color:#f6ead0;font-weight:400}
+  .agh em{margin-inline-start:auto;font-style:normal;font-size:12px;font-weight:700;min-width:22px;text-align:center;padding:2px 8px;border-radius:999px;background:#c0503a;color:#fff}
+  .agi{display:flex;flex-wrap:wrap;gap:6px}
+  .agi button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--field);color:var(--text);font:inherit;font-size:13px;padding:6px 11px;border-radius:9px;cursor:pointer}
+  .agi button:hover{border-color:rgba(232,196,126,.45);background:rgba(232,196,126,.07)} .agi button:focus-visible{outline:2px solid #e8c47e;outline-offset:1px}
+  .agi button.has{border-color:rgba(192,80,58,.5)} .agi em{font-style:normal;font-size:11px;font-weight:700;padding:0 6px;border-radius:999px;background:#c0503a;color:#fff}
+  @media (max-width:980px){ .agrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:620px){ .agrid{grid-template-columns:1fr} .ahome{padding:14px} .ahome-t h2{font-size:24px} }
   @media (max-width:860px){ .adm{grid-template-columns:minmax(0,1fr)} .admside{border-left:0;border-bottom:1px solid var(--line)} .admhero{display:none} .admnav{flex-direction:row;overflow-x:auto;padding-bottom:4px} .admnav button{width:auto;white-space:nowrap;flex:none} .admlinks{margin-top:0} .admmain{padding:20px 16px} .nexts{grid-template-columns:1fr} }
   .astats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
   .astats .tile b{font-size:24px} .astats .tile.on b{color:#7fd99a} .astats .tile.on b::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#7fd99a;margin-inline-end:8px;box-shadow:0 0 8px #7fd99a;vertical-align:middle}
@@ -2705,8 +2723,11 @@
     <div class="admlinks"><a href="#players">اللاعبون</a><a href="#moderation">الرقابة</a><a href="#alerts">التنبيهات</a><a href="#market">السوق</a></div>
   </aside>
   <div class="admmain">
+   <div class="abar" id="admBar"></div>
    <div id="admAlerts"></div>
-   <div class="apane" data-p="overview"><h3 class="aph">نظرة عامة</h3><div id="admStats"></div><div id="admNext"></div></div>
+   <div class="apane" data-p="overview"><div class="ahome"><div class="ahome-t"><span class="hseal" id="admCrest2"></span><div><h2>لوحة المايستر</h2><p>من هنا تُدار الممالك السبع</p></div></div>
+     <div class="ahome-l"><a href="#players">اللاعبون</a><a href="#moderation">الرقابة</a><a href="#alerts">التنبيهات</a><a href="#market">السوق</a></div></div>
+     <div id="admStats"></div><div id="admGrid" class="agrid"></div><div id="admNext"></div></div>
    <div class="apane" data-p="events"><h3 class="aph">الأحداث والمواعيد</h3>
     <div class="trcard" id="trCard"></div>
     <div class="trcard mcard" id="mcCard"></div>
@@ -4293,7 +4314,32 @@ function coinGuide(open = true, tab){
 }
 document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('cgWrap').classList.contains('hidden')) coinGuide(false); });
 let ADM_PANE = 'overview';
+const ADM_GROUPS = [
+  ['pen', 'المقالات والكتّاب', [['pub', 'المقالات المنشورة'], ['best', 'أفضل مقال'], ['cmts', 'الردود عليك'], ['news', 'المغدفة وموضوع الأسبوع'], ['writers', 'أكثر الكتّاب']]],
+  ['user', 'اللاعبون والنفوذ', [['influence', 'النفوذ والترتيب'], ['inflog', 'سجل النفوذ'], ['treas', 'خزائن اللاعبين'], ['idle', 'اللاعبون الخاملون'], ['gender', 'السادة والسيدات'], ['famreq', 'طلبات تغيير العائلة']]],
+  ['swords', 'الحرب والقلاع', [['reports', 'تقارير القادة'], ['camps', 'الحملات'], ['kwar', 'حرب الممالك'], ['threats', 'تقارير التهديدات'], ['merc', 'الجماعات المرتزقة'], ['prison', 'السجون'], ['world', 'قلاع وعائلات'], ['map', 'الخريطة'], ['tourney', 'البطولة']]],
+  ['crown', 'الممالك والسيادة', [['court', 'العرش والبلاط'], ['realms', 'سيادة الممالك'], ['lordl', 'رسائل السيادة'], ['alliances', 'التحالفات'], ['estates', 'الإقطاعيات'], ['nightwatch', 'الحرس الليلي'], ['peace', 'عهد الأمان']]],
+  ['coin', 'الاقتصاد', [['bank', 'البنك الحديدي'], ['essos', 'التجارة مع إيسوس'], ['giftall', 'الهدايا الجماعية']]],
+  ['mail', 'التواصل', [['mail', 'رسائل اللاعبين'], ['letters', 'الرسائل الجماعية'], ['push', 'إشعارات الهاتف']]],
+  ['tower', 'النظام', [['events', 'الأحداث والمواعيد'], ['rules', 'قواعد اللعبة'], ['site', 'التحكم بالموقع'], ['log', 'سجل الأحداث'], ['backup', 'النسخة الاحتياطية']]]];
+function admBadgeOf(p){ const e = document.querySelector(`#admNav button[data-p="${p}"] .anb`); return e && !e.classList.contains('hidden') ? (Number(String(e.textContent).replace(/[^\d]/g, '')) || Number(e.textContent) || 0) : 0; }
+function admGroupOf(p){ return ADM_GROUPS.find(g => g[2].some(x => x[0] === p)); }
+function renderAdmGrid(){
+  const box = $('admGrid'); if(!box) return;
+  box.innerHTML = ADM_GROUPS.map(([ic, h, items]) => { const n = items.reduce((s, [k]) => s + admBadgeOf(k), 0);
+    return `<section class="agc"><div class="agh"><i class="aic">${icon(ic)}</i><b>${h}</b>${n ? `<em>${arN(n)}</em>` : ''}</div>
+      <div class="agi">${items.map(([k, l]) => { const c = admBadgeOf(k); return `<button type="button" class="${c ? 'has' : ''}" onclick="admPane('${k}')">${l}${c ? `<em>${arN(c)}</em>` : ''}</button>`; }).join('')}</div></section>`; }).join('');
+}
+function renderAdmBar(p){
+  const bar = $('admBar'); if(!bar) return;
+  if(p === 'overview'){ bar.innerHTML = ''; bar.classList.add('hidden'); return; }
+  const g = admGroupOf(p), b = document.querySelector(`#admNav button[data-p="${p}"] span`), title = b ? b.textContent : '';
+  bar.innerHTML = `<button type="button" class="abk" onclick="admPane('overview')">→ اللوحة</button><span class="abc">${g ? `<i class="aic">${icon(g[0])}</i>${g[1]}<em>›</em>` : ''}<b>${esc(title)}</b></span>`;
+  bar.classList.remove('hidden');
+}
 function admPane(p){
+  renderAdmBar(p); if(p === 'overview') renderAdmGrid(); if($('admAlerts')) $('admAlerts').classList.toggle('hidden', p !== 'overview');
+  if($('admCrest2') && $('admCrest') && !$('admCrest2').innerHTML) $('admCrest2').innerHTML = $('admCrest').innerHTML;
   ADM_PANE = p; try { sessionStorage.setItem('admPane', p === 'mail' ? 'overview' : p); } catch(e){}
   document.body.classList.toggle('amopen', p === 'mail');
   document.querySelectorAll('#admNav button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
@@ -5355,7 +5401,7 @@ let ADM_CNT = null;
 let CHATN = { threads: [], allies: [] }, CHAT_PREV = null, TN_L = [], KW_L = [], GL_L = [];
 function chatNew(a, b){ const t = CHATN.threads.find(x => (x.a === a && x.b === b) || (x.a === b && x.b === a)); return t ? Number(t.n) : 0; }
 function allyNew(f){ const t = CHATN.allies.find(x => x.family_code === f); return t ? Number(t.n) : 0; }
-async function updateAdmBadges(){
+async function updateAdmBadges(){ setTimeout(() => { if(ADM_PANE === 'overview') renderAdmGrid(); }, 1200);
   if(!me || !me.is_admin) return;
   const { data } = await sb.rpc('admin_report_counts'); if(!data) return;
   ADM_CNT = data;
@@ -7211,7 +7257,7 @@ const NWA = { q: '', pl: null, pick: null };
 async function loadAdminNw(){
   const box = $('nwaBox'); if(!box) return;
   const [{ data: d, error }] = await Promise.all([sb.rpc('admin_nw'), sigilColors()]);
-  if(error){ box.innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
+  if(error || !d){ box.innerHTML = `<div class="hint">${esc(error ? cleanErr(error) : 'شغّل ملف run_now_219.sql أولاً')}</div>`; return; }
   NWA.d = d; const act = d.active || [], b = $('admNwN'); if(b){ b.textContent = act.length; b.classList.toggle('hidden', !act.length); }
   const nm = (u, n, f) => `<a class="esa-u" href="javascript:void(0)" onclick="adminPlayer('${u}')">${medal(f, 26)}<b>${esc(n)}</b></a>`;
   const by = x => x.by === 'king' ? 'بحكم ' + esc(x.by_name || 'الملك') : 'بأمرك';
