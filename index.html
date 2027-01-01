@@ -1150,6 +1150,34 @@
   .eolog{display:grid;gap:6px} .eolog div{display:grid;grid-template-columns:1fr 1fr auto auto;gap:12px;align-items:center;padding:9px 12px;border-radius:12px;border:1px solid var(--line);font-size:13.5px} .eolog b{font-family:var(--fh)} .eolog span{color:#8fd19e} .eolog .raided span{color:#ee9a86} .eolog time{color:var(--muted);font-size:12px}
   .eol .eoimg{min-height:170px;display:flex;align-items:flex-end;justify-content:flex-start;background:linear-gradient(270deg,rgba(8,11,16,.94) 32%,rgba(8,11,16,.1) 72%),var(--img) left center/cover} .eol .eoimg > div{padding:16px 18px;text-align:start}
   .eol .eoimg span{display:block;color:#e8c47e;font-size:12.5px} .eol .eoimg b{display:block;font-family:var(--fh);font-size:20px;color:#fff} .eol.raid .eoimg b{color:#f2b29f} .eol .eorow{margin-top:10px}
+  .krsum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 22px}
+  .krsum>div{padding:16px 18px;border-radius:14px;border:1px solid rgba(232,196,126,.22);background:linear-gradient(180deg,rgba(232,196,126,.07),rgba(232,196,126,.02))}
+  .krsum small{display:block;color:var(--muted);font-size:12.5px;margin-bottom:6px}
+  .krsum b{display:block;font-family:var(--fh);font-size:21px;font-weight:600;color:#f0dcae}
+  .krsum em{display:block;font-style:normal;color:#c9d6e1;font-size:13px;margin-top:4px}
+  .krl{display:flex;flex-direction:column;gap:14px}
+  .krr{position:relative;border-radius:16px;border:1px solid var(--line);background:var(--panel);overflow:hidden}
+  .krr.now{border-color:rgba(232,196,126,.75);box-shadow:0 0 0 1px rgba(232,196,126,.25),0 14px 40px -18px rgba(232,196,126,.45)}
+  .krh{display:flex;align-items:center;gap:16px;padding:18px 20px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.5)),var(--grad,#2a333d);color:#fff}
+  .krh .medal{flex:none}
+  .krh .krn{flex:1;min-width:0}
+  .krh .krn span{display:block;font-family:var(--fh);font-size:12.5px;color:rgba(255,255,255,.75)}
+  .krh .krn b{display:block;font-family:var(--fh);font-size:22px;font-weight:700;color:#ffe3a3;text-shadow:0 2px 8px rgba(0,0,0,.45);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .krh .krn a{color:inherit;text-decoration:none}
+  .krh .krn small{display:block;color:rgba(255,255,255,.7);font-size:12.5px;margin-top:2px}
+  .krord{flex:none;text-align:center;font-family:var(--fh);color:#ffe3a3}
+  .krord i{display:block;font-style:normal;font-size:11.5px;color:rgba(255,255,255,.65)}
+  .krord b{font-size:17px;font-weight:600}
+  .krlive{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;background:rgba(232,196,126,.95);color:#2a1d08;font-family:var(--fh);font-size:12.5px;font-weight:600}
+  .krlive .ic{width:15px;height:15px}
+  .krb{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}
+  .krb>div{padding:14px 20px;border-left:1px solid var(--line)} .krb>div:last-child{border-left:none}
+  .krb small{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
+  .krb b{display:block;font-family:var(--fh);font-size:15px;font-weight:500;color:var(--text)}
+  .krb em{display:block;font-style:normal;color:#9fb2c3;font-size:12.5px;margin-top:2px}
+  .krb .krd b{color:#f0dcae;font-size:17px;font-weight:600}
+  .krbar{height:4px;border-radius:4px;background:rgba(255,255,255,.07);margin-top:9px;overflow:hidden} .krbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#8d7650,#e8c47e)}
+  @media (max-width:720px){ .krsum{grid-template-columns:1fr} .krb{grid-template-columns:1fr} .krb>div{border-left:none;border-top:1px solid var(--line)} .krh .krn b{font-size:19px} .krh{position:relative;flex-wrap:wrap} .krr.now .krh{padding-top:50px} .krlive{position:absolute;top:14px;left:14px} }
   .eost{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:6px} .eost div{padding:12px;border-radius:12px;border:1px solid var(--line);text-align:center} .eost b{display:block;font-family:var(--fh);font-size:20px;color:#f0dcae} .eost small{color:var(--muted);font-size:12px}
   .eoa.raided{border-color:rgba(231,128,107,.35)} .eoa .eocs{flex:none}
   @media (max-width:760px){ .eocity,.eoload{grid-template-columns:1fr} .eoh{min-height:200px;background:linear-gradient(0deg,rgba(10,14,20,.95) 40%,rgba(10,14,20,.3)),var(--img) center/cover} .eosail{background:linear-gradient(0deg,rgba(8,11,16,.95) 45%,rgba(8,11,16,.3)),var(--img) center/cover} .eolog div{grid-template-columns:1fr auto} }
@@ -2719,6 +2747,7 @@
       <button data-p="treas" onclick="admPane('treas')"><i class="aic" data-ic="coin"></i><span>خزائن اللاعبين</span></button>
       <button data-p="realms" onclick="admPane('realms')"><i class="aic" data-ic="castle"></i><span>سيادة الممالك</span></button>
       <button data-p="court" onclick="admPane('court')"><i class="aic" data-ic="crown"></i><span>العرش والبلاط</span><em class="anb hidden" id="admCtN"></em></button>
+      <button data-p="kings" onclick="admPane('kings')"><i class="aic" data-ic="crown"></i><span>سجل الملوك</span></button>
       <button data-p="famreq" onclick="admPane('famreq')"><i class="aic" data-ic="shield"></i><span>طلبات تغيير العائلة</span><em class="anb hidden" id="admFrN"></em></button>
       <button data-p="estates" onclick="admPane('estates')"><i class="aic" data-ic="castle"></i><span>الإقطاعيات</span><em class="anb hidden" id="admEsN"></em></button>
       <button data-p="merc" onclick="admPane('merc')"><i class="aic" data-ic="swords"></i><span>الجماعات المرتزقة</span><em class="anb hidden" id="admMercN"></em></button>
@@ -2815,6 +2844,7 @@
    <div class="apane" data-p="treas"><h3 class="aph">خزائن اللاعبين</h3><div class="sub">خزينة كل لاعب وموارده، مرتبة من الأغنى. اضغط على لاعب لتفتح بطاقته</div><input id="trsQ" placeholder="ابحث باسم اللاعب أو العائلة" oninput="trsRender()" style="margin-bottom:10px"><div id="trsBox"><div id="trsList"></div></div></div>
    <div class="apane" data-p="realms"><h3 class="aph">سيادة الممالك</h3><div class="sub">سيد كل مملكة صاحب أقوى جيش فيها. تستطيع أن تعيّن سيداً بنفسك، أو تعزل السيد الحالي وتمنعه من سيادتها مدة تحددها</div><div id="rlmBox"></div></div>
    <div class="apane" data-p="court"><h3 class="aph">العرش والبلاط</h3><div class="sub">الملك، ويد الملك الذي يعيّنه، والمجلس الصغير، وسجل التعيينات</div><div id="ctBox"></div></div>
+   <div class="apane" data-p="kings"><h3 class="aph">سجل الملوك</h3><div class="sub">كل من جلس على العرش الحديدي، من أول ملك إلى من يحكم الآن. يُكتب السجل تلقائياً مع كل تتويج</div><div id="krBox"></div></div>
    <div class="apane" data-p="famreq"><h3 class="aph">طلبات تغيير العائلة</h3><div class="sub">اللاعبون الذين يطلبون الانتقال إلى عائلة أخرى. الرسوم ونسبة النفوذ والمهلة في الإعدادات ← العائلات</div><div id="frBox"></div></div>
    <div class="apane" data-p="merc"><h3 class="aph">الجماعات المرتزقة</h3><div class="sub">أطلق جماعاتك على من تشاء، ويصل للهدف تقرير الكشّافة قبل الهجوم</div><div id="mcBox"></div></div>
    <div class="apane" data-p="push"><h3 class="aph">إشعارات الهاتف</h3><div class="sub">من فعّل الإشعارات، وما أُرسل إلى هواتف اللاعبين</div><div id="pushBox"></div></div>
@@ -4385,7 +4415,7 @@ const ADM_GROUPS = [
   ['pen', 'المقالات والكتّاب', [['pub', 'المقالات المنشورة'], ['best', 'أفضل مقال'], ['cmts', 'الردود عليك'], ['news', 'المغدفة وموضوع الأسبوع'], ['writers', 'أكثر الكتّاب']]],
   ['user', 'اللاعبون والنفوذ', [['influence', 'النفوذ والترتيب'], ['inflog', 'سجل النفوذ'], ['treas', 'خزائن اللاعبين'], ['idle', 'اللاعبون الخاملون'], ['gender', 'السادة والسيدات'], ['famreq', 'طلبات تغيير العائلة']]],
   ['swords', 'الحرب والقلاع', [['reports', 'تقارير القادة'], ['camps', 'الحملات'], ['kwar', 'حرب الممالك'], ['threats', 'تقارير التهديدات'], ['merc', 'الجماعات المرتزقة'], ['prison', 'السجون'], ['world', 'قلاع وعائلات'], ['map', 'الخريطة'], ['tourney', 'البطولة']]],
-  ['crown', 'الممالك والسيادة', [['court', 'العرش والبلاط'], ['realms', 'سيادة الممالك'], ['lordl', 'رسائل السيادة'], ['alliances', 'التحالفات'], ['estates', 'الإقطاعيات'], ['nightwatch', 'الحرس الليلي'], ['peace', 'عهد الأمان']]],
+  ['crown', 'الممالك والسيادة', [['court', 'العرش والبلاط'], ['kings', 'سجل الملوك'], ['realms', 'سيادة الممالك'], ['lordl', 'رسائل السيادة'], ['alliances', 'التحالفات'], ['estates', 'الإقطاعيات'], ['nightwatch', 'الحرس الليلي'], ['peace', 'عهد الأمان']]],
   ['coin', 'الاقتصاد', [['bank', 'البنك الحديدي'], ['essos', 'التجارة مع إيسوس'], ['giftall', 'الهدايا الجماعية']]],
   ['mail', 'التواصل', [['mail', 'رسائل اللاعبين'], ['letters', 'الرسائل الجماعية'], ['push', 'إشعارات الهاتف']]],
   ['tower', 'النظام', [['events', 'الأحداث والمواعيد'], ['rules', 'قواعد اللعبة'], ['site', 'التحكم بالموقع'], ['log', 'سجل الأحداث'], ['backup', 'النسخة الاحتياطية']]]];
@@ -4428,6 +4458,7 @@ function admPane(p){
   if(p === 'kwar') loadAdminKwar();
   if(p === 'famreq') loadAdminFamReq();
   if(p === 'court') loadAdminCourt();
+  if(p === 'kings') loadAdminKings();
   if(p === 'realms') loadAdminRealms();
   if(p === 'treas') loadAdminTreas();
   if(p === 'threats'){ loadThreatReports(); if(CHATN.threats){ CHATN.threats = 0; sb.rpc('admin_chat_seen', { p_kind: 'threats', p_a: null }).then(() => updateAdmBadges()); } }
@@ -7362,6 +7393,53 @@ async function nwaRelease(id, name){
   const { error } = await sb.rpc('admin_nw_release', { p_term: id });
   if(error){ uiAlert(cleanErr(error), 'تعذّر'); return; }
   NWP.at = 0; await loadNwPublic(true); loadAdminNw();
+}
+function krOrd(n, f){
+  const um = ['','الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع'], uf = ['','الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة'];
+  const tn = ['','','العشرون','الثلاثون','الأربعون','الخمسون','الستون','السبعون','الثمانون','التسعون'];
+  const u = f ? uf : um, one = f ? 'الحادية' : 'الحادي';
+  if(n < 10) return u[n]; if(n === 10) return f ? 'العاشرة' : 'العاشر';
+  if(n < 20) return (n === 11 ? one : u[n - 10]) + (f ? ' عشرة' : ' عشر');
+  if(n < 100){ const t = Math.floor(n / 10), r = n % 10; return r ? (r === 1 ? one : u[r]) + ' و' + tn[t] : tn[t]; }
+  return arN(n);
+}
+function krPl(n, one, two, few, many){ return n === 1 ? one : n === 2 ? two : n >= 3 && n <= 10 ? arN(n) + ' ' + few : arN(n) + ' ' + many; }
+function krDur(secs){
+  const s = Math.max(0, Math.floor(secs)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+  const D = d ? krPl(d, 'يوم واحد', 'يومان', 'أيام', 'يوماً') : '', H = h ? krPl(h, 'ساعة واحدة', 'ساعتان', 'ساعات', 'ساعة') : '', M = m ? krPl(m, 'دقيقة واحدة', 'دقيقتان', 'دقائق', 'دقيقة') : '';
+  if(d) return h ? D + ' و' + H : D;
+  if(h) return m ? H + ' و' + M : H;
+  return M || 'أقل من دقيقة';
+}
+function krDay(t){ return new Date(t).toLocaleDateString('ar', { weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone:'Asia/Muscat' }); }
+function krTime(t){ return 'الساعة ' + new Date(t).toLocaleTimeString('ar', { hour:'numeric', minute:'2-digit', timeZone:'Asia/Muscat' }); }
+let KR_T = null;
+async function loadAdminKings(){
+  const box = $('krBox'); if(!box) return;
+  const [{ data: d, error }] = await Promise.all([sb.rpc('admin_kings'), sigilColors()]);
+  if(error || !d){ box.innerHTML = `<div class="hint">${esc(error ? cleanErr(error) : 'شغّل ملف run_now_223.sql أولاً')}</div>`; return; }
+  if(!d.length){ box.innerHTML = '<div class="empty">لم يجلس أحد على العرش الحديدي بعد</div>'; return; }
+  const done = d.filter(k => !k.now), max = Math.max(...d.map(k => +k.secs), 1);
+  const lng = d.reduce((a, k) => +k.secs > +a.secs ? k : a, d[0]), sht = done.length ? done.reduce((a, k) => +k.secs < +a.secs ? k : a, done[0]) : null;
+  const who = k => esc(k.name);
+  box.innerHTML = `<div class="krsum">
+      <div><small>من جلسوا على العرش</small><b>${krPl(d.length, 'ملك واحد', 'ملكان', 'ملوك', 'ملكاً')}</b><em>${new Set(d.map(k => k.user_id)).size < d.length ? 'بعضهم حكم أكثر من مرة' : 'كل منهم حكم مرة واحدة'}</em></div>
+      <div><small>أطول حكم</small><b>${krDur(lng.secs)}</b><em>${who(lng)}</em></div>
+      <div><small>أقصر حكم</small><b>${sht ? krDur(sht.secs) : '—'}</b><em>${sht ? who(sht) : 'لم ينتهِ حكم بعد'}</em></div>
+    </div>
+    <div class="krl">${d.map(k => { const f = k.gender === 'f';
+      return `<div class="krr ${k.now ? 'now' : ''}" style="--grad:${gradFor(k.family_code)}">
+        <div class="krh">${medal(k.family_code, 58)}
+          <div class="krn"><span>${f ? 'الملكة' : 'الملك'} ${krOrd(+k.n, f)} على الممالك السبع</span><b>${k.user_id ? `<a href="javascript:void(0)" onclick="adminPlayer('${k.user_id}')">${esc(k.name)}</a>` : esc(k.name)}</b>${k.family ? `<small>آل ${esc(k.family.replace(/^آل\s+/, ''))}</small>` : ''}</div>
+          ${k.now ? `<span class="krlive">${icon('crown')}${f ? 'تحكم الآن' : 'يحكم الآن'}</span>` : ''}
+        </div>
+        <div class="krb">
+          <div><small>تاريخ التتويج</small><b>${krDay(k.started_at)}</b><em>${krTime(k.started_at)}</em></div>
+          <div><small>آخر يوم على العرش</small>${k.now ? `<b>${f ? 'ما زالت على العرش' : 'ما زال على العرش'}</b><em>وتُحسب مدته حتى اللحظة</em>` : `<b>${krDay(k.ended_at)}</b><em>${krTime(k.ended_at)}</em>`}</div>
+          <div class="krd"><small>مدة الحكم</small><b ${k.now ? `data-krs="${k.started_at}"` : ''}>${krDur(k.secs)}</b><div class="krbar"><i style="width:${Math.max(3, Math.round(100 * k.secs / max))}%"></i></div></div>
+        </div></div>`; }).join('')}</div>`;
+  clearInterval(KR_T);
+  KR_T = setInterval(() => { const b = document.querySelector('#krBox [data-krs]'); if(!b || !b.offsetParent){ clearInterval(KR_T); return; } b.textContent = krDur((Date.now() - new Date(b.dataset.krs)) / 1000); }, 30000);
 }
 async function loadAdminPeace(){
   const box = $('pcaBox'); if(!box) return;
