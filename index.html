@@ -7423,14 +7423,14 @@ async function loadAdminKings(){
   const lng = d.reduce((a, k) => +k.secs > +a.secs ? k : a, d[0]), sht = done.length ? done.reduce((a, k) => +k.secs < +a.secs ? k : a, done[0]) : null;
   const who = k => esc(k.name);
   box.innerHTML = `<div class="krsum">
-      <div><small>من جلسوا على العرش</small><b>${krPl(d.length, 'ملك واحد', 'ملكان', 'ملوك', 'ملكاً')}</b><em>${new Set(d.map(k => k.user_id)).size < d.length ? 'بعضهم حكم أكثر من مرة' : 'كل منهم حكم مرة واحدة'}</em></div>
+      <div><small>من جلسوا على العرش</small><b>${krPl(new Set(d.map(k => k.n)).size, 'ملك واحد', 'ملكان', 'ملوك', 'ملكاً')}</b><em>${new Set(d.map(k => k.n)).size < d.length ? 'بعضهم عاد إلى العرش أكثر من مرة' : 'كل منهم حكم مرة واحدة'}</em></div>
       <div><small>أطول حكم</small><b>${krDur(lng.secs)}</b><em>${who(lng)}</em></div>
       <div><small>أقصر حكم</small><b>${sht ? krDur(sht.secs) : '—'}</b><em>${sht ? who(sht) : 'لم ينتهِ حكم بعد'}</em></div>
     </div>
     <div class="krl">${d.map(k => { const f = k.gender === 'f';
       return `<div class="krr ${k.now ? 'now' : ''}" style="--grad:${gradFor(k.family_code)}">
         <div class="krh">${medal(k.family_code, 58)}
-          <div class="krn"><span>${f ? 'الملكة' : 'الملك'} ${krOrd(+k.n, f)} على الممالك السبع</span><b>${k.user_id ? `<a href="javascript:void(0)" onclick="adminPlayer('${k.user_id}')">${esc(k.name)}</a>` : esc(k.name)}</b>${k.family ? `<small>آل ${esc(k.family.replace(/^آل\s+/, ''))}</small>` : ''}</div>
+          <div class="krn"><span>${f ? 'الملكة' : 'الملك'} ${krOrd(+k.n, f)} على الممالك السبع${+k.terms > 1 ? ` · حكم${f ? 'ها' : 'ه'} ${krOrd(+k.term)}` : ''}</span><b>${k.user_id ? `<a href="javascript:void(0)" onclick="adminPlayer('${k.user_id}')">${esc(k.name)}</a>` : esc(k.name)}</b>${k.family ? `<small>آل ${esc(k.family.replace(/^آل\s+/, ''))}</small>` : ''}</div>
           ${k.now ? `<span class="krlive">${icon('crown')}${f ? 'تحكم الآن' : 'يحكم الآن'}</span>` : ''}
         </div>
         <div class="krb">

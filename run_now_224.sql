@@ -34,7 +34,7 @@ create or replace function ar_day(t timestamptz) returns text language sql immut
     || extract(year from t at time zone 'Asia/Muscat')::int $$;
 
 create or replace function court_meta_reign() returns trigger language plpgsql security definer set search_path = public as $$
-declare o king_reigns; nk profiles; ok profiles; nfam text; ofam text; ord int; nf boolean; of boolean; dur text;
+declare o king_reigns; nk profiles; ok profiles; nfam text; ofam text; ord int; term int; nf boolean; of boolean; dur text;
         sig text := E'\n\n' || 'المايستر الأكبر' || E'\n' || 'من القلعة في البلدة القديمة'; b text;
 begin
   if new.king is not distinct from old.king then return new; end if;
@@ -54,12 +54,16 @@ begin
     select name_ar into nfam from families where code = nk.family_code;
     nf := nk.gender = 'f';
     insert into king_reigns (user_id, name, gender, family_code, started_at) values (nk.id, nk.username, nk.gender, nk.family_code, now());
-    select count(*) into ord from king_reigns;
+    -- رقم الملك ثابت من أول حكم له، وعودته تُعد حكماً ثانياً وثالثاً
+    select count(*) into ord from (select user_id, min(started_at) m from king_reigns where user_id is not null group by user_id) z
+     where z.m <= (select min(started_at) from king_reigns where user_id = nk.id);
+    select count(*) into term from king_reigns where user_id = nk.id;
 
     -- الإعلان الملكي لكل الممالك
     b := 'السيدات والسادة في ممالك وستروس السبع،' || E'\n\n'
-      || 'جلس' || case when nf then 'ت ' else ' ' end || nk.username || coalesce(' من ' || nfam, '') || ' اليوم على العرش الحديدي، '
-      || case when nf then 'ملكةً على الممالك السبع، وهي الملكة ' else 'ملكاً على الممالك السبع، وهو الملك ' end || ar_ord(ord, nf) || ' في سجل ملوكها.';
+      || case when term > 1 then 'عاد' else 'جلس' end || case when nf then 'ت ' else ' ' end || nk.username || coalesce(' من ' || nfam, '') || ' اليوم ' || case when term > 1 then 'إلى' else 'على' end || ' العرش الحديدي، '
+      || case when nf then 'ملكةً على الممالك السبع، وهي الملكة ' else 'ملكاً على الممالك السبع، وهو الملك ' end || ar_ord(ord, nf) || ' في سجل ملوكها'
+      || case when term > 1 then '، وهذا حكم' || case when nf then 'ها ' else 'ه ' end || ar_ord(term) else '' end || '.';
     if ok.id is not null then
       b := b || E'\n\n' || 'وقد خلف' || case when nf then 'ت ' else ' ' end || 'على العرش ' || case when of then 'الملكة ' else 'الملك ' end || ok.username || coalesce(' من ' || ofam, '')
         || coalesce('، بعد حكم دام ' || dur, '') || '.';
@@ -70,8 +74,11 @@ begin
     -- رسالة الملك الجديد
     if not nk.is_admin then
       perform maester_letter(nk.id,
-        'تُوِّج' || case when nf then 'تِ اليوم ملكةً' else 'تَ اليوم ملكاً' end || ' على الممالك السبع، إذ علا نفوذ' || case when nf then 'كِ' else 'ك' end || ' نفوذ كل من فيها. '
-        || case when nf then 'فأنتِ الملكة ' else 'فأنتَ الملك ' end || ar_ord(ord, nf) || ' الذي يجلس على العرش الحديدي، وقد دوّنت القلعة اسم' || case when nf then 'كِ' else 'ك' end || ' في سجل الملوك.'
+        case when term > 1
+          then 'عد' || case when nf then 'تِ اليوم إلى العرش الحديدي ملكةً' else 'تَ اليوم إلى العرش الحديدي ملكاً' end || ' على الممالك السبع، إذ علا نفوذ' || case when nf then 'كِ' else 'ك' end || ' من جديد نفوذ كل من فيها. '
+            || case when nf then 'فأنتِ الملكة ' else 'فأنتَ الملك ' end || ar_ord(ord, nf) || ' في سجل الملوك، وهذا حكم' || case when nf then 'كِ ' else 'ك ' end || ar_ord(term) || ' على العرش، وقد دوّنته القلعة في السجل.'
+          else 'تُوِّج' || case when nf then 'تِ اليوم ملكةً' else 'تَ اليوم ملكاً' end || ' على الممالك السبع، إذ علا نفوذ' || case when nf then 'كِ' else 'ك' end || ' نفوذ كل من فيها. '
+            || case when nf then 'فأنتِ الملكة ' else 'فأنتَ الملك ' end || ar_ord(ord, nf) || ' الذي يجلس على العرش الحديدي، وقد دوّنت القلعة اسم' || case when nf then 'كِ' else 'ك' end || ' في سجل الملوك.' end
         || E'\n\n' || 'ول' || case when nf then 'كِ' else 'ك' end || ' بالتاج أن ' || case when nf then 'تعيّني يدكِ، وأن تصدري المراسيم الملكية، وأن ترسلي' else 'تعيّن يدك، وأن تصدر المراسيم الملكية، وأن ترسل' end || ' إلى الحرس الليلي من يستحق ذلك.'
         || E'\n\n' || 'ويُعاد النظر في العرش كل ليلة، ف' || case when nf then 'احفظيه بنفوذكِ، فمن تجاوزكِ فيه أخذه منكِ.' else 'احفظه بنفوذك، فمن تجاوزك فيه أخذه منك.' end || sig);
     end if;
@@ -105,6 +112,26 @@ begin
   n := replace(n, 'if old_king is not null and m is not null and exists', 'if false and old_king is not null and m is not null and exists');
   if position('if false then' in n) = 0 or position('if false and old_king' in n) = 0 then raise exception 'لم يُعثر على موضع التعديل في crown_court'; end if;
   if n <> d then execute n; end if;
+end $$;
+
+-- سجل الملوك: رقم ثابت لكل ملك، ورقم الحكم إن عاد
+create or replace function admin_kings() returns json language plpgsql stable security definer set search_path = public as $$
+begin
+  if not is_admin() then raise exception 'غير مصرح'; end if;
+  return coalesce((select json_agg(json_build_object(
+      'n', z.n, 'term', z.term, 'terms', z.terms, 'user_id', z.user_id,
+      'name', coalesce(p.username, z.name), 'gender', coalesce(p.gender, z.gender),
+      'family_code', coalesce(p.family_code, z.family_code), 'family', f.name_ar,
+      'started_at', z.started_at, 'ended_at', z.ended_at, 'now', z.ended_at is null,
+      'secs', extract(epoch from coalesce(z.ended_at, now()) - z.started_at)::bigint) order by z.started_at desc)
+    from (select y.*, dense_rank() over (order by y.first_at, y.who) n
+          from (select r.*, coalesce(r.user_id::text, r.id::text) who,
+                  min(r.started_at) over (partition by coalesce(r.user_id::text, r.id::text)) first_at,
+                  row_number() over (partition by coalesce(r.user_id::text, r.id::text) order by r.started_at) term,
+                  count(*) over (partition by coalesce(r.user_id::text, r.id::text)) terms
+                from king_reigns r) y) z
+    left join profiles p on p.id = z.user_id
+    left join families f on f.code = coalesce(p.family_code, z.family_code)), '[]'::json);
 end $$;
 
 select 'تم' as "رسائل التتويج";
