@@ -2190,6 +2190,28 @@
   .unst{margin-inline-start:7px;padding:0 8px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#e6e9ee;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;line-height:1.7} .unst:hover{background:rgba(255,255,255,.14)}
   .mapcard{padding:0;overflow:hidden} .mph{padding:22px 24px 12px} .mph h2{margin:0;font-family:var(--fh);color:#f3e2b8} .mph p{margin:6px 0 0;color:var(--muted)}
   .mpw{display:flex;flex-direction:column;gap:10px}
+  .mpgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;align-items:start}
+  .mpside{position:sticky;top:12px;max-height:min(82vh,1100px);display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)}
+  .mps-h{display:flex;align-items:baseline;justify-content:space-between} .mps-h b{font-family:var(--fh);font-size:17px;color:#f6ead0;font-weight:400} .mps-h span{font-size:12.5px;color:var(--muted)}
+  .mps-bar{height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden} .mps-bar i{display:block;height:100%;background:linear-gradient(90deg,#e8c47e,#f5dea5)}
+  .mps-add{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:14px;border:1px dashed rgba(232,196,126,.45);background:rgba(232,196,126,.06);color:var(--text);font:inherit;text-align:right;cursor:pointer}
+  .mps-add:hover{background:rgba(232,196,126,.12)} .mps-add.on{border-style:solid;border-color:#e8c47e;background:rgba(232,196,126,.16)}
+  .mps-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f8e2ac,#c89a4a 70%,#8a6526);color:#2a1d08} .mps-ic .ic{width:22px;height:22px}
+  .mps-add b{display:block;font-family:var(--fh);font-size:15.5px;color:#f6ead0;font-weight:400} .mps-add small{font-size:12px;color:var(--muted)}
+  .mps-q{margin:0} .mps-l{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+  .mps-r{display:flex;align-items:center;gap:4px;padding:4px;border-radius:10px;border:1px solid transparent} .mps-r.on{border-color:rgba(232,196,126,.5);background:rgba(232,196,126,.07)}
+  .mps-n{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--text);font:inherit;text-align:right;cursor:pointer;padding:2px}
+  .mps-n img{width:26px;height:26px;object-fit:contain;flex:none} .mps-n span{min-width:0} .mps-n b{display:block;font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .mps-n small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mps-x{flex:none;border:1px solid var(--line);background:none;color:var(--muted);font:inherit;font-size:11.5px;padding:4px 8px;border-radius:8px;cursor:pointer} .mps-x:hover{color:var(--text);border-color:rgba(232,196,126,.4)} .mps-x.del:hover{color:#f0a897;border-color:rgba(214,120,96,.5)}
+  .mps-e{font-size:13px;color:var(--muted);line-height:1.8;padding:8px 4px}
+  .mpv.placing{cursor:crosshair} .mphint{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(10,8,5,.85);border:1px solid rgba(232,196,126,.5);color:#f6ead0;font-size:13px;pointer-events:none} .mphint .ic{width:16px;height:16px;color:#e8c47e} .mphint.hidden{display:none}
+  .mpc.tmp .mpm{display:grid;place-items:center;color:#2a1d08;background:radial-gradient(circle at 35% 30%,#f8e2ac,#c89a4a 70%,#8a6526);animation:mpPulse 1s ease-in-out infinite alternate} .mpc.tmp .mpm .ic{width:60%;height:60%}
+  @keyframes mpPulse{from{transform:scale(1)}to{transform:scale(1.15)}}
+  .mpk-q{margin:0 0 8px} .mpk-l{max-height:46vh;overflow-y:auto;display:flex;flex-direction:column;gap:4px;text-align:right}
+  .mpk-l button{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);font:inherit;text-align:right;cursor:pointer} .mpk-l button:hover{border-color:rgba(232,196,126,.5);background:rgba(232,196,126,.07)} .mpk-l button.hidden{display:none}
+  .mpk-l img{width:28px;height:28px;object-fit:contain;flex:none} .mpk-l b{display:block;font-size:14px;font-weight:500} .mpk-l small{display:block;font-size:12px;color:var(--muted)}
+  @media (max-width:900px){ .mpgrid{grid-template-columns:1fr} .mpside{position:static;max-height:none} .mps-l{max-height:320px} }
+
   .mptb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}
   .mpsel{flex:1;min-width:120px;color:#f3e2b8;font-size:13.5px} .mpgrp{display:inline-flex;gap:6px;align-items:center} .mpgrp.hidden,.mptb .hidden{display:none}
   .mptb select{padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--text);font:inherit;font-size:13px}
@@ -3523,25 +3545,68 @@ async function loadMapAdmin(){
   mapMount(box, d, cl, true);
 }
 function mapMount(box, d, cl, admin){
-  const pos = {}; (d.pos || []).forEach(p => { pos[p.id] = { x: p.x, y: p.y, s: p.s || 1, l: p.l || 'zoom' }; });
-  let un = 0; cl.forEach(c => { if(!pos[c.id]) pos[c.id] = { x: 30, y: 30 + (un++) * 14, s: 1, l: 'always', nu: true }; });
+  const pos = {}; (d.pos || []).forEach(p => { if(cl.some(c => c.id === p.id)) pos[p.id] = { x: p.x, y: p.y, s: p.s || 1, l: p.l || 'zoom' }; });
   const labels = (d.labels || []).map(l => ({ ...l }));
-  MP = { box, d, cl, pos, labels, admin, edit: false, sel: null, z: 1, tx: 0, ty: 0, dirty: false, ptr: new Map() };
+  MP = { box, d, cl, pos, labels, admin, edit: !!admin, placing: false, sel: null, z: 1, tx: 0, ty: 0, dirty: false, ptr: new Map(), q: '' };
   box.innerHTML = `<div class="mpw ${admin ? 'adm' : ''}">
     ${admin ? `<div class="mptb">
-      <button type="button" class="btn small" id="mpEdit" onclick="mapEditToggle()">${icon('pen')} تحرير الخريطة</button>
-      <span class="mpsel" id="mpSel"></span>
+      <span class="mpsel" id="mpSel">اسحب القلعة لتحريكها، أو اضغطها لتعدّل حجمها واسمها</span>
       <span class="mpgrp hidden" id="mpTools"><button type="button" class="btn small ghost" onclick="mapSize(-0.15)">تصغير</button><button type="button" class="btn small ghost" onclick="mapSize(0.15)">تكبير</button>
         <select id="mpLbl" onchange="mapLabelMode(this.value)"><option value="always">الاسم ظاهر دائماً</option><option value="zoom">الاسم عند التقريب</option><option value="hide">بلا اسم</option></select></span>
       <span class="mpgrp"><button type="button" class="btn small ghost hidden" id="mpUndo" onclick="loadMapAdmin()">تراجع</button><button type="button" class="btn small hidden" id="mpSave" onclick="mapSave()">حفظ</button></span>
       <button type="button" class="btn small ${d.public ? 'ghost danger' : 'ghost'}" onclick="mapPublish(${!d.public})">${d.public ? 'إخفاء الخريطة عن اللاعبين' : 'انشر الخريطة للاعبين'}</button></div>` : ''}
-    <div class="mpv" id="mpv"><div class="mpi" id="mpi"><img src="map/westeros.svg" alt="" draggable="false" class="mpbg">
+    <div class="${admin ? 'mpgrid' : ''}"><div class="mpv ${admin ? 'edit' : ''}" id="mpv"><div class="mpi" id="mpi"><img src="map/westeros.svg" alt="" draggable="false" class="mpbg">
       ${labels.map((l, i) => `<div class="mpl" data-i="${i}" style="left:${l.x + MAP_OX}px;top:${l.y + MAP_OY}px;font-size:${l.s}px">${esc(l.k)}</div>`).join('')}
-      ${cl.map(c => mapMarker(c)).join('')}</div>
+      ${cl.filter(c => pos[c.id]).map(c => mapMarker(c)).join('')}</div>
       <div class="mpz"><button type="button" onclick="mapZoomBy(1.4)">+</button><button type="button" onclick="mapZoomBy(1/1.4)">−</button><button type="button" onclick="mapFit()" title="الخريطة كاملة">${icon('eye')}</button></div>
-      ${un ? `<div class="mpun">${arN(un)} قلعة بلا موقع في الزاوية العليا. اسحبها إلى مكانها.</div>` : ''}</div></div>`;
-  mapFit(); mapBind();
+      <div class="mphint hidden" id="mpHint">${icon('castle')} اضغط على الخريطة في مكان القلعة</div></div>
+      ${admin ? '<aside class="mpside" id="mpSide"></aside>' : ''}</div></div>`;
+  mapFit(); mapBind(); if(admin) mapSide();
 }
+function mapSide(){
+  const s = $('mpSide'); if(!s) return;
+  const placed = MP.cl.filter(c => MP.pos[c.id]).sort((a, b) => (a.name_ar || '').localeCompare(b.name_ar || '', 'ar')), tot = MP.cl.length, q = MP.q.trim();
+  const rows = placed.filter(c => !q || (c.name_ar || '').includes(q) || (c.owner_name || '').includes(q));
+  s.innerHTML = `<div class="mps-h"><b>قلاع الخريطة</b><span>${arN(placed.length)} من ${arN(tot)}</span></div>
+    <div class="mps-bar"><i style="width:${tot ? Math.round(placed.length * 100 / tot) : 0}%"></i></div>
+    <button type="button" class="mps-add ${MP.placing ? 'on' : ''}" onclick="mapPlaceToggle()"><span class="mps-ic">${icon('castle')}</span><span><b>${MP.placing ? 'إيقاف الإضافة' : 'أضف قلعة'}</b><small>${MP.placing ? 'اضغط على الخريطة لتضع قلعة أخرى' : 'اضغط هنا ثم اضغط مكانها على الخريطة'}</small></span></button>
+    ${placed.length ? `<input class="mps-q" placeholder="ابحث في القلاع الموضوعة" value="${esc(MP.q)}" oninput="MP.q=this.value;mapSide();const e=$('mpSide').querySelector('.mps-q');e.focus();e.setSelectionRange(e.value.length,e.value.length)">` : ''}
+    <div class="mps-l">${rows.map(c => `<div class="mps-r ${MP.sel && MP.sel.t === 'c' && MP.sel.id === c.id ? 'on' : ''}"><button type="button" class="mps-n" onclick="mapSelect(${c.id});mapCenter(${c.id})">${c.owner_family ? `<img src="sigils/${c.owner_family}.webp" alt="" onerror="this.remove()">` : ''}<span><b>${esc(c.name_ar)}</b><small>${esc(c.owner_name || '')}</small></span></button>
+      <button type="button" class="mps-x" onclick="mapChange(${c.id})" title="غيّر القلعة">تغيير</button><button type="button" class="mps-x del" onclick="mapRemove(${c.id})" title="احذفها من الخريطة">حذف</button></div>`).join('')
+      || `<div class="mps-e">${placed.length ? 'لا قلعة بهذا الاسم' : 'لم تضع قلعة بعد. اضغط «أضف قلعة» ثم اضغط مكانها على الخريطة.'}</div>`}</div>`;
+}
+function mapPlaceToggle(){ MP.placing = !MP.placing; $('mpv').classList.toggle('placing', MP.placing); $('mpHint').classList.toggle('hidden', !MP.placing); mapSide(); }
+async function mapPick(title, cur){
+  const free = MP.cl.filter(c => !MP.pos[c.id] || c.id === cur).sort((a, b) => (a.name_ar || '').localeCompare(b.name_ar || '', 'ar'));
+  if(!free.length){ uiAlert('وضعت كل القلاع على الخريطة.', 'لا قلاع متبقية'); return null; }
+  const v = await uiModal({ title, iconName: 'castle', sub: (n => n === 1 ? 'بقيت قلعة واحدة لم توضع' : n === 2 ? 'بقيت قلعتان لم توضعا' : 'بقي ' + arN(n) + (n % 100 >= 3 && n % 100 <= 10 ? ' قلاع' : ' قلعة') + ' لم توضع')(MP.cl.filter(c => !MP.pos[c.id]).length),
+    html: `<input class="mpk-q" placeholder="ابحث باسم القلعة أو العائلة" oninput="const q=this.value.trim();this.nextElementSibling.querySelectorAll('button').forEach(b=>b.classList.toggle('hidden',!!q&&!b.dataset.k.includes(q)))">
+      <div class="mpk-l">${free.map(c => `<button type="button" data-k="${esc((c.name_ar || '') + ' ' + (c.owner_name || '') + ' ' + (c.region || ''))}" onclick="closeModal(${c.id})">${c.owner_family ? `<img src="sigils/${c.owner_family}.webp" alt="" onerror="this.remove()">` : ''}<span><b>${esc(c.name_ar)}</b><small>${esc(c.owner_name || '')}${c.region ? ' · ' + esc(c.region) : ''}</small></span></button>`).join('')}</div>`,
+    buttons: [{ label: 'إلغاء', value: false, kind: 'ghost' }] });
+  return typeof v === 'number' ? v : null;
+}
+async function mapPlaceAt(x, y){
+  const i = $('mpi'); const tmp = document.createElement('div'); tmp.className = 'mpc tmp'; tmp.style.left = (x + MAP_OX) + 'px'; tmp.style.top = (y + MAP_OY) + 'px'; tmp.style.setProperty('--s', 1);
+  tmp.innerHTML = `<span class="mpm">${icon('castle')}</span>`; i.appendChild(tmp);
+  const id = await mapPick('أي قلعة هذه؟');
+  tmp.remove(); if(id == null) return;
+  MP.pos[id] = { x, y, s: 1, l: 'zoom' };
+  const c = MP.cl.find(z => z.id === id); i.insertAdjacentHTML('beforeend', mapMarker(c));
+  mapDirty(); mapSelect(id); mapSide();
+}
+async function mapChange(id){
+  const c0 = MP.cl.find(z => z.id === id); const nid = await mapPick('غيّر «' + (c0 ? c0.name_ar : '') + '» إلى قلعة أخرى', id);
+  if(nid == null || nid === id) return;
+  MP.pos[nid] = MP.pos[id]; delete MP.pos[id];
+  const el = document.querySelector(`.mpc[data-id="${id}"]`); if(el) el.outerHTML = mapMarker(MP.cl.find(z => z.id === nid));
+  mapDirty(); mapSelect(nid); mapSide();
+}
+function mapRemove(id){
+  delete MP.pos[id]; const el = document.querySelector(`.mpc[data-id="${id}"]`); if(el) el.remove();
+  if(MP.sel && MP.sel.id === id){ MP.sel = null; $('mpTools').classList.add('hidden'); $('mpSel').textContent = 'اسحب القلعة لتحريكها، أو اضغطها لتعدّل حجمها واسمها'; }
+  mapDirty(); mapSide();
+}
+function mapCenter(id){ const p = MP.pos[id], v = $('mpv'); if(!p || !v) return; if(MP.z < 1.6) MP.z = Math.max(MP.z, 1.8); MP.tx = v.clientWidth / 2 - (p.x + MAP_OX) * MP.z; MP.ty = v.clientHeight / 2 - (p.y + MAP_OY) * MP.z; mapClamp(); mapApply(); }
 function mapMarker(c){
   const p = MP.pos[c.id], royal = c.holder_id && c.holder_id === KING_ID;
   return `<div class="mpc l-${p.l}${royal ? ' royal' : ''}${p.nu ? ' nu' : ''}" data-id="${c.id}" style="left:${p.x + MAP_OX}px;top:${p.y + MAP_OY}px;--s:${p.s}">
@@ -3588,6 +3653,7 @@ function mapBind(){
     const g = MP.drag; MP.drag = null; if(!g || g.moved) return;
     if(g.mk != null){ if(MP.edit) mapSelect(g.mk); else mapCastle(g.mk); }
     else if(g.lb != null && MP.edit) mapSelectLabel(g.lb);
+    else if(MP.placing){ const r = v.getBoundingClientRect(); mapPlaceAt((e.clientX - r.left - MP.tx) / MP.z - MAP_OX, (e.clientY - r.top - MP.ty) / MP.z - MAP_OY); }
   };
   v.addEventListener('pointerup', up); v.addEventListener('pointercancel', up);
   window.addEventListener('resize', () => { if(MP && document.body.contains(v)){ mapClamp(); mapApply(); } });
@@ -3604,6 +3670,7 @@ function mapSelect(id){
   const el = document.querySelector(`.mpc[data-id="${id}"]`); el && el.classList.add('sel');
   const c = MP.cl.find(x => x.id === id); $('mpSel').textContent = c ? c.name_ar : '';
   $('mpTools').classList.remove('hidden'); $('mpLbl').classList.remove('hidden'); $('mpLbl').value = MP.pos[id].l;
+  document.querySelectorAll('.mps-r').forEach(r => r.classList.remove('on'));
 }
 function mapSelectLabel(i){
   MP.sel = { t: 'l', i }; document.querySelectorAll('.mpc.sel,.mpl.sel').forEach(e => e.classList.remove('sel'));
