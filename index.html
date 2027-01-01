@@ -1150,6 +1150,24 @@
   .eolog{display:grid;gap:6px} .eolog div{display:grid;grid-template-columns:1fr 1fr auto auto;gap:12px;align-items:center;padding:9px 12px;border-radius:12px;border:1px solid var(--line);font-size:13.5px} .eolog b{font-family:var(--fh)} .eolog span{color:#8fd19e} .eolog .raided span{color:#ee9a86} .eolog time{color:var(--muted);font-size:12px}
   .eol .eoimg{min-height:170px;display:flex;align-items:flex-end;justify-content:flex-start;background:linear-gradient(270deg,rgba(8,11,16,.94) 32%,rgba(8,11,16,.1) 72%),var(--img) left center/cover} .eol .eoimg > div{padding:16px 18px;text-align:start}
   .eol .eoimg span{display:block;color:#e8c47e;font-size:12.5px} .eol .eoimg b{display:block;font-family:var(--fh);font-size:20px;color:#fff} .eol.raid .eoimg b{color:#f2b29f} .eol .eorow{margin-top:10px}
+  .cstl{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+  .cstt{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;text-align:right;cursor:pointer}
+  .cstt:hover{border-color:rgba(232,196,126,.5)} .cstt.new{border-color:rgba(232,196,126,.7);background:linear-gradient(90deg,rgba(232,196,126,.02),rgba(232,196,126,.08))}
+  .csti{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(232,196,126,.12);color:#e8c47e} .csti .ic{width:22px;height:22px}
+  .cstm{flex:1;min-width:0} .cstm b{display:block;font-family:var(--fh);font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .cstm small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+  .csts{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:12.5px;color:#c9d6e1}
+  .csts em{font-style:normal;font-size:11.5px;padding:2px 9px;border-radius:999px} .csts em.open{background:rgba(143,208,168,.14);color:var(--green)} .csts em.shut{background:rgba(255,255,255,.06);color:var(--muted)}
+  .cstn{flex:none;font-style:normal;font-family:var(--fh);font-size:12.5px;padding:4px 11px;border-radius:999px;background:#e8c47e;color:#2a1d08;font-weight:600}
+  .csthd{display:flex;align-items:center;gap:14px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line)} .csthd>div{flex:1;min-width:0} .csthd small{color:var(--muted);font-size:12.5px} .csthd h3{margin:2px 0 0;border:none;padding:0;font-size:20px}
+  .cstth{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:6px 0;margin-bottom:10px}
+  .cstr{display:flex;gap:12px;padding:12px 16px} .cstr.sub{margin-right:44px;border-right:2px solid rgba(232,196,126,.25);padding-right:14px} .cstr.new{background:rgba(232,196,126,.06)}
+  .cstav{flex:none} .cstb{flex:1;min-width:0}
+  .csth{display:flex;align-items:center;gap:8px;flex-wrap:wrap} .csth a{color:var(--text);text-decoration:none} .csth b{font-family:var(--fh);font-size:14.5px} .csth span{color:var(--muted);font-size:12.5px} .csth time{color:var(--muted);font-size:12px;margin-right:auto}
+  .csth em{font-style:normal;font-size:11px;padding:1px 8px;border-radius:999px;background:#e8c47e;color:#2a1d08;font-weight:600}
+  .cstr.me .csth b{color:#e8c47e}
+  .cstx{margin-top:6px;line-height:1.9;color:#dfe7ee;white-space:pre-wrap;word-break:break-word}
+  .cstgo{margin-top:6px;background:none;border:none;color:var(--gold);font:inherit;font-size:12.5px;cursor:pointer;padding:0}
+  @media (max-width:720px){ .cstt{flex-wrap:wrap} .csts{flex-direction:row;align-items:center} .csthd{flex-wrap:wrap} .cstr.sub{margin-right:18px} }
   .krsum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 22px}
   .krsum>div{padding:16px 18px;border-radius:14px;border:1px solid rgba(232,196,126,.22);background:linear-gradient(180deg,rgba(232,196,126,.07),rgba(232,196,126,.02))}
   .krsum small{display:block;color:var(--muted);font-size:12.5px;margin-bottom:6px}
@@ -2735,6 +2753,7 @@
       <button data-p="best" onclick="admPane('best')"><i class="aic" data-ic="trophy"></i><span>أفضل مقال</span></button>
       <button data-p="mail" onclick="admPane('mail')"><i class="aic" data-ic="mail"></i><span>رسائل اللاعبين</span><em class="anb hidden" id="admMailN"></em></button>
       <button data-p="cmts" onclick="admPane('cmts')"><i class="aic" data-ic="heart"></i><span>الردود عليك</span><em class="anb hidden" id="admCmtN"></em></button>
+      <button data-p="castleop" onclick="admPane('castleop')"><i class="aic" data-ic="castle"></i><span>آراء القلعة</span><em class="anb hidden" id="admCstN"></em></button>
       <button data-p="reports" onclick="admPane('reports')"><i class="aic" data-ic="swords"></i><span>تقارير القادة</span><em class="anb hidden" id="admRepN"></em></button>
       <button data-p="camps" onclick="admPane('camps')"><i class="aic" data-ic="flag"></i><span>الحملات</span><em class="anb hidden" id="admCampN"></em></button>
       <button data-p="giftall" onclick="admPane('giftall')"><i class="aic" data-ic="crown"></i><span>الهدايا الجماعية</span></button>
@@ -2798,6 +2817,7 @@
    <div class="apane" data-p="cmts"><h3 class="aph">الردود عليك</h3>
     <div class="sub">ما ردّ به اللاعبون على ردودك في المقالات، من أحدثه.</div>
     <div id="acmList" class="acml"></div></div>
+   <div class="apane" data-p="castleop"><h3 class="aph">آراء القلعة</h3><div class="sub">الآراء التي كتبتها، وردود اللاعبين عليها. الجديد منها يظهر في تنبيهات لوحتك</div><div id="cstBox"></div></div>
    <div class="apane" data-p="reports"><h3 class="aph">تقارير القادة</h3>
     <div class="sub">رسائل المعارك والتهديدات والجواسيس، كما وصلت إلى اللاعبين، من أحدثها.</div>
     <div class="mstabs" style="margin-top:12px"><button type="button" id="arTabB" class="on" onclick="AR_TAB='b';loadAdminReports()">المعارك<em class="tn hidden" id="arNB"></em></button><button type="button" id="arTabT" onclick="AR_TAB='t';loadAdminReports()">التهديدات<em class="tn hidden" id="arNT"></em></button><button type="button" id="arTabS" onclick="AR_TAB='s';loadAdminReports()">الجواسيس<em class="tn hidden" id="arNS"></em></button></div>
@@ -4414,7 +4434,7 @@ function coinGuide(open = true, tab){
 document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('cgWrap').classList.contains('hidden')) coinGuide(false); });
 let ADM_PANE = 'overview';
 const ADM_GROUPS = [
-  ['pen', 'المقالات والكتّاب', [['pub', 'المقالات المنشورة'], ['best', 'أفضل مقال'], ['cmts', 'الردود عليك'], ['news', 'المغدفة وموضوع الأسبوع'], ['writers', 'أكثر الكتّاب']]],
+  ['pen', 'المقالات والكتّاب', [['pub', 'المقالات المنشورة'], ['best', 'أفضل مقال'], ['cmts', 'الردود عليك'], ['castleop', 'آراء القلعة'], ['news', 'المغدفة وموضوع الأسبوع'], ['writers', 'أكثر الكتّاب']]],
   ['user', 'اللاعبون والنفوذ', [['influence', 'النفوذ والترتيب'], ['inflog', 'سجل النفوذ'], ['treas', 'خزائن اللاعبين'], ['idle', 'اللاعبون الخاملون'], ['gender', 'السادة والسيدات'], ['famreq', 'طلبات تغيير العائلة']]],
   ['swords', 'الحرب والقلاع', [['reports', 'تقارير القادة'], ['camps', 'الحملات'], ['kwar', 'حرب الممالك'], ['threats', 'تقارير التهديدات'], ['merc', 'الجماعات المرتزقة'], ['prison', 'السجون'], ['world', 'قلاع وعائلات'], ['map', 'الخريطة'], ['tourney', 'البطولة']]],
   ['crown', 'الممالك والسيادة', [['court', 'العرش والبلاط'], ['kings', 'سجل الملوك'], ['realms', 'سيادة الممالك'], ['lordl', 'رسائل السيادة'], ['alliances', 'التحالفات'], ['estates', 'الإقطاعيات'], ['nightwatch', 'الحرس الليلي'], ['peace', 'عهد الأمان']]],
@@ -4447,6 +4467,7 @@ function admPane(p){
   if(p === 'camps') loadAdminCamps();
   if(p === 'reports') loadAdminReports();
   if(p === 'cmts') loadAdminCmts();
+  if(p === 'castleop'){ CST_OPEN = null; loadAdminCastle(); }
   if(p === 'inflog') loadInfLog();
   if(p === 'writers') loadTopWriters();
   if(p === 'gender') loadGender();
@@ -5509,11 +5530,12 @@ async function updateAdmBadges(){ setTimeout(() => { if(ADM_PANE === 'overview')
   const rep = Number(data.b) + Number(data.t) + Number(data.s);
   set('admRepN', rep); set('admMailN', data.mail); set('admCampN', data.camps); set('arNB', data.b); set('arNT', data.t); set('arNS', data.s);
   set('admCmtN', data.cmts || 0);
+  const { data: cstN0 } = await sb.rpc('admin_castle_new'); const cstN = Number(cstN0 || 0); ADM_CST = cstN; set('admCstN', cstN);
   const { data: cn } = await sb.rpc('admin_chat_new'); CHATN = cn || { threads: [], allies: [] };
   const dmN = CHATN.threads.reduce((a, t) => a + Number(t.n), 0), alN = CHATN.allies.reduce((a, t) => a + Number(t.n), 0);
   const tnN = Number(CHATN.tourney || 0) + Number(CHATN.tknight || 0) + Number(CHATN.tnrep || 0), bkN = Number(CHATN.bank || 0), prN = Number(CHATN.prison || 0), esN = Number(CHATN.estates || 0), thN = Number(CHATN.threats || 0), kwN = Number(CHATN.kwar || 0), frN = Number(CHATN.famreq || 0), ctN = Number(CHATN.court || 0);
   set('modNewN', dmN); set('admAllyN', alN); set('admTnN', tnN); set('admBankN', bkN); set('admPrN', prN); set('admEsN', esN); set('admThN', thN); set('admKwN', kwN); set('admFrN', frN); set('admCtN', ctN);
-  set('admTotal', rep + Number(data.mail) + Number(data.cmts || 0) + dmN + alN + tnN + bkN + prN + esN + thN + kwN + frN + ctN);
+  set('admTotal', rep + Number(data.mail) + Number(data.cmts || 0) + cstN + dmN + alN + tnN + bkN + prN + esN + thN + kwN + frN + ctN);
   if(CHAT_PREV){ const tw = [dmN > CHAT_PREV.dm && 'رسائل جديدة بين اللاعبين', alN > CHAT_PREV.al && 'رسائل جديدة في التحالفات', tnN > CHAT_PREV.tn && 'مشاركون جدد في البطولة', bkN > CHAT_PREV.bk && 'حركة جديدة في البنك الحديدي', Number(CHATN.threats || 0) > (CHAT_PREV.th || 0) && 'تحديث جديد في التهديدات', Number(CHATN.kwar || 0) > (CHAT_PREV.kw || 0) && 'تحديث جديد في حرب الممالك', Number(CHATN.famreq || 0) > (CHAT_PREV.fr || 0) && 'طلب جديد لتغيير العائلة', Number(CHATN.court || 0) > (CHAT_PREV.ct || 0) && 'تغيّر يد الملك', (CHATN.events || []).length > CHAT_PREV.ev && CHATN.events[0].title, prN > CHAT_PREV.pr && 'أسرى أو فديات جديدة'].filter(Boolean); if(tw.length) toast(tw.join(' · ')); }
   CHAT_PREV = { dm: dmN, al: alN, tn: tnN, bk: bkN, pr: prN, ev: (CHATN.events || []).length, th: Number(CHATN.threats || 0), kw: Number(CHATN.kwar || 0), fr: Number(CHATN.famreq || 0), ct: Number(CHATN.court || 0) };
   if($('moList') && MOD.tab === 'threads') renderModList();
@@ -5522,6 +5544,7 @@ async function updateAdmBadges(){ setTimeout(() => { if(ADM_PANE === 'overview')
   if(Number(data.mail)) items.push(['mail', 'mail', `${arN(data.mail)} ${Number(data.mail) === 1 ? 'رسالة جديدة' : 'رسائل جديدة'} من اللاعبين`]);
   const { data: pend } = await sb.rpc('admin_pending_count');
   if(Number(pend)) items.push(['__new', 'pen', `${arN(pend)} ${Number(pend) === 1 ? 'مقال بانتظار اعتمادك' : 'مقالات بانتظار اعتمادك'}`]);
+  if(ADM_CST) items.push(['castleop', 'castle', `${arN(ADM_CST)} ${ADM_CST === 1 ? 'ردّ جديد على آراء القلعة' : 'ردود جديدة على آراء القلعة'}`]);
   if(Number(data.cmts)) items.push(['cmts', 'heart', `${arN(data.cmts)} ${Number(data.cmts) === 1 ? 'ردّ جديد على ردودك' : 'ردود جديدة على ردودك'}`]);
   if(Number(data.b)) items.push(['reports', 'swords', `${arN(data.b)} ${Number(data.b) === 1 ? 'معركة جديدة' : 'معارك جديدة'}`, 'b']);
   if(Number(data.t)) items.push(['reports', 'tower', `${arN(data.t)} ${Number(data.t) === 1 ? 'رسالة تهديد جديدة' : 'رسائل تهديد جديدة'}`, 't']);
@@ -5573,6 +5596,38 @@ async function loadTopWriters(){
   $('twList').innerHTML = `<div class="twsum">${arN(rows.length)} كاتباً · ${arN(total)} مقالاً</div><div class="twpod">${pod}</div><div class="twlist">${list}</div>`;
 }
 
+let ADM_CST = 0, CST_OPEN = null;
+async function loadAdminCastle(){
+  const box = $('cstBox'); if(!box) return;
+  if(CST_OPEN) return loadCastleThread(CST_OPEN);
+  const { data, error } = await sb.rpc('admin_castle_topics');
+  if(error || !data){ box.innerHTML = `<div class="hint">${esc(error ? cleanErr(error) : 'شغّل ملف run_now_226.sql أولاً')}</div>`; return; }
+  if(!data.length){ box.innerHTML = '<div class="empty">لم تكتب رأياً في آراء القلعة بعد</div>'; return; }
+  const fresh = data.reduce((a, t) => a + Number(t.fresh), 0);
+  box.innerHTML = `<div class="eost">${[[data.length, 'رأي كتبته'], [data.reduce((a, t) => a + Number(t.players), 0), 'مشاركة من اللاعبين'], [fresh, 'رد جديد لم تقرأه'], [data.filter(t => !t.closed).length, 'رأي بابه مفتوح']].map(([v, l]) => `<div><b>${arN(v)}</b><small>${l}</small></div>`).join('')}</div>
+    <div class="cstl">${data.map(t => `<button type="button" class="cstt ${Number(t.fresh) ? 'new' : ''}" onclick="CST_OPEN=${t.id};loadCastleThread(${t.id})">
+      <span class="csti">${icon('castle')}</span>
+      <span class="cstm"><b>${esc(t.title)}</b><small>كتبته ${fmtDate(t.created_at)}${t.last_at ? ' · آخر رد ' + agoAr(t.last_at) : ''}</small></span>
+      <span class="csts"><em class="${t.closed ? 'shut' : 'open'}">${t.closed ? 'أُغلق باب الآراء' : 'الباب مفتوح'}</em><span>${krPl(Number(t.players), 'لاعب واحد', 'لاعبان', 'لاعبين', 'لاعباً')} ${Number(t.players) ? 'شاركوا' : ''}</span></span>
+      ${Number(t.fresh) ? `<i class="cstn">${arN(t.fresh)} جديد</i>` : ''}
+    </button>`).join('')}</div>`;
+}
+async function loadCastleThread(id){
+  const box = $('cstBox'); if(!box) return;
+  const [{ data: tops }, { data, error }] = await Promise.all([sb.rpc('admin_castle_topics'), sb.rpc('admin_castle_replies', { p_article: id }), sigilColors()]);
+  if(error){ box.innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
+  const t = (tops || []).find(x => x.id === id) || { title: '' }, rows = data || [];
+  const one = c => `<div class="cstr ${c.fresh ? 'new' : ''} ${c.parent_id ? 'sub' : ''} ${c.is_admin ? 'me' : ''}">
+      <div class="cstav">${c.is_admin ? `<span class="medal" style="--sz:40px;--grad:linear-gradient(135deg,#e8c47e,#5a4318)">${maesterMark()}</span>` : medal(c.family_code, 40)}</div>
+      <div class="cstb"><div class="csth">${c.is_admin ? '<b>أنت</b>' : `<a href="javascript:void(0)" onclick="adminPlayer('${c.author_id}')"><b>${esc(c.name)}</b></a>`}${c.reply_to ? `<span>ردّاً على ${esc(c.reply_to === 'المايستر الأكبر' ? 'ردّك' : c.reply_to)}</span>` : ''}<time>${agoAr(c.created_at)}</time>${c.fresh ? '<em>جديد</em>' : ''}</div>
+        <div class="cstx">${esc(c.body)}</div>
+        <button type="button" class="cstgo" onclick="goComment(${id}, ${c.id})">افتح في المقال</button></div></div>`;
+  const topsC = rows.filter(c => !c.parent_id);
+  box.innerHTML = `<div class="csthd"><button type="button" class="btn small ghost" onclick="CST_OPEN=null;loadAdminCastle()">→ كل الآراء</button><div><small>${t.closed ? 'أُغلق باب الآراء' : 'الباب مفتوح'}</small><h3>${esc(t.title)}</h3></div>
+      <a class="btn small" href="#article/${id}">افتح الرأي</a></div>
+    ${rows.length ? topsC.map(c => `<div class="cstth">${one(c)}${rows.filter(r => r.parent_id === c.id).map(one).join('')}</div>`).join('') : '<div class="empty">لم يرد أحد على هذا الرأي بعد</div>'}`;
+  if(rows.some(c => c.fresh)) sb.rpc('admin_castle_seen', { p_article: id }).then(() => updateAdmBadges());
+}
 async function loadAdminCmts(){
   const [{ data, error }] = await Promise.all([sb.rpc('my_comment_notifs'), sigilColors()]);
   if(error){ $('acmList').innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
