@@ -1168,6 +1168,8 @@
   .cstx{margin-top:6px;line-height:1.9;color:#dfe7ee;white-space:pre-wrap;word-break:break-word}
   .cstgo{margin-top:6px;background:none;border:none;color:var(--gold);font:inherit;font-size:12.5px;cursor:pointer;padding:0}
   @media (max-width:720px){ .cstt{flex-wrap:wrap} .csts{flex-direction:row;align-items:center} .csthd{flex-wrap:wrap} .cstr.sub{margin-right:18px} }
+  .tnpst img{display:block;width:100%;border-radius:10px;margin-bottom:14px;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+  .tnaf-lb{display:block;font-size:12.5px;color:var(--muted);margin:10px 0 6px} .tnaf-pl{width:100%}
   .krsum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 22px}
   .krsum>div{padding:16px 18px;border-radius:14px;border:1px solid rgba(232,196,126,.22);background:linear-gradient(180deg,rgba(232,196,126,.07),rgba(232,196,126,.02))}
   .krsum small{display:block;color:var(--muted);font-size:12.5px;margin-bottom:6px}
@@ -6826,15 +6828,18 @@ function renderAdminTourney(){
         <span class="tntop">${(h.top || []).map(t => `<em>${arN(t.place)}. ${esc(t.username)} · ${formatCoins(t.prize)}</em>`).join('')}</span><span>${h.status === 'done' ? cs(h.crown) : '—'}</span></div>`).join('') || '<div class="empty">لا بطولات سابقة</div>'}</div>`;
   }
   const dl = x => { const d = new Date(x), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`; };
-  const f = c ? { kind: c.place ? 'place' : 'occasion', name: c.place || String(c.title || '').replace(/^دورة مباريات\s*/, '').replace(/^بطولة الفرسان$/, ''), s: dl(c.starts_at), cl: dl(c.close_at), fee: c.fee, add: c.add } : { kind: TNA.fk || 'occasion', name: '', s: '', cl: '', fee: d.dfee, add: d.dadd };
+  const ck = c ? (c.kind || (c.place ? 'place' : 'occasion')) : null;
+  const f = c ? { kind: ck, name: ck === 'place' ? (c.place || '') : String(c.title || '').replace(/^دورة مباريات\s*/, '').replace(/^بطولة الفرسان$/, ''), place: ck === 'place' ? '' : (c.place || ''), s: dl(c.starts_at), cl: dl(c.close_at), fee: c.fee, add: c.add } : { kind: TNA.fk || 'occasion', name: '', place: '', s: '', cl: '', fee: d.dfee, add: d.dadd };
   TNA.fk = f.kind;
   const form = `<div class="tnaf ${c ? '' : 'new'}">
       <div class="tnaf-h"><b>${c ? 'تعديل الدورة المعلنة' : 'إعلان دورة مباريات جديدة'}</b><small>${c ? 'غيّر الاسم أو الموعد أو الجائزة. ولا تتغير رسوم الدخول بعد أن يسجّل فيها أحد.' : 'لا تقام أي دورة إلا بإعلانك. وتُلغى إن لم يسجّل فيها ' + arN(d.min || 4) + ' فرسان، وتصل رسالة الإلغاء لكل اللاعبين.'}</small></div>
       <div class="tnaf-g">
-        <div class="w2 tnaf-n"><span>اسم الدورة</span>
+        <div class="w2 tnaf-n"><span>نوع الدورة</span>
           <div class="tnaf-k"><button type="button" class="${f.kind === 'occasion' ? 'on' : ''}" onclick="tnfKind('occasion')">مناسبة</button><button type="button" class="${f.kind === 'place' ? 'on' : ''}" onclick="tnfKind('place')">مكان</button></div>
-          <div class="tnaf-nm"><b>دورة مباريات</b><input id="tnfT" maxlength="40" value="${esc(f.name || '')}" placeholder="${f.kind === 'place' ? 'البلدة القديمة' : 'ميلاد الملك'}" oninput="$('tnfPv').textContent='دورة مباريات '+this.value.trim()"></div>
-          <small>تُعلن باسم: «<span id="tnfPv">دورة مباريات ${esc(f.name || '')}</span>»${f.kind === 'place' ? '، وتُقام في المكان الذي تكتبه' : ''}</small></div>
+          <label class="tnaf-lb" id="tnfTL">${f.kind === 'place' ? 'المكان' : 'اسم المناسبة'}</label>
+          <div class="tnaf-nm"><b>دورة مباريات</b><input id="tnfT" maxlength="40" value="${esc(f.name || '')}" placeholder="${f.kind === 'place' ? 'ريفررن' : 'ميلاد الملك'}" oninput="tnfPrev()"></div>
+          <div id="tnfPW" class="${f.kind === 'place' ? 'hidden' : ''}"><label class="tnaf-lb">المكان</label><input id="tnfP" class="tnaf-pl" maxlength="40" value="${esc(f.place || '')}" placeholder="ريفررن (اتركه فارغاً لساحة كينجزلاندينج)" oninput="tnfPrev()"></div>
+          <small id="tnfPv"></small></div>
         <label>موعد البطولة<input type="datetime-local" id="tnfS" value="${f.s}" onchange="tnfAuto()"></label>
         <label>إغلاق التسجيل<input type="datetime-local" id="tnfC" value="${f.cl}"></label>
         <label>رسوم الدخول (نجوم)<input type="number" min="0" id="tnfF" value="${Number(f.fee)}" oninput="$('tnfFv').innerHTML=coinsHtml(Number(this.value)||0)"><small id="tnfFv">${coinsHtml(Number(f.fee))}</small></label>
@@ -6844,6 +6849,7 @@ function renderAdminTourney(){
         <button type="button" class="btn" onclick="tnSave()">${c ? 'حفظ التعديل' : 'أعلن الدورة'}</button></div></div>`;
   $('tnaBox').innerHTML = `<div class="bk-top"><span class="tg ${st[1]}">${st[0]}</span>${c ? `<b class="tna-t">${esc(c.title)}</b>` : ''}
       ${c ? `<button type="button" class="btn small ghost" onclick="tnAct('${c.reg_open ? 'reg_close' : 'reg_open'}')">${c.reg_open ? 'إغلاق التسجيل' : 'فتح التسجيل'}</button>
+      <button type="button" class="btn small" onclick="tnPoster(TNA.d && TNA.d.cur)">بوستر الدورة</button>
       <button type="button" class="btn small ghost" onclick="tnStart()">بدء البطولة الآن</button>
       <button type="button" class="btn small ghost" style="color:#e7806b" onclick="tnCancel()">إلغاء وردّ الرسوم</button>` : ''}
       <span class="sp"></span><button type="button" class="btn small ghost" onclick="tnAct('${d.on ? 'off' : 'on'}')">${d.on ? 'إيقاف البطولات' : 'تشغيل البطولات'}</button></div>
@@ -7062,18 +7068,81 @@ async function tnAct(a, at, user){
 }
 async function tnStart(){ if(!(await uiConfirm('تُقام البطولة الآن بمن سجّل فيها، وتُوزّع الجوائز، وتصل النتائج إلى المشاركين.', 'بدء البطولة', 'ابدأ الآن'))) return; TNA.brId = null; if(await tnAct('start')) toast('أُقيمت البطولة'); }
 async function tnCancel(){ if(!(await uiConfirm('تُلغى البطولة، وتُرد الرسوم لكل المشاركين وتصلهم رسالة بذلك.', 'إلغاء البطولة', 'إلغاء البطولة', true))) return; if(await tnAct('cancel')) toast('أُلغيت البطولة ورُدّت الرسوم'); }
-function tnfKind(k){ TNA.fk = k; document.querySelectorAll('.tnaf-k button').forEach((b, i) => b.classList.toggle('on', ['occasion', 'place'][i] === k)); $('tnfT').placeholder = k === 'place' ? 'البلدة القديمة' : 'ميلاد الملك'; $('tnfT').focus(); }
+function tnfKind(k){ TNA.fk = k; document.querySelectorAll('.tnaf-k button').forEach((b, i) => b.classList.toggle('on', ['occasion', 'place'][i] === k)); $('tnfT').placeholder = k === 'place' ? 'ريفررن' : 'ميلاد الملك'; $('tnfTL').textContent = k === 'place' ? 'المكان' : 'اسم المناسبة'; $('tnfPW').classList.toggle('hidden', k === 'place'); tnfPrev(); $('tnfT').focus(); }
+function tnfPrev(){ const el = $('tnfPv'); if(!el) return; const n = $('tnfT').value.trim(), pl = TNA.fk === 'place' ? n : (($('tnfP') || {}).value || '').trim();
+  el.innerHTML = n ? `تُعلن باسم «دورة مباريات ${esc(n)}»، وتُقام في ${esc(pl || 'ساحة كينجزلاندينج')}` : (TNA.fk === 'place' ? 'اكتب المكان، فتُعلن الدورة باسمه وتُقام فيه' : 'اكتب اسم المناسبة ومكان الدورة'); }
 function tnfAuto(){ const s = $('tnfS').value; if(!s || $('tnfC').value) return; const d = new Date(new Date(s).getTime() - Number(TNA.d.dclose || 24) * 36e5), z = n => String(n).padStart(2, '0');
   $('tnfC').value = `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`; }
 async function tnSave(){
   const s = $('tnfS').value, cl = $('tnfC').value;
-  if($('tnfT').value.trim().length < 2){ uiAlert('اكتب ما يكمل اسم الدورة، مثل: ميلاد الملك أو البلدة القديمة.', 'اسم الدورة'); return; }
+  if($('tnfT').value.trim().length < 2){ uiAlert(TNA.fk === 'place' ? 'اكتب مكان الدورة، مثل: ريفررن.' : 'اكتب اسم المناسبة، مثل: ميلاد الملك.', 'اسم الدورة'); return; }
   if(!s || !cl){ uiAlert('اختر موعد الدورة وموعد إغلاق التسجيل.', 'الدورة'); return; }
   const isNew = !TNA.d.cur, ann = $('tnfN').checked;
   if(!(await uiConfirm((isNew ? 'تُعلَن البطولة ويُفتح التسجيل فيها الآن.' : 'تُحفظ التعديلات على البطولة.') + (ann ? ' وتصل اللاعبين رسالة من قيّم المباريات.' : ''), isNew ? 'إعلان البطولة' : 'تعديل البطولة', isNew ? 'أعلنها' : 'احفظ'))) return;
-  const { error } = await sb.rpc('admin_tourney_save', { p_kind: TNA.fk || 'occasion', p_name: $('tnfT').value, p_starts: new Date(s).toISOString(), p_close: new Date(cl).toISOString(), p_fee: Number($('tnfF').value) || 0, p_add: Number($('tnfA').value) || 0, p_announce: ann });
+  const { error } = await sb.rpc('admin_tourney_save', { p_kind: TNA.fk || 'occasion', p_name: $('tnfT').value, p_starts: new Date(s).toISOString(), p_close: new Date(cl).toISOString(), p_fee: Number($('tnfF').value) || 0, p_add: Number($('tnfA').value) || 0, p_announce: ann, p_place: TNA.fk === 'place' ? null : (($('tnfP') || {}).value || '').trim() || null });
   if(error){ uiAlert(cleanErr(error), 'تعذر الحفظ'); return; }
-  toast(isNew ? 'أُعلنت البطولة' : 'حُفظت التعديلات'); loadAdminTourney();
+  toast(isNew ? 'أُعلنت البطولة' : 'حُفظت التعديلات'); await loadAdminTourney();
+  if(isNew && TNA.d && TNA.d.cur) tnPoster(TNA.d.cur);
+}
+// ===== بوستر إعلان الدورة =====
+async function tnPosterDraw(cv, T){
+  try { await Promise.all(['700 120px Amiri', '400 44px Amiri', '700 40px Alexandria', '600 40px Alexandria', '500 30px Alexandria'].map(f => document.fonts.load(f))); } catch(e){}
+  const W = cv.width, H = cv.height, x = cv.getContext('2d');
+  const img = await new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = 'art/tourney.webp'; });
+  x.fillStyle = '#0c0a08'; x.fillRect(0, 0, W, H);
+  if(img){ const s = H / img.height; x.drawImage(img, -40, 0, img.width * s, H); }
+  let g = x.createLinearGradient(W * .34, 0, W * .6, 0); g.addColorStop(0, 'rgba(12,10,8,0)'); g.addColorStop(1, 'rgba(12,10,8,.97)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  g = x.createRadialGradient(W * .72, H * .45, 40, W * .72, H * .45, W * .45); g.addColorStop(0, 'rgba(120,84,30,.22)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  g = x.createRadialGradient(W * .5, H * .5, H * .35, W * .5, H * .5, W * .78); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.6)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const gold = x.createLinearGradient(0, 0, W, H); gold.addColorStop(0, '#f6dea5'); gold.addColorStop(.5, '#b38436'); gold.addColorStop(1, '#f1d08c');
+  x.strokeStyle = gold; x.lineWidth = 5; x.strokeRect(36, 36, W - 72, H - 72);
+  x.lineWidth = 1.2; x.strokeStyle = 'rgba(232,196,126,.5)'; x.strokeRect(52, 52, W - 104, H - 104);
+  const dia = (a, b, s) => { x.save(); x.translate(a, b); x.rotate(Math.PI / 4); x.fillStyle = gold; x.fillRect(-s / 2, -s / 2, s, s); x.restore(); };
+  [[36, 36], [W - 36, 36], [36, H - 36], [W - 36, H - 36]].forEach(([a, b]) => dia(a, b, 20));
+  const cx = W * .745, mw = W * .42;
+  x.direction = 'rtl'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  const txt = (t, y, font, fill, shadow) => { x.font = font; x.fillStyle = fill; if(shadow){ x.shadowColor = 'rgba(0,0,0,.75)'; x.shadowBlur = 20; } x.fillText(t, cx, y); x.shadowBlur = 0; };
+  const fit = (t, w, size, fam) => { let s = size; x.font = `${fam.replace('S', s)}`; while(x.measureText(t).width > w && s > 30){ s -= 3; x.font = fam.replace('S', s); } return s; };
+  txt('يعلن قيّم المباريات عن', 178, '400 46px Amiri', '#d8c196');
+  // العنوان بسطرين: «دورة مباريات» ثم الاسم
+  txt('دورة مباريات', 282, '700 86px Amiri', (() => { const t = x.createLinearGradient(0, 210, 0, 290); t.addColorStop(0, '#fff3d2'); t.addColorStop(1, '#e0b25c'); return t; })(), true);
+  const nm = T.name || '', ns = fit(nm, mw, 132, '700 Spx Amiri');
+  const ny = 282 + ns * 1.12;
+  txt(nm, ny, `700 ${ns}px Amiri`, (() => { const t = x.createLinearGradient(0, ny - ns, 0, ny); t.addColorStop(0, '#fff6dc'); t.addColorStop(.55, '#f0c877'); t.addColorStop(1, '#b8842f'); return t; })(), true);
+  let y = ny + 52;
+  x.strokeStyle = gold; x.lineWidth = 2; x.beginPath(); x.moveTo(cx - 250, y); x.lineTo(cx - 26, y); x.moveTo(cx + 26, y); x.lineTo(cx + 250, y); x.stroke(); dia(cx, y, 16);
+  y += 84; txt('تُقام في ' + T.place, y, `700 ${fit('تُقام في ' + T.place, mw, 58, '700 Spx Amiri')}px Amiri`, '#f4e3bd');
+  y += 72; txt(T.day, y, '600 42px Alexandria', '#ffffff');
+  y += 54; txt(T.time, y, '500 32px Alexandria', '#cdb68a');
+  y += 62;
+  const items = [['الجائزة', T.prize], ['رسوم الدخول', T.fee], ['يُغلق التسجيل', T.close]], bw = 238, bh = 126, gap = 20;
+  let bx = cx + (items.length * bw + (items.length - 1) * gap) / 2 - bw;
+  const rr = (a, b, w, h, r) => { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); };
+  items.forEach(([k, v]) => {
+    const bg = x.createLinearGradient(0, y, 0, y + bh); bg.addColorStop(0, 'rgba(232,196,126,.13)'); bg.addColorStop(1, 'rgba(232,196,126,.04)');
+    x.fillStyle = bg; rr(bx, y, bw, bh, 16); x.fill(); x.strokeStyle = 'rgba(232,196,126,.55)'; x.lineWidth = 1.4; rr(bx, y, bw, bh, 16); x.stroke();
+    x.textAlign = 'center'; x.font = '500 25px Alexandria'; x.fillStyle = '#b9a073'; x.fillText(k, bx + bw / 2, y + 46);
+    let s = 36; x.font = `700 ${s}px Alexandria`; while(x.measureText(v).width > bw - 26 && s > 18){ s -= 2; x.font = `700 ${s}px Alexandria`; }
+    x.fillStyle = '#f8e7c0'; x.fillText(v, bx + bw / 2, y + 96); bx -= bw + gap; });
+  y += bh + 78; txt('سجّل فارسك في خانة البطولة قبل أن يُغلق التسجيل', y, '400 36px Amiri', '#e6d3a8');
+  txt('قيّم المباريات · عالم الجليد والنار', H - 90, '500 24px Alexandria', 'rgba(232,196,126,.7)');
+}
+function tnPosterData(c){
+  const d = new Date(c.starts_at), cl = new Date(c.close_at);
+  const name = c.kind === 'place' ? (c.place || '') : String(c.title || '').replace(/^دورة مباريات\s*/, '');
+  return { name, place: c.place || 'ساحة كينجزلاندينج',
+    day: d.toLocaleDateString('ar', { weekday:'long', day:'numeric', month:'long', year:'numeric' }),
+    time: 'الساعة ' + d.toLocaleTimeString('ar', { hour:'numeric', minute:'2-digit' }),
+    prize: formatCoins(Number(c.fees || 0) + Number(c.add || 0)) || 'من رسوم المشاركين',
+    fee: Number(c.fee) ? formatCoins(Number(c.fee)) : 'مجاناً',
+    close: cl.toLocaleDateString('ar', { weekday:'long' }) + ' ' + cl.toLocaleTimeString('ar', { hour:'numeric', minute:'2-digit' }) };
+}
+async function tnPoster(c){
+  if(!c) return;
+  const cv = document.createElement('canvas'); cv.width = 1800; cv.height = 1200;
+  await tnPosterDraw(cv, tnPosterData(c));
+  const url = cv.toDataURL('image/png'), fn = (String(c.title || 'دورة مباريات').replace(/[^\p{L}\p{N} _-]/gu, '').trim() || 'poster') + '.png';
+  uiModal({ title: 'بوستر الدورة', wide: true, html: `<div class="tnpst"><img src="${url}" alt="بوستر الدورة"><a class="btn full" href="${url}" download="${esc(fn)}">تنزيل البوستر</a></div>`, buttons: [{ label: 'إغلاق', value: false, kind: 'ghost' }] });
 }
 async function tnPostpone(){ const v = $('tnAt').value; if(!v){ uiAlert('اختر الموعد الجديد أولاً.', 'التأجيل'); return; } if(await tnAct('postpone', new Date(v).toISOString())) toast('تأجّلت البطولة'); }
 async function tnKick(id, name){ if(!(await uiConfirm('يُستبعد ' + name + ' من البطولة، وتُرد إليه رسومه، وتصله رسالة بذلك.', 'استبعاد', 'استبعاد', true))) return; if(await tnAct('kick', null, id)) toast('استُبعد اللاعب'); }
