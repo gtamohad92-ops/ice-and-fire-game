@@ -1213,6 +1213,7 @@
   .fasup{display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:13px} .fasup .ic{width:18px;height:18px;color:#8fd0a8;flex:none} .fasup.out .ic{color:#e8c47e} .fasup>div{flex:1;min-width:0} .fasup b{display:block} .fasup small{color:var(--muted);font-size:11.5px}
   .fatools{display:flex;flex-direction:column;gap:8px;padding:6px 12px 16px} .fatools .btn{justify-content:flex-start;gap:8px;display:flex;align-items:center} .fatools .ic{width:16px;height:16px}
   .alx-main .comp .ibtn[disabled]{opacity:.35;cursor:not-allowed}
+  .fafrz{align-items:center!important;gap:10px!important;color:#cfd8e0;font-size:13.5px;line-height:1.7} .fafrz .ic{width:22px;height:22px;color:#e8c47e;flex:none}
   .faqr{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:320px;overflow:auto}
   .faqi{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line)} .faqi>div{flex:1} .faqi b{display:block} .faqi small{color:var(--muted);font-size:12px}
   .fatu{display:flex;flex-direction:column;gap:6px;margin-top:12px;max-height:340px;overflow:auto}
@@ -6480,7 +6481,7 @@ function faOutside(box){
 function faInside(box){
   const d = FA, a = d.alliance, L = a.am_leader, mems = a.members || [];
   const lead = mems.find(m => m.leader) || {};
-  const status = !a.ready ? `<div class="faws warn">${icon('flag')}<div><b>التحالف لم يكتمل</b><small>ادعُ ${arN(Number(d.min) - Number(a.count))} آخرين، فإن لم يكتمل العدد خلال ${faWhen(a.dissolve_at)} حُلّ التحالف. ولا يُرسل فيه شيء ولا تُقاد حملة حتى يكتمل.</small></div></div>` : '';
+  const status = !a.ready ? `<div class="faws warn">${icon('flag')}<div><b>التحالف لم يكتمل</b><small>${Number(a.active ?? a.count) < Number(a.count) ? 'من على الجدار لا يُحسب في عدد التحالف حتى يعود. ' : ''}يحتاج التحالف ${(n => n === 1 ? 'عضواً واحداً' : n === 2 ? 'عضوين' : arN(n) + ' أعضاء')(Number(d.min) - Number(a.active ?? a.count))}، فإن لم يكتمل العدد خلال ${faWhen(a.dissolve_at)} حُلّ التحالف. ولا يُرسل فيه شيء ولا تُقاد حملة حتى يكتمل.</small></div></div>` : '';
   const camp = a.camp ? `<div class="facamp"><div class="facamp-h">${icon('castle')}<div><b>حملة على ${esc(a.camp.castle)}</b><small>بقيادة ${esc(a.camp.leader)} · تزحف بعد ${faWhen(a.camp.strikes_at)} · انضم ${arN(a.camp.joined)}</small></div></div>
       ${a.camp.my_status === 'invited' ? `<div class="facamp-b">${a.camp.family_target ? '<small>هذه القلعة لعائلتك، فلك أن تعتذر دون عقوبة.</small>' : ''}<button type="button" class="btn small" onclick="faCampAns(${a.camp.id}, true)">انضم بجيشك</button><button type="button" class="btn small ghost" onclick="faCampAns(${a.camp.id}, false)">اعتذر</button></div>`
         : `<small class="facamp-s">${a.camp.my_status === 'joined' ? 'جيشك في الحملة' : a.camp.my_status === 'declined' ? 'اعتذرت عن الحملة' : ''}</small>`}</div>` : '';
@@ -6511,12 +6512,12 @@ function faInside(box){
         <button type="button" class="btn small ghost" onclick="faLeave()" style="color:#e7806b">الخروج من التحالف</button></div>
     </aside>
     <main class="alx-main"><div class="feed" id="faConv"><div class="empty">…</div></div>
-      <div class="comp">
+      ${d.nw ? `<div class="comp fafrz">${icon('shield')}<span>أنت في الحرس الليلي على الجدار، فعضويتك في التحالف مجمّدة حتى تعود. تقرأ المجلس ولا تكتب فيه، ولا ترسل شيئاً ولا يُرسل إليك.</span></div>` : `<div class="comp">
         <button type="button" class="ibtn" title="إرسال موارد لعضو" onclick="faGiveRes()" ${a.ready ? '' : 'disabled'}>${icon('wood')}</button>
         <button type="button" class="ibtn" title="إرسال جنود لعضو" onclick="faTroops('gift')" ${a.ready ? '' : 'disabled'}>${icon('swords')}</button>
         <button type="button" class="ibtn" title="دعم عضو في الدفاع" onclick="faTroops('support')" ${a.ready ? '' : 'disabled'}>${icon('shield')}</button>
         <textarea id="faBody" maxlength="1000" rows="1" placeholder="اكتب رسالة لأعضاء التحالف…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();faSend()}"></textarea>
-        <button type="button" class="send" onclick="faSend()" aria-label="إرسال"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" style="transform:scaleX(-1)"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10.2 15 12 3.4 13.8z"/></svg></button></div></main>
+        <button type="button" class="send" onclick="faSend()" aria-label="إرسال"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" style="transform:scaleX(-1)"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10.2 15 12 3.4 13.8z"/></svg></button></div>`}</main>
   </div>`;
   faFeed(true);
   clearInterval(FA_T); FA_T = setInterval(() => { if(location.hash === '#falliance' && !document.hidden) faFeed(false); else clearInterval(FA_T); }, 20000);
