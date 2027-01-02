@@ -1236,6 +1236,9 @@
   .faax-i{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05)} .faax-i>div{flex:1;min-width:0} .faax-i b{display:block;font-size:13.5px} .faax-i small{display:block;color:#b9c5d1;font-size:12.5px;line-height:1.7} .faax-i time{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
   .faax-k{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.05);color:#aebccb} .faax-k .ic{width:17px;height:17px} .faax-k.k-res{color:#d9b27a} .faax-k.k-troops{color:#e8c47e} .faax-k.k-support,.faax-k.k-live{color:#7fd39a;background:rgba(127,211,154,.1)} .faax-k.k-bad{color:#e7806b;background:rgba(231,128,107,.1)}
   @media (max-width:860px){ .faax{grid-template-columns:minmax(0,1fr)} .faax .alx-side{display:block;max-height:46vh;border-left:0;border-bottom:1px solid #263140} .faax{grid-template-rows:64px auto minmax(0,1fr);position:fixed} .faax .alx-top .faax-a{display:none} .faax-am{display:flex!important;padding:10px 10px 0;background:#161e29} .faax-am button{flex:1;justify-content:center} .faacg{grid-template-columns:1fr} }
+  .nwx-i{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.04);margin-bottom:6px;font-size:13.5px} .nwx-i span{color:var(--muted)}
+  .nwx-g{display:grid;grid-template-columns:1fr 1fr;gap:10px} .nwx-g label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+  .nwx-p{margin-top:12px;padding:10px 12px;border-radius:10px;border:1px solid rgba(232,196,126,.4);background:rgba(232,196,126,.07);color:#f0dcae;font-size:14px;text-align:center}
   .faqr{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:320px;overflow:auto}
   .faqi{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line)} .faqi>div{flex:1} .faqi b{display:block} .faqi small{color:var(--muted);font-size:12px}
   .fatu{display:flex;flex-direction:column;gap:6px;margin-top:12px;max-height:340px;overflow:auto}
@@ -7850,7 +7853,7 @@ async function loadAdminNw(){
           <label>السبب (يصله في رسالته)<textarea id="nwaWhy" maxlength="300" rows="2" placeholder="مثلاً: مقال مكتوب بالذكاء الاصطناعي"></textarea></label>
           <button class="btn" onclick="nwaSend()">أرسله إلى الجدار</button></div></div></div>
     <div class="tnsec"><h3>على الجدار الآن</h3><span>${arN(act.length)} ${act.length === 1 ? 'أخ' : 'إخوة'}</span></div>
-    ${act.length ? `<div class="esal">${act.map(a => `<div class="esa-r nwa-r">${nm(a.user_id, a.name, a.family)}<div class="esa-n"><b>${by(a)} · ${nwDays(a.days)}</b><small>${a.reason ? esc(a.reason) + ' · ' : ''}${Number(a.tasks) ? 'أدى ' + nwTasks(a.tasks) : 'لم يؤدِّ مهمة بعد'}${a.wounded ? ' · جُرح' : ''}${a.task && a.task.status === 'running' ? ' · الآن: ' + NW_KIND[a.task.kind] : ''}</small></div>${cdx(a.ends_at, 'nwa')}<button type="button" class="btn small ghost" onclick="nwaRelease(${a.id}, '${esc(a.name).replace(/'/g, '')}')">أعده الآن</button></div>`).join('')}</div>` : '<div class="empty">لا أحد على الجدار الآن</div>'}
+    ${act.length ? `<div class="esal">${act.map(a => `<div class="esa-r nwa-r">${nm(a.user_id, a.name, a.family)}<div class="esa-n"><b>${by(a)} · ${nwDays(a.days)}</b><small>${a.reason ? esc(a.reason) + ' · ' : ''}${Number(a.tasks) ? 'أدى ' + nwTasks(a.tasks) : 'لم يؤدِّ مهمة بعد'}${a.wounded ? ' · جُرح' : ''}${a.task && a.task.status === 'running' ? ' · الآن: ' + NW_KIND[a.task.kind] : ''}</small></div>${cdx(a.ends_at, 'nwa')}<button type="button" class="btn small ghost" onclick="nwaRelease(${a.id}, '${esc(a.name).replace(/'/g, '')}')">أعده الآن</button><button type="button" class="btn small ghost" onclick="nwaExtend(${a.id})">تعديل المدة</button></div>`).join('')}</div>` : '<div class="empty">لا أحد على الجدار الآن</div>'}
     <div class="tnsec"><h3>آخر المهام</h3><span>آخر 100 مهمة</span></div>
     ${(d.log || []).length ? `<div class="esal">${d.log.map(x => `<div class="esa-g"><time>${agoAr(x.resolved_at)}</time><em>${NW_KIND[x.kind]}</em><span><b>${esc(x.name)}</b> ${NW_RES[x.result] || ''}${Number(x.stars) ? ' · ' + formatCoins(x.stars) : ''}${Number(x.wood) ? ' · ' + arN(x.wood) + ' خشب و' + arN(x.grain) + ' حبوب' : ''}</span></div>`).join('')}</div>` : '<div class="empty">لا مهام بعد</div>'}
     <div class="tnsec"><h3>سجل الخدمة</h3><span>آخر 150 خدمة</span></div>
@@ -7871,6 +7874,28 @@ async function nwaSend(){
   const { error } = await sb.rpc('admin_nw_send', { p_user: NWA.pick.id, p_days: days, p_reason: why });
   if(error){ uiAlert(cleanErr(error), 'تعذّر'); return; }
   toast('أُرسل ' + NWA.pick.n + ' إلى الجدار'); NWA.pick = null; NWP.at = 0; await loadNwPublic(true); loadAdminNw();
+}
+function nwaExtSum(){ const d = Number(($('nwxD') || {}).value) || 0, h = Number(($('nwxH') || {}).value) || 0, t = d * 24 + h, e = $('nwxP'); if(!e) return;
+  if(t < 1){ e.textContent = 'اختر مدة ساعة على الأقل'; return; }
+  const end = new Date(Date.now() + t * 36e5);
+  e.textContent = 'تنتهي خدمته ' + end.toLocaleDateString('ar', { weekday:'long', day:'numeric', month:'long' }) + ' الساعة ' + end.toLocaleTimeString('ar', { hour:'numeric', minute:'2-digit' }); }
+async function nwaExtend(id){
+  const a = ((NWA.d || {}).active || []).find(x => x.id === id); if(!a) return;
+  const max = Number(NWA.d.max_days) || 7, left = Math.max(1, Math.round((new Date(a.ends_at) - Date.now()) / 36e5)), ld = Math.floor(left / 24), lh = left % 24;
+  const fmt = t => new Date(t).toLocaleDateString('ar', { weekday:'long', day:'numeric', month:'long' }) + ' الساعة ' + new Date(t).toLocaleTimeString('ar', { hour:'numeric', minute:'2-digit' });
+  const ok = await uiModal({ title: 'تعديل مدة ' + a.name + ' على الجدار', iconName: 'tower', html: `<div style="text-align:right">
+      <div class="nwx-i"><span>بدأت خدمته</span><b>${fmt(a.started_at)}</b></div>
+      <div class="nwx-i"><span>تنتهي الآن</span><b>${fmt(a.ends_at)}</b></div>
+      <p class="meta" style="margin:14px 0 8px">المدة الجديدة من الآن (حتى ${nwDays(max)}):</p>
+      <div class="nwx-g"><label>الأيام<select id="nwxD" onchange="nwaExtSum()">${Array.from({ length: max + 1 }, (_, i) => `<option value="${i}" ${i === ld ? 'selected' : ''}>${i}</option>`).join('')}</select></label>
+        <label>الساعات<select id="nwxH" onchange="nwaExtSum()">${Array.from({ length: 24 }, (_, i) => `<option value="${i}" ${i === lh ? 'selected' : ''}>${i}</option>`).join('')}</select></label></div>
+      <div class="nwx-p" id="nwxP"></div><p class="meta" style="margin-top:10px">تصله رسالة من المايستر الأكبر بالموعد الجديد.</p></div>`,
+    buttons: [{ label: 'إلغاء', value: false, kind: 'ghost' }, { label: 'احفظ المدة', value: true }] });
+  if(!ok) return;
+  const hours = (Number($('nwxD').value) || 0) * 24 + (Number($('nwxH').value) || 0);
+  const { error } = await sb.rpc('admin_nw_extend', { p_term: id, p_hours: hours });
+  if(error){ uiAlert(cleanErr(error), 'تعذّر'); return; }
+  toast('عُدّلت المدة ووصلته رسالة'); NWP.at = 0; await loadNwPublic(true); loadAdminNw();
 }
 async function nwaRelease(id, name){
   if(!(await uiConfirm('يعود ' + name + ' من الجدار الآن إلى عائلته وكل ما يملك، وتصله رسالة بذلك. ولا ينال لقب «أخ الجدار».', 'إعادة من الجدار', 'أعده'))) return;
