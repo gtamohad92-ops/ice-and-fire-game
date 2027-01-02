@@ -1214,6 +1214,28 @@
   .fatools{display:flex;flex-direction:column;gap:8px;padding:6px 12px 16px} .fatools .btn{justify-content:flex-start;gap:8px;display:flex;align-items:center} .fatools .ic{width:16px;height:16px}
   .alx-main .comp .ibtn[disabled]{opacity:.35;cursor:not-allowed}
   .fafrz{align-items:center!important;gap:10px!important;color:#cfd8e0;font-size:13.5px;line-height:1.7} .fafrz .ic{width:22px;height:22px;color:#e8c47e;flex:none}
+  .faacg{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin-top:10px}
+  .faac{display:flex;flex-direction:column;gap:12px;text-align:right;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;cursor:pointer;transition:border-color .15s}
+  .faac:hover{border-color:rgba(232,196,126,.55)} .faac.new{border-color:rgba(127,211,154,.6);box-shadow:0 0 0 1px rgba(127,211,154,.2)} .faac.dead{opacity:.55}
+  .faac-h{display:flex;align-items:center;gap:12px} .faac-h>div{flex:1;min-width:0} .faac-h b{display:block;font-family:var(--fh);font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .faac-h small{color:var(--muted);font-size:12.5px}
+  .faac-b{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#e8c47e,#6e5020);color:#1d1408} .faac-b .ic{width:22px;height:22px}
+  .faac-b i{position:absolute;top:-7px;left:-7px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#5fd08a;color:#08210f;font:700 12px/22px var(--fb);font-style:normal;text-align:center;border:2px solid var(--panel)}
+  .faac-h em{flex:none;font-style:normal;font-size:11.5px;padding:2px 10px;border-radius:999px} .faac-h em.open{background:rgba(143,208,168,.14);color:var(--green)} .faac-h em.shut{background:rgba(255,255,255,.06);color:var(--muted)} .faac-h em.warn{background:rgba(231,128,107,.15);color:#e7a08e}
+  .faac-m{display:flex;align-items:center;gap:5px} .faac-n{margin-right:auto;color:var(--muted);font-size:12.5px}
+  .faac-l{display:flex;align-items:baseline;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.03);font-size:13px;color:#cfd8e0} .faac-l span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .faac-l b{color:#e8c47e;font-weight:600} .faac-l time{flex:none;color:var(--muted);font-size:11.5px}
+  .faac-f{display:flex;gap:14px;color:#aebccb;font-size:12.5px} .faac-f span{display:flex;align-items:center;gap:5px} .faac-f .ic{width:14px;height:14px;color:#8d7650}
+  .faax{grid-template-columns:360px 1fr}
+  .faax-a{display:flex;gap:6px} .faax-a button{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;border:1px solid rgba(232,196,126,.35);background:rgba(0,0,0,.25);color:#f0dcae;font:inherit;font-size:13px;cursor:pointer} .faax-a button .ic{width:15px;height:15px} .faax-a button:hover{background:rgba(232,196,126,.12)} .faax-a button.bad{color:#f0a894;border-color:rgba(231,128,107,.45)}
+  .faax-s{padding:0;display:flex;flex-direction:column} .faax-am{display:none!important}
+  .faax-t{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:10px;background:#161e29;border-bottom:1px solid #263140}
+  .faax-t button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:10px;border:none;background:transparent;color:#aebccb;font:inherit;font-size:13px;cursor:pointer}
+  .faax-t button i{font-style:normal;font-family:var(--fh);font-size:15px;color:#e8eef4} .faax-t button:hover{background:rgba(255,255,255,.04)} .faax-t button.on{background:rgba(232,196,126,.14);color:#f0dcae} .faax-t button.on i{color:#f6d690}
+  .faax-b{padding:8px 14px 18px;overflow-y:auto;flex:1}
+  .faax-b .faam-r small{display:block}
+  .faam-a{display:flex;gap:4px;flex:none} .faam-a button{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;border:1px solid #2c3949;background:transparent;color:#e8c47e;cursor:pointer} .faam-a button .ic{width:15px;height:15px} .faam-a button.bad{color:#e7806b}
+  .faax-i{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05)} .faax-i>div{flex:1;min-width:0} .faax-i b{display:block;font-size:13.5px} .faax-i small{display:block;color:#b9c5d1;font-size:12.5px;line-height:1.7} .faax-i time{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+  .faax-k{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.05);color:#aebccb} .faax-k .ic{width:17px;height:17px} .faax-k.k-res{color:#d9b27a} .faax-k.k-troops{color:#e8c47e} .faax-k.k-support,.faax-k.k-live{color:#7fd39a;background:rgba(127,211,154,.1)} .faax-k.k-bad{color:#e7806b;background:rgba(231,128,107,.1)}
+  @media (max-width:860px){ .faax{grid-template-columns:minmax(0,1fr)} .faax .alx-side{display:block;max-height:46vh;border-left:0;border-bottom:1px solid #263140} .faax{grid-template-rows:64px auto minmax(0,1fr);position:fixed} .faax .alx-top .faax-a{display:none} .faax-am{display:flex!important;padding:10px 10px 0;background:#161e29} .faax-am button{flex:1;justify-content:center} .faacg{grid-template-columns:1fr} }
   .faqr{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:320px;overflow:auto}
   .faqi{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line)} .faqi>div{flex:1} .faqi b{display:block} .faqi small{color:var(--muted);font-size:12px}
   .fatu{display:flex;flex-direction:column;gap:6px;margin-top:12px;max-height:340px;overflow:auto}
@@ -2817,7 +2839,7 @@
       <button data-p="camps" onclick="admPane('camps')"><i class="aic" data-ic="flag"></i><span>الحملات</span><em class="anb hidden" id="admCampN"></em></button>
       <button data-p="giftall" onclick="admPane('giftall')"><i class="aic" data-ic="crown"></i><span>الهدايا الجماعية</span></button>
       <button data-p="alliances" onclick="admPane('alliances')"><i class="aic" data-ic="castle"></i><span>التحالفات</span><em class="anb hidden" id="admAllyN"></em></button>
-      <button data-p="falliances" onclick="admPane('falliances')"><i class="aic" data-ic="flag"></i><span>التحالفات الحرة</span></button>
+      <button data-p="falliances" onclick="admPane('falliances')"><i class="aic" data-ic="flag"></i><span>التحالفات الحرة</span><em class="anb hidden" id="admFaN"></em></button>
       <button data-p="lordl" onclick="admPane('lordl')"><i class="aic" data-ic="crown"></i><span>رسائل السيادة</span></button>
       <button data-p="bank" onclick="admPane('bank')"><i class="aic" data-ic="coin"></i><span>البنك الحديدي</span><em class="anb hidden" id="admBankN"></em></button>
       <button data-p="tourney" onclick="admPane('tourney')"><i class="aic" data-ic="trophy"></i><span>البطولة</span><em class="anb hidden" id="admTnN"></em></button>
@@ -4534,7 +4556,7 @@ function admPane(p){
   if(p === 'writers') loadTopWriters();
   if(p === 'gender') loadGender();
   if(p === 'alliances') loadAdminAlliances();
-  if(p === 'falliances'){ FAA.id = null; loadAdminFA(); }
+  if(p === 'falliances') loadAdminFA();
   if(p === 'lordl') loadLordLetters();
   if(p === 'idle') loadIdle();
   if(p === 'pub') loadPub();
@@ -5594,11 +5616,12 @@ async function updateAdmBadges(){ setTimeout(() => { if(ADM_PANE === 'overview')
   set('admRepN', rep); set('admMailN', data.mail); set('admCampN', data.camps); set('arNB', data.b); set('arNT', data.t); set('arNS', data.s);
   set('admCmtN', data.cmts || 0);
   const { data: cstN0 } = await sb.rpc('admin_castle_new'); const cstN = Number(cstN0 || 0); ADM_CST = cstN; set('admCstN', cstN);
+  const { data: faN0 } = await sb.rpc('admin_fa_unread'); const faN = Number(faN0 || 0); ADM_FA = faN; set('admFaN', faN);
   const { data: cn } = await sb.rpc('admin_chat_new'); CHATN = cn || { threads: [], allies: [] };
   const dmN = CHATN.threads.reduce((a, t) => a + Number(t.n), 0), alN = CHATN.allies.reduce((a, t) => a + Number(t.n), 0);
   const tnN = Number(CHATN.tourney || 0) + Number(CHATN.tknight || 0) + Number(CHATN.tnrep || 0), bkN = Number(CHATN.bank || 0), prN = Number(CHATN.prison || 0), esN = Number(CHATN.estates || 0), thN = Number(CHATN.threats || 0), kwN = Number(CHATN.kwar || 0), frN = Number(CHATN.famreq || 0), ctN = Number(CHATN.court || 0);
   set('modNewN', dmN); set('admAllyN', alN); set('admTnN', tnN); set('admBankN', bkN); set('admPrN', prN); set('admEsN', esN); set('admThN', thN); set('admKwN', kwN); set('admFrN', frN); set('admCtN', ctN);
-  set('admTotal', rep + Number(data.mail) + Number(data.cmts || 0) + cstN + dmN + alN + tnN + bkN + prN + esN + thN + kwN + frN + ctN);
+  set('admTotal', rep + Number(data.mail) + Number(data.cmts || 0) + cstN + faN + dmN + alN + tnN + bkN + prN + esN + thN + kwN + frN + ctN);
   if(CHAT_PREV){ const tw = [dmN > CHAT_PREV.dm && 'رسائل جديدة بين اللاعبين', alN > CHAT_PREV.al && 'رسائل جديدة في التحالفات', tnN > CHAT_PREV.tn && 'مشاركون جدد في البطولة', bkN > CHAT_PREV.bk && 'حركة جديدة في البنك الحديدي', Number(CHATN.threats || 0) > (CHAT_PREV.th || 0) && 'تحديث جديد في التهديدات', Number(CHATN.kwar || 0) > (CHAT_PREV.kw || 0) && 'تحديث جديد في حرب الممالك', Number(CHATN.famreq || 0) > (CHAT_PREV.fr || 0) && 'طلب جديد لتغيير العائلة', Number(CHATN.court || 0) > (CHAT_PREV.ct || 0) && 'تغيّر يد الملك', (CHATN.events || []).length > CHAT_PREV.ev && CHATN.events[0].title, prN > CHAT_PREV.pr && 'أسرى أو فديات جديدة'].filter(Boolean); if(tw.length) toast(tw.join(' · ')); }
   CHAT_PREV = { dm: dmN, al: alN, tn: tnN, bk: bkN, pr: prN, ev: (CHATN.events || []).length, th: Number(CHATN.threats || 0), kw: Number(CHATN.kwar || 0), fr: Number(CHATN.famreq || 0), ct: Number(CHATN.court || 0) };
   if($('moList') && MOD.tab === 'threads') renderModList();
@@ -5607,6 +5630,7 @@ async function updateAdmBadges(){ setTimeout(() => { if(ADM_PANE === 'overview')
   if(Number(data.mail)) items.push(['mail', 'mail', `${arN(data.mail)} ${Number(data.mail) === 1 ? 'رسالة جديدة' : 'رسائل جديدة'} من اللاعبين`]);
   const { data: pend } = await sb.rpc('admin_pending_count');
   if(Number(pend)) items.push(['__new', 'pen', `${arN(pend)} ${Number(pend) === 1 ? 'مقال بانتظار اعتمادك' : 'مقالات بانتظار اعتمادك'}`]);
+  if(ADM_FA) items.push(['falliances', 'flag', `${arN(ADM_FA)} ${ADM_FA === 1 ? 'رسالة جديدة في مجالس التحالفات الحرة' : 'رسائل جديدة في مجالس التحالفات الحرة'}`]);
   if(ADM_CST) items.push(['castleop', 'castle', `${arN(ADM_CST)} ${ADM_CST === 1 ? 'ردّ جديد على آراء القلعة' : 'ردود جديدة على آراء القلعة'}`]);
   if(Number(data.cmts)) items.push(['cmts', 'heart', `${arN(data.cmts)} ${Number(data.cmts) === 1 ? 'ردّ جديد على ردودك' : 'ردود جديدة على ردودك'}`]);
   if(Number(data.b)) items.push(['reports', 'swords', `${arN(data.b)} ${Number(data.b) === 1 ? 'معركة جديدة' : 'معارك جديدة'}`, 'b']);
@@ -5659,7 +5683,7 @@ async function loadTopWriters(){
   $('twList').innerHTML = `<div class="twsum">${arN(rows.length)} كاتباً · ${arN(total)} مقالاً</div><div class="twpod">${pod}</div><div class="twlist">${list}</div>`;
 }
 
-let ADM_CST = 0, CST_OPEN = null;
+let ADM_CST = 0, ADM_FA = 0, CST_OPEN = null;
 async function loadAdminCastle(){
   const box = $('cstBox'); if(!box) return;
   if(CST_OPEN) return loadCastleThread(CST_OPEN);
@@ -6625,40 +6649,64 @@ async function faShowRank(){
   uiModal({ title: 'ترتيب التحالفات', iconName: 'trophy', wide: true, html: faRankRows(data || [], true), buttons: [{ label: 'إغلاق', value: false, kind: 'ghost' }] });
 }
 // ===== لوحة المايستر: التحالفات الحرة =====
-let FAA = { id: null };
+let FAA = { id: null, tab: 'members', d: null, T: null };
 async function loadAdminFA(){
   const box = $('faaBox'); if(!box) return;
-  if(FAA.id) return faaOpen(FAA.id);
   const { data, error } = await sb.rpc('admin_fa_list');
   if(error || !data){ box.innerHTML = `<div class="hint">${esc(error ? cleanErr(error) : 'شغّل ملف run_now_230.sql أولاً')}</div>`; return; }
   await sigilColors();
-  const L = data.list || [], act = L.filter(a => !a.dissolved_at);
-  box.innerHTML = `<div class="eost">${[[act.length, 'تحالف قائم'], [act.reduce((s, a) => s + Number(a.count), 0), 'عضو في التحالفات'], [act.filter(a => a.under_since).length, 'في مهلة إكمال العدد'], [act.reduce((s, a) => s + Number(a.supports), 0), 'دعم قائم الآن']].map(([v, l]) => `<div><b>${arN(v)}</b><small>${l}</small></div>`).join('')}</div>
-    <div class="cstl">${L.map(a => `<button type="button" class="cstt ${a.dissolved_at ? 'dead' : ''}" onclick="FAA.id=${a.id};faaOpen(${a.id})">
-      <span class="csti">${icon('flag')}</span>
-      <span class="cstm"><b>${esc(a.name)}</b><small>القائد ${esc(a.leader || '—')} · ${arN(a.count)}/${arN(a.cap)} أعضاء · ${arN(a.msgs)} رسالة${a.last_at ? ' · آخر نشاط ' + agoAr(a.last_at) : ''}</small>
-        <span class="faam">${(a.members || []).map(m => `<span class="faav sm" style="--grad:${gradFor(m.family_code)}" title="${esc(m.name)}"><img src="sigils/${m.family_code}.webp" alt="" onerror="this.remove()"></span>`).join('')}</span></span>
-      <span class="csts"><em class="${a.dissolved_at ? 'shut' : a.under_since ? 'warn' : 'open'}">${a.dissolved_at ? 'محلول' : a.under_since ? 'في المهلة' : 'قائم'}</em><span>${arN(a.wins)} انتصار · ${arN(a.losses)} هزيمة</span></span>
-    </button>`).join('') || '<div class="empty">لم يُؤسَّس تحالف حر بعد</div>'}</div>`;
+  const L = data.list || [], act = L.filter(a => !a.dissolved_at), fresh = act.reduce((s, a) => s + Number(a.unread || 0), 0);
+  const card = a => `<button type="button" class="faac ${a.dissolved_at ? 'dead' : ''} ${Number(a.unread) ? 'new' : ''}" onclick="faaOpen(${a.id})">
+      <div class="faac-h"><span class="faac-b">${icon('flag')}${Number(a.unread) ? `<i>${arN(a.unread)}</i>` : ''}</span>
+        <div><b>${esc(a.name)}</b><small>القائد ${esc(a.leader || '—')}</small></div>
+        <em class="${a.dissolved_at ? 'shut' : a.under_since ? 'warn' : 'open'}">${a.dissolved_at ? 'محلول' : a.under_since ? 'في المهلة' : 'قائم'}</em></div>
+      <div class="faac-m">${(a.members || []).map(m => `<span class="faav sm" style="--grad:${gradFor(m.family_code)}" title="${esc(m.name)}"><img src="sigils/${m.family_code}.webp" alt="" onerror="this.remove()"></span>`).join('')}<span class="faac-n">${arN(a.count)}/${arN(a.cap)}</span></div>
+      <div class="faac-l">${a.last_body ? `<span><b>${esc(a.last_name || 'التحالف')}:</b> ${esc(a.last_body)}</span><time>${agoAr(a.last_at)}</time>` : '<span class="meta">لا رسائل بعد</span>'}</div>
+      <div class="faac-f"><span>${icon('trophy')} ${arN(a.wins)} انتصار</span><span>${icon('swords')} ${arN(a.losses)} هزيمة</span><span>${icon('shield')} ${arN(a.supports)} دعم قائم</span></div>
+    </button>`;
+  box.innerHTML = `<div class="eost">${[[act.length, 'تحالف قائم'], [act.reduce((s, a) => s + Number(a.count), 0), 'عضو في التحالفات'], [fresh, 'رسالة جديدة لم تقرأها'], [act.filter(a => a.under_since).length, 'في مهلة إكمال العدد']].map(([v, l]) => `<div><b>${arN(v)}</b><small>${l}</small></div>`).join('')}</div>
+    ${L.length ? `<div class="faacg">${L.map(card).join('')}</div>` : '<div class="empty">لم يُؤسَّس تحالف حر بعد</div>'}`;
 }
+function faaCount(d){ return { members: (d.members || []).length, aid: (d.aid || []).length, support: (d.supports || []).filter(s => s.status === 'active').length, camps: (d.camps || []).length }; }
+function faaSide(){
+  const d = FAA.d, t = FAA.tab, live = !d.dissolved_at, kinds = { res: 'موارد', troops: 'جنود', support: 'دعم' }, kic = { res: 'wood', troops: 'swords', support: 'shield' };
+  if(t === 'members') return (d.members || []).map(m => `<div class="faam-r">${faAv({ family_code: m.family_code, online: m.seen && Date.now() - new Date(m.seen) < 3e5, id: m.id })}
+      <div><b><a href="javascript:void(0)" onclick="adminPlayer('${m.id}')">${esc(m.name)}</a>${m.leader ? ' <em class="falead">القائد</em>' : ''}</b><small>${esc(m.family || '')}${m.seen ? ' · آخر ظهور ' + agoAr(m.seen) : ''}</small><small>قوة الجيش ${arN(m.power)}</small></div>
+      ${live ? `<span class="faam-a">${m.leader ? '' : `<button type="button" title="اجعله القائد" onclick="faaAct(${d.id},'leader','${m.id}')">${icon('crown')}</button>`}<button type="button" class="bad" title="أخرجه من التحالف" onclick="faaAct(${d.id},'kick','${m.id}')">✕</button></span>` : ''}</div>`).join('') || '<div class="empty">لا أعضاء</div>';
+  if(t === 'aid') return (d.aid || []).map(x => `<div class="faax-i"><span class="faax-k k-${x.kind}">${icon(kic[x.kind] || 'coin')}</span><div><b>${kinds[x.kind] || x.kind}: ${esc(x.from || '')} ← ${esc(x.to || '')}</b><small>${esc(x.text || '')}${Number(x.power) ? ` · قوة ${arN(x.power)}` : ''}</small><time>${agoAr(x.at)}</time></div></div>`).join('') || '<div class="empty">لم يتبادل الأعضاء شيئاً بعد</div>';
+  if(t === 'support') return (d.supports || []).map(x => `<div class="faax-i"><span class="faax-k ${x.status === 'active' ? 'k-live' : ''}">${icon('shield')}</span><div><b>${esc(x.from || '')} يدعم ${esc(x.to || '')}</b><small>${esc(x.units || '')}</small><small>${x.status === 'active' ? 'قائم الآن' : 'عاد' + (x.returned ? ' منهم: ' + esc(x.returned) : '') + (x.reason ? ' · ' + esc(x.reason) : '')}</small><time>${agoAr(x.at)}</time></div></div>`).join('') || '<div class="empty">لا دعم بعد</div>';
+  return (d.camps || []).map(c => `<div class="faax-i"><span class="faax-k ${c.status === 'won' ? 'k-live' : c.status === 'lost' ? 'k-bad' : ''}">${icon('castle')}</span><div><b>${c.status === 'won' ? 'انتصار' : c.status === 'lost' ? 'هزيمة' : c.status === 'gathering' ? 'تُحشد الآن' : 'أُلغيت'} على ${esc(c.castle)}</b><small>بقيادة ${esc(c.leader || '')}</small><time>${agoAr(c.at)}</time></div></div>`).join('') || '<div class="empty">لم يقد التحالف حملة بعد</div>';
+}
+function faaTab(t){ FAA.tab = t; document.querySelectorAll('#faaOv .faax-t button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); $('faaSideB').innerHTML = faaSide(); }
 async function faaOpen(id){
-  const box = $('faaBox'); if(!box) return;
   const { data: d, error } = await sb.rpc('admin_fa_detail', { p_id: id });
-  if(error){ box.innerHTML = `<div class="hint">${esc(cleanErr(error))}</div>`; return; }
-  const live = !d.dissolved_at, kinds = { res: 'موارد', troops: 'جنود', support: 'دعم' };
-  box.innerHTML = `<div class="csthd"><button type="button" class="btn small ghost" onclick="FAA.id=null;loadAdminFA()">→ كل التحالفات</button><div><small>${live ? `أسسه ${esc(d.founder || '')} ${agoAr(d.created_at)}` : 'حُلّ ' + agoAr(d.dissolved_at) + (d.dissolved_note ? ' · ' + esc(d.dissolved_note) : '')}</small><h3>${esc(d.name)}</h3></div>
-      ${live ? `<button type="button" class="btn small ghost" onclick="faaAct(${d.id},'rename')">تغيير الاسم</button><button type="button" class="btn small ghost" onclick="faaAct(${d.id},'max')">حد الأعضاء (${arN(d.cap)})</button><button type="button" class="btn small ghost" style="color:#e7806b" onclick="faaAct(${d.id},'dissolve')">حل التحالف</button>` : ''}</div>
-    <div class="faag">
-      <div class="facard"><h3>الأعضاء</h3>${(d.members || []).map(m => `<div class="faam-r"><span class="faav" style="--grad:${gradFor(m.family_code)}"><img src="sigils/${m.family_code}.webp" alt="" onerror="this.remove()"></span>
-          <div><b><a href="javascript:void(0)" onclick="adminPlayer('${m.id}')">${esc(m.name)}</a>${m.leader ? ' <em class="falead">القائد</em>' : ''}</b><small>${esc(m.family || '')} · قوة ${arN(m.power)} · ${m.seen ? 'آخر دخول ' + agoAr(m.seen) : ''}</small></div>
-          ${live ? `${m.leader ? '' : `<button type="button" class="btn small ghost" onclick="faaAct(${d.id},'leader','${m.id}')">اجعله القائد</button>`}<button type="button" class="btn small ghost" style="color:#e7806b" onclick="faaAct(${d.id},'kick','${m.id}')">أخرجه</button>` : ''}</div>`).join('') || '<div class="meta">لا أعضاء</div>'}</div>
-      <div class="facard"><h3>ما تبادله الأعضاء</h3><div class="faalog">${(d.aid || []).map(x => `<div><b>${kinds[x.kind] || x.kind}</b> من ${esc(x.from || '')} إلى ${esc(x.to || '')}: ${esc(x.text || '')}${x.power ? ` (قوة ${arN(x.power)})` : ''}<time>${agoAr(x.at)}</time></div>`).join('') || '<div class="meta">لا شيء بعد</div>'}</div>
-        ${(d.supports || []).length ? `<h3 style="margin-top:14px">جنود الدعم</h3><div class="faalog">${d.supports.map(s => `<div><b>${s.status === 'active' ? 'قائم' : 'عاد'}</b> ${esc(s.from || '')} ← ${esc(s.to || '')}: ${esc(s.units || '')}${s.returned ? ' · عاد منهم: ' + esc(s.returned) : ''}${s.reason ? ' · ' + esc(s.reason) : ''}<time>${agoAr(s.at)}</time></div>`).join('')}</div>` : ''}
-        ${(d.camps || []).length ? `<h3 style="margin-top:14px">الحملات</h3><div class="faalog">${d.camps.map(c => `<div><b>${c.status === 'won' ? 'انتصار' : c.status === 'lost' ? 'هزيمة' : c.status === 'gathering' ? 'تُحشد' : 'أُلغيت'}</b> على ${esc(c.castle)} بقيادة ${esc(c.leader || '')}<time>${agoAr(c.at)}</time></div>`).join('')}</div>` : ''}</div>
-    </div>
-    <div class="facard" style="margin-top:12px"><h3>مجلس التحالف</h3><div class="faafeed">${alliMsgsHtml((d.chat || []).map(m => ({ user_id: m.name ? 'u' + m.name : null, name: m.name, body: m.body, created_at: m.at })), null)}</div></div>`;
-  const f = box.querySelector('.faafeed'); if(f) f.scrollTop = f.scrollHeight;
+  if(error){ uiAlert(cleanErr(error), 'تعذر الفتح'); return; }
+  await sigilColors();
+  FAA.id = id; FAA.d = d; if(!FAA.tab) FAA.tab = 'members';
+  const live = !d.dissolved_at, c = faaCount(d), unread = Number(d.unread || 0);
+  let ov = $('faaOv'); if(!ov){ ov = document.createElement('div'); ov.id = 'faaOv'; document.body.appendChild(ov); }
+  document.body.classList.add('alx-open');
+  ov.innerHTML = `<div class="alx faax"><div class="alx-top fatop"><span class="fabadge">${icon('flag')}</span>
+      <div><b>${esc(d.name)}</b><small>${live ? `أسسه ${esc(d.founder || '')} ${agoAr(d.created_at)} · ${arN(c.members)}/${arN(d.cap)} أعضاء` : 'حُلّ ' + agoAr(d.dissolved_at) + (d.dissolved_note ? ' · ' + esc(d.dissolved_note) : '')} · تقرأ المجلس كما يراه أعضاؤه</small></div><span class="sp"></span>
+      ${live ? `<div class="faax-a"><button type="button" onclick="faaAct(${d.id},'rename')">${icon('pen')}<span>الاسم</span></button><button type="button" onclick="faaAct(${d.id},'max')">${icon('user')}<span>حد الأعضاء</span></button><button type="button" class="bad" onclick="faaAct(${d.id},'dissolve')">${icon('flag')}<span>حل التحالف</span></button></div>` : ''}
+      <button type="button" class="alx-x" onclick="closeFAA()" aria-label="إغلاق">✕</button></div>
+    <aside class="alx-side faax-s">${live ? `<div class="faax-a faax-am"><button type="button" onclick="faaAct(${d.id},'rename')">${icon('pen')}<span>الاسم</span></button><button type="button" onclick="faaAct(${d.id},'max')">${icon('user')}<span>حد الأعضاء</span></button><button type="button" class="bad" onclick="faaAct(${d.id},'dissolve')">${icon('flag')}<span>حل التحالف</span></button></div>` : ''}<div class="faax-t">${[['members', 'الأعضاء', c.members], ['aid', 'التبادل', c.aid], ['support', 'الدعم', c.support], ['camps', 'الحملات', c.camps]].map(([k, l, n]) => `<button type="button" data-t="${k}" class="${FAA.tab === k ? 'on' : ''}" onclick="faaTab('${k}')">${l}<i>${arN(n)}</i></button>`).join('')}</div>
+      <div id="faaSideB" class="faax-b">${faaSide()}</div></aside>
+    <main class="alx-main"><div class="feed" id="faaConv">${alliMsgsHtml((d.chat || []).map(m => ({ user_id: m.name ? 'u' + m.name : null, name: m.name, body: m.body, created_at: m.at })), null) || '<div class="empty">لا رسائل بعد</div>'}</div></main></div>`;
+  const cv = $('faaConv');
+  if(unread){ const ms = [...cv.querySelectorAll('.amr')], first = ms[Math.max(0, ms.length - unread)];
+    if(first){ const dv = document.createElement('div'); dv.className = 'alnew'; dv.id = 'faaNew'; dv.innerHTML = `<span>${arN(unread)} ${unread === 1 ? 'رسالة جديدة' : 'رسائل جديدة'}</span>`; first.before(dv); }
+    sb.rpc('admin_fa_seen', { p_id: id }).then(() => updateAdmBadges()); }
+  requestAnimationFrame(() => { const nw = $('faaNew'); if(nw) cv.scrollTop = nw.offsetTop - cv.offsetTop - 12; else cv.scrollTop = cv.scrollHeight; });
+  clearInterval(FAA.T); FAA.T = setInterval(async () => { const c = $('faaConv'); if(!c || FAA.id !== id){ clearInterval(FAA.T); return; }
+    const { data: x } = await sb.rpc('admin_fa_detail', { p_id: id }); if(!x || !$('faaConv')) return;
+    if((x.chat || []).length === (FAA.d.chat || []).length) return;
+    const bottom = c.scrollHeight - c.scrollTop - c.clientHeight < 80; FAA.d = x;
+    c.innerHTML = alliMsgsHtml((x.chat || []).map(m => ({ user_id: m.name ? 'u' + m.name : null, name: m.name, body: m.body, created_at: m.at })), null);
+    if(bottom) c.scrollTop = c.scrollHeight; $('faaSideB').innerHTML = faaSide();
+    sb.rpc('admin_fa_seen', { p_id: id }).then(() => updateAdmBadges()); }, 20000);
 }
+function closeFAA(){ clearInterval(FAA.T); const ov = $('faaOv'); if(ov) ov.remove(); FAA.id = null; document.body.classList.remove('alx-open'); loadAdminFA(); }
 async function faaAct(id, act, user){
   let text = null, num = null;
   if(act === 'dissolve'){ const ok = await uiModal({ title: 'حل التحالف', iconName: 'flag', html: `<div style="text-align:right"><p class="meta">يُحل التحالف ويعود جنود الدعم إلى أصحابهم، ويستطيع الأعضاء دخول تحالف آخر فوراً. السبب يظهر لهم في الرسالة.</p><input id="faaT" placeholder="السبب (اختياري)"></div>`, buttons: [{ label: 'إلغاء', value: false, kind: 'ghost' }, { label: 'حل التحالف', value: true, kind: 'danger' }] }); if(!ok) return; text = $('faaT').value.trim() || null; }
@@ -6667,7 +6715,7 @@ async function faaAct(id, act, user){
   if(act === 'kick' && !(await uiConfirm('يخرج هذا العضو من التحالف دون مدة انتظار.', 'إخراج عضو', 'أخرجه', true))) return;
   const { error } = await sb.rpc('admin_fa_action', { p_id: id, p_action: act, p_user: user || null, p_text: text, p_num: num });
   if(error){ uiAlert(cleanErr(error), 'تعذر ذلك'); return; }
-  toast('تم'); if(act === 'dissolve'){ FAA.id = id; } faaOpen(id);
+  toast('تم'); faaOpen(id);
 }
 async function updateAlliN(){
   const b = $('alN'); if(!b || !me || me.is_admin) return;
